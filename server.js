@@ -93,6 +93,21 @@ function createBuiltinExpress() {
           for (const h of handlers.flat()) stack.push({ type: 'route', method: 'POST', path: p, handler: h });
         return app;
       },
+      put(paths, ...handlers) {
+        for (const p of (Array.isArray(paths) ? paths : [paths]))
+          for (const h of handlers.flat()) stack.push({ type: 'route', method: 'PUT', path: p, handler: h });
+        return app;
+      },
+      patch(paths, ...handlers) {
+        for (const p of (Array.isArray(paths) ? paths : [paths]))
+          for (const h of handlers.flat()) stack.push({ type: 'route', method: 'PATCH', path: p, handler: h });
+        return app;
+      },
+      delete(paths, ...handlers) {
+        for (const p of (Array.isArray(paths) ? paths : [paths]))
+          for (const h of handlers.flat()) stack.push({ type: 'route', method: 'DELETE', path: p, handler: h });
+        return app;
+      },
       listen(port, hostOrCb, maybeCb) {
         const host = typeof hostOrCb === 'string' ? hostOrCb : '0.0.0.0';
         const cb = typeof hostOrCb === 'function' ? hostOrCb : maybeCb;
@@ -185,6 +200,21 @@ function createBuiltinExpress() {
         if (size > maxBytes) { res.status(413).json({ ok: false, error: 'Payload too large' }); return; }
         if (!raw.trim()) { req.body = {}; return next(); }
         try { req.body = JSON.parse(raw); next(); } catch { res.status(400).json({ ok: false, error: 'Invalid JSON payload' }); }
+      });
+    };
+  };
+appFactory.urlencoded = (options = {}) => {
+    const maxBytes = parseLimit(options.limit);
+    return (req, res, next) => {
+      if (req.method === 'GET' || req.method === 'HEAD') { if (!req.body) req.body = {}; return next(); }
+      const ct = String(req.headers['content-type'] || '').toLowerCase();
+      if (!ct.includes('application/x-www-form-urlencoded')) { if (!req.body) req.body = {}; return next(); }
+      let raw = '', size = 0;
+      req.on('data', (c) => { size += c.length; if (size > maxBytes) req.destroy(); else raw += c.toString('utf-8'); });
+      req.on('end', () => {
+        if (size > maxBytes) { res.status(413).json({ ok: false, error: 'Payload too large' }); return; }
+        try { req.body = Object.fromEntries(new URLSearchParams(raw)); } catch { req.body = {}; }
+        next();
       });
     };
   };
