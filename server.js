@@ -195,9 +195,11 @@ function createBuiltinExpress() {
     const fullPath = path.resolve(rootDir, relPath);
     if (!fullPath.startsWith(path.resolve(rootDir))) return next();
     try {
-      if (fs.existsSync(fullPath) && fs.statSync(fullPath).isFile()) {
-        if (options.setHeaders) options.setHeaders(res, fullPath);
-        return res.sendFile(fullPath);
+      const stat = fs.existsSync(fullPath) ? fs.statSync(fullPath) : null;
+      const fileToServe = stat && stat.isDirectory() ? path.join(fullPath, 'index.html') : fullPath;
+      if (fs.existsSync(fileToServe) && fs.statSync(fileToServe).isFile()) {
+        if (options.setHeaders) options.setHeaders(res, fileToServe);
+        return res.sendFile(fileToServe);
       }
     } catch {}
     next();
@@ -3031,6 +3033,31 @@ function renderHtmlWithDynamicCanonical(html, req) {
   }
 }
 
+// SEO: Serve the prerendered static page for a route (e.g. /evening-desert-safari ->
+// evening-desert-safari/index.html) when one exists, instead of the SPA shell.
+// These static pages carry each tour's unique H1, copy and internal links in raw
+// HTML, so crawlers that do not render JavaScript get the real page content.
+function tryServeStaticRoutePage(req, res, baseDirs) {
+  try {
+    const cleanPath = decodeURIComponent((req.path || req.url || '/').split('?')[0]).replace(/\/+$/, '');
+    if (!cleanPath || cleanPath === '/') return false;
+    if (cleanPath.startsWith('/api/') || cleanPath.startsWith('/assets/') || cleanPath.includes('.')) return false;
+    const slug = cleanPath.replace(/^\/+/, '');
+    if (slug.includes('..')) return false;
+    for (const baseDir of baseDirs) {
+      const candidate = path.resolve(baseDir, slug, 'index.html');
+      if (!candidate.startsWith(path.resolve(baseDir))) continue;
+      if (fs.existsSync(candidate) && fs.statSync(candidate).isFile()) {
+        res.setHeader('Content-Type', 'text/html; charset=utf-8');
+        res.setHeader('Cache-Control', 'no-cache');
+        res.send(fs.readFileSync(candidate, 'utf-8'));
+        return true;
+      }
+    }
+  } catch {}
+  return false;
+}
+
 // Vite Integration & Static Assets
 async function startServer() {
   if (!isProduction) {
@@ -3076,6 +3103,7 @@ async function startServer() {
         }
       }));
       app.get('*', (req, res) => {
+        if (tryServeStaticRoutePage(req, res, [distPath, __dirname])) return;
         try {
           const rawHtml = fs.readFileSync(path.join(distPath, 'index.html'), 'utf-8');
           const finalHtml = renderHtmlWithDynamicCanonical(rawHtml, req);
@@ -3088,6 +3116,7 @@ async function startServer() {
       });
     } else {
       app.get('*', (req, res) => {
+        if (tryServeStaticRoutePage(req, res, [__dirname])) return;
         const rootIndex = path.resolve(__dirname, 'index.html');
         if (fs.existsSync(rootIndex)) {
           const rawHtml = fs.readFileSync(rootIndex, 'utf-8');
