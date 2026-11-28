@@ -5,6 +5,7 @@
   "type": "module",
   "main": "server.js",
   "scripts": {
+    "build": "node --check server.js && echo \"Build complete: no bundling required - server.js serves the static tour pages and the SPA shell.\"",
     "start": "node server.js",
     "dev": "node server.js",
     "preview": "node server.js"
