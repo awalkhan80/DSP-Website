@@ -924,13 +924,15 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
   });
 
   return (
-    <div className="bg-[#FFF8F6] text-[#1E1B1A] font-sans min-h-screen flex antialiased selection:bg-amber-100 selection:text-amber-900">
+    <div className="bg-[#FFF8F6] text-[#1E1B1A] font-sans min-h-screen flex antialiased overflow-x-clip selection:bg-amber-100 selection:text-amber-900">
       {/* Toast Notification */}
       {toastMessage && (
-        <div className="fixed bottom-6 right-6 z-[999] flex items-center gap-3 px-5 py-3.5 rounded-xl bg-[#1E1B1A] text-white shadow-2xl border border-amber-500/40 animate-in fade-in slide-in-from-bottom-4 duration-300">
-          <span className="material-symbols-outlined text-[22px] text-amber-400">check_circle</span>
-          <span className="text-xs font-semibold">{toastMessage}</span>
-          <button onClick={() => setToastMessage(null)} className="ml-2 text-stone-400 hover:text-white text-xs">
+        <div className="fixed bottom-20 lg:bottom-6 left-4 right-4 sm:left-auto sm:right-6 z-[999] flex items-center justify-between sm:justify-start gap-3 px-4 sm:px-5 py-3.5 rounded-xl bg-[#1E1B1A] text-white shadow-2xl border border-amber-500/40 animate-in fade-in slide-in-from-bottom-4 duration-300">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <span className="material-symbols-outlined text-[22px] text-amber-400 shrink-0">check_circle</span>
+            <span className="text-xs font-semibold break-words">{toastMessage}</span>
+          </div>
+          <button onClick={() => setToastMessage(null)} className="ml-2 text-stone-400 hover:text-white text-xs shrink-0 p-1">
             ✕
           </button>
         </div>
@@ -1985,8 +1987,8 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                   </div>
 
                   {/* Search & Bulk Filter Ribbon */}
-                  <div className="flex flex-wrap items-center gap-3">
-                    <div className="relative min-w-[240px]">
+                  <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
+                    <div className="relative w-full sm:w-auto sm:min-w-[240px] flex-1">
                       <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[#554336] text-[18px]">
                         search
                       </span>
@@ -1995,14 +1997,14 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
                         placeholder="Filter tours, ATVs, packages..."
-                        className="w-full pl-9 pr-4 py-2 rounded-lg bg-white border border-[#E9E1DF] text-xs text-[#1E1B1A] placeholder:text-[#554336]/80 focus:outline-none focus:ring-1 focus:ring-[#8D4B00] shadow-xs"
+                        className="w-full pl-9 pr-4 py-2 min-h-[40px] rounded-lg bg-white border border-[#E9E1DF] text-xs text-[#1E1B1A] placeholder:text-[#554336]/80 focus:outline-none focus:ring-1 focus:ring-[#8D4B00] shadow-xs"
                       />
                     </div>
 
                     <select
                       value={statusFilter}
                       onChange={(e) => setStatusFilter(e.target.value as 'all' | 'featured' | 'high')}
-                      className="px-3 py-2 rounded-lg bg-white border border-[#E9E1DF] text-xs font-semibold text-[#1E1B1A] focus:outline-none shadow-xs cursor-pointer"
+                      className="w-full sm:w-auto px-3 py-2 min-h-[40px] rounded-lg bg-white border border-[#E9E1DF] text-xs font-semibold text-[#1E1B1A] focus:outline-none shadow-xs cursor-pointer"
                     >
                       <option value="all">All Operational Statuses</option>
                       <option value="featured">Featured On Homepage Only</option>
@@ -2012,7 +2014,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                     <button
                       type="button"
                       onClick={handleOpenCreate}
-                      className="flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#8D4B00] hover:bg-[#B15F00] text-white text-xs font-bold shadow-xs transition-all cursor-pointer"
+                      className="w-full sm:w-auto flex items-center justify-center gap-1.5 px-4 py-2 min-h-[40px] rounded-lg bg-[#8D4B00] hover:bg-[#B15F00] text-white text-xs font-bold shadow-xs transition-all cursor-pointer shrink-0"
                     >
                       <span className="material-symbols-outlined text-[18px]">add</span> Create Experience
                     </button>
@@ -4262,8 +4264,8 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
 
       {/* 1. RESTORE VERIFICATION & PREVIEW MODAL */}
       {pendingRestore && (
-        <div className="fixed inset-0 z-[120] flex items-center justify-center p-4 bg-black/70 backdrop-blur-xs animate-in fade-in duration-200">
-          <div className="bg-white rounded-2xl max-w-2xl w-full border border-[#E9E1DF] shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+        <div className="fixed inset-0 z-[120] flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/70 backdrop-blur-xs animate-in fade-in duration-200">
+          <div className="bg-white rounded-t-2xl sm:rounded-2xl max-w-2xl w-full border border-[#E9E1DF] shadow-2xl overflow-hidden flex flex-col max-h-[92dvh] sm:max-h-[90vh]">
             {/* Modal Header */}
             <div className="p-5 sm:p-6 bg-gradient-to-r from-[#FBF2F0] to-[#FFF8F6] border-b border-[#E9E1DF] flex items-center justify-between">
               <div className="flex items-center gap-3">
@@ -4444,8 +4446,8 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
 
       {/* 2. CREATE MANUAL SNAPSHOT MODAL */}
       {showManualSnapshotModal && (
-        <div className="fixed inset-0 z-[120] flex items-center justify-center p-4 bg-black/70 backdrop-blur-xs animate-in fade-in duration-200">
-          <div className="bg-white rounded-2xl max-w-md w-full border border-[#E9E1DF] shadow-2xl overflow-hidden flex flex-col">
+        <div className="fixed inset-0 z-[120] flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/70 backdrop-blur-xs animate-in fade-in duration-200">
+          <div className="bg-white rounded-t-2xl sm:rounded-2xl max-w-md w-full border border-[#E9E1DF] shadow-2xl overflow-hidden flex flex-col max-h-[92dvh]">
             {/* Header */}
             <div className="p-5 bg-gradient-to-r from-[#FBF2F0] to-[#FFF8F6] border-b border-[#E9E1DF] flex items-center justify-between">
               <div className="flex items-center gap-2.5">
@@ -4562,8 +4564,8 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
 
       {/* 3. FACTORY BASELINE RESET CONFIRMATION MODAL */}
       {showFactoryResetModal && (
-        <div className="fixed inset-0 z-[120] flex items-center justify-center p-4 bg-black/70 backdrop-blur-xs animate-in fade-in duration-200">
-          <div className="bg-white rounded-2xl max-w-md w-full border border-red-200 shadow-2xl overflow-hidden flex flex-col">
+        <div className="fixed inset-0 z-[120] flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/70 backdrop-blur-xs animate-in fade-in duration-200">
+          <div className="bg-white rounded-t-2xl sm:rounded-2xl max-w-md w-full border border-red-200 shadow-2xl overflow-hidden flex flex-col max-h-[92dvh]">
             <div className="p-5 bg-red-50 border-b border-red-100 flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-xl bg-red-100 text-red-700 flex items-center justify-center shrink-0">
@@ -4623,8 +4625,8 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
 
       {/* 4. SNAPSHOT DETAILS INSPECTION MODAL */}
       {selectedSnapshotForDetails && (
-        <div className="fixed inset-0 z-[120] flex items-center justify-center p-4 bg-black/70 backdrop-blur-xs animate-in fade-in duration-200">
-          <div className="bg-white rounded-2xl max-w-xl w-full border border-[#E9E1DF] shadow-2xl overflow-hidden flex flex-col max-h-[85vh]">
+        <div className="fixed inset-0 z-[120] flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/70 backdrop-blur-xs animate-in fade-in duration-200">
+          <div className="bg-white rounded-t-2xl sm:rounded-2xl max-w-xl w-full border border-[#E9E1DF] shadow-2xl overflow-hidden flex flex-col max-h-[92dvh] sm:max-h-[85vh]">
             {/* Header */}
             <div className="p-5 bg-gradient-to-r from-[#FBF2F0] to-[#FFF8F6] border-b border-[#E9E1DF] flex items-center justify-between">
               <div className="flex items-center gap-3">
@@ -4742,58 +4744,58 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
         aria-label="Mobile Operator Admin Navigation"
         className="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-[#FFF8F6]/95 backdrop-blur-xl border-t border-[#E9E1DF] shadow-[0_-2px_16px_rgba(141,75,0,0.08)] pb-safe"
       >
-        <div className="flex justify-around items-center h-16 px-1 max-w-lg mx-auto">
+        <div className="grid grid-cols-5 items-center h-16 px-1 w-full max-w-lg mx-auto">
           <button
             type="button"
             onClick={() => setActiveNav('homepage-cms')}
-            className={`flex flex-col items-center justify-center w-16 h-12 transition-colors cursor-pointer ${
+            className={`flex flex-col items-center justify-center min-w-0 h-12 px-0.5 transition-colors cursor-pointer ${
               activeNav === 'homepage-cms' ? 'text-[#8D4B00] font-bold' : 'text-[#554336] hover:text-[#1E1B1A]'
             }`}
           >
             <span className="material-symbols-outlined text-[22px]">view_quilt</span>
-            <span className="text-[10px] mt-0.5 font-medium">CMS &amp; Hero</span>
+            <span className="text-[10px] mt-0.5 font-medium truncate max-w-full">CMS &amp; Hero</span>
           </button>
 
           <button
             type="button"
             onClick={() => setActiveNav('tour-catalog-pricing')}
-            className={`flex flex-col items-center justify-center w-16 h-12 transition-colors cursor-pointer relative ${
+            className={`flex flex-col items-center justify-center min-w-0 h-12 px-0.5 transition-colors cursor-pointer relative ${
               activeNav === 'tour-catalog-pricing' ? 'text-[#8D4B00] font-bold' : 'text-[#554336] hover:text-[#1E1B1A]'
             }`}
           >
             <span className="material-symbols-outlined text-[22px]">explore</span>
-            <span className="text-[10px] mt-0.5 font-medium">Tours ({experiences.length})</span>
+            <span className="text-[10px] mt-0.5 font-medium truncate max-w-full">Tours ({experiences.length})</span>
           </button>
 
           <button
             type="button"
             onClick={() => setActiveNav('bookings-convoys')}
-            className={`flex flex-col items-center justify-center w-16 h-12 transition-colors cursor-pointer ${
+            className={`flex flex-col items-center justify-center min-w-0 h-12 px-0.5 transition-colors cursor-pointer ${
               activeNav === 'bookings-convoys' ? 'text-[#8D4B00] font-bold' : 'text-[#554336] hover:text-[#1E1B1A]'
             }`}
           >
             <span className="material-symbols-outlined text-[22px]">calendar_month</span>
-            <span className="text-[10px] mt-0.5 font-medium">Bookings</span>
+            <span className="text-[10px] mt-0.5 font-medium truncate max-w-full">Bookings</span>
           </button>
 
           <button
             type="button"
             onClick={() => setActiveNav('seo-audit')}
-            className={`flex flex-col items-center justify-center w-16 h-12 transition-colors cursor-pointer ${
+            className={`flex flex-col items-center justify-center min-w-0 h-12 px-0.5 transition-colors cursor-pointer ${
               activeNav === 'seo-audit' ? 'text-[#8D4B00] font-bold' : 'text-[#554336] hover:text-[#1E1B1A]'
             }`}
           >
             <span className="material-symbols-outlined text-[22px]">travel_explore</span>
-            <span className="text-[10px] mt-0.5 font-medium">SEO Audit</span>
+            <span className="text-[10px] mt-0.5 font-medium truncate max-w-full">SEO Audit</span>
           </button>
 
           <button
             type="button"
             onClick={() => setIsMobileMenuOpen(true)}
-            className="flex flex-col items-center justify-center w-16 h-12 text-[#554336] hover:text-[#8D4B00] transition-colors cursor-pointer"
+            className="flex flex-col items-center justify-center min-w-0 h-12 px-0.5 text-[#554336] hover:text-[#8D4B00] transition-colors cursor-pointer"
           >
             <span className="material-symbols-outlined text-[22px]">menu</span>
-            <span className="text-[10px] mt-0.5 font-medium">More</span>
+            <span className="text-[10px] mt-0.5 font-medium truncate max-w-full">More</span>
           </button>
         </div>
       </nav>

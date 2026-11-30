@@ -1,5 +1,25 @@
 [
   {
+    "id": "chat_1794887915592_5ib9y",
+    "timestamp": "2026-11-17T03:58:35.592Z",
+    "timeFormatted": "03:58:35 AM",
+    "userMessage": "Calculate price for 2 Adults on Evening Desert Safari",
+    "agentReply": "Marhaban! For 2 adults, our Evening Desert Safari comes to a total of AED 240 (AED 120 per adult).\n\nThis includes complimentary 4x4 doorstep pickup and drop-off across Dubai and Sharjah, 45-minute red dune bashing in Lahbab, sandboarding, camel rides, a 5-star live BBQ dinner buffet (with vegetarian and vegan options), and live cultural shows (Tanoura dance, Fire show, and Belly dance).\n\nIf you prefer your own exclusive vehicle, our Private VIP Land Cruiser 300 Series is AED 850 flat rate (up to 6 guests). All safari bookings feature 100% Pay on Arrival!",
+    "actionCard": {
+      "type": "price_quote",
+      "data": {
+        "tour": "Evening Desert Safari (2 Guests)",
+        "total_aed": 240,
+        "breakdown": "2 Adult(s) @ AED 120 per person = AED 240 total • Free Doorstep 4x4 Pickup • 100% Pay on Arrival",
+        "payment_policy": "pay_on_arrival"
+      }
+    },
+    "model": "Knowledge Base Grounded Engine",
+    "source": "grounded-kb",
+    "category": "Quote & Pricing",
+    "ip": "127.0.0.1"
+  },
+  {
     "id": "chat_1794064095993_1we22",
     "timestamp": "2026-11-07T15:08:15.993Z",
     "timeFormatted": "03:08:15 PM",

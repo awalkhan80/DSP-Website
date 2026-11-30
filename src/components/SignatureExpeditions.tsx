@@ -27,32 +27,32 @@ export const SignatureExpeditions: React.FC<SignatureExpeditionsProps> = ({
   );
 
   return (
-    <section id="desert-safaris" className="w-full py-16 bg-[#FAF6F0] scroll-mt-24">
+    <section id="desert-safaris" className="w-full py-12 sm:py-16 bg-[#FAF6F0] scroll-mt-24">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-16">
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-10">
-          <div className="space-y-1 max-w-2xl">
-            <span className="text-[11px] uppercase tracking-widest text-[#0284C7] font-bold">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-10 gap-4">
+          <div className="space-y-1 max-w-2xl min-w-0">
+            <span className="text-[11px] uppercase tracking-widest text-[#0284C7] font-bold block">
               Signature Red Dune Expeditions • Direct Tour Operator
             </span>
-            <h2 className="text-3xl sm:text-4xl text-stone-900 font-semibold font-serif">
+            <h2 className="text-2xl sm:text-4xl text-stone-900 font-semibold font-serif">
               Dubai Desert Safari Tours &amp; VIP Expeditions
             </h2>
-            <p className="text-base text-stone-600">
+            <p className="text-sm sm:text-base text-stone-600">
               Selected by over 40,000 global travelers for pristine Red Lahbab dunes, licensed English-speaking
               safari captains, 45-minute 4x4 dune bashing, and 5-star desert camp hospitality.
             </p>
           </div>
-          <div className="mt-4 md:mt-0 flex items-center gap-2 bg-amber-50 border border-amber-200 px-4 py-2 rounded-full self-start md:self-auto">
+          <div className="flex items-center gap-2 bg-amber-50 border border-amber-200 px-3.5 py-2 rounded-full self-start md:self-auto shrink-0 max-w-full">
             <span className="text-[11px] text-amber-900 uppercase tracking-wider font-bold">
               Complimentary Home &amp; Hotel Pickup &amp; Drop Included
             </span>
-            <div className="w-2.5 h-2.5 rounded-full bg-[#EA580C] animate-pulse"></div>
+            <div className="w-2.5 h-2.5 rounded-full bg-[#EA580C] animate-pulse shrink-0"></div>
           </div>
         </div>
 
         {/* Packages Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
           {safariList.map((tour) => {
             const isBestSeller = tour.badge === 'Best Seller' || tour.id === 'evening-desert-safari';
             const isMorning = tour.id.includes('morning');
@@ -93,20 +93,20 @@ export const SignatureExpeditions: React.FC<SignatureExpeditionsProps> = ({
                       {tour.duration || '7 Hours'}
                     </span>
                   </div>
-                  <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between">
-                    <div>
-                      <span className="text-[11px] uppercase tracking-wider text-amber-300 font-bold drop-shadow">
+                  <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-2">
+                    <div className="min-w-0 flex-1">
+                      <span className="text-[11px] uppercase tracking-wider text-amber-300 font-bold drop-shadow block truncate">
                         {tour.subtitle || 'Full Experience'}
                       </span>
-                      <h3 className="text-xl sm:text-2xl text-white drop-shadow font-serif font-semibold">
+                      <h3 className="text-lg sm:text-2xl text-white drop-shadow font-serif font-semibold leading-tight">
                         {tour.title}
                       </h3>
                     </div>
-                    <div className="text-right">
+                    <div className="text-right shrink-0">
                       <span className="text-[11px] text-amber-200 block uppercase font-bold drop-shadow">
                         From
                       </span>
-                      <span className="text-2xl sm:text-3xl text-white font-bold leading-none drop-shadow">
+                      <span className="text-xl sm:text-3xl text-white font-bold leading-none drop-shadow">
                         {formatPrice(tour.priceAED)}
                       </span>
                     </div>
@@ -114,13 +114,13 @@ export const SignatureExpeditions: React.FC<SignatureExpeditionsProps> = ({
                 </div>
 
                 {/* Package Details */}
-                <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
+                <div className="p-4 sm:p-6 flex-1 flex flex-col justify-between space-y-4 min-w-0">
                   <div className="space-y-3">
                     <p className="text-sm text-stone-600 leading-relaxed">
                       {tour.description}
                     </p>
                     {/* Inclusions Chips */}
-                    <div className="grid grid-cols-2 gap-y-2 gap-x-3 pt-1 text-xs text-stone-800">
+                    <div className="grid grid-cols-1 min-[380px]:grid-cols-2 gap-y-2 gap-x-3 pt-1 text-xs text-stone-800">
                       {tour.highlights && tour.highlights.length > 0 ? (
                         tour.highlights.slice(0, 6).map((h, i) => (
                           <span key={i} className="flex items-center gap-1.5 font-medium truncate" title={h}>
@@ -162,10 +162,10 @@ export const SignatureExpeditions: React.FC<SignatureExpeditionsProps> = ({
                   </div>
 
                   {/* Booking Action */}
-                  <div className="pt-4 border-t border-stone-100 flex items-center justify-between">
-                    <div className="flex flex-col text-left">
+                  <div className="pt-4 border-t border-stone-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div className="flex flex-col text-left min-w-0">
                       <div className="flex items-center gap-1.5 text-stone-600 text-xs font-medium">
-                        <span className="material-symbols-outlined text-emerald-600 text-[18px]">
+                        <span className="material-symbols-outlined text-emerald-600 text-[18px] shrink-0">
                           done_all
                         </span>
                         <span>Doorstep 4x4 Transfer Included</span>
@@ -174,18 +174,18 @@ export const SignatureExpeditions: React.FC<SignatureExpeditionsProps> = ({
                         100% Pay on Arrival (Cash/Card)
                       </span>
                     </div>
-                    <div className="flex items-center gap-2">
+                    <div className="flex items-center gap-2 w-full sm:w-auto">
                       <button
                         type="button"
                         onClick={() => onViewItinerary(tour.id)}
-                        className="px-3 py-2 rounded-lg text-xs font-semibold text-stone-600 hover:text-[#EA580C] transition-colors cursor-pointer"
+                        className="flex-1 sm:flex-initial min-h-[44px] px-3 py-2 rounded-lg bg-stone-100 sm:bg-transparent text-xs font-semibold text-stone-600 hover:text-[#EA580C] transition-colors cursor-pointer"
                       >
                         Itinerary
                       </button>
                       <button
                         type="button"
                         onClick={() => onBookExperience(tour.id)}
-                        className="px-4 py-2.5 rounded-lg bg-stone-900 hover:bg-[#EA580C] text-white text-xs uppercase tracking-wider font-bold transition-all shadow-sm cursor-pointer"
+                        className="flex-1 sm:flex-initial min-h-[44px] px-4 py-2.5 rounded-lg bg-stone-900 hover:bg-[#EA580C] text-white text-xs uppercase tracking-wider font-bold transition-all shadow-sm cursor-pointer"
                       >
                         Book Online
                       </button>

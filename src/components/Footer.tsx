@@ -27,9 +27,9 @@ export const Footer: React.FC<FooterProps> = ({
 
   const toursList = experiences && experiences.length > 0 ? experiences.slice(0, 5) : [];
   return (
-    <footer className="w-full bg-[#071727] border-t border-sky-950 text-stone-300 pt-16 pb-8">
+    <footer className="w-full bg-[#071727] border-t border-sky-950 text-stone-300 pt-12 sm:pt-16 pb-20 sm:pb-8">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 pb-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 sm:pb-12">
           {/* Column 1: Brand & Licenses */}
           <div className="space-y-4">
             <div className="flex items-center gap-2">
@@ -199,31 +199,31 @@ export const Footer: React.FC<FooterProps> = ({
         </div>
 
         {/* Legal & Copyright */}
-        <div className="pt-6 border-t border-white/10 flex flex-col md:flex-row items-center justify-between text-xs text-stone-400 gap-2">
+        <div className="pt-6 border-t border-white/10 flex flex-col md:flex-row items-center justify-between text-xs text-stone-400 gap-3 text-center md:text-left">
           <p>© 2025 The Phoenix Travel &amp; Tours Dubai. All rights reserved. DAMAC XL Tower, Business Bay.</p>
-          <div className="flex items-center gap-4">
+          <div className="flex flex-wrap items-center justify-center md:justify-end gap-x-4 gap-y-2">
             <button
               onClick={() => onOpenPrivacy('privacy')}
-              className="hover:text-[#38BDF8] transition-colors cursor-pointer"
+              className="py-1 hover:text-[#38BDF8] transition-colors cursor-pointer"
             >
               Privacy Policy
             </button>
             <button
               onClick={() => onOpenPrivacy('terms')}
-              className="hover:text-[#38BDF8] transition-colors cursor-pointer"
+              className="py-1 hover:text-[#38BDF8] transition-colors cursor-pointer"
             >
               Terms of Service
             </button>
             <button
               onClick={() => onOpenPrivacy('safety')}
-              className="hover:text-[#38BDF8] transition-colors cursor-pointer"
+              className="py-1 hover:text-[#38BDF8] transition-colors cursor-pointer"
             >
               Safety Guidelines
             </button>
             {onOpenAdmin && (
               <button
                 onClick={onOpenAdmin}
-                className="text-[#38BDF8] font-bold hover:text-white transition-colors cursor-pointer flex items-center gap-1"
+                className="py-1 text-[#38BDF8] font-bold hover:text-white transition-colors cursor-pointer flex items-center gap-1"
               >
                 <span className="material-symbols-outlined text-[14px]">admin_panel_settings</span>
                 <span>Admin Portal</span>

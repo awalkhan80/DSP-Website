@@ -1,10 +1,8 @@
 node_modules/
+build/
+dist/
+coverage/
 .DS_Store
-Thumbs.db
 *.log
-.env
-.env.local
-.agent/
-.agents/
-agent-skills/
-master-skills/
+.env*
+!.env.example

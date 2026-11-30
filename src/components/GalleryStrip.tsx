@@ -35,14 +35,14 @@ export const GalleryStrip: React.FC = () => {
   ];
 
   return (
-    <section className="w-full py-10 bg-white border-b border-stone-200/60 overflow-hidden">
+    <section className="w-full py-8 sm:py-10 bg-white border-b border-stone-200/60 overflow-hidden">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-16 flex flex-col md:flex-row items-center justify-between gap-6">
         {/* 6 Thumbnail Row (Matches reference design) */}
-        <div className="grid grid-cols-3 sm:grid-cols-6 gap-3 flex-1 w-full">
+        <div className="grid grid-cols-2 min-[420px]:grid-cols-3 sm:grid-cols-6 gap-2.5 sm:gap-3 flex-1 w-full">
           {photos.map((photo) => (
             <div
               key={photo.id}
-              className="relative h-24 rounded-2xl overflow-hidden border border-stone-200 shadow-xs hover:shadow-md hover:scale-105 transition-all duration-300 group"
+              className="relative h-20 sm:h-24 rounded-xl sm:rounded-2xl overflow-hidden border border-stone-200 shadow-xs hover:shadow-md hover:scale-105 transition-all duration-300 group"
             >
               <img
                 src={photo.url}

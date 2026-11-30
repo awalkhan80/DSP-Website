@@ -12,8 +12,8 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const app = express();
-const PORT = Number(process.env.PORT) || 3000;
 const isProduction = process.env.NODE_ENV === 'production';
+const PORT = isProduction ? (Number(process.env.PORT) || 3000) : (Number(process.env.APP_PORT) || 3000);
 
 app.use(express.json({ limit: '50mb' }));
 app.use(express.urlencoded({ extended: true, limit: '50mb' }));
@@ -398,7 +398,7 @@ app.post('/api/send-booking-email', emailRateLimiter, async (req, res) => {
     };
 
     // Send admin notification without blocking if already sent CC
-    transporter.sendMail(adminMailOptions).catch((err) => {
+    transporter.sendMail(adminMailOptions).catch((err: any) => {
       console.warn('Admin notification email warning:', err.message);
     });
 
@@ -819,8 +819,8 @@ function ensureDataDir() {
 
 function getSanitizedGeminiModel(): string {
   const raw = (process.env.GEMINI_MODEL || '').trim();
-  if (!raw || raw.includes(' ') || raw.toLowerCase().includes('lite')) {
-    return 'gemini-3.8-flash';
+  if (!raw || raw.includes(' ')) {
+    return 'gemini-4-hydrogen';
   }
   return raw;
 }
@@ -1400,7 +1400,7 @@ app.get('/api/health', (req, res) => {
     timestamp: new Date().toISOString(),
     services: {
       geminiConfigured: Boolean(process.env.GEMINI_API_KEY),
-      geminiModel: process.env.GEMINI_MODEL || 'gemini-2.5-flash',
+      geminiModel: getSanitizedGeminiModel(),
       smtpConfigured: Boolean(GMAIL_PASS),
       b2bConfigured: Boolean(B2B_API_KEY),
       knowledgeBaseLoaded: Boolean(getToursKnowledgeBase()),
@@ -1769,7 +1769,14 @@ app.post(['/api/agent/chat', '/api/chat'], chatRateLimiter, async (req, res) => 
     // Try Gemini generateContent if GEMINI_API_KEY is present and not in cooldown
     if (process.env.GEMINI_API_KEY && Date.now() > geminiQuotaCooldownUntil) {
       try {
-        const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
+        const ai = new GoogleGenAI({
+          apiKey: process.env.GEMINI_API_KEY,
+          httpOptions: {
+            headers: {
+              'User-Agent': 'aistudio-build',
+            },
+          },
+        });
         const activeEntries = getKnowledgeBaseEntries().filter((e: any) => e.isActive !== false);
         const kbEntriesContext = activeEntries.map((e: any) => `[${(e.category || 'entry').toUpperCase()}] ${e.title}:\n${e.content}`).join('\n\n');
 
@@ -1797,8 +1804,8 @@ STRICT OPERATIONAL DIRECTIVES:
         const sanitizedPrimaryModel = getSanitizedGeminiModel();
         const CANDIDATE_MODELS = Array.from(new Set([
           sanitizedPrimaryModel,
-          'gemini-3.8-flash',
-          'gemini-2.5-flash',
+          'gemini-4-hydrogen',
+          'gemini-3.1-flash-lite',
         ]));
         let response: any = null;
         let selectedModel = sanitizedPrimaryModel;
@@ -3114,7 +3121,11 @@ async function startServer() {
     // Development mode: Mount Vite middleware with custom HTML rendering
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
-      server: { middlewareMode: true },
+      server: {
+        middlewareMode: true,
+        allowedHosts: true,
+        hmr: process.env.DISABLE_HMR !== 'true',
+      },
       appType: 'custom',
     });
     app.use(vite.middlewares);
@@ -3176,8 +3187,8 @@ async function startServer() {
     }
   }
 
-  app.listen(PORT, () => {
-    console.log(`[Phoenix Safari Server] Running on http://localhost:${PORT} in ${isProduction ? 'production' : 'development'} mode`);
+  app.listen(PORT, '0.0.0.0', () => {
+    console.log(`[Phoenix Safari Server] Running on http://0.0.0.0:${PORT} in ${isProduction ? 'production' : 'development'} mode`);
     console.log(`[Phoenix Safari Server] Email gateway active for ${GMAIL_USER}`);
   });
 }

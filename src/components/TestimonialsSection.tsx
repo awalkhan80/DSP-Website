@@ -43,27 +43,27 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({
   ];
 
   return (
-    <section id="reviews" className="w-full py-20 bg-[#F8FAFC] border-b border-stone-200/60 scroll-mt-20">
+    <section id="reviews" className="w-full py-12 sm:py-20 bg-[#F8FAFC] border-b border-stone-200/60 scroll-mt-20">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-16">
         {/* Header Row */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
-          <div>
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-10 gap-4">
+          <div className="min-w-0">
             <span className="text-xs font-bold text-[#0284C7] uppercase tracking-widest block mb-1">
               TESTIMONIALS
             </span>
-            <h2 className="text-3xl sm:text-4xl font-serif font-bold text-[#0F172A] tracking-tight">
+            <h2 className="text-2xl sm:text-4xl font-serif font-bold text-[#0F172A] tracking-tight">
               What Our Travelers Say
             </h2>
             <p className="text-sm text-stone-600 mt-1 max-w-xl">
               Real feedback from guests who explored Dubai with our direct fleet and guides.
             </p>
           </div>
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3">
             {onOpenWriteReview && (
               <button
                 type="button"
                 onClick={onOpenWriteReview}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-stone-300 hover:border-[#0284C7] bg-white text-xs font-bold text-stone-700 hover:text-[#0284C7] transition-all cursor-pointer shadow-xs"
+                className="inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2 rounded-full border border-stone-300 hover:border-[#0284C7] bg-white text-xs font-bold text-stone-700 hover:text-[#0284C7] transition-all cursor-pointer shadow-xs"
               >
                 <span className="material-symbols-outlined text-[16px] text-amber-500">rate_review</span>
                 <span>Write a Review</span>
@@ -72,7 +72,7 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({
             <button
               type="button"
               onClick={onSeeMoreReviews}
-              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#0284C7] hover:text-[#0369A1] transition-colors cursor-pointer group"
+              className="inline-flex items-center gap-1.5 min-h-[44px] text-xs sm:text-sm font-bold text-[#0284C7] hover:text-[#0369A1] transition-colors cursor-pointer group"
             >
               <span>See More Reviews</span>
               <span className="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform">
@@ -83,11 +83,11 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({
         </div>
 
         {/* 3 Review Cards (Matches reference design) */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
           {reviews.map((rev) => (
             <div
               key={rev.id}
-              className="bg-white p-7 rounded-2xl border border-stone-200/80 shadow-xs hover:shadow-lg transition-all flex flex-col justify-between"
+              className="bg-white p-5 sm:p-7 rounded-2xl border border-stone-200/80 shadow-xs hover:shadow-lg transition-all flex flex-col justify-between min-w-0"
             >
               <div>
                 {/* 5 Gold Stars */}

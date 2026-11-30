@@ -73,15 +73,15 @@ export const TopDestinationsSection: React.FC<TopDestinationsSectionProps> = ({
   ];
 
   return (
-    <section id="destinations" className="w-full py-16 bg-[#F8FAFC] border-b border-stone-200/60 scroll-mt-20">
+    <section id="destinations" className="w-full py-12 sm:py-16 bg-[#F8FAFC] border-b border-stone-200/60 scroll-mt-20">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-16">
         {/* Section Header Row */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
-          <div>
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-10 gap-4">
+          <div className="min-w-0">
             <span className="text-xs font-bold text-[#0284C7] uppercase tracking-widest block mb-1">
               — POPULAR DESTINATIONS
             </span>
-            <h2 className="text-3xl sm:text-4xl font-serif font-bold text-[#0F172A] tracking-tight">
+            <h2 className="text-2xl sm:text-4xl font-serif font-bold text-[#0F172A] tracking-tight">
               Top Destinations &amp; Experiences
             </h2>
             <p className="text-sm text-stone-600 mt-1 max-w-xl">
@@ -91,7 +91,7 @@ export const TopDestinationsSection: React.FC<TopDestinationsSectionProps> = ({
           <button
             type="button"
             onClick={() => onBookExperience('evening-desert-safari')}
-            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#0284C7] hover:text-[#0369A1] transition-colors self-start md:self-auto cursor-pointer group"
+            className="inline-flex items-center gap-1.5 min-h-[44px] text-xs sm:text-sm font-bold text-[#0284C7] hover:text-[#0369A1] transition-colors self-start md:self-auto cursor-pointer group"
           >
             <span>View All Destinations</span>
             <span className="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform">
@@ -101,7 +101,7 @@ export const TopDestinationsSection: React.FC<TopDestinationsSectionProps> = ({
         </div>
 
         {/* 5-Card Destination Grid (Matches uploaded design) */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-5">
+        <div className="grid grid-cols-1 min-[480px]:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-5">
           {destinations.map((item) => {
             const rateInfo = CURRENCY_RATES[currency] || { rate: 1, symbol: 'AED' };
             const formattedPrice = `${rateInfo.symbol} ${Math.round(item.priceAED * rateInfo.rate)}`;
@@ -132,7 +132,7 @@ export const TopDestinationsSection: React.FC<TopDestinationsSectionProps> = ({
                 </div>
 
                 {/* Card Info Content */}
-                <div className="p-4 flex flex-col justify-between flex-1">
+                <div className="p-4 flex flex-col justify-between flex-1 min-w-0">
                   <div>
                     {/* Location Pin */}
                     <div className="flex items-center gap-1 text-[11px] font-bold text-[#EA580C] mb-1">

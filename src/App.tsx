@@ -340,20 +340,20 @@ export default function App() {
 
   // Otherwise, render the customer-facing Storefront
   return (
-    <div className="bg-[#FAF6F0] text-[#1C1917] min-h-screen flex flex-col selection:bg-amber-100 selection:text-amber-900 font-sans relative">
+    <div className="bg-[#FAF6F0] text-[#1C1917] min-h-screen flex flex-col overflow-x-clip selection:bg-amber-100 selection:text-amber-900 font-sans relative">
       {/* Toast Notification */}
       {toastMessage && (
         <div
           role="status"
           aria-live="polite"
-          className="fixed top-24 right-4 sm:right-8 z-50 bg-stone-900 text-white px-5 py-3 rounded-xl shadow-2xl border border-amber-500/40 flex items-center gap-3 animate-in fade-in slide-from-top-4 duration-300"
+          className="fixed top-20 sm:top-24 left-4 right-4 sm:left-auto sm:right-8 sm:max-w-md z-50 bg-stone-900 text-white px-4 sm:px-5 py-3 rounded-xl shadow-2xl border border-amber-500/40 flex items-center gap-3 animate-in fade-in slide-from-top-4 duration-300"
         >
-          <span className="material-symbols-outlined text-emerald-400 text-[22px]">verified</span>
-          <span className="text-xs font-semibold">{toastMessage}</span>
+          <span className="material-symbols-outlined text-emerald-400 text-[22px] shrink-0">verified</span>
+          <span className="text-xs font-semibold flex-1 min-w-0">{toastMessage}</span>
           <button
             onClick={() => setToastMessage(null)}
             aria-label="Dismiss notification"
-            className="text-stone-400 hover:text-white ml-2 text-xs cursor-pointer"
+            className="text-stone-400 hover:text-white ml-1 min-w-[32px] min-h-[32px] flex items-center justify-center text-xs cursor-pointer shrink-0"
           >
             ✕
           </button>
@@ -376,7 +376,7 @@ export default function App() {
       />
 
       {/* Main Experience Layout */}
-      <main className="flex-1 flex flex-col">
+      <main className="flex-1 flex flex-col min-w-0">
         {/* Section 1: Hero with 5-Column Trust Pillars Bar & Quick Rate Checker */}
         <Hero
           onCheckLiveRates={handleCheckLiveRates}
