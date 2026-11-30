@@ -3094,7 +3094,7 @@ function renderHtmlWithDynamicCanonical(html: string, req: express.Request): str
 // evening-desert-safari/index.html) when one exists, instead of the SPA shell.
 // These static pages carry each tour's unique H1, copy and internal links in raw
 // HTML, so crawlers that do not render JavaScript get the real page content.
-function tryServeStaticRoutePage(req, res, baseDirs) {
+function tryServeStaticRoutePage(req: express.Request, res: express.Response, baseDirs: string[]): boolean {
   try {
     const cleanPath = decodeURIComponent((req.path || req.url || '/').split('?')[0]).replace(/\/+$/, '');
     if (!cleanPath || cleanPath === '/') return false;
