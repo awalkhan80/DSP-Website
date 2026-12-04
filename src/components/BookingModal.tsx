@@ -9,6 +9,7 @@ import {
   getQuadBikePrice,
 } from '../data/safaris';
 import { WhatsAppLogo } from './icons/WhatsAppLogo';
+import { MaterialIcon } from './icons/MaterialIcon';
 
 interface BookingModalProps {
   initialExperienceId?: string;
@@ -430,7 +431,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
         {/* Modal Top Header */}
         <div className="bg-gradient-to-r from-[#D97706] via-[#EA580C] to-[#C2410C] text-white px-4 sm:px-6 py-3.5 sm:py-4 flex items-center justify-between gap-2 shrink-0">
           <div className="flex items-center gap-2 min-w-0">
-            <span className="material-symbols-outlined text-[24px] shrink-0">explore</span>
+            <MaterialIcon name="explore" className="text-[24px] shrink-0" />
             <div className="min-w-0">
               <h3 id="booking-modal-title" className="font-serif font-bold text-base sm:text-lg leading-tight truncate">
                 {step === 'confirmation' ? 'Booking Confirmed!' : 'Book Desert Expedition'}
@@ -450,7 +451,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
             className="w-10 h-10 rounded-full bg-white/20 hover:bg-white/30 text-white flex items-center justify-center transition-colors cursor-pointer shrink-0"
             aria-label="Close"
           >
-            <span className="material-symbols-outlined text-[20px]">close</span>
+            <MaterialIcon name="close" className="text-[20px]" />
           </button>
         </div>
 
@@ -490,9 +491,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
               <div className="bg-amber-50/90 p-4 rounded-xl border border-amber-200 space-y-3.5">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-extrabold text-amber-950 uppercase tracking-wider flex items-center gap-1.5">
-                    <span className="material-symbols-outlined text-[18px] text-[#EA580C]">
-                      two_wheeler
-                    </span>
+<MaterialIcon name="two_wheeler" className="text-[18px] text-[#EA580C]" />
                     Quad Bike Vehicle Options
                   </span>
                   <span className="text-xs text-[#EA580C] font-bold">
@@ -515,7 +514,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                           : 'bg-white text-stone-700 border-stone-200 hover:bg-stone-50'
                       }`}
                     >
-                      <span className="material-symbols-outlined text-[15px]">schedule</span>
+                      <MaterialIcon name="schedule" className="text-[15px]" />
                       <span>30 Minutes Session</span>
                     </button>
                     <button
@@ -527,7 +526,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                           : 'bg-white text-stone-700 border-stone-200 hover:bg-stone-50'
                       }`}
                     >
-                      <span className="material-symbols-outlined text-[15px]">schedule</span>
+                      <MaterialIcon name="schedule" className="text-[15px]" />
                       <span>1 Hour (60 Mins)</span>
                     </button>
                   </div>
@@ -647,9 +646,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
               <div className="bg-amber-50/90 p-4 rounded-xl border border-amber-200 space-y-3.5">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-extrabold text-amber-950 uppercase tracking-wider flex items-center gap-1.5">
-                    <span className="material-symbols-outlined text-[18px] text-[#EA580C]">
-                      speed
-                    </span>
+                    <MaterialIcon name="speed" className="text-[18px] text-[#EA580C]" />
                     Buggy Vehicle Options
                   </span>
                   <span className="text-xs text-[#EA580C] font-bold">
@@ -672,7 +669,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                           : 'bg-white text-stone-700 border-stone-200 hover:bg-stone-50'
                       }`}
                     >
-                      <span className="material-symbols-outlined text-[15px]">schedule</span>
+                      <MaterialIcon name="schedule" className="text-[15px]" />
                       <span>30 Minutes Sprint</span>
                     </button>
                     <button
@@ -684,7 +681,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                           : 'bg-white text-stone-700 border-stone-200 hover:bg-stone-50'
                       }`}
                     >
-                      <span className="material-symbols-outlined text-[15px]">schedule</span>
+                      <MaterialIcon name="schedule" className="text-[15px]" />
                       <span>1 Hour (60 Mins)</span>
                     </button>
                   </div>
@@ -847,7 +844,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
             {/* Live Fleet Availability Indicator */}
             {currentSlotStatus === 'blocked' ? (
               <div className="p-3 bg-red-50 border border-red-300 rounded-xl text-xs text-red-950 flex items-start gap-2.5">
-                <span className="material-symbols-outlined text-red-600 text-[20px] shrink-0 mt-0.5">block</span>
+                <MaterialIcon name="block" className="text-red-600 text-[20px] shrink-0 mt-0.5" />
                 <div>
                   <span className="font-bold block">Slot Blackout / Fully Booked</span>
                   <span>This departure timing on {safariDate} is currently at max capacity or blocked. Please select another timing or date.</span>
@@ -945,7 +942,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
               <div className="bg-gradient-to-r from-purple-50 to-amber-50 p-3.5 rounded-xl border border-purple-200/80 space-y-2">
                 <div className="flex items-center justify-between text-xs">
                   <span className="font-bold text-purple-950 flex items-center gap-1.5">
-                    <span className="material-symbols-outlined text-[16px] text-[#8D4B00]">directions_car</span>
+                    <MaterialIcon name="directions_car" className="text-[16px] text-[#8D4B00]" />
                     Private Dedicated Vehicle (Door-to-Door Chauffeur)
                   </span>
                   <div className="text-right">
@@ -959,7 +956,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                 </div>
                 <div className="flex items-center justify-between text-xs">
                   <span className="font-bold text-purple-950 flex items-center gap-1.5">
-                    <span className="material-symbols-outlined text-[16px] text-emerald-600">confirmation_number</span>
+                    <MaterialIcon name="confirmation_number" className="text-[16px] text-emerald-600" />
                     Combo Entry Tickets ({adults + children} Guests × AED 130)
                   </span>
                   <span className="font-bold text-emerald-800">AED {(adults + children) * 130}</span>
@@ -992,9 +989,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                         : 'border-stone-200 hover:border-stone-300 text-stone-600'
                     }`}
                   >
-                    <span className="material-symbols-outlined text-[18px] text-[#EA580C]">
-                      location_on
-                    </span>
+                    <MaterialIcon name="location_on" className="text-[18px] text-[#EA580C]" />
                     <div>
                       <span className="text-xs font-bold block">Direct to Desert Meeting Point</span>
                       <span className="text-[11px] text-stone-500">
@@ -1012,9 +1007,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                         : 'border-stone-200 hover:border-stone-300 text-stone-600'
                     }`}
                   >
-                    <span className="material-symbols-outlined text-[18px] text-[#EA580C]">
-                      workspace_premium
-                    </span>
+                    <MaterialIcon name="workspace_premium" className="text-[18px] text-[#EA580C]" />
                     <div className="flex-1">
                       <div className="flex items-center justify-between">
                         <span className="text-xs font-bold block">Private 4x4 Luxury Transfer</span>
@@ -1035,7 +1028,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                     Doorstep Pickup Mode (Home or Hotel)
                   </span>
                   <span className="text-[11px] text-emerald-700 font-bold flex items-center gap-1">
-                    <span className="material-symbols-outlined text-[14px]">check_circle</span>
+                    <MaterialIcon name="check_circle" className="text-[14px]" />
                     Direct Pickup from any Home / Hotel
                   </span>
                 </div>
@@ -1049,9 +1042,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                         : 'border-stone-200 hover:border-stone-300 text-stone-600'
                     }`}
                   >
-                    <span className="material-symbols-outlined text-[18px] text-[#EA580C]">
-                      directions_car
-                    </span>
+                    <MaterialIcon name="directions_car" className="text-[18px] text-[#EA580C]" />
                     <div>
                       <span className="text-xs font-bold block">Shared 4x4 Home/Hotel Pickup</span>
                       <span className="text-[11px] text-stone-500">
@@ -1069,9 +1060,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                         : 'border-stone-200 hover:border-stone-300 text-stone-600'
                     }`}
                   >
-                    <span className="material-symbols-outlined text-[18px] text-[#EA580C]">
-                      workspace_premium
-                    </span>
+                    <MaterialIcon name="workspace_premium" className="text-[18px] text-[#EA580C]" />
                     <div className="flex-1">
                       <div className="flex items-center justify-between">
                         <span className="text-xs font-bold block">Private 4x4 Exclusive Car</span>
@@ -1348,7 +1337,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
             {transferType === 'meeting_point' && (
               <div className="p-3.5 bg-blue-50 rounded-xl border border-blue-200 space-y-1 text-xs text-blue-950">
                 <div className="flex items-center gap-1.5 font-bold text-blue-900">
-                  <span className="material-symbols-outlined text-[18px] text-[#0284C7]">location_on</span>
+                  <MaterialIcon name="location_on" className="text-[18px] text-[#0284C7]" />
                   <span>Direct Desert Meeting Point Location:</span>
                 </div>
                 <p className="text-stone-700 leading-relaxed">
@@ -1418,7 +1407,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                           : 'bg-white text-stone-700 border-stone-200'
                       }`}
                     >
-                      <span className="material-symbols-outlined text-[16px]">apartment</span>
+                      <MaterialIcon name="apartment" className="text-[16px]" />
                       <span>Hotel / Resort</span>
                     </button>
                     <button
@@ -1430,7 +1419,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                           : 'bg-white text-stone-700 border-stone-200'
                       }`}
                     >
-                      <span className="material-symbols-outlined text-[16px]">home</span>
+                      <MaterialIcon name="home" className="text-[16px]" />
                       <span>Home / Villa</span>
                     </button>
                   </div>
@@ -1505,9 +1494,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
             {/* Payment Policy Notice: Advance Only for Excursion Tickets vs 100% Pay on Arrival for Safaris, City Tours, Cruises, Buggies */}
             {isExcursionTicket ? (
               <div className="p-3 bg-amber-50 rounded-xl border border-amber-300 flex items-start gap-2.5">
-                <span className="material-symbols-outlined text-amber-600 text-[20px] shrink-0 mt-0.5">
-                  confirmation_number
-                </span>
+                <MaterialIcon name="confirmation_number" className="text-amber-600 text-[20px] shrink-0 mt-0.5" />
                 <div className="text-xs text-amber-950">
                   <span className="font-bold block">Advance Payment Required for Excursion Tickets</span>
                   <span>
@@ -1517,9 +1504,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
               </div>
             ) : (
               <div className="p-3 bg-emerald-50 rounded-xl border border-emerald-200 flex items-start gap-2.5">
-                <span className="material-symbols-outlined text-emerald-600 text-[20px] shrink-0 mt-0.5">
-                  verified_user
-                </span>
+                <MaterialIcon name="verified_user" className="text-emerald-600 text-[20px] shrink-0 mt-0.5" />
                 <div className="text-xs text-emerald-950">
                   <span className="font-bold block">100% Pay on Arrival (Zero Advance Deposit)</span>
                   <span>
@@ -1542,7 +1527,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                 type="submit"
                 className="w-full sm:w-auto min-h-[48px] px-6 py-3 rounded-xl bg-gradient-to-r from-[#EA580C] via-[#F97316] to-[#D97706] hover:brightness-105 text-white font-bold text-xs uppercase tracking-wider shadow-lg shadow-orange-500/25 cursor-pointer transition-all active:scale-98 flex items-center justify-center gap-1.5"
               >
-                <span className="material-symbols-outlined text-[18px]">check_circle</span>
+                <MaterialIcon name="check_circle" className="text-[18px]" />
                 <span>Confirm &amp; Generate Voucher</span>
               </button>
             </div>
@@ -1553,7 +1538,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
         {step === 'confirmation' && (
           <div className="p-4 sm:p-6 space-y-4 sm:space-y-5 text-center flex-1 overflow-y-auto pb-safe">
             <div className="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto shadow-inner">
-              <span className="material-symbols-outlined text-[36px]">verified</span>
+              <MaterialIcon name="verified" className="text-[36px]" />
             </div>
 
             <div>
@@ -1636,7 +1621,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
               <div className="p-3.5 rounded-xl border text-left text-xs space-y-1.5 transition-all bg-stone-50 border-stone-200">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <span className="material-symbols-outlined text-[18px] text-[#EA580C]">mail</span>
+                    <MaterialIcon name="mail" className="text-[18px] text-[#EA580C]" />
                     <span className="font-bold text-stone-900">Email Confirmation &amp; PDF Voucher</span>
                   </div>
                   {emailSendingStatus === 'sending' && (
@@ -1647,13 +1632,13 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                   )}
                   {emailSendingStatus === 'sent' && (
                     <span className="text-[11px] font-bold text-emerald-600 flex items-center gap-1">
-                      <span className="material-symbols-outlined text-[14px]">check_circle</span>
+                      <MaterialIcon name="check_circle" className="text-[14px]" />
                       Sent to {guestEmail}
                     </span>
                   )}
                   {emailSendingStatus === 'error' && (
                     <span className="text-[11px] font-bold text-red-600 flex items-center gap-1">
-                      <span className="material-symbols-outlined text-[14px]">error</span>
+<MaterialIcon name="error" className="text-[14px]" />
                       Delivery pending
                     </span>
                   )}
@@ -1679,7 +1664,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                     onClick={() => sendBookingConfirmationEmail(bookingRef)}
                     className="mt-1 text-[11px] font-bold text-[#EA580C] hover:underline cursor-pointer flex items-center gap-1"
                   >
-                    <span className="material-symbols-outlined text-[14px]">refresh</span>
+                    <MaterialIcon name="refresh" className="text-[14px]" />
                     <span>Resend Confirmation Email</span>
                   </button>
                 )}
@@ -1689,7 +1674,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
             {isExcursionTicket && (
               <div className="p-3 bg-amber-50 rounded-xl border border-amber-300 text-left text-xs text-amber-950 space-y-1">
                 <span className="font-bold flex items-center gap-1 text-amber-800">
-                  <span className="material-symbols-outlined text-[16px]">info</span>
+<MaterialIcon name="info" className="text-[16px]" />
                   Advance Payment for Official Barcodes
                 </span>
                 <p className="text-[11px] leading-relaxed">

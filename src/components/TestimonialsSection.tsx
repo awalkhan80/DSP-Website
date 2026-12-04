@@ -1,4 +1,5 @@
 import React from 'react';
+import { MaterialIcon } from './icons/MaterialIcon';
 
 interface TestimonialsSectionProps {
   onOpenWriteReview?: () => void;
@@ -65,7 +66,7 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({
                 onClick={onOpenWriteReview}
                 className="inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2 rounded-full border border-stone-300 hover:border-[#0284C7] bg-white text-xs font-bold text-stone-700 hover:text-[#0284C7] transition-all cursor-pointer shadow-xs"
               >
-                <span className="material-symbols-outlined text-[16px] text-amber-500">rate_review</span>
+                <MaterialIcon name="rate_review" className="text-[16px] text-amber-500" />
                 <span>Write a Review</span>
               </button>
             )}
@@ -75,9 +76,7 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({
               className="inline-flex items-center gap-1.5 min-h-[44px] text-xs sm:text-sm font-bold text-[#0284C7] hover:text-[#0369A1] transition-colors cursor-pointer group"
             >
               <span>See More Reviews</span>
-              <span className="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform">
-                arrow_forward
-              </span>
+              <MaterialIcon name="arrow_forward" className="text-[18px] group-hover:translate-x-1 transition-transform" />
             </button>
           </div>
         </div>
@@ -93,13 +92,7 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({
                 {/* 5 Gold Stars */}
                 <div className="flex items-center gap-1 text-amber-400 mb-3">
                   {[...Array(rev.stars)].map((_, i) => (
-                    <span
-                      key={i}
-                      className="material-symbols-outlined text-[18px]"
-                      style={{ fontVariationSettings: "'FILL' 1" }}
-                    >
-                      star
-                    </span>
+                    <MaterialIcon name="star" key={i} className="text-[18px]" style={{ fontVariationSettings:"'FILL' 1" }} />
                   ))}
                 </div>
 

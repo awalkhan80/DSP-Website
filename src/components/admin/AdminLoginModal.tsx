@@ -5,6 +5,7 @@ import {
   getLockoutRemainingSeconds,
   AdminSession,
 } from '../../utils/adminAuth';
+import { MaterialIcon } from '../icons/MaterialIcon';
 
 interface AdminLoginModalProps {
   isOpen: boolean;
@@ -103,14 +104,14 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({ isOpen, onClos
           aria-label="Close Admin Login"
           className="absolute top-3.5 right-3.5 text-stone-400 hover:text-white w-10 h-10 flex items-center justify-center rounded-lg hover:bg-stone-800 transition-colors cursor-pointer z-10"
         >
-          <span className="material-symbols-outlined text-[20px]">close</span>
+          <MaterialIcon name="close" className="text-[20px]" />
         </button>
 
         <div className="p-5 sm:p-8 overflow-y-auto flex-1">
           {/* Header Brand */}
           <div className="flex flex-col items-center text-center mb-6">
             <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-500/20 to-stone-900 border border-amber-500/40 flex items-center justify-center mb-3 shadow-inner">
-              <span className="material-symbols-outlined text-[30px] text-amber-400">admin_panel_settings</span>
+              <MaterialIcon name="admin_panel_settings" className="text-[30px] text-amber-400" />
             </div>
             <h2 id="admin-login-heading" className="text-xl font-bold font-serif text-white tracking-wide">
               Operator Admin Portal
@@ -127,7 +128,7 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({ isOpen, onClos
           {/* Error Banner */}
           {errorMessage && (
             <div className="mb-5 p-3 rounded-xl bg-red-950/80 border border-red-500/50 text-red-200 text-xs flex items-start gap-2.5 animate-in fade-in duration-200">
-              <span className="material-symbols-outlined text-[18px] text-red-400 shrink-0">error</span>
+              <MaterialIcon name="error" className="text-[18px] text-red-400 shrink-0" />
               <div className="flex-1">
                 <span>{errorMessage}</span>
                 {lockoutSeconds > 0 && (
@@ -142,7 +143,7 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({ isOpen, onClos
           {/* CapsLock Warning */}
           {isCapsLockOn && (
             <div className="mb-3 px-3 py-1.5 rounded-lg bg-amber-900/60 border border-amber-500/40 text-amber-200 text-xs flex items-center gap-2">
-              <span className="material-symbols-outlined text-[16px]">warning</span>
+              <MaterialIcon name="warning" className="text-[16px]" />
               <span>Warning: Caps Lock is ON</span>
             </div>
           )}
@@ -154,9 +155,7 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({ isOpen, onClos
                 Admin Username / Email
               </label>
               <div className="relative">
-                <span className="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400 text-[18px]">
-                  mail
-                </span>
+                <MaterialIcon name="mail" className="absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400 text-[18px]" />
                 <input
                   type="email"
                   value={username}
@@ -179,9 +178,7 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({ isOpen, onClos
                 <span className="text-[10px] text-stone-400">Case-sensitive</span>
               </div>
               <div className="relative">
-                <span className="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400 text-[18px]">
-                  lock
-                </span>
+                <MaterialIcon name="lock" className="absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400 text-[18px]" />
                 <input
                   type={showPassword ? 'text' : 'password'}
                   value={password}
@@ -199,9 +196,7 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({ isOpen, onClos
                   aria-label={showPassword ? 'Hide password' : 'Show password'}
                   className="absolute right-1.5 top-1/2 -translate-y-1/2 w-9 h-9 flex items-center justify-center text-stone-400 hover:text-white transition-colors cursor-pointer"
                 >
-                  <span className="material-symbols-outlined text-[18px]">
-                    {showPassword ? 'visibility_off' : 'visibility'}
-                  </span>
+                  <MaterialIcon name={showPassword ? 'visibility_off' : 'visibility'} className="text-[18px]" />
                 </button>
               </div>
             </div>
@@ -240,7 +235,7 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({ isOpen, onClos
                 </>
               ) : (
                 <>
-                  <span className="material-symbols-outlined text-[18px]">lock_open</span>
+                  <MaterialIcon name="lock_open" className="text-[18px]" />
                   <span>Sign In to Admin Portal</span>
                 </>
               )}
@@ -251,7 +246,7 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({ isOpen, onClos
           <div className="mt-5 p-3 rounded-xl bg-stone-900/60 border border-stone-800 text-[11px] text-stone-400 flex flex-col gap-1">
             <div className="flex items-center justify-between text-stone-300 font-medium">
               <span className="flex items-center gap-1">
-                <span className="material-symbols-outlined text-[14px] text-amber-400">key</span>
+<MaterialIcon name="key" className="text-[14px] text-amber-400" />
                 Authorized Operator Credentials:
               </span>
               <button
@@ -274,7 +269,7 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({ isOpen, onClos
               onClick={onClose}
               className="text-xs text-stone-400 hover:text-stone-200 transition-colors inline-flex items-center gap-1 cursor-pointer"
             >
-              <span className="material-symbols-outlined text-[14px]">arrow_back</span>
+              <MaterialIcon name="arrow_back" className="text-[14px]" />
               <span>Return to Dubai Safari Storefront</span>
             </button>
           </div>
@@ -283,7 +278,7 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({ isOpen, onClos
         {/* Footer Security Badges */}
         <div className="bg-[#12100F] px-5 sm:px-6 py-2.5 border-t border-stone-800 flex flex-wrap items-center justify-between gap-2 text-[10px] text-stone-400 shrink-0 pb-safe">
           <span className="flex items-center gap-1">
-            <span className="material-symbols-outlined text-[12px] text-emerald-400">shield</span>
+<MaterialIcon name="shield" className="text-[12px] text-emerald-400" />
             Brute-Force Rate Limiting Active
           </span>
           <span className="text-stone-400 font-mono">DTCM-LIC-#094881</span>

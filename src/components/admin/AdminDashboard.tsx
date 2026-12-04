@@ -8,6 +8,7 @@ import { B2BIntegrationManager } from './B2BIntegrationManager';
 import { KnowledgeBaseTab } from './KnowledgeBaseTab';
 import { ToursAvailabilityTab } from './ToursAvailabilityTab';
 import { ChatbotManagerTab } from './ChatbotManagerTab';
+import { MaterialIcon } from '../icons/MaterialIcon';
 
 export interface CMSConfig {
   heroTitle: string;
@@ -929,7 +930,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
       {toastMessage && (
         <div className="fixed bottom-20 lg:bottom-6 left-4 right-4 sm:left-auto sm:right-6 z-[999] flex items-center justify-between sm:justify-start gap-3 px-4 sm:px-5 py-3.5 rounded-xl bg-[#1E1B1A] text-white shadow-2xl border border-amber-500/40 animate-in fade-in slide-in-from-bottom-4 duration-300">
           <div className="flex items-center gap-2.5 min-w-0">
-            <span className="material-symbols-outlined text-[22px] text-amber-400 shrink-0">check_circle</span>
+            <MaterialIcon name="check_circle" className="text-[22px] text-amber-400 shrink-0" />
             <span className="text-xs font-semibold break-words">{toastMessage}</span>
           </div>
           <button onClick={() => setToastMessage(null)} className="ml-2 text-stone-400 hover:text-white text-xs shrink-0 p-1">
@@ -968,7 +969,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                   className="w-8 h-8 rounded-lg bg-[#EFE6E4] flex items-center justify-center text-[#554336] hover:text-[#1E1B1A]"
                   aria-label="Close menu drawer"
                 >
-                  <span className="material-symbols-outlined text-[20px]">close</span>
+                  <MaterialIcon name="close" className="text-[20px]" />
                 </button>
               </div>
 
@@ -1003,7 +1004,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                     }`}
                   >
                     <div className="flex items-center gap-2.5">
-                      <span className="material-symbols-outlined text-[19px]">{item.icon}</span>
+                      <MaterialIcon name={item.icon} className="text-[19px]" />
                       <span>{item.label}</span>
                     </div>
                     {item.badge && (
@@ -1048,7 +1049,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                   }}
                   className="py-2.5 rounded-lg bg-white border border-[#E9E1DF] text-[#1E1B1A] text-xs font-bold text-center hover:bg-[#F5ECEA] transition-colors cursor-pointer flex items-center justify-center gap-1 shadow-2xs"
                 >
-                  <span className="material-symbols-outlined text-[16px] text-[#006194]">open_in_new</span>
+                  <MaterialIcon name="open_in_new" className="text-[16px] text-[#006194]" />
                   <span>Storefront</span>
                 </button>
                 {onSignOut && (
@@ -1060,7 +1061,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                     }}
                     className="py-2.5 rounded-lg bg-red-950/80 hover:bg-red-900 text-red-200 border border-red-800/40 text-xs font-bold text-center transition-colors cursor-pointer flex items-center justify-center gap-1 shadow-2xs"
                   >
-                    <span className="material-symbols-outlined text-[15px]">lock</span>
+                    <MaterialIcon name="lock" className="text-[15px]" />
                     <span>Sign Out</span>
                   </button>
                 )}
@@ -1092,7 +1093,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                   : 'text-[#554336] hover:bg-[#EFE6E4] hover:text-[#1E1B1A]'
               }`}
             >
-              <span className="material-symbols-outlined text-[20px]">analytics</span>
+              <MaterialIcon name="analytics" className="text-[20px]" />
               Overview &amp; Analytics
             </button>
 
@@ -1104,7 +1105,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                   : 'text-[#554336] hover:bg-[#EFE6E4] hover:text-[#1E1B1A]'
               }`}
             >
-              <span className="material-symbols-outlined text-[20px]">view_quilt</span>
+              <MaterialIcon name="view_quilt" className="text-[20px]" />
               Homepage CMS
             </button>
 
@@ -1116,7 +1117,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                   : 'text-[#554336] hover:bg-[#EFE6E4] hover:text-[#1E1B1A]'
               }`}
             >
-              <span className="material-symbols-outlined text-[20px]">explore</span>
+              <MaterialIcon name="explore" className="text-[20px]" />
               Tour Catalog &amp; Pricing
             </button>
 
@@ -1129,7 +1130,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
               }`}
             >
               <div className="flex items-center gap-3">
-                <span className="material-symbols-outlined text-[20px]">calendar_month</span>
+                <MaterialIcon name="calendar_month" className="text-[20px]" />
                 <span>Tours Availability</span>
               </div>
               <span
@@ -1150,7 +1151,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
               }`}
             >
               <div className="flex items-center gap-3">
-                <span className="material-symbols-outlined text-[20px]">hub</span>
+                <MaterialIcon name="hub" className="text-[20px]" />
                 <span>B2B Supplier &amp; API Sync</span>
               </div>
               <span
@@ -1171,7 +1172,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
               }`}
             >
               <div className="flex items-center gap-3">
-                <span className="material-symbols-outlined text-[20px]">sports_motorsports</span>
+                <MaterialIcon name="sports_motorsports" className="text-[20px]" />
                 <span>Off-Road Machine Rates</span>
               </div>
               <span
@@ -1191,7 +1192,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                   : 'text-[#554336] hover:bg-[#EFE6E4] hover:text-[#1E1B1A]'
               }`}
             >
-              <span className="material-symbols-outlined text-[20px]">directions_car</span>
+              <MaterialIcon name="directions_car" className="text-[20px]" />
               Bookings &amp; Convoys
             </button>
 
@@ -1203,7 +1204,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                   : 'text-[#554336] hover:bg-[#EFE6E4] hover:text-[#1E1B1A]'
               }`}
             >
-              <span className="material-symbols-outlined text-[20px]">chat</span>
+              <MaterialIcon name="chat" className="text-[20px]" />
               Customer Inquiries &amp; WhatsApp
             </button>
 
@@ -1216,7 +1217,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
               }`}
             >
               <div className="flex items-center gap-3">
-                <span className="material-symbols-outlined text-[20px]">smart_toy</span>
+                <MaterialIcon name="smart_toy" className="text-[20px]" />
                 <span>Chatbot Settings</span>
               </div>
               <span
@@ -1237,7 +1238,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
               }`}
             >
               <div className="flex items-center gap-3">
-                <span className="material-symbols-outlined text-[20px]">forum</span>
+                <MaterialIcon name="forum" className="text-[20px]" />
                 <span>Chatbot Transcripts</span>
               </div>
               <span
@@ -1258,7 +1259,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
               }`}
             >
               <div className="flex items-center gap-3">
-                <span className="material-symbols-outlined text-[20px]">psychology</span>
+                <MaterialIcon name="psychology" className="text-[20px]" />
                 <span>AI Knowledge Base</span>
               </div>
               <span
@@ -1279,7 +1280,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
               }`}
             >
               <div className="flex items-center gap-3">
-                <span className="material-symbols-outlined text-[20px]">travel_explore</span>
+                <MaterialIcon name="travel_explore" className="text-[20px]" />
                 <span>SEO &amp; Search Audit</span>
               </div>
               <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded-full ${
@@ -1298,7 +1299,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
               }`}
             >
               <div className="flex items-center gap-3">
-                <span className="material-symbols-outlined text-[20px]">settings_backup_restore</span>
+                <MaterialIcon name="settings_backup_restore" className="text-[20px]" />
                 <span>Backup &amp; Restore</span>
               </div>
               <span
@@ -1318,7 +1319,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                   : 'text-[#554336] hover:bg-[#EFE6E4] hover:text-[#1E1B1A]'
               }`}
             >
-              <span className="material-symbols-outlined text-[20px]">settings</span>
+              <MaterialIcon name="settings" className="text-[20px]" />
               Settings
             </button>
           </nav>
@@ -1358,7 +1359,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                   className="flex-1 py-1.5 rounded bg-red-950/80 hover:bg-red-900 text-red-200 border border-red-800/40 text-[11px] font-semibold text-center transition-colors cursor-pointer flex items-center justify-center gap-1"
                   title="Lock and sign out of admin session"
                 >
-                  <span className="material-symbols-outlined text-[13px]">lock</span>
+                  <MaterialIcon name="lock" className="text-[13px]" />
                   <span>Sign Out</span>
                 </button>
               )}
@@ -1394,7 +1395,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                 className="w-10 h-10 flex items-center justify-center rounded-lg text-[#554336] hover:text-[#8D4B00] hover:bg-[#F5ECEA] transition-colors cursor-pointer"
                 aria-label="Open menu drawer"
               >
-                <span className="material-symbols-outlined text-[24px]">menu</span>
+                <MaterialIcon name="menu" className="text-[24px]" />
               </button>
               <div className="flex items-center gap-2 min-w-0">
                 <PhoenixLogo className="h-7 w-auto" />
@@ -1412,7 +1413,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                 className="relative w-9 h-9 flex items-center justify-center rounded-lg text-[#554336] hover:text-[#1E1B1A] transition-colors"
                 title="Notifications"
               >
-                <span className="material-symbols-outlined text-[20px]">notifications</span>
+                <MaterialIcon name="notifications" className="text-[20px]" />
                 <span className="absolute top-1.5 right-1.5 h-2 w-2 rounded-full bg-[#EA580C]"></span>
               </button>
               <button
@@ -1431,9 +1432,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
             {/* Search Input */}
             <div className="flex items-center gap-4 flex-1 max-w-lg">
               <div className="relative w-full">
-                <span className="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-[#554336] text-[20px]">
-                  search
-                </span>
+                <MaterialIcon name="search" className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#554336] text-[20px]" />
                 <input
                   type="text"
                   value={searchQuery}
@@ -1458,7 +1457,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                 onClick={handleOpenCreate}
                 className="flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#8D4B00] hover:bg-[#B15F00] text-white text-xs font-bold uppercase tracking-wider shadow-sm transition-all cursor-pointer active:scale-98"
               >
-                <span className="material-symbols-outlined text-[18px]">add</span>
+                <MaterialIcon name="add" className="text-[18px]" />
                 <span>+ Add New Tour</span>
               </button>
 
@@ -1469,7 +1468,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                 className="relative p-2 rounded-lg text-[#554336] hover:bg-[#EFE6E4] hover:text-[#1E1B1A] transition-all cursor-pointer"
                 title="Notifications"
               >
-                <span className="material-symbols-outlined text-[22px]">notifications</span>
+                <MaterialIcon name="notifications" className="text-[22px]" />
                 <span className="absolute top-1.5 right-1.5 h-2 w-2 rounded-full bg-[#EA580C]"></span>
               </button>
 
@@ -1493,7 +1492,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                     className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-stone-100 hover:bg-red-50 text-stone-700 hover:text-red-700 border border-stone-200 text-xs font-semibold transition-colors cursor-pointer ml-1"
                     title="Sign Out of Admin Portal"
                   >
-                    <span className="material-symbols-outlined text-[16px]">logout</span>
+                    <MaterialIcon name="logout" className="text-[16px]" />
                     <span className="hidden lg:inline">Sign Out</span>
                   </button>
                 )}
@@ -1511,7 +1510,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                 <span className="hover:text-[#8D4B00] cursor-pointer transition-colors" onClick={() => setActiveNav('homepage-cms')}>
                   Admin Portal
                 </span>
-                <span className="material-symbols-outlined text-[14px]">chevron_right</span>
+                <MaterialIcon name="chevron_right" className="text-[14px]" />
                 <span className="text-[#8D4B00]">
                   {activeNav === 'homepage-cms'
                     ? 'Homepage CMS & Tour Inventory'
@@ -1568,7 +1567,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
             {/* Quick Actions */}
             <div className="flex items-center gap-2 flex-wrap sm:flex-nowrap">
               <div className="hidden xl:flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#EFE6E4] shadow-xs text-xs font-semibold text-[#1E1B1A]">
-                <span className="material-symbols-outlined text-[16px] text-[#8D4B00]">verified_user</span>
+                <MaterialIcon name="verified_user" className="text-[16px] text-[#8D4B00]" />
                 <span>DTCM Permit #EXP-2024-8849</span>
               </div>
 
@@ -1579,7 +1578,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                 className="flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg bg-white border border-[#E9E1DF] text-[#1E1B1A] text-xs font-bold uppercase tracking-wider shadow-xs hover:bg-[#F5ECEA] transition-all cursor-pointer"
                 title="Download full site JSON backup"
               >
-                <span className="material-symbols-outlined text-[16px] text-[#8D4B00]">download</span>
+                <MaterialIcon name="download" className="text-[16px] text-[#8D4B00]" />
                 <span>Backup</span>
               </button>
 
@@ -1594,7 +1593,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                 }`}
                 title="Open Backup & Restore Recovery Vault"
               >
-                <span className="material-symbols-outlined text-[16px]">settings_backup_restore</span>
+                <MaterialIcon name="settings_backup_restore" className="text-[16px]" />
                 <span>Restore Vault</span>
               </button>
 
@@ -1605,7 +1604,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                 className="flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg bg-white border border-[#E9E1DF] text-[#1E1B1A] text-xs font-bold uppercase tracking-wider shadow-xs hover:bg-[#F5ECEA] transition-all cursor-pointer"
                 title="Switch to customer storefront view"
               >
-                <span className="material-symbols-outlined text-[16px] text-[#006194]">open_in_new</span>
+                <MaterialIcon name="open_in_new" className="text-[16px] text-[#006194]" />
                 <span>Storefront</span>
               </button>
 
@@ -1615,7 +1614,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                 onClick={handlePublishCMS}
                 className="flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg bg-gradient-to-r from-[#8D4B00] to-[#EA580C] text-white text-xs font-bold uppercase tracking-wider shadow-md hover:shadow-lg hover:opacity-95 transition-all cursor-pointer"
               >
-                <span className="material-symbols-outlined text-[16px]">publish</span>
+                <MaterialIcon name="publish" className="text-[16px]" />
                 <span>Publish Updates</span>
               </button>
             </div>
@@ -1631,7 +1630,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                   <span className="font-serif font-bold text-3xl text-[#1E1B1A] mt-1">{experiences.length} Tours</span>
                 </div>
                 <div className="w-11 h-11 rounded-xl bg-[#FFDCC3] flex items-center justify-center text-[#8D4B00]">
-                  <span className="material-symbols-outlined text-[24px]">travel_explore</span>
+                  <MaterialIcon name="travel_explore" className="text-[24px]" />
                 </div>
               </div>
               <div className="mt-4 flex items-center gap-2">
@@ -1653,7 +1652,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                   </span>
                 </div>
                 <div className="w-11 h-11 rounded-xl bg-[#FFDBCE] flex items-center justify-center text-[#A73A00]">
-                  <span className="material-symbols-outlined text-[24px]">payments</span>
+                  <MaterialIcon name="payments" className="text-[24px]" />
                 </div>
               </div>
               <div className="mt-4 flex items-center justify-between">
@@ -1661,7 +1660,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                   AED 38,450 <span className="font-normal text-[#554336] text-xs">GMV</span>
                 </span>
                 <span className="inline-flex items-center text-[#8D4B00] text-xs font-bold">
-                  <span className="material-symbols-outlined text-[16px]">trending_up</span> +18.4%
+                  <MaterialIcon name="trending_up" className="text-[16px]" /> +18.4%
                 </span>
               </div>
             </div>
@@ -1674,7 +1673,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                   <span className="font-serif font-bold text-3xl text-[#1E1B1A] mt-1">4.82%</span>
                 </div>
                 <div className="w-11 h-11 rounded-xl bg-[#CCE5FF] flex items-center justify-center text-[#006194]">
-                  <span className="material-symbols-outlined text-[24px]">ads_click</span>
+                  <MaterialIcon name="ads_click" className="text-[24px]" />
                 </div>
               </div>
               <div className="mt-4 flex items-center gap-2 text-[#554336] text-[11px]">
@@ -1694,7 +1693,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                   </span>
                 </div>
                 <div className="w-11 h-11 rounded-xl bg-[#EFE6E4] flex items-center justify-center text-[#1E1B1A]">
-                  <span className="material-symbols-outlined text-[24px]">two_wheeler</span>
+                  <MaterialIcon name="two_wheeler" className="text-[24px]" />
                 </div>
               </div>
               <div className="mt-4 flex items-center justify-between">
@@ -1730,7 +1729,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                   <div className="lg:col-span-7 flex flex-col gap-5 bg-white rounded-xl p-6 border border-[#E9E1DF] shadow-xs">
                     <div className="flex items-center justify-between pb-3">
                       <div className="flex items-center gap-2">
-                        <span className="material-symbols-outlined text-[#8D4B00] text-[20px]">panorama</span>
+                        <MaterialIcon name="panorama" className="text-[#8D4B00] text-[20px]" />
                         <span className="text-sm font-bold text-[#1E1B1A]">Primary Storefront Hero Banner</span>
                       </div>
                       <span className="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-[#EFE6E4] text-[#554336]">
@@ -1758,7 +1757,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                               }}
                               className="px-3 py-1.5 rounded-lg bg-white/95 backdrop-blur text-[#1E1B1A] text-xs font-bold hover:bg-white shadow-xs flex items-center gap-1.5 transition-all cursor-pointer"
                             >
-                              <span className="material-symbols-outlined text-[16px]">sync</span> Replace Visual
+                              <MaterialIcon name="sync" className="text-[16px]" /> Replace Visual
                             </button>
                             <button
                               type="button"
@@ -1767,7 +1766,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                               }}
                               className="px-3 py-1.5 rounded-lg bg-[#8D4B00] text-white text-xs font-bold hover:bg-[#B15F00] shadow-xs flex items-center gap-1.5 transition-all cursor-pointer"
                             >
-                              <span className="material-symbols-outlined text-[16px]">tune</span> Adjust Scrim
+                              <MaterialIcon name="tune" className="text-[16px]" /> Adjust Scrim
                             </button>
                           </div>
                         </div>
@@ -1800,7 +1799,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                     <div className="pt-2 flex flex-col gap-4">
                       <div className="p-4 rounded-lg bg-[#F5ECEA] border border-[#E9E1DF] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                         <div className="flex items-center gap-3">
-                          <span className="material-symbols-outlined text-[#EA580C] text-[22px]">campaign</span>
+                          <MaterialIcon name="campaign" className="text-[#EA580C] text-[22px]" />
                           <div className="flex flex-col">
                             <span className="text-xs font-bold text-[#1E1B1A]">Announcement Ticker</span>
                             <input
@@ -1828,7 +1827,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                             <span className="text-[10px] font-bold text-[#554336] uppercase tracking-wider">Default Booking Widget Selector</span>
                             <span className="text-xs font-bold text-[#1E1B1A]">Evening Desert Safari</span>
                           </div>
-                          <span className="material-symbols-outlined text-[#8D4B00] text-[20px]">tune</span>
+                          <MaterialIcon name="tune" className="text-[#8D4B00] text-[20px]" />
                         </div>
                         <div className="p-3 rounded-lg bg-[#FBF2F0] border border-[#E9E1DF] flex items-center justify-between">
                           <div className="flex flex-col">
@@ -1851,7 +1850,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                             onClick={handlePublishCMS}
                             className="w-full sm:w-auto px-4 py-2.5 rounded-lg bg-gradient-to-r from-[#8D4B00] to-[#EA580C] text-white text-xs font-bold uppercase tracking-wider shadow-md hover:shadow-lg transition-all cursor-pointer flex items-center justify-center gap-2 active:scale-98"
                           >
-                            <span className="material-symbols-outlined text-[16px]">publish</span>
+                            <MaterialIcon name="publish" className="text-[16px]" />
                             <span>Save &amp; Publish Changes</span>
                           </button>
                           <button
@@ -1860,7 +1859,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                             className="px-3 py-2.5 rounded-lg bg-[#F5ECEA] hover:bg-[#EFE6E4] text-[#1E1B1A] text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-1.5"
                             title="View customer homepage"
                           >
-                            <span className="material-symbols-outlined text-[16px]">open_in_new</span>
+                            <MaterialIcon name="open_in_new" className="text-[16px]" />
                             <span className="hidden sm:inline">View Site</span>
                           </button>
                         </div>
@@ -1874,11 +1873,11 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                       <div>
                         <div className="flex items-center justify-between pb-4">
                           <div className="flex items-center gap-2">
-                            <span className="material-symbols-outlined text-[#8D4B00] text-[22px]">verified</span>
+                            <MaterialIcon name="verified" className="text-[#8D4B00] text-[22px]" />
                             <span className="text-sm font-bold text-[#1E1B1A]">Social Proof Engine</span>
                           </div>
                           <span className="text-[11px] text-[#8D4B00] font-semibold flex items-center gap-1">
-                            <span className="material-symbols-outlined text-[14px]">autorenew</span> Synced 12m ago
+                            <MaterialIcon name="autorenew" className="text-[14px]" /> Synced 12m ago
                           </span>
                         </div>
 
@@ -1888,9 +1887,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                             <span className="font-serif font-bold text-xl text-[#1E1B1A] leading-none">5.0</span>
                             <div className="flex text-[#D97706] text-[12px] mt-1">
                               {[1, 2, 3, 4, 5].map((i) => (
-                                <span key={i} className="material-symbols-outlined text-[13px]" style={{ fontVariationSettings: "'FILL' 1" }}>
-                                  star
-                                </span>
+                                <MaterialIcon name="star" key={i} className="text-[13px]" style={{ fontVariationSettings:"'FILL' 1" }} />
                               ))}
                             </div>
                           </div>
@@ -1908,7 +1905,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                           {/* Physical HQ */}
                           <div className="flex items-center justify-between p-3 rounded-lg bg-[#F5ECEA] border border-[#E9E1DF]">
                             <div className="flex items-center gap-3">
-                              <span className="material-symbols-outlined text-[#554336] text-[20px]">location_on</span>
+                              <MaterialIcon name="location_on" className="text-[#554336] text-[20px]" />
                               <div className="flex flex-col">
                                 <span className="text-[10px] font-bold text-[#554336] uppercase tracking-wider">Physical Headquarters</span>
                                 {editingHq ? (
@@ -1931,14 +1928,14 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                               className="text-[#8D4B00] hover:text-[#B15F00] p-1 cursor-pointer"
                               title="Edit address"
                             >
-                              <span className="material-symbols-outlined text-[18px]">edit</span>
+                              <MaterialIcon name="edit" className="text-[18px]" />
                             </button>
                           </div>
 
                           {/* Direct Booking Line */}
                           <div className="flex items-center justify-between p-3 rounded-lg bg-[#F5ECEA] border border-[#E9E1DF]">
                             <div className="flex items-center gap-3">
-                              <span className="material-symbols-outlined text-[#554336] text-[20px]">call</span>
+                              <MaterialIcon name="call" className="text-[#554336] text-[20px]" />
                               <div className="flex flex-col">
                                 <span className="text-[10px] font-bold text-[#554336] uppercase tracking-wider">Direct Booking Line &amp; Concierge</span>
                                 <input
@@ -1955,7 +1952,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                           {/* Automated WhatsApp Bot API */}
                           <div className="flex items-center justify-between p-3 rounded-lg bg-[#F5ECEA] border border-[#E9E1DF]">
                             <div className="flex items-center gap-3">
-                              <span className="material-symbols-outlined text-[#554336] text-[20px]">chat</span>
+                              <MaterialIcon name="chat" className="text-[#554336] text-[20px]" />
                               <div className="flex flex-col">
                                 <span className="text-[10px] font-bold text-[#554336] uppercase tracking-wider">Automated WhatsApp Bot API</span>
                                 <span className="text-xs font-bold text-[#1E1B1A]">UltraMsg v2.4 (Active Webhook)</span>
@@ -1989,9 +1986,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                   {/* Search & Bulk Filter Ribbon */}
                   <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
                     <div className="relative w-full sm:w-auto sm:min-w-[240px] flex-1">
-                      <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[#554336] text-[18px]">
-                        search
-                      </span>
+                      <MaterialIcon name="search" className="absolute left-3 top-1/2 -translate-y-1/2 text-[#554336] text-[18px]" />
                       <input
                         type="text"
                         value={searchQuery}
@@ -2016,7 +2011,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                       onClick={handleOpenCreate}
                       className="w-full sm:w-auto flex items-center justify-center gap-1.5 px-4 py-2 min-h-[40px] rounded-lg bg-[#8D4B00] hover:bg-[#B15F00] text-white text-xs font-bold shadow-xs transition-all cursor-pointer shrink-0"
                     >
-                      <span className="material-symbols-outlined text-[18px]">add</span> Create Experience
+                      <MaterialIcon name="add" className="text-[18px]" /> Create Experience
                     </button>
                   </div>
                 </div>
@@ -2111,12 +2106,12 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                             <p className="text-xs text-[#554336] line-clamp-1 mt-0.5">{tour.subtitle}</p>
                             <div className="flex items-center gap-2 mt-1.5 text-[#554336] text-[11px]">
                               <span className="flex items-center gap-0.5">
-                                <span className="material-symbols-outlined text-[13px] text-[#8D4B00]">schedule</span>
+                                <MaterialIcon name="schedule" className="text-[13px] text-[#8D4B00]" />
                                 {tour.duration}
                               </span>
                               <span>•</span>
                               <span className="flex items-center gap-0.5">
-                                <span className="material-symbols-outlined text-[13px] text-[#EA580C]">departure_board</span>
+<MaterialIcon name="departure_board" className="text-[13px] text-[#EA580C]" />
                                 {tour.departureTime || 'Daily Slot'}
                               </span>
                             </div>
@@ -2147,7 +2142,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                               className="px-2 py-1 rounded-lg bg-[#FFDCC3] border border-[#8D4B00]/20 flex items-center gap-1 text-[#2F1500] font-bold text-[10px] shadow-2xs hover:bg-[#FFCBB0] cursor-pointer"
                               title="Edit & Add Itinerary Steps"
                             >
-                              <span className="material-symbols-outlined text-[14px]">route</span>
+                              <MaterialIcon name="route" className="text-[14px]" />
                               <span>Itinerary ({tour.itinerary?.length || 0})</span>
                             </button>
                             <button
@@ -2156,7 +2151,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                               className="w-8 h-8 rounded-lg bg-white border border-[#E9E1DF] flex items-center justify-center text-[#1E1B1A] hover:text-[#8D4B00] shadow-2xs cursor-pointer"
                               title="Edit tour"
                             >
-                              <span className="material-symbols-outlined text-[16px]">edit</span>
+                              <MaterialIcon name="edit" className="text-[16px]" />
                             </button>
                             <button
                               type="button"
@@ -2166,9 +2161,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                               }`}
                               title={tour.featured ? 'Featured on storefront' : 'Not featured'}
                             >
-                              <span className="material-symbols-outlined text-[16px]" style={{ fontVariationSettings: tour.featured ? "'FILL' 1" : "'FILL' 0" }}>
-                                star
-                              </span>
+                              <MaterialIcon name="star" className="text-[16px]" style={{ fontVariationSettings: tour.featured ?"'FILL' 1" :"'FILL' 0" }} />
                             </button>
                             <button
                               type="button"
@@ -2176,7 +2169,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                               className="w-8 h-8 rounded-lg bg-white border border-[#E9E1DF] flex items-center justify-center text-[#554336] hover:text-[#1E1B1A] shadow-2xs"
                               title="Duplicate tour"
                             >
-                              <span className="material-symbols-outlined text-[16px]">content_copy</span>
+                              <MaterialIcon name="content_copy" className="text-[16px]" />
                             </button>
                           </div>
                         </div>
@@ -2293,7 +2286,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                                     className="px-2.5 py-1 rounded-lg bg-[#FFDCC3] hover:bg-[#FFCBB0] border border-[#8D4B00]/20 text-[#2F1500] font-bold text-[11px] transition-colors cursor-pointer flex items-center gap-1 shadow-2xs"
                                     title="Edit & Add Itinerary Steps"
                                   >
-                                    <span className="material-symbols-outlined text-[16px]">route</span>
+                                    <MaterialIcon name="route" className="text-[16px]" />
                                     <span>Itinerary ({tour.itinerary?.length || 0})</span>
                                   </button>
                                   <button
@@ -2302,7 +2295,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                                     className="p-1.5 rounded-lg bg-[#F5ECEA] hover:bg-[#EFE6E4] text-[#554336] hover:text-[#1E1B1A] transition-colors cursor-pointer"
                                     title="Quick Edit Parameters"
                                   >
-                                    <span className="material-symbols-outlined text-[18px]">edit</span>
+                                    <MaterialIcon name="edit" className="text-[18px]" />
                                   </button>
                                   <button
                                     type="button"
@@ -2310,7 +2303,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                                     className="p-1.5 rounded-lg bg-[#F5ECEA] hover:bg-[#EFE6E4] text-[#554336] hover:text-[#1E1B1A] transition-colors cursor-pointer"
                                     title="Duplicate Package"
                                   >
-                                    <span className="material-symbols-outlined text-[18px]">content_copy</span>
+                                    <MaterialIcon name="content_copy" className="text-[18px]" />
                                   </button>
                                   {experiences.length > 3 && (
                                     <button
@@ -2324,7 +2317,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                                       className="p-1.5 rounded-lg bg-[#F5ECEA] hover:bg-red-50 text-[#554336] hover:text-red-600 transition-colors cursor-pointer"
                                       title="Delete Experience"
                                     >
-                                      <span className="material-symbols-outlined text-[18px]">delete</span>
+                                      <MaterialIcon name="delete" className="text-[18px]" />
                                     </button>
                                   )}
                                 </div>
@@ -2399,7 +2392,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                             onClick={() => handleOpenEdit(exp, 'itinerary')}
                             className="text-xs font-bold text-[#8D4B00] hover:underline cursor-pointer flex items-center gap-1"
                           >
-                            <span className="material-symbols-outlined text-[14px]">route</span>
+                            <MaterialIcon name="route" className="text-[14px]" />
                             <span>Itinerary ({exp.itinerary?.length || 0})</span>
                           </button>
                           <button
@@ -2424,7 +2417,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
               <div className="bg-white p-6 rounded-2xl border border-[#E9E1DF] shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div className="flex items-start gap-3.5">
                   <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[#FFDCC3] to-[#FFDBCE] text-[#8D4B00] flex items-center justify-center shrink-0 shadow-xs">
-                    <span className="material-symbols-outlined text-[28px]">sports_motorsports</span>
+                    <MaterialIcon name="sports_motorsports" className="text-[28px]" />
                   </div>
                   <div>
                     <div className="flex items-center gap-2 flex-wrap">
@@ -2444,7 +2437,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                     onClick={handleResetOffRoadDefaults}
                     className="px-3.5 py-2 rounded-lg bg-[#F5ECEA] hover:bg-[#EFE6E4] text-[#554336] hover:text-[#1E1B1A] text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5"
                   >
-                    <span className="material-symbols-outlined text-[16px]">restart_alt</span>
+                    <MaterialIcon name="restart_alt" className="text-[16px]" />
                     <span>Reset Defaults</span>
                   </button>
                   <button
@@ -2458,7 +2451,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                     }}
                     className="px-4 py-2 rounded-lg bg-[#8D4B00] hover:bg-[#B15F00] text-white text-xs font-bold uppercase tracking-wider shadow-sm transition-all cursor-pointer flex items-center gap-1.5"
                   >
-                    <span className="material-symbols-outlined text-[16px]">save</span>
+                    <MaterialIcon name="save" className="text-[16px]" />
                     <span>Save &amp; Publish Rates</span>
                   </button>
                 </div>
@@ -2467,7 +2460,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
               {/* Section 1: Quad Bikes (220cc & 350cc) */}
               <div className="space-y-4">
                 <div className="flex items-center gap-2 border-b border-[#E9E1DF] pb-2">
-                  <span className="material-symbols-outlined text-[#8D4B00]">two_wheeler</span>
+                  <MaterialIcon name="two_wheeler" className="text-[#8D4B00]" />
                   <h4 className="font-serif font-bold text-base text-[#1E1B1A]">Quad Bike ATV Rates (Per Vehicle)</h4>
                   <span className="text-xs text-[#554336] font-medium">— Single &amp; Double Rider, Inside Circle &amp; Open Desert</span>
                 </div>
@@ -2487,7 +2480,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                     <div className="p-3.5 rounded-lg bg-[#FBF2F0] border border-[#E9E1DF]/70 space-y-3">
                       <div className="flex items-center justify-between">
                         <span className="text-xs font-bold text-[#8D4B00] flex items-center gap-1">
-                          <span className="material-symbols-outlined text-[16px]">track_changes</span>
+                          <MaterialIcon name="track_changes" className="text-[16px]" />
                           Inside Circle Track (Enclosed Circuit)
                         </span>
                         <span className="text-[10px] bg-white px-2 py-0.5 rounded text-[#554336] font-medium">Safe &amp; Guided</span>
@@ -2537,7 +2530,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                     <div className="p-3.5 rounded-lg bg-[#FFDCC3]/30 border border-[#8D4B00]/20 space-y-3">
                       <div className="flex items-center justify-between">
                         <span className="text-xs font-bold text-[#8D4B00] flex items-center gap-1">
-                          <span className="material-symbols-outlined text-[16px]">landscape</span>
+                          <MaterialIcon name="landscape" className="text-[16px]" />
                           Open Desert Dunes (Red Sand Dunes)
                         </span>
                         <span className="text-[10px] bg-white px-2 py-0.5 rounded text-[#8D4B00] font-bold">Marshal Escort</span>
@@ -2598,7 +2591,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                     <div className="p-3.5 rounded-lg bg-[#FBF2F0] border border-[#E9E1DF]/70 space-y-3">
                       <div className="flex items-center justify-between">
                         <span className="text-xs font-bold text-[#8D4B00] flex items-center gap-1">
-                          <span className="material-symbols-outlined text-[16px]">track_changes</span>
+                          <MaterialIcon name="track_changes" className="text-[16px]" />
                           Inside Circle Track (Enclosed Circuit)
                         </span>
                         <span className="text-[10px] bg-white px-2 py-0.5 rounded text-[#554336] font-medium">Safe &amp; Guided</span>
@@ -2648,7 +2641,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                     <div className="p-3.5 rounded-lg bg-[#FFDCC3]/30 border border-[#8D4B00]/20 space-y-3">
                       <div className="flex items-center justify-between">
                         <span className="text-xs font-bold text-[#8D4B00] flex items-center gap-1">
-                          <span className="material-symbols-outlined text-[16px]">landscape</span>
+                          <MaterialIcon name="landscape" className="text-[16px]" />
                           Open Desert Dunes (Red Sand Dunes)
                         </span>
                         <span className="text-[10px] bg-white px-2 py-0.5 rounded text-[#8D4B00] font-bold">High Octane</span>
@@ -2700,7 +2693,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
               {/* Section 2: Dune Buggies (Polaris RZR & Can-Am Maverick) */}
               <div className="space-y-4 pt-4 border-t border-[#E9E1DF]">
                 <div className="flex items-center gap-2 border-b border-[#E9E1DF] pb-2">
-                  <span className="material-symbols-outlined text-[#8D4B00]">sports_motorsports</span>
+                  <MaterialIcon name="sports_motorsports" className="text-[#8D4B00]" />
                   <h4 className="font-serif font-bold text-base text-[#1E1B1A]">Dune Buggy Rates (Per Vehicle)</h4>
                   <span className="text-xs text-[#554336] font-medium">— Polaris RZR vs Can-Am Maverick X3 (2-Seater &amp; 4-Seater)</span>
                 </div>
@@ -2722,7 +2715,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                         <div className="p-3.5 rounded-lg bg-[#FBF2F0] border border-[#E9E1DF]/70">
                           <div className="flex items-center justify-between mb-2">
                             <span className="text-xs font-bold text-[#1E1B1A] flex items-center gap-1.5">
-                              <span className="material-symbols-outlined text-[16px] text-[#8D4B00]">person</span>
+                              <MaterialIcon name="person" className="text-[16px] text-[#8D4B00]" />
                               2-Seater Configuration (Couple / Duo)
                             </span>
                             <span className="text-[10px] text-[#554336]">Entire Buggy</span>
@@ -2753,7 +2746,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                         <div className="p-3.5 rounded-lg bg-[#FBF2F0] border border-[#E9E1DF]/70">
                           <div className="flex items-center justify-between mb-2">
                             <span className="text-xs font-bold text-[#1E1B1A] flex items-center gap-1.5">
-                              <span className="material-symbols-outlined text-[16px] text-[#8D4B00]">group</span>
+                              <MaterialIcon name="group" className="text-[16px] text-[#8D4B00]" />
                               4-Seater Configuration (Family / Group)
                             </span>
                             <span className="text-[10px] text-[#554336]">Entire Buggy</span>
@@ -2799,7 +2792,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                         <div className="p-3.5 rounded-lg bg-[#FFDCC3]/30 border border-[#8D4B00]/20">
                           <div className="flex items-center justify-between mb-2">
                             <span className="text-xs font-bold text-[#1E1B1A] flex items-center gap-1.5">
-                              <span className="material-symbols-outlined text-[16px] text-[#8D4B00]">person</span>
+                              <MaterialIcon name="person" className="text-[16px] text-[#8D4B00]" />
                               2-Seater Maverick Turbo (Couple / Duo)
                             </span>
                             <span className="text-[10px] font-bold text-[#8D4B00]">Flagship Power</span>
@@ -2830,7 +2823,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                         <div className="p-3.5 rounded-lg bg-[#FFDCC3]/30 border border-[#8D4B00]/20">
                           <div className="flex items-center justify-between mb-2">
                             <span className="text-xs font-bold text-[#1E1B1A] flex items-center gap-1.5">
-                              <span className="material-symbols-outlined text-[16px] text-[#8D4B00]">group</span>
+                              <MaterialIcon name="group" className="text-[16px] text-[#8D4B00]" />
                               4-Seater Maverick Turbo MAX (Family / VIP Group)
                             </span>
                             <span className="text-[10px] font-bold text-[#8D4B00]">Flagship Power</span>
@@ -2876,7 +2869,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                   onClick={() => showToast('Dispatch list exported to PDF & sent to Captain convoy leads.')}
                   className="px-4 py-2 rounded-lg bg-[#8D4B00] text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer"
                 >
-                  <span className="material-symbols-outlined text-[16px]">print</span> Export Convoy Manifest
+                  <MaterialIcon name="print" className="text-[16px]" /> Export Convoy Manifest
                 </button>
               </div>
 
@@ -2928,7 +2921,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                         rel="noreferrer"
                         className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-700 font-bold hover:bg-emerald-100 text-xs shadow-2xs"
                       >
-                        <span className="material-symbols-outlined text-[15px]">chat</span> WhatsApp Guest
+                        <MaterialIcon name="chat" className="text-[15px]" /> WhatsApp Guest
                       </a>
                     </div>
                   </div>
@@ -2998,7 +2991,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                               rel="noreferrer"
                               className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-emerald-50 text-emerald-700 font-bold hover:bg-emerald-100 text-[11px]"
                             >
-                              <span className="material-symbols-outlined text-[14px]">chat</span> WhatsApp
+                              <MaterialIcon name="chat" className="text-[14px]" /> WhatsApp
                             </a>
                           </td>
                         </tr>
@@ -3016,7 +3009,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
               <div className="p-4 rounded-xl bg-gradient-to-r from-amber-50 to-orange-50 border border-amber-300/80 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div className="flex items-center gap-2.5">
                   <div className="w-9 h-9 rounded-lg bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-[#8D4B00] shrink-0">
-                    <span className="material-symbols-outlined text-[22px]">smart_toy</span>
+                    <MaterialIcon name="smart_toy" className="text-[22px]" />
                   </div>
                   <div>
                     <h4 className="text-sm font-bold text-[#1E1B1A]">AI Concierge Chatbot &amp; Settings</h4>
@@ -3029,7 +3022,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                     onClick={() => setActiveNav('chatbot-settings')}
                     className="px-3.5 py-1.5 rounded-lg bg-[#8D4B00] hover:bg-[#723B00] text-white text-xs font-bold transition-all shadow-xs flex items-center gap-1 cursor-pointer"
                   >
-                    <span className="material-symbols-outlined text-[15px]">tune</span>
+                    <MaterialIcon name="tune" className="text-[15px]" />
                     <span>Chatbot Settings</span>
                   </button>
                   <button
@@ -3037,7 +3030,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                     onClick={() => setActiveNav('chatbot-manager')}
                     className="px-3 py-1.5 rounded-lg bg-white border border-[#E9E1DF] hover:bg-[#F5ECEA] text-[#1E1B1A] text-xs font-bold transition-all shadow-xs flex items-center gap-1 cursor-pointer"
                   >
-                    <span className="material-symbols-outlined text-[15px]">forum</span>
+                    <MaterialIcon name="forum" className="text-[15px]" />
                     <span>AI Transcripts</span>
                   </button>
                 </div>
@@ -3200,7 +3193,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
               <div className="mt-8 pt-6 border-t border-[#E9E1DF]">
                 <div className="flex items-center justify-between mb-4">
                   <div className="flex items-center gap-2">
-                    <span className="material-symbols-outlined text-[20px] text-[#8D4B00]">security</span>
+                    <MaterialIcon name="security" className="text-[20px] text-[#8D4B00]" />
                     <h4 className="text-sm font-bold text-[#1E1B1A]">Administrator Security &amp; Credentials</h4>
                   </div>
                   <span className="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold">
@@ -3218,7 +3211,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                   <div>
                     <span className="text-[10px] uppercase font-bold text-[#554336]">Authentication Security</span>
                     <div className="text-xs font-bold text-emerald-700 mt-0.5 flex items-center gap-1">
-                      <span className="material-symbols-outlined text-[14px]">verified_user</span>
+                      <MaterialIcon name="verified_user" className="text-[14px]" />
                       Protected by Brute-Force Rate Limiting (5 Attempts)
                     </div>
                     <div className="text-[11px] text-stone-500">Session Token Active &bull; Remember Me Enabled</div>
@@ -3230,7 +3223,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-emerald-100 pb-3">
                     <div className="flex items-center gap-2.5">
                       <div className="w-9 h-9 rounded-lg bg-emerald-600 text-white flex items-center justify-center shadow-xs">
-                        <span className="material-symbols-outlined text-[20px]">mail</span>
+                        <MaterialIcon name="mail" className="text-[20px]" />
                       </div>
                       <div>
                         <div className="flex items-center gap-2">
@@ -3259,7 +3252,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                         </>
                       ) : (
                         <>
-                          <span className="material-symbols-outlined text-[16px]">send</span>
+                          <MaterialIcon name="send" className="text-[16px]" />
                           <span>Send Test Email</span>
                         </>
                       )}
@@ -3287,7 +3280,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-amber-200/80 pb-3">
                     <div className="flex items-center gap-2.5">
                       <div className="w-9 h-9 rounded-lg bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-[#8D4B00]">
-                        <span className="material-symbols-outlined text-[22px]">smart_toy</span>
+                        <MaterialIcon name="smart_toy" className="text-[22px]" />
                       </div>
                       <div>
                         <h4 className="text-sm font-bold text-[#1E1B1A]">AI Chatbot &amp; Concierge Settings</h4>
@@ -3299,7 +3292,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                       onClick={() => setActiveNav('chatbot-settings')}
                       className="px-3.5 py-2 rounded-lg bg-[#8D4B00] hover:bg-[#723B00] text-white text-xs font-bold transition-all shadow-xs flex items-center gap-1.5 shrink-0 cursor-pointer"
                     >
-                      <span className="material-symbols-outlined text-[16px]">tune</span>
+                      <MaterialIcon name="tune" className="text-[16px]" />
                       <span>Configure Chatbot Settings</span>
                     </button>
                   </div>
@@ -3329,7 +3322,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                       onClick={onSignOut}
                       className="px-4 py-2 rounded-lg bg-red-100 hover:bg-red-200 text-red-800 text-xs font-bold transition-colors cursor-pointer flex items-center gap-1.5"
                     >
-                      <span className="material-symbols-outlined text-[16px]">lock</span>
+                      <MaterialIcon name="lock" className="text-[16px]" />
                       <span>Lock &amp; Sign Out</span>
                     </button>
                   </div>
@@ -3339,7 +3332,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                 <div className="mt-6 p-4 rounded-xl bg-gradient-to-r from-[#FFDCC3]/40 to-[#F5ECEA] border border-[#8D4B00]/20 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-2xs">
                   <div className="flex items-center gap-3">
                     <div className="w-10 h-10 rounded-xl bg-[#8D4B00] text-white flex items-center justify-center shrink-0 shadow-xs">
-                      <span className="material-symbols-outlined text-[22px]">settings_backup_restore</span>
+                      <MaterialIcon name="settings_backup_restore" className="text-[22px]" />
                     </div>
                     <div>
                       <h4 className="text-sm font-bold text-[#1E1B1A]">Disaster Recovery &amp; System Backup</h4>
@@ -3354,7 +3347,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                     className="px-4 py-2 rounded-lg bg-[#8D4B00] text-white text-xs font-bold whitespace-nowrap hover:bg-[#B15F00] transition-colors cursor-pointer self-start sm:self-auto flex items-center gap-1.5"
                   >
                     <span>Open Backup Hub</span>
-                    <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
+                    <MaterialIcon name="arrow_forward" className="text-[16px]" />
                   </button>
                 </div>
               </div>
@@ -3396,7 +3389,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
               <div className="bg-white p-6 rounded-2xl border border-[#E9E1DF] shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div className="flex items-start gap-3.5">
                   <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[#FFDCC3] to-[#FFDBCE] text-[#8D4B00] flex items-center justify-center shrink-0 shadow-xs">
-                    <span className="material-symbols-outlined text-[28px]">settings_backup_restore</span>
+                    <MaterialIcon name="settings_backup_restore" className="text-[28px]" />
                   </div>
                   <div>
                     <div className="flex items-center gap-2 flex-wrap">
@@ -3417,7 +3410,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                     onClick={() => setShowManualSnapshotModal(true)}
                     className="px-3.5 py-2.5 rounded-lg bg-[#F5ECEA] hover:bg-[#EFE6E4] text-[#1E1B1A] text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 shadow-2xs"
                   >
-                    <span className="material-symbols-outlined text-[16px] text-[#8D4B00]">add_circle</span>
+                    <MaterialIcon name="add_circle" className="text-[16px] text-[#8D4B00]" />
                     <span>Create Snapshot</span>
                   </button>
                   <button
@@ -3426,7 +3419,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                     disabled={isExporting}
                     className="px-4 py-2.5 rounded-lg bg-[#8D4B00] hover:bg-[#B15F00] text-white text-xs font-bold uppercase tracking-wider shadow-sm transition-all cursor-pointer flex items-center gap-1.5 active:scale-98 disabled:opacity-50"
                   >
-                    <span className="material-symbols-outlined text-[16px]">download</span>
+                    <MaterialIcon name="download" className="text-[16px]" />
                     <span>{isExporting ? 'Exporting...' : 'Export JSON Backup'}</span>
                   </button>
                 </div>
@@ -3440,7 +3433,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2.5">
                         <div className="w-10 h-10 rounded-xl bg-amber-50 text-[#8D4B00] border border-amber-200 flex items-center justify-center">
-                          <span className="material-symbols-outlined text-[22px]">file_download</span>
+                          <MaterialIcon name="file_download" className="text-[22px]" />
                         </div>
                         <div>
                           <h4 className="font-bold text-base text-[#1E1B1A]">Download Complete Site Snapshot</h4>
@@ -3463,27 +3456,27 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                       </span>
                       <div className="grid grid-cols-2 gap-2 text-xs text-[#1E1B1A]">
                         <div className="flex items-center gap-1.5">
-                          <span className="material-symbols-outlined text-[15px] text-emerald-600">check_circle</span>
+                          <MaterialIcon name="check_circle" className="text-[15px] text-emerald-600" />
                           <span>{experiences.length} Tour Packages</span>
                         </div>
                         <div className="flex items-center gap-1.5">
-                          <span className="material-symbols-outlined text-[15px] text-emerald-600">check_circle</span>
+                          <MaterialIcon name="check_circle" className="text-[15px] text-emerald-600" />
                           <span>All Pricing &amp; Durations</span>
                         </div>
                         <div className="flex items-center gap-1.5">
-                          <span className="material-symbols-outlined text-[15px] text-emerald-600">check_circle</span>
+                          <MaterialIcon name="check_circle" className="text-[15px] text-emerald-600" />
                           <span>Hero H1 &amp; Subtitles</span>
                         </div>
                         <div className="flex items-center gap-1.5">
-                          <span className="material-symbols-outlined text-[15px] text-emerald-600">check_circle</span>
+                          <MaterialIcon name="check_circle" className="text-[15px] text-emerald-600" />
                           <span>4K Images &amp; Badges</span>
                         </div>
                         <div className="flex items-center gap-1.5">
-                          <span className="material-symbols-outlined text-[15px] text-emerald-600">check_circle</span>
+                          <MaterialIcon name="check_circle" className="text-[15px] text-emerald-600" />
                           <span>Slot Quotas ({Object.keys(capacities).length} tours)</span>
                         </div>
                         <div className="flex items-center gap-1.5">
-                          <span className="material-symbols-outlined text-[15px] text-emerald-600">check_circle</span>
+                          <MaterialIcon name="check_circle" className="text-[15px] text-emerald-600" />
                           <span>DTCM #EXP-2024-8849</span>
                         </div>
                       </div>
@@ -3497,7 +3490,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                       disabled={isExporting}
                       className="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-[#8D4B00] to-[#EA580C] hover:opacity-95 text-white font-bold text-xs uppercase tracking-wider shadow-md hover:shadow-lg transition-all cursor-pointer flex items-center justify-center gap-2 active:scale-98 disabled:opacity-50"
                     >
-                      <span className="material-symbols-outlined text-[18px]">download</span>
+                      <MaterialIcon name="download" className="text-[18px]" />
                       <span>Download JSON Backup File</span>
                     </button>
                   </div>
@@ -3509,7 +3502,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2.5">
                         <div className="w-10 h-10 rounded-xl bg-blue-50 text-[#006194] border border-blue-200 flex items-center justify-center">
-                          <span className="material-symbols-outlined text-[22px]">upload_file</span>
+                          <MaterialIcon name="upload_file" className="text-[22px]" />
                         </div>
                         <div>
                           <h4 className="font-bold text-base text-[#1E1B1A]">Restore from Backup File</h4>
@@ -3552,9 +3545,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                       }`}
                     >
                       <div className="w-12 h-12 rounded-full bg-white shadow-2xs flex items-center justify-center text-[#8D4B00] group-hover:scale-110 transition-transform">
-                        <span className="material-symbols-outlined text-[24px]">
-                          {isDraggingFile ? 'file_download' : 'cloud_upload'}
-                        </span>
+                        <MaterialIcon name={isDraggingFile ? 'file_download' : 'cloud_upload'} className="text-[24px]" />
                       </div>
                       <div>
                         <span className="text-xs font-bold text-[#1E1B1A] block">
@@ -3569,7 +3560,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
 
                   <div className="pt-5 mt-4 border-t border-[#E9E1DF] flex items-center justify-between gap-3">
                     <span className="text-[11px] text-[#554336] flex items-center gap-1">
-                      <span className="material-symbols-outlined text-[15px] text-emerald-600">shield</span>
+                      <MaterialIcon name="shield" className="text-[15px] text-emerald-600" />
                       Automatic pre-restore rollback enabled
                     </span>
                     <button
@@ -3577,7 +3568,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                       onClick={() => fileInputRef.current?.click()}
                       className="px-4 py-2.5 rounded-xl bg-white border border-[#E9E1DF] hover:bg-[#F5ECEA] text-[#1E1B1A] font-bold text-xs uppercase tracking-wider shadow-2xs transition-all cursor-pointer flex items-center gap-1.5"
                     >
-                      <span className="material-symbols-outlined text-[16px]">folder_open</span>
+                      <MaterialIcon name="folder_open" className="text-[16px]" />
                       <span>Select File</span>
                     </button>
                   </div>
@@ -3589,7 +3580,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#E9E1DF]">
                   <div>
                     <h4 className="font-bold text-base text-[#1E1B1A] flex items-center gap-2">
-                      <span className="material-symbols-outlined text-[20px] text-[#8D4B00]">history</span>
+                      <MaterialIcon name="history" className="text-[20px] text-[#8D4B00]" />
                       <span>Local Point-in-Time Rollback Snapshots ({localSnapshots.length})</span>
                     </h4>
                     <p className="text-xs text-[#554336] mt-0.5">
@@ -3601,7 +3592,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                     onClick={() => setShowManualSnapshotModal(true)}
                     className="px-3.5 py-1.5 rounded-lg bg-[#8D4B00] hover:bg-[#B15F00] text-white text-xs font-bold transition-all cursor-pointer flex items-center gap-1 self-start sm:self-auto shadow-2xs"
                   >
-                    <span className="material-symbols-outlined text-[16px]">add</span>
+                    <MaterialIcon name="add" className="text-[16px]" />
                     <span>Snapshot Current State</span>
                   </button>
                 </div>
@@ -3622,9 +3613,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                               : 'bg-stone-200 text-stone-800'
                           }`}
                         >
-                          <span className="material-symbols-outlined text-[18px]">
-                            {snap.type === 'baseline' ? 'stars' : snap.type === 'auto-pre-restore' ? 'restore' : 'bookmark'}
-                          </span>
+                          <MaterialIcon name={snap.type === 'baseline' ? 'stars' : snap.type === 'auto-pre-restore' ? 'restore' : 'bookmark'} className="text-[18px]" />
                         </div>
                         <div className="min-w-0">
                           <div className="flex items-center gap-2 flex-wrap">
@@ -3658,7 +3647,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                           className="px-2.5 py-1.5 rounded-lg bg-white border border-[#E9E1DF] text-xs font-semibold text-[#554336] hover:text-[#1E1B1A] shadow-2xs transition-colors cursor-pointer flex items-center gap-1"
                           title="Inspect snapshot content and tours"
                         >
-                          <span className="material-symbols-outlined text-[15px] text-[#8D4B00]">visibility</span>
+                          <MaterialIcon name="visibility" className="text-[15px] text-[#8D4B00]" />
                           <span className="hidden sm:inline">Inspect</span>
                         </button>
                         <button
@@ -3677,7 +3666,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                           className="px-2.5 py-1.5 rounded-lg bg-white border border-[#E9E1DF] text-xs font-semibold text-[#554336] hover:text-[#1E1B1A] shadow-2xs transition-colors cursor-pointer flex items-center gap-1"
                           title="Download this snapshot as JSON"
                         >
-                          <span className="material-symbols-outlined text-[15px]">download</span>
+                          <MaterialIcon name="download" className="text-[15px]" />
                           <span className="hidden sm:inline">JSON</span>
                         </button>
                         <button
@@ -3685,7 +3674,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                           onClick={() => setPendingRestore(snap.data)}
                           className="px-3 py-1.5 rounded-lg bg-[#8D4B00] hover:bg-[#B15F00] text-white text-xs font-bold shadow-2xs transition-colors cursor-pointer flex items-center gap-1"
                         >
-                          <span className="material-symbols-outlined text-[15px]">settings_backup_restore</span>
+                          <MaterialIcon name="settings_backup_restore" className="text-[15px]" />
                           <span>Restore</span>
                         </button>
                         {snap.type !== 'baseline' && (
@@ -3695,7 +3684,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                             className="p-1.5 rounded-lg text-stone-400 hover:text-red-700 hover:bg-red-50 transition-colors cursor-pointer"
                             title="Delete snapshot"
                           >
-                            <span className="material-symbols-outlined text-[16px]">delete</span>
+                            <MaterialIcon name="delete" className="text-[16px]" />
                           </button>
                         )}
                       </div>
@@ -3708,7 +3697,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
               <div className="p-5 rounded-2xl bg-red-50/70 border border-red-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div className="flex items-start gap-3">
                   <div className="w-10 h-10 rounded-xl bg-red-100 text-red-700 flex items-center justify-center shrink-0">
-                    <span className="material-symbols-outlined text-[22px]">warning</span>
+                    <MaterialIcon name="warning" className="text-[22px]" />
                   </div>
                   <div>
                     <h4 className="text-sm font-bold text-red-950">Factory Baseline Emergency Reset</h4>
@@ -3773,7 +3762,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
               className="p-2 rounded-full hover:bg-[#F5ECEA] text-[#554336] transition-colors cursor-pointer"
               aria-label="Close drawer"
             >
-              <span className="material-symbols-outlined text-[20px]">close</span>
+              <MaterialIcon name="close" className="text-[20px]" />
             </button>
           </div>
 
@@ -3843,7 +3832,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
             <div className="flex flex-col gap-2 p-3.5 rounded-xl bg-[#FBF2F0] border border-[#E9E1DF]">
               <div className="flex items-center justify-between">
                 <label className="text-xs font-bold text-[#554336] flex items-center gap-1.5">
-                  <span className="material-symbols-outlined text-[16px] text-[#8D4B00]">image</span>
+                  <MaterialIcon name="image" className="text-[16px] text-[#8D4B00]" />
                   Tour Showcase Image
                 </label>
                 <span className="text-[10px] text-[#8D4B00] font-bold uppercase tracking-wider">Live Preview</span>
@@ -3863,7 +3852,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                   />
                 ) : (
                   <div className="w-full h-full flex flex-col items-center justify-center text-stone-400 gap-1">
-                    <span className="material-symbols-outlined text-[28px]">broken_image</span>
+                    <MaterialIcon name="broken_image" className="text-[28px]" />
                     <span className="text-xs">No image link provided</span>
                   </div>
                 )}
@@ -3897,9 +3886,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                   )}
                 </div>
                 <div className="relative">
-                  <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[#554336] text-[16px]">
-                    link
-                  </span>
+                  <MaterialIcon name="link" className="absolute left-3 top-1/2 -translate-y-1/2 text-[#554336] text-[16px]" />
                   <input
                     type="url"
                     value={drawerImage}
@@ -4057,7 +4044,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
             <div id="drawer-itinerary-section" className="p-4 rounded-xl bg-[#FBF2F0] border border-[#8D4B00]/30 space-y-3 shadow-2xs">
               <div className="flex items-center justify-between border-b border-[#E9E1DF] pb-2.5">
                 <div className="flex items-center gap-2">
-                  <span className="material-symbols-outlined text-[#8D4B00] text-[20px]">route</span>
+                  <MaterialIcon name="route" className="text-[#8D4B00] text-[20px]" />
                   <div className="flex flex-col">
                     <div className="flex items-center gap-1.5">
                       <span className="font-serif font-bold text-sm text-[#1E1B1A]">Expedition Itinerary Timeline</span>
@@ -4074,7 +4061,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                   onClick={handleAddItineraryStep}
                   className="px-2.5 py-1.5 rounded-lg bg-[#8D4B00] hover:bg-[#B15F00] text-white text-xs font-bold transition-all flex items-center gap-1 cursor-pointer shadow-xs"
                 >
-                  <span className="material-symbols-outlined text-[14px]">add</span>
+                  <MaterialIcon name="add" className="text-[14px]" />
                   <span>Add Step</span>
                 </button>
               </div>
@@ -4141,7 +4128,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                             className="p-1 rounded hover:bg-stone-100 text-stone-600 disabled:opacity-30 disabled:hover:bg-transparent cursor-pointer"
                             title="Move Up"
                           >
-                            <span className="material-symbols-outlined text-[16px]">arrow_upward</span>
+                            <MaterialIcon name="arrow_upward" className="text-[16px]" />
                           </button>
                           <button
                             type="button"
@@ -4150,7 +4137,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                             className="p-1 rounded hover:bg-stone-100 text-stone-600 disabled:opacity-30 disabled:hover:bg-transparent cursor-pointer"
                             title="Move Down"
                           >
-                            <span className="material-symbols-outlined text-[16px]">arrow_downward</span>
+                            <MaterialIcon name="arrow_downward" className="text-[16px]" />
                           </button>
                           <button
                             type="button"
@@ -4158,7 +4145,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                             className="p-1 rounded hover:bg-red-50 text-red-600 cursor-pointer ml-1"
                             title="Delete Step"
                           >
-                            <span className="material-symbols-outlined text-[16px]">delete</span>
+                            <MaterialIcon name="delete" className="text-[16px]" />
                           </button>
                         </div>
                       </div>
@@ -4252,7 +4239,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
             onClick={handleSaveDrawer}
             className="flex-1 py-3 rounded-lg bg-[#8D4B00] hover:bg-[#B15F00] text-white text-xs font-bold uppercase tracking-wider shadow-sm transition-all cursor-pointer flex items-center justify-center gap-1.5 active:scale-98"
           >
-            <span className="material-symbols-outlined text-[16px]">bolt</span>
+            <MaterialIcon name="bolt" className="text-[16px]" />
             <span>Save Changes</span>
           </button>
         </div>
@@ -4270,7 +4257,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
             <div className="p-5 sm:p-6 bg-gradient-to-r from-[#FBF2F0] to-[#FFF8F6] border-b border-[#E9E1DF] flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-xl bg-amber-100 text-[#8D4B00] border border-amber-300 flex items-center justify-center shrink-0">
-                  <span className="material-symbols-outlined text-[24px]">settings_backup_restore</span>
+                  <MaterialIcon name="settings_backup_restore" className="text-[24px]" />
                 </div>
                 <div>
                   <div className="flex items-center gap-2">
@@ -4292,7 +4279,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                 className="w-8 h-8 rounded-lg bg-[#EFE6E4] hover:bg-[#E9E1DF] flex items-center justify-center text-[#554336] hover:text-[#1E1B1A] transition-colors cursor-pointer"
                 aria-label="Close dialog"
               >
-                <span className="material-symbols-outlined text-[20px]">close</span>
+                <MaterialIcon name="close" className="text-[20px]" />
               </button>
             </div>
 
@@ -4331,7 +4318,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                 <div className="p-3.5 rounded-xl bg-amber-50/60 border border-amber-200 space-y-1.5">
                   <div className="flex items-center justify-between">
                     <span className="text-[10px] font-bold text-[#8D4B00] uppercase tracking-wider flex items-center gap-1">
-                      <span className="material-symbols-outlined text-[14px]">view_quilt</span>
+                      <MaterialIcon name="view_quilt" className="text-[14px]" />
                       CMS Hero Headlines Inside Backup
                     </span>
                     <span className="text-[10px] font-semibold text-stone-500">Live text replacement</span>
@@ -4378,7 +4365,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                           />
                         ) : (
                           <div className="w-10 h-10 rounded-md bg-[#F5ECEA] flex items-center justify-center text-[#8D4B00] shrink-0">
-                            <span className="material-symbols-outlined text-[18px]">explore</span>
+                            <MaterialIcon name="explore" className="text-[18px]" />
                           </div>
                         )}
                         <div className="min-w-0">
@@ -4436,7 +4423,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                 onClick={handleConfirmRestore}
                 className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#8D4B00] to-[#EA580C] hover:opacity-95 text-white text-xs font-bold uppercase tracking-wider shadow-md hover:shadow-lg transition-all cursor-pointer flex items-center gap-2 active:scale-98"
               >
-                <span className="material-symbols-outlined text-[18px]">settings_backup_restore</span>
+                <MaterialIcon name="settings_backup_restore" className="text-[18px]" />
                 <span>Confirm &amp; Execute Restore</span>
               </button>
             </div>
@@ -4452,7 +4439,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
             <div className="p-5 bg-gradient-to-r from-[#FBF2F0] to-[#FFF8F6] border-b border-[#E9E1DF] flex items-center justify-between">
               <div className="flex items-center gap-2.5">
                 <div className="w-9 h-9 rounded-xl bg-[#8D4B00] text-white flex items-center justify-center shadow-xs">
-                  <span className="material-symbols-outlined text-[20px]">bookmark</span>
+                  <MaterialIcon name="bookmark" className="text-[20px]" />
                 </div>
                 <div>
                   <h3 className="font-serif font-bold text-base sm:text-lg text-[#1E1B1A]">
@@ -4470,7 +4457,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                 className="w-8 h-8 rounded-lg bg-[#EFE6E4] hover:bg-[#E9E1DF] flex items-center justify-center text-[#554336] hover:text-[#1E1B1A] transition-colors cursor-pointer"
                 aria-label="Close dialog"
               >
-                <span className="material-symbols-outlined text-[18px]">close</span>
+                <MaterialIcon name="close" className="text-[18px]" />
               </button>
             </div>
 
@@ -4554,7 +4541,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                 onClick={handleCreateManualSnapshot}
                 className="px-4 py-2 rounded-xl bg-[#8D4B00] hover:bg-[#B15F00] text-white text-xs font-bold uppercase tracking-wider shadow-sm transition-all cursor-pointer flex items-center gap-1.5"
               >
-                <span className="material-symbols-outlined text-[16px]">save</span>
+                <MaterialIcon name="save" className="text-[16px]" />
                 <span>Save Snapshot</span>
               </button>
             </div>
@@ -4569,7 +4556,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
             <div className="p-5 bg-red-50 border-b border-red-100 flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-xl bg-red-100 text-red-700 flex items-center justify-center shrink-0">
-                  <span className="material-symbols-outlined text-[24px]">warning</span>
+                  <MaterialIcon name="warning" className="text-[24px]" />
                 </div>
                 <div>
                   <h3 className="font-serif font-bold text-lg text-red-950">Factory Baseline Reset?</h3>
@@ -4582,7 +4569,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                 className="w-8 h-8 rounded-lg bg-red-100/70 hover:bg-red-200 flex items-center justify-center text-red-800 transition-colors cursor-pointer"
                 aria-label="Close dialog"
               >
-                <span className="material-symbols-outlined text-[18px]">close</span>
+                <MaterialIcon name="close" className="text-[18px]" />
               </button>
             </div>
 
@@ -4593,7 +4580,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
 
               <div className="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-[#1E1B1A] space-y-1">
                 <div className="flex items-center gap-1.5 font-bold text-[#8D4B00] text-[11px]">
-                  <span className="material-symbols-outlined text-[16px]">shield</span>
+                  <MaterialIcon name="shield" className="text-[16px]" />
                   <span>Safety Auto-Snapshot Enabled</span>
                 </div>
                 <p className="text-[11px] text-[#554336]">
@@ -4615,7 +4602,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                 onClick={handleFactoryReset}
                 className="px-4 py-2 rounded-xl bg-red-700 hover:bg-red-800 text-white text-xs font-bold uppercase tracking-wider shadow-sm transition-all cursor-pointer flex items-center gap-1.5"
               >
-                <span className="material-symbols-outlined text-[16px]">restart_alt</span>
+                <MaterialIcon name="restart_alt" className="text-[16px]" />
                 <span>Restore Baseline</span>
               </button>
             </div>
@@ -4631,7 +4618,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
             <div className="p-5 bg-gradient-to-r from-[#FBF2F0] to-[#FFF8F6] border-b border-[#E9E1DF] flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-xl bg-[#8D4B00] text-white flex items-center justify-center shrink-0 shadow-xs">
-                  <span className="material-symbols-outlined text-[22px]">history</span>
+                  <MaterialIcon name="history" className="text-[22px]" />
                 </div>
                 <div>
                   <h3 className="font-serif font-bold text-base sm:text-lg text-[#1E1B1A]">
@@ -4652,7 +4639,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                 className="w-8 h-8 rounded-lg bg-[#EFE6E4] hover:bg-[#E9E1DF] flex items-center justify-center text-[#554336] hover:text-[#1E1B1A] transition-colors cursor-pointer"
                 aria-label="Close dialog"
               >
-                <span className="material-symbols-outlined text-[18px]">close</span>
+                <MaterialIcon name="close" className="text-[18px]" />
               </button>
             </div>
 
@@ -4709,7 +4696,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                 }}
                 className="px-3 py-2 rounded-xl bg-white border border-[#E9E1DF] text-xs font-bold text-[#554336] hover:text-[#1E1B1A] transition-colors cursor-pointer flex items-center gap-1 shadow-2xs"
               >
-                <span className="material-symbols-outlined text-[16px]">download</span>
+                <MaterialIcon name="download" className="text-[16px]" />
                 <span>Download JSON</span>
               </button>
 
@@ -4730,7 +4717,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                   }}
                   className="px-4 py-2 rounded-xl bg-[#8D4B00] hover:bg-[#B15F00] text-white text-xs font-bold uppercase tracking-wider shadow-sm transition-all cursor-pointer flex items-center gap-1.5"
                 >
-                  <span className="material-symbols-outlined text-[16px]">settings_backup_restore</span>
+                  <MaterialIcon name="settings_backup_restore" className="text-[16px]" />
                   <span>Restore This Snapshot</span>
                 </button>
               </div>
@@ -4752,7 +4739,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
               activeNav === 'homepage-cms' ? 'text-[#8D4B00] font-bold' : 'text-[#554336] hover:text-[#1E1B1A]'
             }`}
           >
-            <span className="material-symbols-outlined text-[22px]">view_quilt</span>
+            <MaterialIcon name="view_quilt" className="text-[22px]" />
             <span className="text-[10px] mt-0.5 font-medium truncate max-w-full">CMS &amp; Hero</span>
           </button>
 
@@ -4763,7 +4750,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
               activeNav === 'tour-catalog-pricing' ? 'text-[#8D4B00] font-bold' : 'text-[#554336] hover:text-[#1E1B1A]'
             }`}
           >
-            <span className="material-symbols-outlined text-[22px]">explore</span>
+            <MaterialIcon name="explore" className="text-[22px]" />
             <span className="text-[10px] mt-0.5 font-medium truncate max-w-full">Tours ({experiences.length})</span>
           </button>
 
@@ -4774,7 +4761,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
               activeNav === 'bookings-convoys' ? 'text-[#8D4B00] font-bold' : 'text-[#554336] hover:text-[#1E1B1A]'
             }`}
           >
-            <span className="material-symbols-outlined text-[22px]">calendar_month</span>
+            <MaterialIcon name="calendar_month" className="text-[22px]" />
             <span className="text-[10px] mt-0.5 font-medium truncate max-w-full">Bookings</span>
           </button>
 
@@ -4785,7 +4772,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
               activeNav === 'seo-audit' ? 'text-[#8D4B00] font-bold' : 'text-[#554336] hover:text-[#1E1B1A]'
             }`}
           >
-            <span className="material-symbols-outlined text-[22px]">travel_explore</span>
+            <MaterialIcon name="travel_explore" className="text-[22px]" />
             <span className="text-[10px] mt-0.5 font-medium truncate max-w-full">SEO Audit</span>
           </button>
 
@@ -4794,7 +4781,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
             onClick={() => setIsMobileMenuOpen(true)}
             className="flex flex-col items-center justify-center min-w-0 h-12 px-0.5 text-[#554336] hover:text-[#8D4B00] transition-colors cursor-pointer"
           >
-            <span className="material-symbols-outlined text-[22px]">menu</span>
+            <MaterialIcon name="menu" className="text-[22px]" />
             <span className="text-[10px] mt-0.5 font-medium truncate max-w-full">More</span>
           </button>
         </div>

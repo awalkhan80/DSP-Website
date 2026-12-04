@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Experience } from '../types';
 import { EXPERIENCES } from '../data/safaris';
+import { MaterialIcon } from './icons/MaterialIcon';
 
 interface HeroProps {
   onCheckLiveRates: (bookingParams: {
@@ -129,9 +130,9 @@ export const Hero: React.FC<HeroProps> = ({
             }}
             className="w-full sm:w-auto min-h-[48px] px-7 py-3.5 rounded-full bg-[#0084FF] hover:bg-[#0070db] text-white text-xs sm:text-sm font-bold shadow-xl shadow-sky-500/30 hover:shadow-sky-500/50 hover:scale-102 active:scale-98 transition-all cursor-pointer flex items-center justify-center gap-2.5"
           >
-            <span className="material-symbols-outlined text-[18px]">flight</span>
+            <MaterialIcon name="flight" className="text-[18px]" />
             <span>Explore Tours</span>
-            <span className="material-symbols-outlined text-[18px]">arrow_forward</span>
+            <MaterialIcon name="arrow_forward" className="text-[18px]" />
           </button>
 
           <button
@@ -139,7 +140,7 @@ export const Hero: React.FC<HeroProps> = ({
             onClick={onOpenConcierge}
             className="w-full sm:w-auto min-h-[48px] px-6 py-3.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs sm:text-sm font-semibold backdrop-blur-md transition-all cursor-pointer flex items-center justify-center gap-2"
           >
-            <span className="material-symbols-outlined text-[18px] text-[#38BDF8]">play_circle</span>
+            <MaterialIcon name="play_circle" className="text-[18px] text-[#38BDF8]" />
             <span>Watch Our Story</span>
           </button>
         </div>
@@ -214,9 +215,7 @@ export const Hero: React.FC<HeroProps> = ({
                     <option value="evening-desert-safari">Evening Desert Safari (AED 120)</option>
                   )}
                 </select>
-                <span className="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 pointer-events-none text-[20px]">
-                  expand_more
-                </span>
+                <MaterialIcon name="expand_more" className="absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 pointer-events-none text-[20px]" />
               </div>
             </div>
 
@@ -268,7 +267,7 @@ export const Hero: React.FC<HeroProps> = ({
                 className="w-full min-h-[48px] py-3.5 px-6 rounded-xl bg-[#0084FF] hover:bg-[#0070db] text-white text-xs sm:text-sm uppercase tracking-wider font-extrabold shadow-lg shadow-sky-500/25 hover:shadow-sky-500/40 active:scale-[0.99] transition-all flex items-center justify-center gap-2 cursor-pointer"
               >
                 <span>Check Live Rates</span>
-                <span className="material-symbols-outlined text-[18px]">arrow_forward</span>
+                <MaterialIcon name="arrow_forward" className="text-[18px]" />
               </button>
             </div>
           </form>
@@ -282,7 +281,7 @@ export const Hero: React.FC<HeroProps> = ({
             {/* Pillar 1 */}
             <div className="flex items-center gap-3 min-w-0">
               <div className="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center text-[#38BDF8] shrink-0">
-                <span className="material-symbols-outlined text-[20px]">shield</span>
+                <MaterialIcon name="shield" className="text-[20px]" />
               </div>
               <div className="flex flex-col min-w-0">
                 <span className="text-xs font-bold leading-tight">Safe &amp; Secure</span>
@@ -293,7 +292,7 @@ export const Hero: React.FC<HeroProps> = ({
             {/* Pillar 2 */}
             <div className="flex items-center gap-3 min-w-0">
               <div className="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center text-[#38BDF8] shrink-0">
-                <span className="material-symbols-outlined text-[20px]">headset_mic</span>
+                <MaterialIcon name="headset_mic" className="text-[20px]" />
               </div>
               <div className="flex flex-col min-w-0">
                 <span className="text-xs font-bold leading-tight">24/7 Support</span>
@@ -304,7 +303,7 @@ export const Hero: React.FC<HeroProps> = ({
             {/* Pillar 3 */}
             <div className="flex items-center gap-3 min-w-0">
               <div className="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center text-[#38BDF8] shrink-0">
-                <span className="material-symbols-outlined text-[20px]">star</span>
+                <MaterialIcon name="star" className="text-[20px]" />
               </div>
               <div className="flex flex-col min-w-0">
                 <span className="text-xs font-bold leading-tight">Expertly Curated</span>
@@ -315,7 +314,7 @@ export const Hero: React.FC<HeroProps> = ({
             {/* Pillar 4 */}
             <div className="flex items-center gap-3 min-w-0">
               <div className="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center text-[#38BDF8] shrink-0">
-                <span className="material-symbols-outlined text-[20px]">sell</span>
+                <MaterialIcon name="sell" className="text-[20px]" />
               </div>
               <div className="flex flex-col min-w-0">
                 <span className="text-xs font-bold leading-tight">Best Price</span>
@@ -326,7 +325,7 @@ export const Hero: React.FC<HeroProps> = ({
             {/* Pillar 5 */}
             <div className="flex items-center gap-3 min-[380px]:col-span-2 md:col-span-1 justify-start min-[380px]:justify-center md:justify-start min-w-0">
               <div className="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center text-[#38BDF8] shrink-0">
-                <span className="material-symbols-outlined text-[20px]">group</span>
+                <MaterialIcon name="group" className="text-[20px]" />
               </div>
               <div className="flex flex-col min-w-0">
                 <span className="text-xs font-bold leading-tight">Happy Travelers</span>

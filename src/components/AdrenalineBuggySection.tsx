@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Currency, Experience, OffRoadPricingConfig } from '../types';
 import { CURRENCY_RATES, DEFAULT_OFF_ROAD_PRICING, EXPERIENCES, getBuggyPrice, getQuadBikePrice } from '../data/safaris';
+import { MaterialIcon } from './icons/MaterialIcon';
 
 interface AdrenalineBuggySectionProps {
   currency: Currency;
@@ -126,7 +127,7 @@ export const AdrenalineBuggySection: React.FC<AdrenalineBuggySectionProps> = ({
               <div className="p-3 bg-[#FAF6F0] rounded-xl border border-amber-200/80 space-y-1.5">
                 <div className="flex items-center justify-between">
                   <span className="text-xs text-stone-700 font-bold flex items-center gap-1">
-                    <span className="material-symbols-outlined text-[16px] text-[#EA580C]">timer</span>
+                    <MaterialIcon name="timer" className="text-[16px] text-[#EA580C]" />
                     Select Duration:
                   </span>
                   <span className="text-[11px] text-[#EA580C] font-semibold">
@@ -143,7 +144,7 @@ export const AdrenalineBuggySection: React.FC<AdrenalineBuggySectionProps> = ({
                         : 'bg-white text-stone-700 border border-stone-200 hover:bg-stone-50'
                     }`}
                   >
-                    <span className="material-symbols-outlined text-[15px]">schedule</span>
+                    <MaterialIcon name="schedule" className="text-[15px]" />
                     <span>30 Minutes</span>
                   </button>
                   <button
@@ -155,7 +156,7 @@ export const AdrenalineBuggySection: React.FC<AdrenalineBuggySectionProps> = ({
                         : 'bg-white text-stone-700 border border-stone-200 hover:bg-stone-50'
                     }`}
                   >
-                    <span className="material-symbols-outlined text-[15px]">schedule</span>
+                    <MaterialIcon name="schedule" className="text-[15px]" />
                     <span>1 Hour (60 Mins)</span>
                   </button>
                 </div>
@@ -164,7 +165,7 @@ export const AdrenalineBuggySection: React.FC<AdrenalineBuggySectionProps> = ({
               {/* 2. RIDER TYPE: SINGLE vs DOUBLE */}
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 pt-1">
                 <span className="text-xs text-stone-600 font-bold flex items-center gap-1">
-                  <span className="material-symbols-outlined text-[15px] text-[#EA580C]">person</span>
+<MaterialIcon name="person" className="text-[15px] text-[#EA580C]" />
                   Riders on Bike:
                 </span>
                 <div className="grid grid-cols-2 gap-1.5">
@@ -196,7 +197,7 @@ export const AdrenalineBuggySection: React.FC<AdrenalineBuggySectionProps> = ({
               {/* 3. TERRAIN: INSIDE CIRCLE vs OPEN DESERT */}
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 pt-1">
                 <span className="text-xs text-stone-600 font-bold flex items-center gap-1">
-                  <span className="material-symbols-outlined text-[15px] text-[#EA580C]">terrain</span>
+<MaterialIcon name="terrain" className="text-[15px] text-[#EA580C]" />
                   Track Location:
                 </span>
                 <div className="grid grid-cols-2 gap-1.5">
@@ -266,17 +267,13 @@ export const AdrenalineBuggySection: React.FC<AdrenalineBuggySectionProps> = ({
               {/* Specs & Inclusions */}
               <div className="grid grid-cols-1 min-[380px]:grid-cols-2 gap-2 pt-1">
                 <div className="p-2 bg-[#FAF6F0] rounded-xl border border-stone-200/70 flex items-center gap-2 min-w-0">
-                  <span className="material-symbols-outlined text-[#EA580C] text-[18px] shrink-0">
-                    two_wheeler
-                  </span>
+                  <MaterialIcon name="two_wheeler" className="text-[#EA580C] text-[18px] shrink-0" />
                   <span className="text-xs text-stone-800 font-semibold truncate">
                     {selectedAtvCc} ({selectedAtvRider === 'single' ? '1 Rider' : '2 Riders'})
                   </span>
                 </div>
                 <div className="p-2 bg-[#FAF6F0] rounded-xl border border-stone-200/70 flex items-center gap-2 min-w-0">
-                  <span className="material-symbols-outlined text-[#EA580C] text-[18px] shrink-0">
-                    location_on
-                  </span>
+                  <MaterialIcon name="location_on" className="text-[#EA580C] text-[18px] shrink-0" />
                   <span className="text-xs text-stone-800 font-semibold truncate">
                     Camp Meeting / Private 4x4
                   </span>
@@ -350,7 +347,7 @@ export const AdrenalineBuggySection: React.FC<AdrenalineBuggySectionProps> = ({
               <div className="p-3 bg-[#FAF6F0] rounded-xl border border-amber-200/80 space-y-1.5">
                 <div className="flex items-center justify-between">
                   <span className="text-xs text-stone-700 font-bold flex items-center gap-1">
-                    <span className="material-symbols-outlined text-[16px] text-[#EA580C]">timer</span>
+                    <MaterialIcon name="timer" className="text-[16px] text-[#EA580C]" />
                     Select Duration:
                   </span>
                   <span className="text-[11px] text-[#EA580C] font-semibold">
@@ -367,7 +364,7 @@ export const AdrenalineBuggySection: React.FC<AdrenalineBuggySectionProps> = ({
                         : 'bg-white text-stone-700 border border-stone-200 hover:bg-stone-50'
                     }`}
                   >
-                    <span className="material-symbols-outlined text-[15px]">schedule</span>
+                    <MaterialIcon name="schedule" className="text-[15px]" />
                     <span>30 Minutes</span>
                   </button>
                   <button
@@ -379,7 +376,7 @@ export const AdrenalineBuggySection: React.FC<AdrenalineBuggySectionProps> = ({
                         : 'bg-white text-stone-700 border border-stone-200 hover:bg-stone-50'
                     }`}
                   >
-                    <span className="material-symbols-outlined text-[15px]">schedule</span>
+                    <MaterialIcon name="schedule" className="text-[15px]" />
                     <span>1 Hour (60 Mins)</span>
                   </button>
                 </div>
@@ -388,7 +385,7 @@ export const AdrenalineBuggySection: React.FC<AdrenalineBuggySectionProps> = ({
               {/* 2. MODEL SELECTOR: POLARIS RZR vs CAN-AM MAVERICK */}
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 pt-1">
                 <span className="text-xs text-stone-600 font-bold flex items-center gap-1">
-                  <span className="material-symbols-outlined text-[15px] text-[#EA580C]">directions_car</span>
+<MaterialIcon name="directions_car" className="text-[15px] text-[#EA580C]" />
                   Buggy Model:
                 </span>
                 <div className="grid grid-cols-2 gap-1.5">
@@ -457,15 +454,13 @@ export const AdrenalineBuggySection: React.FC<AdrenalineBuggySectionProps> = ({
               {/* Specs & Inclusions */}
               <div className="grid grid-cols-1 min-[380px]:grid-cols-2 gap-2 pt-1">
                 <div className="p-2 bg-[#FAF6F0] rounded-xl border border-stone-200/70 flex items-center gap-2 min-w-0">
-                  <span className="material-symbols-outlined text-[#EA580C] text-[18px] shrink-0">speed</span>
+                  <MaterialIcon name="speed" className="text-[#EA580C] text-[18px] shrink-0" />
                   <span className="text-xs text-stone-800 font-semibold truncate">
                     {selectedBuggyModel === 'canam' ? 'Can-Am Maverick X3' : 'Polaris RZR'} ({selectedBuggySeater})
                   </span>
                 </div>
                 <div className="p-2 bg-[#FAF6F0] rounded-xl border border-stone-200/70 flex items-center gap-2 min-w-0">
-                  <span className="material-symbols-outlined text-[#EA580C] text-[18px] shrink-0">
-                    location_on
-                  </span>
+                  <MaterialIcon name="location_on" className="text-[#EA580C] text-[18px] shrink-0" />
                   <span className="text-xs text-stone-800 font-semibold truncate">
                     Camp Meeting / Private 4x4
                   </span>

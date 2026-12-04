@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Review } from '../types';
+import { MaterialIcon } from './icons/MaterialIcon';
 
 interface ReviewModalProps {
   onClose: () => void;
@@ -39,7 +40,7 @@ export const ReviewModal: React.FC<ReviewModalProps> = ({ onClose, onSubmitRevie
       <div className="bg-[#FAF6F0] rounded-t-2xl sm:rounded-3xl border border-amber-200/80 shadow-2xl max-w-lg w-full max-h-[92dvh] flex flex-col overflow-hidden text-stone-900 relative">
         <div className="bg-gradient-to-r from-[#D97706] to-[#EA580C] text-white px-4 sm:px-6 py-4 flex items-center justify-between gap-2 shrink-0">
           <div className="flex items-center gap-2 min-w-0">
-            <span className="material-symbols-outlined text-[24px] shrink-0">reviews</span>
+            <MaterialIcon name="reviews" className="text-[24px] shrink-0" />
             <div className="min-w-0">
               <h3 className="font-serif font-bold text-base sm:text-lg truncate">Write a Google Review</h3>
               <span className="text-[11px] text-amber-200 uppercase tracking-widest font-semibold block truncate">
@@ -53,7 +54,7 @@ export const ReviewModal: React.FC<ReviewModalProps> = ({ onClose, onSubmitRevie
             aria-label="Close"
             className="w-10 h-10 rounded-full bg-white/20 hover:bg-white/30 text-white flex items-center justify-center transition-colors cursor-pointer shrink-0"
           >
-            <span className="material-symbols-outlined text-[20px]">close</span>
+            <MaterialIcon name="close" className="text-[20px]" />
           </button>
         </div>
 
@@ -68,12 +69,7 @@ export const ReviewModal: React.FC<ReviewModalProps> = ({ onClose, onSubmitRevie
                   onClick={() => setRating(star)}
                   className="p-1 hover:scale-110 transition-transform cursor-pointer"
                 >
-                  <span
-                    className="material-symbols-outlined text-[30px]"
-                    style={{ fontVariationSettings: star <= rating ? "'FILL' 1" : "'FILL' 0" }}
-                  >
-                    star
-                  </span>
+                  <MaterialIcon name="star" className="text-[30px]" style={{ fontVariationSettings: star <= rating ?"'FILL' 1" :"'FILL' 0" }} />
                 </button>
               ))}
               <span className="text-sm font-bold text-stone-700 ml-2">{rating}.0 / 5.0</span>

@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { MaterialIcon } from './icons/MaterialIcon';
 
 export interface GuideArticle {
   id: string;
@@ -208,7 +209,7 @@ export const TravelGuidesSection: React.FC<TravelGuidesSectionProps> = () => {
                   className="min-h-[44px] text-xs font-bold text-[#EA580C] hover:text-[#C2410C] flex items-center gap-1 cursor-pointer transition-colors"
                 >
                   <span>Read Full Guide</span>
-                  <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
+                  <MaterialIcon name="arrow_forward" className="text-[16px]" />
                 </button>
               </div>
             </article>
@@ -233,7 +234,7 @@ export const TravelGuidesSection: React.FC<TravelGuidesSectionProps> = () => {
                 className="absolute top-3 right-3 sm:top-4 sm:right-4 w-10 h-10 rounded-full bg-black/50 hover:bg-black/75 text-white flex items-center justify-center backdrop-blur-md transition-colors cursor-pointer"
                 aria-label="Close"
               >
-                <span className="material-symbols-outlined text-[20px]">close</span>
+                <MaterialIcon name="close" className="text-[20px]" />
               </button>
               <div className="absolute bottom-3 left-4 right-4 sm:bottom-4 sm:left-6 sm:right-6 text-white space-y-1">
                 <span className="text-[11px] sm:text-xs font-bold text-amber-300 uppercase tracking-wider block">

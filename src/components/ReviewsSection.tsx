@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Review } from '../types';
+import { MaterialIcon } from './icons/MaterialIcon';
 
 interface ReviewsSectionProps {
   reviews: Review[];
@@ -22,13 +23,7 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({ reviews, onOpenW
             <div className="flex flex-wrap items-center gap-1.5 mb-1">
               <div className="flex text-[#F59E0B]">
                 {[...Array(5)].map((_, i) => (
-                  <span
-                    key={i}
-                    className="material-symbols-outlined text-[20px] sm:text-[24px]"
-                    style={{ fontVariationSettings: "'FILL' 1" }}
-                  >
-                    star
-                  </span>
+                  <MaterialIcon name="star" key={i} className="text-[20px] sm:text-[24px]" style={{ fontVariationSettings:"'FILL' 1" }} />
                 ))}
               </div>
               <span className="text-base sm:text-xl text-stone-900 font-bold ml-1 font-serif">
@@ -50,7 +45,7 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({ reviews, onOpenW
               target="_blank"
               rel="noopener noreferrer"
             >
-              <span className="material-symbols-outlined text-[18px]">photo_camera</span>
+              <MaterialIcon name="photo_camera" className="text-[18px]" />
               <span>@phoenixdesertsafari</span>
             </a>
             <button
@@ -58,7 +53,7 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({ reviews, onOpenW
               onClick={onOpenWriteReview}
               className="min-h-[44px] px-4 py-2.5 rounded-full bg-gradient-to-r from-[#EA580C] to-[#D97706] text-white flex items-center justify-center gap-2 text-xs font-bold shadow-md shadow-orange-500/20 hover:brightness-105 transition-all cursor-pointer"
             >
-              <span className="material-symbols-outlined text-[18px]">reviews</span>
+              <MaterialIcon name="reviews" className="text-[18px]" />
               <span>Write a Google Review</span>
             </button>
           </div>
@@ -101,13 +96,7 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({ reviews, onOpenW
                 <div className="flex items-center justify-between">
                   <div className="flex text-[#F59E0B]">
                     {[...Array(rev.rating)].map((_, i) => (
-                      <span
-                        key={i}
-                        className="material-symbols-outlined text-[18px]"
-                        style={{ fontVariationSettings: "'FILL' 1" }}
-                      >
-                        star
-                      </span>
+                      <MaterialIcon name="star" key={i} className="text-[18px]" style={{ fontVariationSettings:"'FILL' 1" }} />
                     ))}
                   </div>
                   <span className="text-[11px] text-emerald-700 font-bold bg-emerald-50 px-2 py-0.5 rounded">

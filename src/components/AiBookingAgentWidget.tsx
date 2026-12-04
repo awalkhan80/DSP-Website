@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Currency, Experience } from '../types';
 import { CURRENCY_RATES } from '../data/safaris';
+import { MaterialIcon } from './icons/MaterialIcon';
 
 interface AiBookingAgentWidgetProps {
   currency: Currency;
@@ -214,17 +215,18 @@ export const AiBookingAgentWidget: React.FC<AiBookingAgentWidgetProps> = ({
   return (
     <>
       {/* Floating AI Concierge Trigger (Bottom-Left to avoid WhatsApp FAB on Bottom-Right) */}
-      <div className="fixed bottom-4 left-4 sm:bottom-6 sm:left-6 z-40">
+      <div className="fixed bottom-4 left-4 sm:bottom-5 sm:left-5 z-40">
         <button
           type="button"
           onClick={() => setIsOpen((prev) => !prev)}
           aria-label="Toggle Phoenix AI Desert Concierge"
-          className="flex items-center justify-center gap-2.5 w-12 h-12 sm:w-auto sm:h-auto sm:px-4 sm:py-3 rounded-full bg-[#1C1917] hover:bg-stone-800 text-white border border-amber-500/50 shadow-2xl transition-all hover:scale-105 active:scale-95 cursor-pointer"
+          title="AI Safari Concierge"
+          className="flex items-center justify-center gap-2.5 w-12 h-12 2xl:w-auto 2xl:h-auto 2xl:px-4 2xl:py-3 rounded-full bg-[#1C1917] hover:bg-stone-800 text-white border border-amber-500/50 shadow-2xl transition-all hover:scale-105 active:scale-95 cursor-pointer"
         >
           <span className="w-7 h-7 rounded-full bg-gradient-to-br from-[#EA580C] to-[#D97706] flex items-center justify-center shrink-0">
-            <span className="material-symbols-outlined text-[18px] text-white">smart_toy</span>
+            <MaterialIcon name="smart_toy" className="text-[18px] text-white" />
           </span>
-          <span className="text-xs font-bold tracking-wide hidden sm:inline">AI Safari Concierge</span>
+          <span className="text-xs font-bold tracking-wide hidden 2xl:inline">AI Safari Concierge</span>
         </button>
       </div>
 
@@ -235,7 +237,7 @@ export const AiBookingAgentWidget: React.FC<AiBookingAgentWidgetProps> = ({
           <div className="bg-gradient-to-r from-[#1C1917] via-[#292524] to-[#44403C] text-white px-4 py-3 flex items-center justify-between gap-2 border-b border-amber-500/30 shrink-0">
             <div className="flex items-center gap-3 min-w-0">
               <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#EA580C] to-[#D97706] flex items-center justify-center shrink-0">
-                <span className="material-symbols-outlined text-[20px] text-white">explore</span>
+                <MaterialIcon name="explore" className="text-[20px] text-white" />
               </div>
               <div className="min-w-0">
                 <h4 className="font-bold text-sm truncate">{botName}</h4>
@@ -251,7 +253,7 @@ export const AiBookingAgentWidget: React.FC<AiBookingAgentWidgetProps> = ({
               aria-label="Close AI Concierge"
               className="w-10 h-10 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center cursor-pointer transition-colors shrink-0"
             >
-              <span className="material-symbols-outlined text-[18px]">close</span>
+              <MaterialIcon name="close" className="text-[18px]" />
             </button>
           </div>
 
@@ -357,7 +359,7 @@ export const AiBookingAgentWidget: React.FC<AiBookingAgentWidgetProps> = ({
               aria-label="Send message"
               className="w-10 h-10 rounded-xl bg-[#EA580C] hover:bg-[#C2410C] disabled:opacity-50 text-white flex items-center justify-center shrink-0 cursor-pointer transition-colors"
             >
-              <span className="material-symbols-outlined text-[18px]">send</span>
+              <MaterialIcon name="send" className="text-[18px]" />
             </button>
           </form>
         </div>

@@ -1,4 +1,5 @@
 import React from 'react';
+import { MaterialIcon } from './icons/MaterialIcon';
 
 export const GalleryStrip: React.FC = () => {
   const photos = [
@@ -58,14 +59,8 @@ export const GalleryStrip: React.FC = () => {
         {/* Script Accent: Travel More ✈️ */}
         <div className="shrink-0 flex items-center justify-center md:pl-4">
           <div className="flex flex-col items-center select-none text-stone-800">
-            <span
-              className="text-2xl sm:text-3xl font-serif italic text-[#0B1E33] tracking-wide flex items-center gap-1.5"
-              style={{ fontFamily: "'Playfair Display', Georgia, cursive" }}
-            >
-              Travel More
-              <span className="material-symbols-outlined text-[20px] text-[#0284C7] not-italic rotate-45">
-                flight
-              </span>
+            <span className="text-2xl sm:text-3xl font-serif italic text-[#0B1E33] tracking-wide flex items-center gap-1.5" style={{ fontFamily: "'Playfair Display', Georgia, cursive" }}>
+              Travel More <MaterialIcon name="flight" className="text-[20px] text-[#0284C7] not-italic rotate-45" />
             </span>
           </div>
         </div>

@@ -1,6 +1,7 @@
 import React from 'react';
 import { Currency, Experience } from '../types';
 import { CURRENCY_RATES, EXPERIENCES } from '../data/safaris';
+import { MaterialIcon } from './icons/MaterialIcon';
 
 interface ItineraryModalProps {
   experienceId: string;
@@ -43,7 +44,7 @@ export const ItineraryModal: React.FC<ItineraryModalProps> = ({
             className="absolute top-3 right-3 sm:top-4 sm:right-4 w-10 h-10 rounded-full bg-black/50 hover:bg-black/75 text-white flex items-center justify-center backdrop-blur-md transition-colors cursor-pointer"
             aria-label="Close"
           >
-            <span className="material-symbols-outlined text-[20px]">close</span>
+            <MaterialIcon name="close" className="text-[20px]" />
           </button>
 
           {/* Title info */}
@@ -72,19 +73,17 @@ export const ItineraryModal: React.FC<ItineraryModalProps> = ({
           {/* Quick Specs Pill Row */}
           <div className="flex flex-wrap gap-2 text-xs">
             <span className="px-3 py-1 bg-white border border-stone-200 rounded-full font-semibold text-stone-800 flex items-center gap-1.5 shadow-2xs">
-              <span className="material-symbols-outlined text-[16px] text-[#EA580C]">schedule</span>
+              <MaterialIcon name="schedule" className="text-[16px] text-[#EA580C]" />
               Duration: {experience.duration}
             </span>
             {experience.vehicleType && (
               <span className="px-3 py-1 bg-white border border-stone-200 rounded-full font-semibold text-stone-800 flex items-center gap-1.5 shadow-2xs">
-                <span className="material-symbols-outlined text-[16px] text-[#EA580C]">
-                  directions_car
-                </span>
+<MaterialIcon name="directions_car" className="text-[16px] text-[#EA580C]" />
                 Vehicle: {experience.vehicleType}
               </span>
             )}
             <span className="px-3 py-1 bg-white border border-stone-200 rounded-full font-semibold text-stone-800 flex items-center gap-1.5 shadow-2xs">
-              <span className="material-symbols-outlined text-[16px] text-emerald-600">done_all</span>
+<MaterialIcon name="done_all" className="text-[16px] text-emerald-600" />
               {experience.hotelPickup
                 ? 'Home & Hotel Pick & Drop: Included'
                 : 'Direct Meeting Point (Free) • Private 4x4 Available'}
@@ -107,9 +106,7 @@ export const ItineraryModal: React.FC<ItineraryModalProps> = ({
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-stone-800">
               {experience.highlights.map((h, i) => (
                 <div key={i} className="flex items-center gap-2">
-                  <span className="material-symbols-outlined text-[#EA580C] text-[18px]">
-                    check_circle
-                  </span>
+                  <MaterialIcon name="check_circle" className="text-[#EA580C] text-[18px]" />
                   <span>{h}</span>
                 </div>
               ))}
@@ -138,7 +135,7 @@ export const ItineraryModal: React.FC<ItineraryModalProps> = ({
           {/* Important Advice */}
           <div className="bg-amber-50 p-4 rounded-xl border border-amber-200 text-xs text-stone-700 space-y-1">
             <h5 className="font-bold text-amber-950 flex items-center gap-1.5">
-              <span className="material-symbols-outlined text-[16px] text-[#EA580C]">info</span>
+              <MaterialIcon name="info" className="text-[16px] text-[#EA580C]" />
               Good to Know Before You Go
             </h5>
             <p>

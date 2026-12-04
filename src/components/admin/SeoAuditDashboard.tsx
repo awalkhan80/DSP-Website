@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { EXPERIENCES } from '../../data/safaris';
+import { MaterialIcon } from '../icons/MaterialIcon';
 
 export const SeoAuditDashboard: React.FC = () => {
   const [activeTab, setActiveTab] = useState<
@@ -403,9 +404,7 @@ export const SeoAuditDashboard: React.FC = () => {
               disabled={isAuditing}
               className="w-full sm:w-auto flex items-center justify-center gap-2 px-5 py-3 min-h-[44px] rounded-xl bg-gradient-to-r from-[#EA580C] to-[#C2410C] hover:from-[#C2410C] hover:to-[#9A3412] text-white text-xs font-bold uppercase tracking-wider shadow-lg shadow-orange-950/40 transition-all cursor-pointer disabled:opacity-50 active:scale-98"
             >
-              <span className={`material-symbols-outlined text-[20px] ${isAuditing ? 'animate-spin' : ''}`}>
-                {isAuditing ? 'refresh' : 'radar'}
-              </span>
+              <MaterialIcon name={isAuditing ? 'refresh' : 'radar'} className={`text-[20px] ${isAuditing ? 'animate-spin' : ''}`} />
               <span>{isAuditing ? 'Crawling Site...' : 'Re-Run Live Audit'}</span>
             </button>
           </div>
@@ -472,7 +471,7 @@ export const SeoAuditDashboard: React.FC = () => {
       {/* Toast Notification Alert */}
       {copiedNotification && (
         <div className="fixed bottom-20 lg:bottom-6 left-4 right-4 sm:left-auto sm:right-6 z-50 bg-stone-900 text-white px-4 sm:px-5 py-3 rounded-xl shadow-2xl border border-amber-500/50 flex items-center gap-3 text-xs font-semibold animate-in fade-in slide-in-from-bottom-2">
-          <span className="material-symbols-outlined text-emerald-400 text-[20px] shrink-0">check_circle</span>
+          <MaterialIcon name="check_circle" className="text-emerald-400 text-[20px] shrink-0" />
           <span className="min-w-0 break-words">{copiedNotification}</span>
         </div>
       )}
@@ -497,7 +496,7 @@ export const SeoAuditDashboard: React.FC = () => {
                 : 'text-[#554336] bg-[#F5ECEA] hover:bg-[#EFE6E4] hover:text-[#1E1B1A]'
             }`}
           >
-            <span className="material-symbols-outlined text-[18px]">{tab.icon}</span>
+            <MaterialIcon name={tab.icon} className="text-[18px]" />
             <span>{tab.label}</span>
           </button>
         ))}
@@ -649,7 +648,7 @@ export const SeoAuditDashboard: React.FC = () => {
               onClick={() => showToastNotification('Audit table exported to clipboard')}
               className="text-xs font-bold text-[#8D4B00] hover:text-[#EA580C] flex items-center justify-center gap-1.5 bg-amber-50 px-3.5 py-2 min-h-[38px] rounded-lg border border-amber-200 cursor-pointer shrink-0 self-start sm:self-auto"
             >
-              <span className="material-symbols-outlined text-[16px]">content_copy</span>
+              <MaterialIcon name="content_copy" className="text-[16px]" />
               <span>Copy Full Audit Data</span>
             </button>
           </div>
@@ -814,7 +813,7 @@ export const SeoAuditDashboard: React.FC = () => {
               onClick={() => showToastNotification('Keywords copied to clipboard')}
               className="text-xs font-bold text-[#8D4B00] hover:text-[#EA580C] flex items-center justify-center gap-1.5 bg-amber-50 px-3.5 py-2 min-h-[38px] rounded-lg border border-amber-200 cursor-pointer shrink-0 self-start sm:self-auto"
             >
-              <span className="material-symbols-outlined text-[16px]">download</span>
+              <MaterialIcon name="download" className="text-[16px]" />
               <span>Export Keyword Map</span>
             </button>
           </div>
@@ -881,7 +880,7 @@ export const SeoAuditDashboard: React.FC = () => {
               onClick={() => showToastNotification('Schema JSON copied to clipboard')}
               className="text-xs font-bold text-[#8D4B00] hover:text-[#EA580C] flex items-center justify-center gap-1.5 bg-amber-50 px-3.5 py-2 min-h-[38px] rounded-lg border border-amber-200 cursor-pointer shrink-0 self-start sm:self-auto"
             >
-              <span className="material-symbols-outlined text-[16px]">content_copy</span>
+              <MaterialIcon name="content_copy" className="text-[16px]" />
               <span>Copy JSON-LD</span>
             </button>
           </div>

@@ -3,6 +3,7 @@ import { Currency } from '../types';
 import { CURRENCY_RATES } from '../data/safaris';
 import { WhatsAppLogo } from './icons/WhatsAppLogo';
 import { PhoenixLogo } from './icons/PhoenixLogo';
+import { MaterialIcon } from './icons/MaterialIcon';
 
 interface HeaderProps {
   currency: Currency;
@@ -74,11 +75,11 @@ export const Header: React.FC<HeaderProps> = ({
             </div>
             <div className="flex items-center gap-5">
               <span className="flex items-center gap-1.5 text-stone-300">
-                <span className="material-symbols-outlined text-[15px] text-[#38BDF8]">verified</span>
+                <MaterialIcon name="verified" className="text-[15px] text-[#38BDF8]" />
                 Official Luxury Operator
               </span>
               <span className="flex items-center gap-1.5 text-stone-300">
-                <span className="material-symbols-outlined text-[15px] text-amber-400">schedule</span>
+<MaterialIcon name="schedule" className="text-[15px] text-amber-400" />
                 24/7 Concierge: {phone}
               </span>
 
@@ -89,7 +90,7 @@ export const Header: React.FC<HeaderProps> = ({
                   className="flex items-center gap-1 text-stone-300 hover:text-white bg-white/10 hover:bg-white/20 px-2 py-0.5 rounded text-[10px] font-semibold transition-colors cursor-pointer"
                   title="Direct Admin Portal"
                 >
-                  <span className="material-symbols-outlined text-[12px] text-amber-300">lock</span>
+                  <MaterialIcon name="lock" className="text-[12px] text-amber-300" />
                   <span>{isAdminLoggedIn ? 'Dashboard' : 'Admin'}</span>
                 </button>
               )}
@@ -135,7 +136,7 @@ export const Header: React.FC<HeaderProps> = ({
                       }`}
                     >
                       <span>{item.label}</span>
-                      <span className="material-symbols-outlined text-[16px] text-stone-400">keyboard_arrow_down</span>
+                      <MaterialIcon name="keyboard_arrow_down" className="text-[16px] text-stone-400" />
                     </button>
 
                     {/* Dropdown Menu */}
@@ -181,7 +182,7 @@ export const Header: React.FC<HeaderProps> = ({
                 >
                   <span>{item.label}</span>
                   {item.isDropdown && (
-                    <span className="material-symbols-outlined text-[16px] text-stone-400">keyboard_arrow_down</span>
+                    <MaterialIcon name="keyboard_arrow_down" className="text-[16px] text-stone-400" />
                   )}
                 </button>
               );
@@ -200,7 +201,7 @@ export const Header: React.FC<HeaderProps> = ({
               >
                 <span>{currency === 'USD' ? '🇺🇸' : currency === 'AED' ? '🇦🇪' : currency === 'GBP' ? '🇬🇧' : currency === 'EUR' ? '🇪🇺' : '🌐'}</span>
                 <span>{currency}</span>
-                <span className="material-symbols-outlined text-[16px] text-stone-400">keyboard_arrow_down</span>
+                <MaterialIcon name="keyboard_arrow_down" className="text-[16px] text-stone-400" />
               </button>
               {currencyDropdownOpen && (
                 <div className="absolute right-0 mt-2 w-28 bg-[#0B1E33] border border-sky-900/60 rounded-xl shadow-2xl py-1 z-50">
@@ -231,7 +232,7 @@ export const Header: React.FC<HeaderProps> = ({
               aria-label="Quick inquiry"
               className="hidden sm:flex w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white items-center justify-center transition-colors cursor-pointer shrink-0"
             >
-              <span className="material-symbols-outlined text-[18px]">search</span>
+              <MaterialIcon name="search" className="text-[18px]" />
             </button>
 
             {/* Plan Your Trip Button (Hidden on <640px so 320px-430px header stays spacious; prominent in drawer & hero) */}
@@ -251,9 +252,7 @@ export const Header: React.FC<HeaderProps> = ({
               aria-label="Toggle menu"
               aria-expanded={mobileMenuOpen}
             >
-              <span className="material-symbols-outlined text-[24px]">
-                {mobileMenuOpen ? 'close' : 'menu'}
-              </span>
+              <MaterialIcon name={mobileMenuOpen ? 'close' : 'menu'} className="text-[24px]" />
             </button>
           </div>
         </div>
@@ -300,7 +299,7 @@ export const Header: React.FC<HeaderProps> = ({
                 }`}
               >
                 <span>{item.label}</span>
-                <span className="material-symbols-outlined text-[18px] text-stone-500">chevron_right</span>
+                <MaterialIcon name="chevron_right" className="text-[18px] text-stone-500" />
               </button>
             ))}
           </div>
@@ -359,7 +358,7 @@ export const Header: React.FC<HeaderProps> = ({
                 }}
                 className="flex items-center justify-center gap-1.5 min-h-[40px] py-2 rounded-full bg-white/10 hover:bg-white/15 text-stone-200 text-xs font-semibold transition-colors cursor-pointer"
               >
-                <span className="material-symbols-outlined text-[16px] text-amber-300">lock</span>
+                <MaterialIcon name="lock" className="text-[16px] text-amber-300" />
                 <span>{isAdminLoggedIn ? 'Operator Dashboard' : 'Operator Admin Portal'}</span>
               </button>
             )}

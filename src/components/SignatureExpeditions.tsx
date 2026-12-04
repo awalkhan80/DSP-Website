@@ -1,6 +1,7 @@
 import React from 'react';
 import { Currency, Experience } from '../types';
 import { CURRENCY_RATES, EXPERIENCES } from '../data/safaris';
+import { MaterialIcon } from './icons/MaterialIcon';
 
 interface SignatureExpeditionsProps {
   currency: Currency;
@@ -124,36 +125,26 @@ export const SignatureExpeditions: React.FC<SignatureExpeditionsProps> = ({
                       {tour.highlights && tour.highlights.length > 0 ? (
                         tour.highlights.slice(0, 6).map((h, i) => (
                           <span key={i} className="flex items-center gap-1.5 font-medium truncate" title={h}>
-                            <span className="material-symbols-outlined text-[#EA580C] text-[18px] shrink-0">
-                              check_circle
-                            </span>
+                            <MaterialIcon name="check_circle" className="text-[#EA580C] text-[18px] shrink-0" />
                             <span className="truncate">{h}</span>
                           </span>
                         ))
                       ) : (
                         <>
                           <span className="flex items-center gap-1.5 font-medium">
-                            <span className="material-symbols-outlined text-[#EA580C] text-[18px]">
-                              check_circle
-                            </span>
+                            <MaterialIcon name="check_circle" className="text-[#EA580C] text-[18px]" />
                             45-min Dune Bashing
                           </span>
                           <span className="flex items-center gap-1.5 font-medium">
-                            <span className="material-symbols-outlined text-[#EA580C] text-[18px]">
-                              check_circle
-                            </span>
+<MaterialIcon name="check_circle" className="text-[#EA580C] text-[18px]" />
                             Sunset Photo Stop
                           </span>
                           <span className="flex items-center gap-1.5 font-medium">
-                            <span className="material-symbols-outlined text-[#EA580C] text-[18px]">
-                              check_circle
-                            </span>
+<MaterialIcon name="check_circle" className="text-[#EA580C] text-[18px]" />
                             Camel Trek
                           </span>
                           <span className="flex items-center gap-1.5 font-medium">
-                            <span className="material-symbols-outlined text-[#EA580C] text-[18px]">
-                              check_circle
-                            </span>
+<MaterialIcon name="check_circle" className="text-[#EA580C] text-[18px]" />
                             Sandboarding
                           </span>
                         </>
@@ -165,9 +156,7 @@ export const SignatureExpeditions: React.FC<SignatureExpeditionsProps> = ({
                   <div className="pt-4 border-t border-stone-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div className="flex flex-col text-left min-w-0">
                       <div className="flex items-center gap-1.5 text-stone-600 text-xs font-medium">
-                        <span className="material-symbols-outlined text-emerald-600 text-[18px] shrink-0">
-                          done_all
-                        </span>
+                        <MaterialIcon name="done_all" className="text-emerald-600 text-[18px] shrink-0" />
                         <span>Doorstep 4x4 Transfer Included</span>
                       </div>
                       <span className="text-[10px] font-bold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200 w-fit mt-1">

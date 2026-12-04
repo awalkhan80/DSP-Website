@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { getStoredAdminSession } from '../../utils/adminAuth';
+import { MaterialIcon } from '../icons/MaterialIcon';
 
 interface KnowledgeBaseEntry {
   id: string;
@@ -212,7 +213,7 @@ export const KnowledgeBaseTab: React.FC = () => {
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <label className="px-3.5 py-2 rounded-lg bg-[#F5ECEA] hover:bg-[#EFE6E4] text-[#1E1B1A] text-xs font-bold cursor-pointer flex items-center gap-1.5">
-            <span className="material-symbols-outlined text-[16px] text-[#8D4B00]">upload_file</span>
+            <MaterialIcon name="upload_file" className="text-[16px] text-[#8D4B00]" />
             <span>Import JSON / MD</span>
             <input
               type="file"
@@ -226,7 +227,7 @@ export const KnowledgeBaseTab: React.FC = () => {
             onClick={handleExport}
             className="px-3.5 py-2 rounded-lg bg-[#1E1B1A] hover:bg-stone-800 text-white text-xs font-bold cursor-pointer flex items-center gap-1.5"
           >
-            <span className="material-symbols-outlined text-[16px]">download</span>
+            <MaterialIcon name="download" className="text-[16px]" />
             <span>Export JSON</span>
           </button>
         </div>

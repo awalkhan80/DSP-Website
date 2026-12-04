@@ -1,4 +1,5 @@
 import React from 'react';
+import { MaterialIcon } from './icons/MaterialIcon';
 
 interface TravelServicesSectionProps {
   onSelectService?: (serviceKey: string) => void;
@@ -76,7 +77,7 @@ export const TravelServicesSection: React.FC<TravelServicesSectionProps> = ({
             className="inline-flex items-center gap-2 px-5 min-h-[44px] py-2.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-xs sm:text-sm font-semibold text-white transition-all self-start md:self-auto cursor-pointer"
           >
             <span>View All Services</span>
-            <span className="material-symbols-outlined text-[18px]">arrow_forward</span>
+            <MaterialIcon name="arrow_forward" className="text-[18px]" />
           </button>
         </div>
 
@@ -95,7 +96,7 @@ export const TravelServicesSection: React.FC<TravelServicesSectionProps> = ({
               className="group p-4 sm:p-5 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-sky-400/50 backdrop-blur-md transition-all duration-300 flex flex-col items-center text-center cursor-pointer shadow-lg hover:-translate-y-1 min-w-0"
             >
               <div className="w-12 h-12 rounded-xl bg-white/10 group-hover:bg-[#0284C7] text-white flex items-center justify-center mb-3 sm:mb-4 transition-colors">
-                <span className="material-symbols-outlined text-[26px]">{svc.icon}</span>
+                <MaterialIcon name={svc.icon} className="text-[26px]" />
               </div>
               <h3 className="text-sm font-bold text-white mb-1.5 leading-snug group-hover:text-[#38BDF8] transition-colors">
                 {svc.title}

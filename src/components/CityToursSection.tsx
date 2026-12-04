@@ -1,6 +1,7 @@
 import React from 'react';
 import { Currency, Experience } from '../types';
 import { CURRENCY_RATES, EXPERIENCES } from '../data/safaris';
+import { MaterialIcon } from './icons/MaterialIcon';
 
 interface CityToursSectionProps {
   currency: Currency;
@@ -96,18 +97,18 @@ export const CityToursSection: React.FC<CityToursSectionProps> = ({
                     {tour.highlights && tour.highlights.length > 0 ? (
                       tour.highlights.slice(0, 2).map((h, i) => (
                         <div key={i} className="flex items-center gap-2 min-w-0">
-                          <span className="material-symbols-outlined text-emerald-600 text-[18px] shrink-0">check</span>
+                          <MaterialIcon name="check" className="text-emerald-600 text-[18px] shrink-0" />
                           <span className="truncate">{h}</span>
                         </div>
                       ))
                     ) : (
                       <>
                         <div className="flex items-center gap-2">
-                          <span className="material-symbols-outlined text-emerald-600 text-[18px] shrink-0">check</span>
+                          <MaterialIcon name="check" className="text-emerald-600 text-[18px] shrink-0" />
                           <span>AC Transport &amp; Professional Tour Guide</span>
                         </div>
                         <div className="flex items-center gap-2">
-                          <span className="material-symbols-outlined text-emerald-600 text-[18px] shrink-0">check</span>
+                          <MaterialIcon name="check" className="text-emerald-600 text-[18px] shrink-0" />
                           <span>Instant Mobile Voucher Confirmation</span>
                         </div>
                       </>

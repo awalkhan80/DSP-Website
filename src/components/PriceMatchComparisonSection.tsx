@@ -1,6 +1,7 @@
 import React from 'react';
 import { Currency } from '../types';
 import { CURRENCY_RATES } from '../data/safaris';
+import { MaterialIcon } from './icons/MaterialIcon';
 
 interface PriceMatchComparisonSectionProps {
   currency: Currency;
@@ -56,7 +57,7 @@ export const PriceMatchComparisonSection: React.FC<PriceMatchComparisonSectionPr
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8 sm:mb-10">
           <div className="max-w-2xl space-y-3 min-w-0">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 text-[#8D4B00] text-[11px] font-bold uppercase tracking-widest border border-amber-200">
-              <span className="material-symbols-outlined text-[15px]">verified</span>
+<MaterialIcon name="verified" className="text-[15px]" />
               Direct Fleet Rate Guarantee
             </span>
             <h2 className="text-2xl sm:text-4xl font-serif font-bold text-[#1C1917] tracking-tight leading-tight">
@@ -80,7 +81,7 @@ export const PriceMatchComparisonSection: React.FC<PriceMatchComparisonSectionPr
               onClick={onOpenWhatsApp}
               className="w-full sm:w-auto min-h-[44px] px-5 py-3 rounded-xl bg-white hover:bg-stone-50 text-stone-800 border border-stone-200 text-xs sm:text-sm font-bold transition-colors cursor-pointer flex items-center justify-center gap-2"
             >
-              <span className="material-symbols-outlined text-[18px] text-emerald-600">chat</span>
+              <MaterialIcon name="chat" className="text-[18px] text-emerald-600" />
               <span>Request Group Quote</span>
             </button>
           </div>

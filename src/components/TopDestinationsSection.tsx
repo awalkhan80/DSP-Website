@@ -1,6 +1,7 @@
 import React from 'react';
 import { Currency, Experience } from '../types';
 import { CURRENCY_RATES } from '../data/safaris';
+import { MaterialIcon } from './icons/MaterialIcon';
 
 interface TopDestinationsSectionProps {
   currency: Currency;
@@ -94,9 +95,7 @@ export const TopDestinationsSection: React.FC<TopDestinationsSectionProps> = ({
             className="inline-flex items-center gap-1.5 min-h-[44px] text-xs sm:text-sm font-bold text-[#0284C7] hover:text-[#0369A1] transition-colors self-start md:self-auto cursor-pointer group"
           >
             <span>View All Destinations</span>
-            <span className="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform">
-              arrow_forward
-            </span>
+            <MaterialIcon name="arrow_forward" className="text-[18px] group-hover:translate-x-1 transition-transform" />
           </button>
         </div>
 
@@ -136,7 +135,7 @@ export const TopDestinationsSection: React.FC<TopDestinationsSectionProps> = ({
                   <div>
                     {/* Location Pin */}
                     <div className="flex items-center gap-1 text-[11px] font-bold text-[#EA580C] mb-1">
-                      <span className="material-symbols-outlined text-[14px]">location_on</span>
+                      <MaterialIcon name="location_on" className="text-[14px]" />
                       <span>{item.location}</span>
                     </div>
 
@@ -155,9 +154,7 @@ export const TopDestinationsSection: React.FC<TopDestinationsSectionProps> = ({
                   <div className="mt-4 pt-3 border-t border-stone-100 flex items-center justify-between">
                     <span className="text-[11px] font-semibold text-stone-500">100% Pay on Arrival</span>
                     <div className="w-8 h-8 rounded-full bg-[#0B1E33] group-hover:bg-[#0284C7] text-white flex items-center justify-center shadow-xs transition-colors">
-                      <span className="material-symbols-outlined text-[16px] group-hover:translate-x-0.5 transition-transform">
-                        arrow_forward
-                      </span>
+                      <MaterialIcon name="arrow_forward" className="text-[16px] group-hover:translate-x-0.5 transition-transform" />
                     </div>
                   </div>
                 </div>

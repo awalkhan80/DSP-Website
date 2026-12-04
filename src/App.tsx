@@ -34,6 +34,7 @@ import { AdminDashboard, CMSConfig } from './components/admin/AdminDashboard';
 import { AdminLoginModal } from './components/admin/AdminLoginModal';
 import { getStoredAdminSession, clearAdminSession, AdminSession } from './utils/adminAuth';
 import { useCanonicalSeo } from './utils/useCanonicalSeo';
+import { MaterialIcon } from './components/icons/MaterialIcon';
 
 export default function App() {
   // Navigation View State: 'storefront' or 'admin'
@@ -385,7 +386,7 @@ export default function App() {
           aria-live="polite"
           className="fixed top-20 sm:top-24 left-4 right-4 sm:left-auto sm:right-8 sm:max-w-md z-50 bg-stone-900 text-white px-4 sm:px-5 py-3 rounded-xl shadow-2xl border border-amber-500/40 flex items-center gap-3 animate-in fade-in slide-from-top-4 duration-300"
         >
-          <span className="material-symbols-outlined text-emerald-400 text-[22px] shrink-0">verified</span>
+          <MaterialIcon name="verified" className="text-emerald-400 text-[22px] shrink-0" />
           <span className="text-xs font-semibold flex-1 min-w-0">{toastMessage}</span>
           <button
             onClick={() => setToastMessage(null)}

@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { MaterialIcon } from './icons/MaterialIcon';
 
 interface WhatsAppDrawerProps {
   isOpen: boolean;
@@ -40,7 +41,7 @@ export const WhatsAppDrawer: React.FC<WhatsAppDrawerProps> = ({ isOpen, onClose,
           className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700 text-white shadow-xl shadow-emerald-600/30 flex items-center justify-center transition-all transform hover:scale-105 active:scale-95 cursor-pointer relative"
           aria-label="WhatsApp VIP Concierge"
         >
-          <span className="material-symbols-outlined text-[24px] sm:text-[28px]">chat</span>
+          <MaterialIcon name="chat" className="text-[24px] sm:text-[28px]" />
           <span className="absolute -top-1 -right-1 w-4 h-4 bg-[#EA580C] text-white text-[10px] font-bold rounded-full flex items-center justify-center">
             1
           </span>
@@ -55,7 +56,7 @@ export const WhatsAppDrawer: React.FC<WhatsAppDrawerProps> = ({ isOpen, onClose,
             <div className="flex items-center gap-3 min-w-0">
               <div className="relative shrink-0">
                 <div className="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center font-bold text-white">
-                  <span className="material-symbols-outlined text-[22px]">support_agent</span>
+                  <MaterialIcon name="support_agent" className="text-[22px]" />
                 </div>
                 <div className="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-emerald-300 border-2 border-emerald-700"></div>
               </div>
@@ -73,7 +74,7 @@ export const WhatsAppDrawer: React.FC<WhatsAppDrawerProps> = ({ isOpen, onClose,
               aria-label="Close WhatsApp Concierge"
               className="w-10 h-10 rounded-full bg-black/15 hover:bg-black/25 text-white flex items-center justify-center transition-colors cursor-pointer shrink-0"
             >
-              <span className="material-symbols-outlined text-[18px]">close</span>
+              <MaterialIcon name="close" className="text-[18px]" />
             </button>
           </div>
 
@@ -104,9 +105,7 @@ export const WhatsAppDrawer: React.FC<WhatsAppDrawerProps> = ({ isOpen, onClose,
                   className="w-full min-h-[44px] text-left text-xs bg-white hover:bg-amber-50 p-2.5 rounded-xl border border-stone-200 text-stone-800 transition-colors flex items-center justify-between gap-2 group cursor-pointer"
                 >
                   <span className="min-w-0 flex-1 leading-snug">{query}</span>
-                  <span className="material-symbols-outlined text-[16px] text-stone-400 group-hover:text-emerald-600 shrink-0">
-                    arrow_forward
-                  </span>
+                  <MaterialIcon name="arrow_forward" className="text-[16px] text-stone-400 group-hover:text-emerald-600 shrink-0" />
                 </button>
               ))}
             </div>
@@ -132,7 +131,7 @@ export const WhatsAppDrawer: React.FC<WhatsAppDrawerProps> = ({ isOpen, onClose,
                   aria-label="Send WhatsApp Inquiry"
                   className="w-10 h-10 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white flex items-center justify-center shrink-0 cursor-pointer"
                 >
-                  <span className="material-symbols-outlined text-[16px]">send</span>
+                  <MaterialIcon name="send" className="text-[16px]" />
                 </button>
               </div>
             </div>
@@ -143,7 +142,7 @@ export const WhatsAppDrawer: React.FC<WhatsAppDrawerProps> = ({ isOpen, onClose,
                 href="tel:0561505270"
                 className="min-h-[36px] text-[11px] font-bold text-[#EA580C] hover:underline flex items-center justify-center gap-1"
               >
-                <span className="material-symbols-outlined text-[14px]">call</span>
+                <MaterialIcon name="call" className="text-[14px]" />
                 <span>Prefer a quick phone call? 056 150 5270</span>
               </a>
             </div>

@@ -1,6 +1,7 @@
 import React from 'react';
 import { Experience } from '../types';
 import { PhoenixLogo } from './icons/PhoenixLogo';
+import { MaterialIcon } from './icons/MaterialIcon';
 
 interface FooterProps {
   onSelectExperience: (experienceId: string) => void;
@@ -44,20 +45,13 @@ export const Footer: React.FC<FooterProps> = ({
             </p>
             <div className="flex flex-wrap items-center gap-2">
               <div className="px-3 py-1 rounded-full bg-white/5 border border-white/10 flex items-center gap-1.5 shadow-xs">
-                <span
-                  className="material-symbols-outlined text-[#F59E0B] text-[16px]"
-                  style={{ fontVariationSettings: "'FILL' 1" }}
-                >
-                  star
-                </span>
+                <MaterialIcon name="star" className="text-[#F59E0B] text-[16px]" style={{ fontVariationSettings:"'FILL' 1" }} />
                 <span className="text-[11px] text-stone-200 font-bold">
                   4.9 / 5.0 Google Reviews (2,450+)
                 </span>
               </div>
               <div className="px-3 py-1 rounded-full bg-white/5 border border-white/10 flex items-center gap-1.5 shadow-xs">
-                <span className="material-symbols-outlined text-[#38BDF8] text-[16px]">
-                  verified
-                </span>
+                <MaterialIcon name="verified" className="text-[#38BDF8] text-[16px]" />
                 <span className="text-[11px] text-stone-200 font-bold">Direct Tour Operator</span>
               </div>
             </div>
@@ -127,29 +121,21 @@ export const Footer: React.FC<FooterProps> = ({
             <h3 className="text-lg text-white font-bold font-serif">Direct Contact</h3>
             <div className="space-y-2.5 text-xs text-stone-400">
               <div className="flex items-start gap-2">
-                <span className="material-symbols-outlined text-[#38BDF8] shrink-0 text-[18px]">
-                  location_on
-                </span>
+                <MaterialIcon name="location_on" className="text-[#38BDF8] shrink-0 text-[18px]" />
                 <span>{address}</span>
               </div>
               <div className="flex items-center gap-2">
-                <span className="material-symbols-outlined text-[#38BDF8] shrink-0 text-[18px]">
-                  call
-                </span>
+                <MaterialIcon name="call" className="text-[#38BDF8] shrink-0 text-[18px]" />
                 <a href={`tel:${cleanPhone}`} className="text-white font-bold hover:text-[#38BDF8]">
                   {phone} (Call &amp; WhatsApp)
                 </a>
               </div>
               <div className="flex items-center gap-2">
-                <span className="material-symbols-outlined text-emerald-400 shrink-0 text-[18px]">
-                  schedule
-                </span>
+                <MaterialIcon name="schedule" className="text-emerald-400 shrink-0 text-[18px]" />
                 <span>Open 24 Hours • 7 Days a Week</span>
               </div>
               <div className="flex items-center gap-2">
-                <span className="material-symbols-outlined text-[#38BDF8] shrink-0 text-[18px]">
-                  mail
-                </span>
+                <MaterialIcon name="mail" className="text-[#38BDF8] shrink-0 text-[18px]" />
                 <a
                   href="mailto:info@desertsafaridxbpro.com"
                   className="hover:text-[#38BDF8] transition-colors"
@@ -174,7 +160,7 @@ export const Footer: React.FC<FooterProps> = ({
                 rel="noopener noreferrer"
                 title="Instagram"
               >
-                <span className="material-symbols-outlined text-[20px]">photo_camera</span>
+                <MaterialIcon name="photo_camera" className="text-[20px]" />
               </a>
               <a
                 className="w-10 h-10 rounded-full bg-white/5 border border-white/10 shadow-xs flex items-center justify-center text-stone-200 hover:bg-[#0084FF] hover:text-white transition-colors"
@@ -183,7 +169,7 @@ export const Footer: React.FC<FooterProps> = ({
                 rel="noopener noreferrer"
                 title="TripAdvisor"
               >
-                <span className="material-symbols-outlined text-[20px]">public</span>
+                <MaterialIcon name="public" className="text-[20px]" />
               </a>
               <a
                 className="w-10 h-10 rounded-full bg-white/5 border border-white/10 shadow-xs flex items-center justify-center text-stone-200 hover:bg-[#0084FF] hover:text-white transition-colors"
@@ -192,7 +178,7 @@ export const Footer: React.FC<FooterProps> = ({
                 rel="noopener noreferrer"
                 title="Google Reviews"
               >
-                <span className="material-symbols-outlined text-[20px]">reviews</span>
+                <MaterialIcon name="reviews" className="text-[20px]" />
               </a>
             </div>
           </div>
@@ -225,7 +211,7 @@ export const Footer: React.FC<FooterProps> = ({
                 onClick={onOpenAdmin}
                 className="py-1 text-[#38BDF8] font-bold hover:text-white transition-colors cursor-pointer flex items-center gap-1"
               >
-                <span className="material-symbols-outlined text-[14px]">admin_panel_settings</span>
+                <MaterialIcon name="admin_panel_settings" className="text-[14px]" />
                 <span>Admin Portal</span>
               </button>
             )}

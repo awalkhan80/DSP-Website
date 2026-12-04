@@ -1,4 +1,5 @@
 import React from 'react';
+import { MaterialIcon } from './icons/MaterialIcon';
 
 interface PlanTripCtaBannerProps {
   onPlanTrip: () => void;
@@ -43,7 +44,7 @@ export const PlanTripCtaBanner: React.FC<PlanTripCtaBannerProps> = ({
               className="w-full sm:w-auto min-h-[48px] px-7 py-3.5 rounded-full bg-[#0084FF] hover:bg-[#0070db] text-white text-sm font-bold shadow-lg shadow-sky-500/30 hover:shadow-sky-500/50 hover:scale-102 active:scale-98 transition-all cursor-pointer flex items-center justify-center gap-2"
             >
               <span>Plan Your Trip</span>
-              <span className="material-symbols-outlined text-[18px]">arrow_forward</span>
+              <MaterialIcon name="arrow_forward" className="text-[18px]" />
             </button>
             {onOpenWhatsApp && (
               <button

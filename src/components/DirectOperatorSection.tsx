@@ -1,4 +1,5 @@
 import React from 'react';
+import { MaterialIcon } from './icons/MaterialIcon';
 
 interface DirectOperatorSectionProps {
   onOpenWhatsApp: () => void;
@@ -37,9 +38,7 @@ export const DirectOperatorSection: React.FC<DirectOperatorSectionProps> = ({
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
                 <div className="flex items-start gap-2.5">
-                  <span className="material-symbols-outlined text-[#EA580C] text-[24px]">
-                    price_check
-                  </span>
+                  <MaterialIcon name="price_check" className="text-[#EA580C] text-[24px]" />
                   <div>
                     <h4 className="text-sm text-stone-900 font-bold">Best Rate Guarantee</h4>
                     <p className="text-xs text-stone-600 mt-0.5">
@@ -49,9 +48,7 @@ export const DirectOperatorSection: React.FC<DirectOperatorSectionProps> = ({
                 </div>
 
                 <div className="flex items-start gap-2.5">
-                  <span className="material-symbols-outlined text-[#059669] text-[24px]">
-                    published_with_changes
-                  </span>
+                  <MaterialIcon name="published_with_changes" className="text-[#059669] text-[24px]" />
                   <div>
                     <h4 className="text-sm text-stone-900 font-bold">Free Date Modification</h4>
                     <p className="text-xs text-stone-600 mt-0.5">
@@ -61,9 +58,7 @@ export const DirectOperatorSection: React.FC<DirectOperatorSectionProps> = ({
                 </div>
 
                 <div className="flex items-start gap-2.5">
-                  <span className="material-symbols-outlined text-[#0284C7] text-[24px]">
-                    headset_mic
-                  </span>
+                  <MaterialIcon name="headset_mic" className="text-[#0284C7] text-[24px]" />
                   <div>
                     <h4 className="text-sm text-stone-900 font-bold">24/7 Dedicated Concierge</h4>
                     <p className="text-xs text-stone-600 mt-0.5">
@@ -73,9 +68,7 @@ export const DirectOperatorSection: React.FC<DirectOperatorSectionProps> = ({
                 </div>
 
                 <div className="flex items-start gap-2.5">
-                  <span className="material-symbols-outlined text-[#EA580C] text-[24px]">
-                    verified
-                  </span>
+                  <MaterialIcon name="verified" className="text-[#EA580C] text-[24px]" />
                   <div>
                     <h4 className="text-sm text-stone-900 font-bold">Government Approved</h4>
                     <p className="text-xs text-stone-600 mt-0.5">
@@ -99,9 +92,7 @@ export const DirectOperatorSection: React.FC<DirectOperatorSectionProps> = ({
 
               <div className="space-y-2.5 text-xs text-stone-700">
                 <address className="not-italic flex items-start gap-2">
-                  <span className="material-symbols-outlined text-[#EA580C] shrink-0 text-[20px]">
-                    apartment
-                  </span>
+                  <MaterialIcon name="apartment" className="text-[#EA580C] shrink-0 text-[20px]" />
                   <div className="min-w-0 leading-snug">
                     <span>{address}</span>
                     <a
@@ -111,28 +102,22 @@ export const DirectOperatorSection: React.FC<DirectOperatorSectionProps> = ({
                       className="inline-flex items-center gap-1 ml-2 text-[#0284C7] font-bold hover:underline"
                     >
                       <span>Directions</span>
-                      <span className="material-symbols-outlined text-[13px]">open_in_new</span>
+                      <MaterialIcon name="open_in_new" className="text-[13px]" />
                     </a>
                   </div>
                 </address>
                 <div className="flex items-start gap-2">
-                  <span className="material-symbols-outlined text-[#EA580C] shrink-0 text-[20px]">
-                    landscape
-                  </span>
+                  <MaterialIcon name="landscape" className="text-[#EA580C] shrink-0 text-[20px]" />
                   <span className="leading-snug">
                     Desert Base: <strong>Lahbab Red Dunes Camp</strong> (45 mins from Downtown Dubai)
                   </span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="material-symbols-outlined text-emerald-600 shrink-0 text-[20px]">
-                    schedule
-                  </span>
+                  <MaterialIcon name="schedule" className="text-emerald-600 shrink-0 text-[20px]" />
                   <span className="text-stone-900 font-bold">Open 24 Hours • 7 Days a Week</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="material-symbols-outlined text-[#EA580C] shrink-0 text-[20px]">
-                    call
-                  </span>
+                  <MaterialIcon name="call" className="text-[#EA580C] shrink-0 text-[20px]" />
                   <a
                     href={`tel:${cleanPhone}`}
                     className="text-[#EA580C] font-extrabold text-sm hover:underline"
@@ -147,7 +132,7 @@ export const DirectOperatorSection: React.FC<DirectOperatorSectionProps> = ({
                   className="flex-1 min-h-[44px] py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#EA580C] to-[#D97706] text-white text-xs uppercase tracking-wider font-bold text-center flex items-center justify-center gap-2 hover:brightness-105 shadow-md shadow-orange-500/20 transition-all"
                   href={`tel:${cleanPhone}`}
                 >
-                  <span className="material-symbols-outlined text-[18px]">call</span>
+                  <MaterialIcon name="call" className="text-[18px]" />
                   <span>Call Concierge</span>
                 </a>
                 <button
@@ -155,7 +140,7 @@ export const DirectOperatorSection: React.FC<DirectOperatorSectionProps> = ({
                   onClick={onOpenWhatsApp}
                   className="flex-1 min-h-[44px] py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs uppercase tracking-wider font-bold text-center flex items-center justify-center gap-2 transition-all shadow-md shadow-emerald-600/20 cursor-pointer"
                 >
-                  <span className="material-symbols-outlined text-[18px]">chat</span>
+                  <MaterialIcon name="chat" className="text-[18px]" />
                   <span>WhatsApp Now</span>
                 </button>
               </div>
@@ -165,7 +150,7 @@ export const DirectOperatorSection: React.FC<DirectOperatorSectionProps> = ({
           {/* Local SEO Service Area Coverage Strip */}
           <div className="mt-6 pt-5 border-t border-amber-200/70 flex flex-col md:flex-row md:items-center justify-between gap-3 relative z-10">
             <div className="flex items-center gap-2 shrink-0">
-              <span className="material-symbols-outlined text-[#EA580C] text-[18px]">directions_car</span>
+              <MaterialIcon name="directions_car" className="text-[#EA580C] text-[18px]" />
               <span className="text-xs font-bold text-stone-900 uppercase tracking-wider">
                 Free 4x4 Pickup Zones in Dubai:
               </span>

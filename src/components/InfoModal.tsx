@@ -1,4 +1,5 @@
 import React from 'react';
+import { MaterialIcon } from './icons/MaterialIcon';
 
 interface InfoModalProps {
   topic: 'privacy' | 'terms' | 'safety';
@@ -111,7 +112,7 @@ export const InfoModal: React.FC<InfoModalProps> = ({ topic, onClose }) => {
             aria-label="Close"
             className="w-10 h-10 rounded-full bg-white/20 hover:bg-white/30 text-white flex items-center justify-center transition-colors cursor-pointer shrink-0"
           >
-            <span className="material-symbols-outlined text-[20px]">close</span>
+            <MaterialIcon name="close" className="text-[20px]" />
           </button>
         </div>
 

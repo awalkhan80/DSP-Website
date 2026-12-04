@@ -1,4 +1,5 @@
 import React from 'react';
+import { MaterialIcon } from './icons/MaterialIcon';
 
 interface AboutExperienceSectionProps {
   onLearnMore?: () => void;
@@ -27,7 +28,7 @@ export const AboutExperienceSection: React.FC<AboutExperienceSectionProps> = ({
               {/* Floating Badge on Image */}
               <div className="absolute bottom-3 left-3 right-3 sm:bottom-6 sm:left-6 sm:right-6 bg-white/95 backdrop-blur-md p-3 sm:p-4 rounded-2xl border border-stone-200/60 shadow-lg flex items-center gap-3">
                 <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#0284C7]/15 text-[#0284C7] flex items-center justify-center shrink-0">
-                  <span className="material-symbols-outlined text-[22px] sm:text-[24px]">verified</span>
+                  <MaterialIcon name="verified" className="text-[22px] sm:text-[24px]" />
                 </div>
                 <div className="min-w-0">
                   <div className="text-xs font-bold text-stone-900">Direct Operator Guarantee</div>
@@ -62,7 +63,7 @@ export const AboutExperienceSection: React.FC<AboutExperienceSectionProps> = ({
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 min-h-[44px] py-3 rounded-full bg-[#0284C7] hover:bg-[#0369A1] text-white text-xs sm:text-sm font-bold shadow-md shadow-sky-500/25 hover:shadow-sky-500/40 transition-all cursor-pointer active:scale-98"
               >
                 <span>Learn More About Us</span>
-                <span className="material-symbols-outlined text-[18px]">arrow_forward</span>
+                <MaterialIcon name="arrow_forward" className="text-[18px]" />
               </button>
             </div>
           </div>
@@ -72,7 +73,7 @@ export const AboutExperienceSection: React.FC<AboutExperienceSectionProps> = ({
             {/* Feature 1 */}
             <div className="flex items-start gap-3.5">
               <div className="w-10 h-10 rounded-xl bg-sky-50 border border-sky-100 text-[#0284C7] flex items-center justify-center shrink-0">
-                <span className="material-symbols-outlined text-[22px]">flight_takeoff</span>
+                <MaterialIcon name="flight_takeoff" className="text-[22px]" />
               </div>
               <div>
                 <h4 className="text-sm font-bold text-[#0F172A]">Customized Travel Packages</h4>
@@ -85,7 +86,7 @@ export const AboutExperienceSection: React.FC<AboutExperienceSectionProps> = ({
             {/* Feature 2 */}
             <div className="flex items-start gap-3.5">
               <div className="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-100 text-[#059669] flex items-center justify-center shrink-0">
-                <span className="material-symbols-outlined text-[22px]">explore</span>
+                <MaterialIcon name="explore" className="text-[22px]" />
               </div>
               <div>
                 <h4 className="text-sm font-bold text-[#0F172A]">Professional Tour Guides</h4>
@@ -98,7 +99,7 @@ export const AboutExperienceSection: React.FC<AboutExperienceSectionProps> = ({
             {/* Feature 3 */}
             <div className="flex items-start gap-3.5">
               <div className="w-10 h-10 rounded-xl bg-amber-50 border border-amber-100 text-[#D97706] flex items-center justify-center shrink-0">
-                <span className="material-symbols-outlined text-[22px]">favorite</span>
+                <MaterialIcon name="favorite" className="text-[22px]" />
               </div>
               <div>
                 <h4 className="text-sm font-bold text-[#0F172A]">Best Direct Travel Deals</h4>
@@ -111,7 +112,7 @@ export const AboutExperienceSection: React.FC<AboutExperienceSectionProps> = ({
             {/* Feature 4 */}
             <div className="flex items-start gap-3.5">
               <div className="w-10 h-10 rounded-xl bg-indigo-50 border border-indigo-100 text-[#4F46E5] flex items-center justify-center shrink-0">
-                <span className="material-symbols-outlined text-[22px]">public</span>
+                <MaterialIcon name="public" className="text-[22px]" />
               </div>
               <div>
                 <h4 className="text-sm font-bold text-[#0F172A]">Complete Dubai Excursions</h4>
