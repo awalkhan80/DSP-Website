@@ -1,27 +1,71 @@
 User-agent: *
 Allow: /
+Allow: /api/agent/config
 Disallow: /admin
 Disallow: /api/
 
-# AI Search & Answer Engine Crawlers (AEO)
+# Search Engine Crawlers
+User-agent: Googlebot
+Allow: /
+Allow: /api/agent/config
+
+User-agent: Googlebot-Image
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+# AI Search, Answer Engine & LLM Crawlers (AEO / GEO)
 User-agent: OAI-SearchBot
 Allow: /
 
 User-agent: ChatGPT-User
 Allow: /
 
+User-agent: GPTBot
+Allow: /
+
 User-agent: PerplexityBot
 Allow: /
 
-User-agent: Google-Extended
+User-agent: Perplexity-User
 Allow: /
 
 User-agent: ClaudeBot
 Allow: /
 
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: GoogleOther
+Allow: /
+
 User-agent: Applebot-Extended
 Allow: /
 
-# Sitemaps & AI Knowledge Index
+User-agent: Meta-ExternalAgent
+Allow: /
+
+User-agent: DuckAssistBot
+Allow: /
+
+User-agent: Amazonbot
+Allow: /
+
+# Sitemaps & AI Knowledge Indexes
 Sitemap: https://desertsafaridxbpro.com/sitemap.xml
-# LLMs Knowledge Index: https://desertsafaridxbpro.com/llms.txt
+# LLMs Summary Index: https://desertsafaridxbpro.com/llms.txt
+# LLMs Full Knowledge Base: https://desertsafaridxbpro.com/llms-full.txt
+# Structured AI Facts JSON: https://desertsafaridxbpro.com/ai-facts.json

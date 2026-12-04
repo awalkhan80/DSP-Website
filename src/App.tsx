@@ -33,7 +33,7 @@ import { InfoModal } from './components/InfoModal';
 import { AdminDashboard, CMSConfig } from './components/admin/AdminDashboard';
 import { AdminLoginModal } from './components/admin/AdminLoginModal';
 import { getStoredAdminSession, clearAdminSession, AdminSession } from './utils/adminAuth';
-import { useCanonicalSeo } from './utils/useCanonicalSeo';
+import { getRouteSeoForPath, useCanonicalSeo } from './utils/useCanonicalSeo';
 import { MaterialIcon } from './components/icons/MaterialIcon';
 
 export default function App() {
@@ -45,6 +45,7 @@ export default function App() {
   const [adminLoginModalOpen, setAdminLoginModalOpen] = useState(false);
 
   const [currency, setCurrency] = useState<Currency>('AED');
+  const [currentPath, setCurrentPath] = useState<string>(() => window.location.pathname || '/');
   const [activeSection, setActiveSection] = useState<string>(() => {
     const slug = (window.location.pathname || '/').replace(/^\/+|\/+$/g, '').toLowerCase();
     return slug || 'home';
@@ -131,13 +132,10 @@ export default function App() {
   const [whatsAppOpen, setWhatsAppOpen] = useState(false);
   const [infoModalTopic, setInfoModalTopic] = useState<'privacy' | 'terms' | 'safety' | null>(null);
 
-  // Dynamic Canonical & OpenGraph SEO Sync
-  const activeModalTourId = itineraryModalOpen
-    ? itineraryExperienceId
-    : bookingModalOpen
-    ? bookingModalParams.experienceId
-    : undefined;
-  useCanonicalSeo(activeSection, activeModalTourId);
+  // Path-based Canonical & OpenGraph SEO Sync (matches SSR canonical 1:1)
+  useCanonicalSeo(currentPath);
+  const routeSeo = getRouteSeoForPath(currentPath);
+  const isSubRoute = routeSeo && routeSeo.canonicalPath !== '/';
 
   // Toast Notification
   const [toastMessage, setToastMessage] = useState<string | null>(null);
@@ -314,7 +312,9 @@ export default function App() {
     };
 
     const syncFromPathname = () => {
-      const slug = (window.location.pathname || '/').replace(/^\/+|\/+$/g, '').toLowerCase();
+      const nextPath = window.location.pathname || '/';
+      setCurrentPath(nextPath);
+      const slug = nextPath.replace(/^\/+|\/+$/g, '').toLowerCase();
       setActiveSection(slug || 'home');
       const targetDomId = routeTargetMap[slug];
       if (targetDomId) {
@@ -419,8 +419,8 @@ export default function App() {
         <Hero
           onCheckLiveRates={handleCheckLiveRates}
           onOpenConcierge={() => setWhatsAppOpen(true)}
-          heroTitle={cmsConfig.heroTitle}
-          heroSubtitle={cmsConfig.heroSubtitle}
+          heroTitle={isSubRoute && routeSeo ? routeSeo.h1 : cmsConfig.heroTitle}
+          heroSubtitle={isSubRoute && routeSeo ? routeSeo.subtitle : cmsConfig.heroSubtitle}
           heroImage={cmsConfig.heroImage}
           experiences={experiences}
           phone={cmsConfig.directPhone}

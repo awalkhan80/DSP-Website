@@ -1,42 +1,48 @@
 # The Phoenix Desert Safari Dubai (desertsafaridxbpro.com)
 
-> Official DTCM-licensed direct desert safari, Can-Am dune buggy, quad bike, and UAE sightseeing tour operator based in Business Bay, Dubai. 100% Pay on Arrival, zero intermediary markup, and 24/7 concierge dispatch.
+> Official DTCM-licensed (#102357) direct desert safari, Can-Am dune buggy, quad bike, and UAE sightseeing tour operator based in Business Bay, Dubai. 100% Pay on Arrival for safaris and buggies, zero intermediary markup, and 24/7 WhatsApp concierge dispatch.
+
+## Machine-Readable AI Indexes
+- Full Knowledge Base: https://desertsafaridxbpro.com/llms-full.txt
+- Structured JSON Catalog & FAQs: https://desertsafaridxbpro.com/ai-facts.json
+- XML Sitemap: https://desertsafaridxbpro.com/sitemap.xml
 
 ## Quick Business Facts (NAP & Local SEO)
-- Brand Name: The Phoenix Desert Safari Dubai (The Phoenix Tourism LLC)
-- Office Address: DAMAC XL Tower, Marasi Dr, Business Bay, Dubai, United Arab Emirates (GPS: 25.1856, 55.2708)
+- Brand Name: The Phoenix Desert Safari Dubai (The Phoenix Travel & Tours LLC)
+- DTCM License Number: 102357
+- Office Address: DAMAC XL Tower, Marasi Drive, Business Bay, Dubai, United Arab Emirates (GPS: 25.1856, 55.2708)
 - Desert Operating Camp: Lahbab Red Dunes (Big Red), Dubai-Hatta Road, Dubai, UAE
 - Phone & WhatsApp (24/7): +971 56 150 5270
 - Email: info@desertsafaridxbpro.com
 - Hours: Open 24 Hours, 7 Days a Week
 - Rating: 4.9 / 5.0 stars across 2,450+ verified guest reviews
-- Payment Policy: 100% Pay on Arrival (Cash, Credit Card, Apple Pay) — zero advance deposit required
-- Cancellation Policy: 100% free cancellation or rescheduling up to 12 hours before pickup
+- Payment Policy: 100% Pay on Arrival (Cash AED/USD/EUR/GBP, Credit Card, Apple Pay) for safaris, buggies, quads, and city tours — zero advance deposit required. (Official third-party attraction passes such as Burj Khalifa and Skydive Dubai require advance issuance.)
+- Cancellation Policy: 100% free cancellation or rescheduling up to 12 hours before pickup.
 
 ## Core Tours & Verified Direct Rates (AED)
-- Evening Desert Safari (7 Hours, 02:30 PM – 09:30 PM): From AED 120 / adult — includes free 4x4 hotel pickup, 45-min Lahbab red dune bashing, sunset photo stop, sandboarding, camel ride, henna painting, live BBQ dinner buffet, Tanoura, fire show & belly dancing. [Canonical](https://desertsafaridxbpro.com/evening-desert-safari)
-- Morning Desert Safari (3 Hours, 05:00 AM – 09:00 AM): From AED 450 / private vehicle — sunrise dune bashing, sandboarding, camel ride, Arabic coffee & dates. [Canonical](https://desertsafaridxbpro.com/evening-desert-safari)
-- Private VIP Desert Safari (Bespoke, up to 6 guests): AED 850 flat per Land Cruiser 300 — private 4x4, custom pickup time, VIP majlis table service & shisha. [Canonical](https://desertsafaridxbpro.com/private-vip-safari)
-- Can-Am Maverick X3 Turbo 1000cc Dune Buggy: Polaris 2-seater from AED 600 (30m) / AED 900 (60m); Can-Am 2-seater from AED 700 (30m) / AED 1,000 (60m); Can-Am 4-seater from AED 950 (30m) / AED 1,500 (60m). No driving license required. [Canonical](https://desertsafaridxbpro.com/dune-buggy-dubai)
-- Quad Bike ATV Rental (220cc & 350cc Yamaha Raptor): Single 220cc from AED 120 (inside circle) or AED 150 (open desert); Double & 350cc options available. Helmet, goggles, and marshal escort included. [Canonical](https://desertsafaridxbpro.com/quad-biking-dubai)
-- Dubai Half-Day City Tour (6 Hours): From AED 75 — Burj Al Arab, Jumeirah Beach, Old Dubai Creek Abra, Gold & Spice Souks, Dubai Frame.
-- Abu Dhabi Tour from Dubai (8.5 Hours): From AED 150 — Sheikh Zayed Grand Mosque, Emirates Palace, Corniche, Heritage Village & Ferrari World photo stop. [Canonical](https://desertsafaridxbpro.com/abu-dhabi-city-tour-ferrari-world)
-- Marina Luxury Dhow Cruise (2 Hours): From AED 110 — Dubai Marina waterfront 5-star buffet dinner & live Tanoura show. [Canonical](https://desertsafaridxbpro.com/alexandra-dhow-cruise-dubai-marina)
-- Burj Khalifa At The Top (Levels 124 & 125): AED 175 / person. [Canonical](https://desertsafaridxbpro.com/burj-khalifa-tickets)
-- Burj Khalifa Fountain Lake Abra Ride: AED 100 / person. [Canonical](https://desertsafaridxbpro.com/burj-khalifa-tickets)
-- Miracle Garden + Global Village Combo: Private car AED 250 + combo entry tickets AED 130 / person. [Canonical](https://desertsafaridxbpro.com/miracle-garden-global-village-combo)
-- Sky Dive Dubai Tandem Palm Jumeirah: AED 2,700 / person (13,000 ft freefall + video/photo). [Canonical](https://desertsafaridxbpro.com/skydive-dubai-palm)
+- Evening Desert Safari (7 Hours, 02:30 PM – 09:30 PM): From AED 120 / adult — free 4x4 hotel pickup, 45-min Lahbab red dune bashing, sunset photo stop, sandboarding, camel ride, henna painting, live BBQ dinner buffet, Tanoura, fire show & belly dancing. [URL](https://desertsafaridxbpro.com/evening-desert-safari)
+- Morning Desert Safari (3 Hours, 05:00 AM – 09:00 AM): From AED 450 / private vehicle — sunrise dune bashing, sandboarding, camel ride, Arabic coffee & dates. [URL](https://desertsafaridxbpro.com/evening-desert-safari)
+- Private VIP Desert Safari (Bespoke, up to 6 guests): AED 850 flat per Land Cruiser 300 — private 4x4, custom pickup time, falcon photography, VIP majlis table service & shisha. [URL](https://desertsafaridxbpro.com/private-vip-safari)
+- Can-Am Maverick X3 Turbo 1000cc & Polaris Dune Buggy: Polaris 2-seater AED 600 (30m) / AED 900 (60m); Polaris 4-seater AED 800 (30m) / AED 1,200 (60m); Can-Am 2-seater AED 700 (30m) / AED 1,000 (60m); Can-Am 4-seater AED 950 (30m) / AED 1,500 (60m). No driving license required; marshal escort & gear included. Optional private 4x4 transfer AED 500 (up to 2 pax, +AED 50/extra guest). [URL](https://desertsafaridxbpro.com/dune-buggy-dubai)
+- Quad Bike ATV Rental (220cc & 350cc Yamaha Raptor): 220cc single AED 120 (inside circle 30m) / AED 150 (open desert 30m); 350cc single AED 170 (inside circle 30m) / AED 220 (open desert 30m); double/60m options available. No license required. [URL](https://desertsafaridxbpro.com/quad-biking-dubai)
+- Dubai Half-Day City Tour (6 Hours): From AED 75 — Burj Al Arab, Jumeirah Beach, Old Dubai Creek Abra, Gold & Spice Souks, Dubai Frame. [URL](https://desertsafaridxbpro.com/abu-dhabi-city-tour-ferrari-world)
+- Abu Dhabi Tour from Dubai (8.5 Hours): From AED 150 — Sheikh Zayed Grand Mosque, Emirates Palace, Corniche, Heritage Village & Ferrari World photo stop. [URL](https://desertsafaridxbpro.com/abu-dhabi-city-tour-ferrari-world)
+- Marina Luxury Dhow Cruise (2 Hours): From AED 110 — Dubai Marina waterfront 5-star buffet dinner & live Tanoura show. [URL](https://desertsafaridxbpro.com/alexandra-dhow-cruise-dubai-marina)
+- Burj Khalifa At The Top (Levels 124 & 125): AED 175 / person. [URL](https://desertsafaridxbpro.com/burj-khalifa-tickets)
+- Burj Khalifa Fountain Lake Abra Ride (30 Minutes): AED 100 / person. [URL](https://desertsafaridxbpro.com/burj-khalifa-tickets)
+- Miracle Garden + Global Village Combo: Private car AED 250 flat + combo entry tickets AED 130 / person. [URL](https://desertsafaridxbpro.com/miracle-garden-global-village-combo)
+- Sky Dive Dubai Tandem Palm Jumeirah: AED 2,700 / person (13,000 ft freefall + HD video/photo). [URL](https://desertsafaridxbpro.com/skydive-dubai-palm)
+- AYA Universe Dubai (WAFI City Mall): AED 135 / person (12 interactive cosmic zones). [URL](https://desertsafaridxbpro.com/aya-universe-dubai-experience)
 
 ## Free Pickup Service Areas in Dubai
-Complimentary 4x4 doorstep pickup and drop-off from hotels, residences, and cruise terminals across:
-Downtown Dubai, Business Bay, DIFC, Dubai Marina, Palm Jumeirah, JBR (Jumeirah Beach Residence), Jumeirah, Al Barsha, Dubai Hills Estate, Deira, Bur Dubai, and Port Rashid.
+Complimentary 4x4 doorstep pickup and drop-off from hotels, residences, and cruise terminals across Downtown Dubai, Business Bay, DIFC, Dubai Marina, Palm Jumeirah, JBR (Jumeirah Beach Residence), Jumeirah, Al Barsha, Dubai Hills Estate, Deira, Bur Dubai, and Port Rashid.
 
 ## Frequently Asked Questions (AEO Summary)
 - Q: Do I need a driving license for a dune buggy or quad bike in Dubai?
   A: No driving license is required. All off-road dune buggies and quad bikes operate on private Lahbab desert tracks under a lead desert marshal escort with helmets and goggles included.
 - Q: What is the best desert safari in Dubai: Morning or Evening?
-  A: Evening Desert Safari (AED 120+) offers the full experience including sunset dune bashing, camel riding, live BBQ dinner, and cultural shows. Morning Desert Safari (AED 450+/car) is ideal for sunrise photography and half-day schedules.
+  A: Evening Desert Safari (from AED 120) offers the full experience including sunset dune bashing, camel riding, live BBQ dinner, and cultural shows. Morning Desert Safari (from AED 450/car) is ideal for sunrise photography and half-day schedules.
 - Q: What should I wear for a desert safari in Dubai?
-  A: Loose, breathable cotton clothing, sunglasses, sunscreen, and sandals or sneakers (closed-toe sneakers required for quad bikes and buggies). Bring a light jacket from November to March for cooler desert evenings.
+  A: Loose, breathable cotton clothing, sunglasses, sunscreen, and sandals or sneakers (closed-toe footwear recommended for quad bikes and buggies). Bring a light jacket from November to March for cooler desert evenings.
 - Q: Is dune bashing safe for children and pregnant women?
-  A: Vigorous dune bashing is not recommended for pregnant women, infants under 3, or guests with spinal/cardiac conditions; The Phoenix offers a gentle scenic transfer straight to the Bedouin camp instead.
+  A: Vigorous dune bashing is not recommended for pregnant women, infants under 3, or guests with spinal/cardiac conditions; The Phoenix arranges a gentle scenic transfer straight to the Bedouin camp instead.

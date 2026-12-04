@@ -6,224 +6,177 @@ export interface RouteMetadata {
   title: string;
   description: string;
   canonicalPath: string;
+  h1: string;
+  subtitle: string;
 }
 
-// Canonical route mapping with titles <= 60 chars and descriptions <= 155 chars
-export const SEO_CANONICAL_MAP: Record<string, RouteMetadata> = {
-  home: {
-    canonicalPath: '/',
-    title: 'Dubai Desert Safari, Buggy & Quad Tours | The Phoenix',
-    description:
-      'Book Dubai desert safaris from AED 120. Lahbab red dune bashing, Can-Am buggies, quad biking, 5-star BBQ camp & free hotel pickup. Pay on arrival.',
-  },
+// Authoritative 12 canonical indexable routes matching sitemap.xml 1:1
+export const CANONICAL_ROUTES: Record<string, RouteMetadata> = {
   '/': {
     canonicalPath: '/',
     title: 'Dubai Desert Safari, Buggy & Quad Tours | The Phoenix',
     description:
       'Book Dubai desert safaris from AED 120. Lahbab red dune bashing, Can-Am buggies, quad biking, 5-star BBQ camp & free hotel pickup. Pay on arrival.',
+    h1: 'Explore Dubai With The Phoenix Tours',
+    subtitle:
+      'Discover breathtaking red dunes, unforgettable Bedouin camp experiences, and expertly crafted luxury tours across Dubai and beyond.',
   },
-  'desert-safaris': {
+  '/evening-desert-safari': {
     canonicalPath: '/evening-desert-safari',
     title: 'Evening Desert Safari Dubai | Red Dunes & BBQ Dinner',
     description:
       'Book Dubai evening desert safari from AED 120. Includes 45-min Lahbab red dune bashing, camel rides, sandboarding & live BBQ buffet.',
+    h1: 'Evening Desert Safari Dubai — Lahbab Red Dunes & BBQ',
+    subtitle:
+      'Experience 45 minutes of thrilling Red Dune bashing in Toyota Land Cruisers, camel rides, sandboarding, Tanoura & fire shows, and a 5-star live BBQ buffet from AED 120.',
   },
-  'adrenaline-buggies': {
+  '/dune-buggy-dubai': {
     canonicalPath: '/dune-buggy-dubai',
     title: 'Can-Am & Polaris Dune Buggy Rental Dubai | 1000cc Turbo',
     description:
       'Self-drive 1000cc turbo Can-Am Maverick X3 & Polaris RZR buggies in Dubai Red Dunes. No license needed. Safety gear & desert marshal escort included.',
+    h1: 'Can-Am Maverick X3 & Polaris Dune Buggy Rental Dubai',
+    subtitle:
+      'Self-drive 1000cc turbo 2-seater and 4-seater buggies across open Lahbab red dunes. No driving license required — helmets, goggles & lead marshal included.',
   },
-  buggy: {
-    canonicalPath: '/dune-buggy-dubai',
-    title: 'Can-Am & Polaris Dune Buggy Rental Dubai | 1000cc Turbo',
-    description:
-      'Self-drive 1000cc turbo Can-Am Maverick X3 & Polaris RZR buggies in Dubai Red Dunes. No license needed. Safety gear & desert marshal escort included.',
-  },
-  quad: {
+  '/quad-biking-dubai': {
     canonicalPath: '/quad-biking-dubai',
     title: 'Quad Biking Dubai (250cc & 350cc) | Desert ATV Rental',
     description:
       'Ride 250cc & 350cc Raptor quad bikes in Dubai Lahbab red dunes. Open desert tracks, safety gear, marshal escort & optional private 4x4 transfer.',
+    h1: 'Quad Biking Dubai — 220cc & 350cc Yamaha Raptor ATVs',
+    subtitle:
+      'Ride single or double quad bikes across open Lahbab desert dunes or guided circle tracks from AED 120. Safety gear & convoy marshal included.',
   },
-  'quad-and-buggy-rentals': {
-    canonicalPath: '/dune-buggy-dubai',
-    title: 'Dune Buggy Dubai & Quad Bike Tours | Can-Am & Polaris',
-    description:
-      'Self-drive 1000cc Can-Am Maverick X3 and Polaris RZR dune buggies and quad bikes in open Lahbab red dunes. No license required. From AED 150.',
-  },
-  'city-tours': {
-    canonicalPath: '/abu-dhabi-city-tour-ferrari-world',
-    title: 'Abu Dhabi City Tour & Sheikh Zayed Grand Mosque | Dubai',
-    description:
-      'Full-day Abu Dhabi sightseeing tour from Dubai with Sheikh Zayed Grand Mosque, Emirates Palace stop, Corniche & optional Ferrari World tickets.',
-  },
-  'travel-guides': {
-    canonicalPath: '/faq',
-    title: 'Dubai Desert Safari Guide | Dress Code & Safety Tips',
-    description:
-      'Complete guide to Dubai desert safaris: what to wear, best time for photos, dune buggy rules, child safety guidelines, and Lahbab dunes tips.',
-  },
-  faqs: {
-    canonicalPath: '/faq',
-    title: 'Dubai Desert Safari FAQs | Timings, Rates & Safety',
-    description:
-      'Answers to frequently asked questions about Dubai desert safaris, pickup timings, 100% pay on arrival, child safety, and 5-star BBQ camp menus.',
-  },
-  reviews: {
-    canonicalPath: '/',
-    title: 'Desert Safari Dubai Reviews | 4.9 Star Guest Ratings',
-    description:
-      'Read verified traveler reviews for Phoenix Desert Safari Dubai. Rated 4.9/5 across 2,400+ guests for Lahbab dune bashing, BBQ dinner & buggy tours.',
-  },
-  'direct-operator': {
-    canonicalPath: '/',
-    title: 'Direct Desert Safari Operator Dubai | The Phoenix Tours',
-    description:
-      'Book directly with Dubai desert safari direct tour operator at DAMAC XL Tower, Business Bay. Zero middleman markup & 100% pay on arrival.',
-  },
-  'price-match': {
-    canonicalPath: '/',
-    title: 'Best Price Guarantee | Dubai Desert Safari & Buggy Tours',
-    description:
-      'Direct operator wholesale rates with zero middleman markup. 100% pay on arrival, free cancellation, and price match guarantee in Dubai.',
-  },
-  'evening-desert-safari': {
-    canonicalPath: '/evening-desert-safari',
-    title: 'Evening Desert Safari Dubai | Red Dunes & BBQ Dinner',
-    description:
-      'Book Dubai evening desert safari from AED 120. Includes 45-min Lahbab red dune bashing, camel rides, sandboarding & live BBQ buffet.',
-  },
-  'morning-desert-safari': {
-    canonicalPath: '/evening-desert-safari',
-    title: 'Morning Desert Safari Dubai | Sunrise Dunes & Camel Ride',
-    description:
-      'Experience Dubai Red Dunes at dawn. Private 4x4 morning dune bashing, sandboarding, camel rides, and Arabic coffee & dates from AED 450.',
-  },
-  'private-vip-safari': {
+  '/private-vip-safari': {
     canonicalPath: '/private-vip-safari',
     title: 'Private VIP Desert Safari Dubai | Land Cruiser 300',
     description:
       'Exclusive private VIP desert safari for up to 6 guests at AED 850 flat rate. Dedicated 4x4 vehicle, VIP majlis table service & live BBQ buffet.',
+    h1: 'Private VIP Desert Safari Dubai — Land Cruiser 300 Convoy',
+    subtitle:
+      'Reserved private 4x4 pickup for up to 6 guests at AED 850 flat per vehicle with custom departure timing, falcon encounter & VIP table dining.',
   },
-  'can-am-buggy-safari': {
-    canonicalPath: '/dune-buggy-dubai',
-    title: 'Can-Am Maverick X3 Dune Buggy Dubai | 1000cc Self Drive',
-    description:
-      'Drive 1000cc turbo Can-Am Maverick X3 buggies in Dubai red dunes. Includes safety briefing, helmet, goggles, convoy marshal & 100% pay on arrival.',
-  },
-  'can-am-dune-buggy': {
-    canonicalPath: '/dune-buggy-dubai',
-    title: 'Can-Am & Polaris Dune Buggy Rental Dubai | 1000cc Turbo',
-    description:
-      'Self-drive 1000cc turbo Can-Am Maverick X3 & Polaris RZR buggies in Dubai Red Dunes. No license needed. Safety gear & desert marshal escort included.',
-  },
-  'polaris-rzr-safari': {
-    canonicalPath: '/dune-buggy-dubai',
-    title: 'Polaris RZR 1000cc Dune Buggy Rental Dubai | Red Dunes',
-    description:
-      'Rent 2-seater and 4-seater Polaris RZR 1000cc off-road buggies with expert guides in Dubai Lahbab red dunes. 100% pay on arrival from AED 600.',
-  },
-  'quad-bike-atv': {
-    canonicalPath: '/quad-biking-dubai',
-    title: 'Quad Biking Dubai (250cc & 350cc) | Desert ATV Rental',
-    description:
-      'Ride 250cc & 350cc Raptor quad bikes in Dubai Lahbab red dunes. Open desert tracks, safety gear, marshal escort & optional private 4x4 transfer.',
-  },
-  'quad-bike-atv-rental': {
-    canonicalPath: '/quad-biking-dubai',
-    title: 'Dubai Desert Quad Bike Rental | 250cc & 350cc ATV',
-    description:
-      'High-power quad bikes for single and double riders in Dubai red dunes. Open desert and circle track sessions from AED 120 with safety gear.',
-  },
-  'abu-dhabi-city-tour-ferrari-world': {
+  '/abu-dhabi-city-tour-ferrari-world': {
     canonicalPath: '/abu-dhabi-city-tour-ferrari-world',
     title: 'Abu Dhabi City Tour & Sheikh Zayed Grand Mosque | Dubai',
     description:
       'Full-day Abu Dhabi sightseeing tour from Dubai with Sheikh Zayed Grand Mosque, Emirates Palace stop, Corniche & optional Ferrari World tickets.',
+    h1: 'Abu Dhabi City Tour & Sheikh Zayed Grand Mosque From Dubai',
+    subtitle:
+      'Full-day capital expedition covering Sheikh Zayed Grand Mosque, Abu Dhabi Corniche, Emirates Palace, Heritage Village & Ferrari World Yas Island.',
   },
-  'miracle-garden-global-village-combo': {
+  '/miracle-garden-global-village-combo': {
     canonicalPath: '/miracle-garden-global-village-combo',
     title: 'Dubai Miracle Garden & Global Village Combo Tour',
     description:
       'Explore Dubai Miracle Garden and Global Village in one evening. Includes private car transfer (AED 250) and official combo tickets (AED 130/pp).',
+    h1: 'Dubai Miracle Garden & Global Village Private Combo Tour',
+    subtitle:
+      'Dedicated private chauffeur car (AED 250 flat) plus official combo entry tickets (AED 130/person) for 150M blooming flowers and 90+ cultural pavilions.',
   },
-  'alexandra-dhow-cruise-dubai-marina': {
+  '/alexandra-dhow-cruise-dubai-marina': {
     canonicalPath: '/alexandra-dhow-cruise-dubai-marina',
     title: 'Alexandra Dhow Cruise Dubai Marina | 5-Star Dinner',
     description:
       '2-hour luxury wooden dhow dinner cruise in Dubai Marina & Ain Dubai with 5-star international buffet, live entertainment, and upper deck views.',
+    h1: 'Dubai Marina Luxury Dhow Dinner Cruise — Ain Dubai Views',
+    subtitle:
+      'Sail for 2 hours along illuminated Dubai Marina skyscrapers with red-carpet welcome, 5-star international buffet dinner & live Tanoura dance show.',
   },
-  'burj-khalifa-124-125': {
+  '/burj-khalifa-tickets': {
     canonicalPath: '/burj-khalifa-tickets',
-    title: 'Burj Khalifa At The Top (124 & 125) Official Tickets',
+    title: 'Burj Khalifa At The Top & Fountain Lake Tickets | Dubai',
     description:
-      'Official entry tickets to Burj Khalifa observation decks on levels 124 and 125 (AED 175). 360-degree skyline views and outdoor terrace access.',
+      'Official Burj Khalifa levels 124 & 125 admission tickets (AED 175) and Dubai Fountain Lake Abra cruise (AED 100). Instant confirmation.',
+    h1: 'Burj Khalifa At The Top (124/125) & Fountain Lake Tickets',
+    subtitle:
+      'Direct admission tickets to Burj Khalifa Levels 124 & 125 (AED 175) and front-row Dubai Fountain Lake traditional Abra cruise (AED 100).',
   },
-  'burj-khalifa-tickets': {
-    canonicalPath: '/burj-khalifa-tickets',
-    title: 'Burj Khalifa At The Top (124 & 125) Official Tickets',
-    description:
-      'Official entry tickets to Burj Khalifa observation decks on levels 124 and 125 (AED 175). 360-degree skyline views and outdoor terrace access.',
-  },
-  'burj-khalifa-fountain-lake-ride': {
-    canonicalPath: '/burj-khalifa-tickets',
-    title: 'Dubai Fountain Lake Ride by Abra | Burj Khalifa Lake',
-    description:
-      'Front-row traditional wooden abra cruise on Burj Lake during Dubai Fountain water and light shows (AED 100). Instant official barcode tickets.',
-  },
-  'skydive-dubai-tandem-palm': {
+  '/skydive-dubai-palm': {
     canonicalPath: '/skydive-dubai-palm',
-    title: 'Skydive Dubai Tandem Jump Palm Jumeirah | Booking',
+    title: 'Skydive Dubai Tandem Jump Palm Jumeirah | AED 2,700',
     description:
-      '13,000-ft tandem skydiving freefall over Palm Jumeirah (AED 2,700). Includes USPA instructor, flight gear, photos, and full HD video package.',
+      '13,000-ft tandem skydiving freefall over Palm Jumeirah at AED 2,700. Includes USPA master instructor, flight gear, photos & full HD video.',
+    h1: 'Skydive Dubai Tandem Jump Over Palm Jumeirah (13,000 ft)',
+    subtitle:
+      'Leap from 13,000 feet above the iconic Palm Jumeirah at 120mph with a USPA-licensed tandem master, full safety gear, photos & HD video package.',
   },
-  'skydive-dubai-palm': {
-    canonicalPath: '/skydive-dubai-palm',
-    title: 'Skydive Dubai Tandem Jump Palm Jumeirah | Booking',
-    description:
-      '13,000-ft tandem skydiving freefall over Palm Jumeirah (AED 2,700). Includes USPA instructor, flight gear, photos, and full HD video package.',
-  },
-  'dune-buggy-dubai': {
-    canonicalPath: '/dune-buggy-dubai',
-    title: 'Can-Am & Polaris Dune Buggy Rental Dubai | 1000cc Turbo',
-    description:
-      'Self-drive 1000cc turbo Can-Am Maverick X3 & Polaris RZR buggies in Dubai Red Dunes. No license needed. Safety gear & desert marshal escort included.',
-  },
-  'quad-biking-dubai': {
-    canonicalPath: '/quad-biking-dubai',
-    title: 'Quad Biking Dubai (250cc & 350cc) | Desert ATV Rental',
-    description:
-      'Ride 250cc & 350cc Raptor quad bikes in Dubai Lahbab red dunes. Open desert tracks, safety gear, marshal escort & optional private 4x4 transfer.',
-  },
-  'aya-universe-dubai': {
+  '/aya-universe-dubai-experience': {
     canonicalPath: '/aya-universe-dubai-experience',
     title: 'AYA Universe Dubai Tickets | Immersive Light Park',
     description:
       'Official tickets to AYA Universe at WAFI City Mall Dubai (AED 135). 12 immersive cosmic zones with interactive lighting and soundscapes.',
+    h1: 'AYA Universe Dubai Tickets — WAFI City Immersive Park',
+    subtitle:
+      'Experience 12 interactive cosmic light, sound, and projection chambers inside WAFI City Mall Dubai with instant digital ticket confirmation (AED 135).',
   },
-  'aya-universe-dubai-experience': {
-    canonicalPath: '/aya-universe-dubai-experience',
-    title: 'AYA Universe Dubai Tickets | Immersive Light Park',
-    description:
-      'Official tickets to AYA Universe at WAFI City Mall Dubai (AED 135). 12 immersive cosmic zones with interactive lighting and soundscapes.',
-  },
-  faq: {
+  '/faq': {
     canonicalPath: '/faq',
     title: 'Dubai Desert Safari FAQs | Timings, Rates & Safety',
     description:
       'Answers to frequently asked questions about Dubai desert safaris, pickup timings, 100% pay on arrival, child safety, and 5-star BBQ camp menus.',
+    h1: 'Dubai Desert Safari & Dune Buggy FAQs (2026 Guide)',
+    subtitle:
+      'Transparent answers on 2026 desert safari rates, dress codes, pregnancy & child safety rules, no-license dune buggy requirements & free cancellation.',
   },
 };
 
-export function useCanonicalSeo(activeSection?: string, modalTourId?: string) {
+export const ALIAS_TO_CANONICAL_PATH: Record<string, string> = {
+  '/home': '/',
+  '/index.html': '/',
+  '/index.php': '/',
+  '/tours': '/',
+  '/reviews': '/',
+  '/direct-operator': '/',
+  '/price-match': '/',
+  '/about': '/',
+  '/about-us': '/',
+  '/contact': '/',
+  '/contact-us': '/',
+  '/morning-desert-safari': '/evening-desert-safari',
+  '/desert-safaris': '/evening-desert-safari',
+  '/safari': '/evening-desert-safari',
+  '/can-am-buggy-safari': '/dune-buggy-dubai',
+  '/can-am-dune-buggy': '/dune-buggy-dubai',
+  '/polaris-rzr-safari': '/dune-buggy-dubai',
+  '/adrenaline-buggies': '/dune-buggy-dubai',
+  '/quad-and-buggy-rentals': '/dune-buggy-dubai',
+  '/buggy': '/dune-buggy-dubai',
+  '/quad-bike-atv': '/quad-biking-dubai',
+  '/quad-bike-atv-rental': '/quad-biking-dubai',
+  '/quad': '/quad-biking-dubai',
+  '/dubai-half-day-city-tour': '/abu-dhabi-city-tour-ferrari-world',
+  '/abu-dhabi-tour-from-dubai': '/abu-dhabi-city-tour-ferrari-world',
+  '/city-tours': '/abu-dhabi-city-tour-ferrari-world',
+  '/dubai-city-tour': '/abu-dhabi-city-tour-ferrari-world',
+  '/marina-luxury-dhow-cruise': '/alexandra-dhow-cruise-dubai-marina',
+  '/dhow-cruise-dubai': '/alexandra-dhow-cruise-dubai-marina',
+  '/burj-khalifa-124-125': '/burj-khalifa-tickets',
+  '/burj-khalifa-fountain-lake-ride': '/burj-khalifa-tickets',
+  '/skydive-dubai-tandem-palm': '/skydive-dubai-palm',
+  '/aya-universe-dubai': '/aya-universe-dubai-experience',
+  '/faqs': '/faq',
+  '/travel-guides': '/faq',
+  '/guides': '/faq',
+};
+
+export function getRouteSeoForPath(pathname: string): RouteMetadata | null {
+  const normalized = pathname === '/' ? '/' : `/${pathname.replace(/^\/+|\/+$/g, '').toLowerCase()}`;
+  const canonicalTarget = ALIAS_TO_CANONICAL_PATH[normalized] || normalized;
+  return CANONICAL_ROUTES[canonicalTarget] || null;
+}
+
+export function useCanonicalSeo(currentPathname?: string) {
   useEffect(() => {
     try {
-      const pathSlug = (window.location.pathname || '/').replace(/^\/+|\/+$/g, '').toLowerCase() || '/';
-      const targetKey = (modalTourId || activeSection || pathSlug || 'home').toLowerCase().replace(/^#/, '');
-      const seoData = SEO_CANONICAL_MAP[targetKey] || SEO_CANONICAL_MAP[pathSlug] || SEO_CANONICAL_MAP['home'];
-      const canonicalPath = seoData ? seoData.canonicalPath : window.location.pathname || '/';
+      const rawPathname = currentPathname || window.location.pathname || '/';
+      const seoData = getRouteSeoForPath(rawPathname);
 
+      // Unknown 404 paths should keep server's noindex status rather than injecting mismatched homepage canonicals
+      if (!seoData) return;
+
+      const canonicalPath = seoData.canonicalPath;
       const isCustomDomain =
         window.location.hostname.includes('desertsafaridxbpro.com') ||
         (!window.location.hostname.includes('localhost') && !window.location.hostname.includes('run.app'));
@@ -247,26 +200,24 @@ export function useCanonicalSeo(activeSection?: string, modalTourId?: string) {
       }
       ogUrl.setAttribute('content', canonicalUrl);
 
-      if (seoData) {
-        document.title = seoData.title;
+      document.title = seoData.title;
 
-        const metaDesc = document.querySelector('meta[name="description"]') as HTMLMetaElement | null;
-        if (metaDesc) metaDesc.setAttribute('content', seoData.description);
+      const metaDesc = document.querySelector('meta[name="description"]') as HTMLMetaElement | null;
+      if (metaDesc) metaDesc.setAttribute('content', seoData.description);
 
-        const ogTitle = document.querySelector('meta[property="og:title"]') as HTMLMetaElement | null;
-        if (ogTitle) ogTitle.setAttribute('content', seoData.title);
+      const ogTitle = document.querySelector('meta[property="og:title"]') as HTMLMetaElement | null;
+      if (ogTitle) ogTitle.setAttribute('content', seoData.title);
 
-        const ogDesc = document.querySelector('meta[property="og:description"]') as HTMLMetaElement | null;
-        if (ogDesc) ogDesc.setAttribute('content', seoData.description);
+      const ogDesc = document.querySelector('meta[property="og:description"]') as HTMLMetaElement | null;
+      if (ogDesc) ogDesc.setAttribute('content', seoData.description);
 
-        const twitterTitle = document.querySelector('meta[name="twitter:title"]') as HTMLMetaElement | null;
-        if (twitterTitle) twitterTitle.setAttribute('content', seoData.title);
+      const twitterTitle = document.querySelector('meta[name="twitter:title"]') as HTMLMetaElement | null;
+      if (twitterTitle) twitterTitle.setAttribute('content', seoData.title);
 
-        const twitterDesc = document.querySelector('meta[name="twitter:description"]') as HTMLMetaElement | null;
-        if (twitterDesc) twitterDesc.setAttribute('content', seoData.description);
-      }
+      const twitterDesc = document.querySelector('meta[name="twitter:description"]') as HTMLMetaElement | null;
+      if (twitterDesc) twitterDesc.setAttribute('content', seoData.description);
     } catch (e) {
       console.warn('[SEO] Dynamic canonical update notice', e);
     }
-  }, [activeSection, modalTourId]);
+  }, [currentPathname]);
 }

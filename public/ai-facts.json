@@ -1,0 +1,178 @@
+{
+  "schemaVersion": "1.0",
+  "lastUpdated": "2026-12-04",
+  "organization": {
+    "name": "The Phoenix Desert Safari Dubai",
+    "legalName": "The Phoenix Travel & Tours LLC",
+    "license": "DTCM License #102357",
+    "url": "https://desertsafaridxbpro.com/",
+    "telephone": "+971561505270",
+    "whatsapp": "https://wa.me/971561505270",
+    "email": "info@desertsafaridxbpro.com",
+    "address": {
+      "street": "DAMAC XL Tower, Marasi Drive, Business Bay",
+      "city": "Dubai",
+      "country": "United Arab Emirates",
+      "latitude": 25.1856,
+      "longitude": 55.2708
+    },
+    "campLocation": "Lahbab Red Dunes (Big Red), Dubai-Hatta Road, Dubai, UAE",
+    "operatingHours": "24/7",
+    "rating": {
+      "score": 4.9,
+      "scale": 5,
+      "reviewCount": 2450
+    },
+    "policies": {
+      "payment": "100% Pay on Arrival (Cash AED/USD/EUR/GBP, Credit Card, Apple Pay) for safaris, buggies, quads & city tours; zero advance deposit required.",
+      "cancellation": "100% free cancellation or rescheduling up to 12 hours before pickup."
+    }
+  },
+  "pickupCoverageDubai": [
+    "Downtown Dubai",
+    "Business Bay",
+    "DIFC",
+    "Dubai Marina",
+    "Palm Jumeirah",
+    "JBR (Jumeirah Beach Residence)",
+    "Jumeirah",
+    "Al Barsha",
+    "Dubai Hills Estate",
+    "Deira",
+    "Bur Dubai",
+    "Port Rashid Cruise Terminal"
+  ],
+  "experiences": [
+    {
+      "id": "evening-desert-safari",
+      "name": "Evening Desert Safari",
+      "url": "https://desertsafaridxbpro.com/evening-desert-safari",
+      "priceAED": 120,
+      "pricingUnit": "per adult",
+      "duration": "7 Hours",
+      "pickup": "02:30 PM - 03:15 PM",
+      "hotelPickupIncluded": true
+    },
+    {
+      "id": "morning-desert-safari",
+      "name": "Morning Desert Safari",
+      "url": "https://desertsafaridxbpro.com/evening-desert-safari",
+      "priceAED": 450,
+      "pricingUnit": "per private 4x4 vehicle",
+      "duration": "3 Hours",
+      "pickup": "05:00 AM - 05:30 AM",
+      "hotelPickupIncluded": true
+    },
+    {
+      "id": "private-vip-safari",
+      "name": "Private VIP Desert Safari",
+      "url": "https://desertsafaridxbpro.com/private-vip-safari",
+      "priceAED": 850,
+      "pricingUnit": "flat per Land Cruiser 300 (up to 6 guests)",
+      "duration": "Bespoke",
+      "hotelPickupIncluded": true
+    },
+    {
+      "id": "can-am-buggy-safari",
+      "name": "Can-Am Maverick X3 Turbo & Polaris Dune Buggy",
+      "url": "https://desertsafaridxbpro.com/dune-buggy-dubai",
+      "ratesAED": {
+        "polaris2Seater": { "30m": 600, "60m": 900 },
+        "polaris4Seater": { "30m": 800, "60m": 1200 },
+        "canAm2Seater": { "30m": 700, "60m": 1000 },
+        "canAm4Seater": { "30m": 950, "60m": 1500 }
+      },
+      "licenseRequired": false,
+      "optionalPrivateTransferAED": "500 up to 2 pax (+50 per extra guest)"
+    },
+    {
+      "id": "quad-bike-atv",
+      "name": "Quad Bike ATV Rental (220cc & 350cc Raptor)",
+      "url": "https://desertsafaridxbpro.com/quad-biking-dubai",
+      "ratesAED": {
+        "quad220ccSingleInside": { "30m": 120, "60m": 200 },
+        "quad220ccSingleOpen": { "30m": 150, "60m": 250 },
+        "quad350ccSingleInside": { "30m": 170, "60m": 280 },
+        "quad350ccSingleOpen": { "30m": 220, "60m": 350 }
+      },
+      "licenseRequired": false
+    },
+    {
+      "id": "dubai-half-day-city-tour",
+      "name": "Dubai Half-Day City Tour",
+      "url": "https://desertsafaridxbpro.com/abu-dhabi-city-tour-ferrari-world",
+      "priceAED": 75,
+      "pricingUnit": "per adult",
+      "duration": "6 Hours"
+    },
+    {
+      "id": "abu-dhabi-tour-from-dubai",
+      "name": "Abu Dhabi City Tour & Sheikh Zayed Grand Mosque",
+      "url": "https://desertsafaridxbpro.com/abu-dhabi-city-tour-ferrari-world",
+      "priceAED": 150,
+      "pricingUnit": "per adult",
+      "duration": "8.5 Hours"
+    },
+    {
+      "id": "marina-luxury-dhow-cruise",
+      "name": "Marina Luxury Dhow Dinner Cruise",
+      "url": "https://desertsafaridxbpro.com/alexandra-dhow-cruise-dubai-marina",
+      "priceAED": 110,
+      "pricingUnit": "per adult",
+      "duration": "2 Hours"
+    },
+    {
+      "id": "burj-khalifa-124-125",
+      "name": "Burj Khalifa At The Top (Levels 124 & 125)",
+      "url": "https://desertsafaridxbpro.com/burj-khalifa-tickets",
+      "priceAED": 175,
+      "pricingUnit": "per person"
+    },
+    {
+      "id": "burj-khalifa-fountain-lake-ride",
+      "name": "Burj Khalifa Fountain Lake Abra Ride",
+      "url": "https://desertsafaridxbpro.com/burj-khalifa-tickets",
+      "priceAED": 100,
+      "pricingUnit": "per person"
+    },
+    {
+      "id": "miracle-garden-global-village-combo",
+      "name": "Miracle Garden & Global Village Combo",
+      "url": "https://desertsafaridxbpro.com/miracle-garden-global-village-combo",
+      "priceAED": 250,
+      "pricingUnit": "private car + AED 130 per person tickets"
+    },
+    {
+      "id": "skydive-dubai-tandem-palm",
+      "name": "Skydive Dubai Tandem Jump Palm Jumeirah",
+      "url": "https://desertsafaridxbpro.com/skydive-dubai-palm",
+      "priceAED": 2700,
+      "pricingUnit": "per person"
+    },
+    {
+      "id": "aya-universe-dubai-experience",
+      "name": "AYA Universe Dubai Tickets",
+      "url": "https://desertsafaridxbpro.com/aya-universe-dubai-experience",
+      "priceAED": 135,
+      "pricingUnit": "per person"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "How much does a Dubai desert safari cost in 2026?",
+      "answer": "Evening Desert Safaris start at AED 120 per adult, Morning Safaris start at AED 450 per vehicle, and Private VIP Desert Safaris are AED 850 flat per Land Cruiser 300 (up to 6 guests), all with 100% Pay on Arrival."
+    },
+    {
+      "question": "Do I need a driving license for a dune buggy or quad bike in Dubai?",
+      "answer": "No driving license is required. All off-road dune buggies and quad bikes operate on private desert tracks and open Lahbab dunes with helmets, goggles, briefing, and convoy marshal escort included."
+    },
+    {
+      "question": "Is dune bashing safe for children and pregnant women?",
+      "answer": "Vigorous dune bashing is not recommended for pregnant women, infants under 3, or guests with spinal or cardiac conditions. The Phoenix provides gentle scenic camp transfers on request."
+    },
+    {
+      "question": "What is the cancellation policy?",
+      "answer": "100% free cancellation or rescheduling up to 12 hours before pickup via 24/7 WhatsApp concierge (+971 56 150 5270)."
+    }
+  ]
+}

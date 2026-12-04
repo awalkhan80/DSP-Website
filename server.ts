@@ -88,33 +88,111 @@ function requireAdminAuth(req: express.Request, res: express.Response, next: exp
   return res.status(401).json({ ok: false, error: 'Unauthorized: valid admin authentication required.' });
 }
 
-// 301 Canonical Normalization & Duplicate URL Prevention Middleware
+const SERVER_ALIAS_REDIRECTS: Record<string, string> = {
+  '/home': '/',
+  '/index.html': '/',
+  '/index.php': '/',
+  '/tours': '/',
+  '/reviews': '/',
+  '/direct-operator': '/',
+  '/price-match': '/',
+  '/about': '/',
+  '/about-us': '/',
+  '/contact': '/',
+  '/contact-us': '/',
+  '/morning-desert-safari': '/evening-desert-safari',
+  '/desert-safaris': '/evening-desert-safari',
+  '/safari': '/evening-desert-safari',
+  '/can-am-buggy-safari': '/dune-buggy-dubai',
+  '/can-am-dune-buggy': '/dune-buggy-dubai',
+  '/polaris-rzr-safari': '/dune-buggy-dubai',
+  '/adrenaline-buggies': '/dune-buggy-dubai',
+  '/quad-and-buggy-rentals': '/dune-buggy-dubai',
+  '/buggy': '/dune-buggy-dubai',
+  '/quad-bike-atv': '/quad-biking-dubai',
+  '/quad-bike-atv-rental': '/quad-biking-dubai',
+  '/quad': '/quad-biking-dubai',
+  '/dubai-half-day-city-tour': '/abu-dhabi-city-tour-ferrari-world',
+  '/abu-dhabi-tour-from-dubai': '/abu-dhabi-city-tour-ferrari-world',
+  '/city-tours': '/abu-dhabi-city-tour-ferrari-world',
+  '/dubai-city-tour': '/abu-dhabi-city-tour-ferrari-world',
+  '/marina-luxury-dhow-cruise': '/alexandra-dhow-cruise-dubai-marina',
+  '/dhow-cruise-dubai': '/alexandra-dhow-cruise-dubai-marina',
+  '/burj-khalifa-124-125': '/burj-khalifa-tickets',
+  '/burj-khalifa-fountain-lake-ride': '/burj-khalifa-tickets',
+  '/skydive-dubai-tandem-palm': '/skydive-dubai-palm',
+  '/aya-universe-dubai': '/aya-universe-dubai-experience',
+  '/faqs': '/faq',
+  '/travel-guides': '/faq',
+  '/guides': '/faq',
+};
+
+function safeDecodePathname(rawPath: string): string | null {
+  try {
+    return decodeURIComponent(rawPath);
+  } catch {
+    return null;
+  }
+}
+
+// Mark /api/* and /admin responses as noindex so Search Console never indexes endpoints or admin UI
 app.use((req, res, next) => {
-  // Ignore API requests, assets with file extensions, sitemaps, robots.txt, llms.txt
+  if (req.path.startsWith('/api') || req.path === '/admin' || req.path.startsWith('/admin/')) {
+    res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+  }
+  next();
+});
+
+// Single-Hop 301 Canonical Normalization & Alias Redirect Middleware
+app.use((req, res, next) => {
+  if (req.method !== 'GET' && req.method !== 'HEAD') {
+    return next();
+  }
+
+  // Skip API, Vite dev internals, static assets, and crawl metadata files
   if (
     req.path.startsWith('/api') ||
-    req.path.includes('.') ||
+    req.path.startsWith('/@') ||
+    req.path.startsWith('/src/') ||
+    req.path.startsWith('/node_modules/') ||
+    req.path.startsWith('/assets/') ||
     req.path === '/robots.txt' ||
     req.path === '/llms.txt' ||
     req.path === '/llms-full.txt' ||
+    req.path === '/ai-facts.json' ||
     req.path === '/sitemap.xml' ||
-    req.path === '/sitemap_index.xml'
+    req.path === '/sitemap_index.xml' ||
+    req.path === '/site.webmanifest' ||
+    req.path === '/favicon.ico' ||
+    req.path === '/apple-touch-icon.png' ||
+    req.path === '/apple-touch-icon-precomposed.png'
   ) {
     return next();
   }
 
-  // 1. Strip trailing slash on subpaths (e.g., /evening-desert-safari/ -> /evening-desert-safari)
-  if (req.path.length > 1 && req.path.endsWith('/')) {
-    const cleanPath = req.path.slice(0, -1);
-    const queryString = req.url.includes('?') ? req.url.slice(req.url.indexOf('?')) : '';
-    return res.redirect(301, cleanPath + queryString);
+  const lowerReqPath = req.path.toLowerCase();
+  if (req.path.includes('.') && lowerReqPath !== '/index.html' && lowerReqPath !== '/index.php') {
+    return next();
   }
 
-  // 2. Normalize WWW to non-WWW for desertsafaridxbpro.com
-  const host = req.get('host') || '';
-  if (host.startsWith('www.desertsafaridxbpro.com')) {
-    const queryString = req.url.includes('?') ? req.url.slice(req.url.indexOf('?')) : '';
-    return res.redirect(301, `https://desertsafaridxbpro.com${req.path}${queryString}`);
+  const decoded = safeDecodePathname(req.path);
+  if (decoded === null) {
+    res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+    return res.status(404).send('Not Found');
+  }
+
+  const cleanPath = decoded === '/' ? '/' : decoded.replace(/\/+$/, '').toLowerCase() || '/';
+  const targetPath = SERVER_ALIAS_REDIRECTS[cleanPath] || cleanPath;
+  const queryString = req.url.includes('?') ? req.url.slice(req.url.indexOf('?')) : '';
+  const host = (req.get('host') || '').toLowerCase();
+  const isWww = host.startsWith('www.desertsafaridxbpro.com');
+  const pathChanged = targetPath !== req.path;
+
+  if (isWww || pathChanged) {
+    if (host.includes('desertsafaridxbpro.com')) {
+      return res.redirect(301, `https://desertsafaridxbpro.com${targetPath}${queryString}`);
+    }
+    return res.redirect(301, `${targetPath}${queryString}`);
   }
 
   next();
@@ -2936,6 +3014,11 @@ app.post(['/log_lead', '/api/log_lead', '/api/agent/log_lead'], (req, res) => {
   }
 });
 
+// Unknown API routes return clean JSON 404 (prevents soft-404 HTML fallback)
+app.all('/api/*', (req, res) => {
+  return res.status(404).json({ ok: false, error: 'API endpoint not found' });
+});
+
 // 12. SEO: Direct XML Sitemap Endpoint
 app.get(['/sitemap.xml', '/sitemap_index.xml'], (req, res) => {
   const sitemapPath = path.resolve(__dirname, 'public', 'sitemap.xml');
@@ -2969,8 +3052,8 @@ app.get('/robots.txt', (req, res) => {
   return res.send(`User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /api/\nSitemap: https://desertsafaridxbpro.com/sitemap.xml`);
 });
 
-// 12b. AEO: Direct LLMs.txt Endpoint for AI Answer Engines
-app.get(['/llms.txt', '/llms-full.txt'], (req, res) => {
+// 12b. AEO / GEO: Direct LLMs & AI Knowledge Endpoints for AI Answer Engines
+app.get('/llms.txt', (req, res) => {
   const llmsPath = path.resolve(__dirname, 'public', 'llms.txt');
   if (fs.existsSync(llmsPath)) {
     res.setHeader('Content-Type', 'text/plain; charset=utf-8');
@@ -2983,92 +3066,323 @@ app.get(['/llms.txt', '/llms-full.txt'], (req, res) => {
   );
 });
 
-// SEO Route mapping for Server-Side Canonical & Metadata Injection
-const SERVER_ROUTE_SEO_MAP: Record<string, { title: string; description: string }> = {
+app.get('/llms-full.txt', (req, res) => {
+  const fullPath = path.resolve(__dirname, 'public', 'llms-full.txt');
+  const fallbackPath = path.resolve(__dirname, 'public', 'llms.txt');
+  const fileToServe = fs.existsSync(fullPath) ? fullPath : fallbackPath;
+  if (fs.existsSync(fileToServe)) {
+    res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+    res.setHeader('Cache-Control', 'public, max-age=86400');
+    return res.sendFile(fileToServe);
+  }
+  res.status(404).send('Not Found');
+});
+
+app.get('/ai-facts.json', (req, res) => {
+  const factsPath = path.resolve(__dirname, 'public', 'ai-facts.json');
+  if (fs.existsSync(factsPath)) {
+    res.setHeader('Content-Type', 'application/json; charset=utf-8');
+    res.setHeader('Cache-Control', 'public, max-age=86400');
+    return res.sendFile(factsPath);
+  }
+  res.status(404).json({ ok: false, error: 'AI facts catalog not found' });
+});
+
+app.get(['/favicon.ico', '/apple-touch-icon.png', '/apple-touch-icon-precomposed.png'], (req, res) => {
+  const candidates = [
+    path.resolve(__dirname, 'public', 'PhoenixLogo.svg'),
+    path.resolve(__dirname, 'dist', 'PhoenixLogo.svg'),
+  ];
+  for (const candidate of candidates) {
+    if (fs.existsSync(candidate)) {
+      res.setHeader('Content-Type', 'image/svg+xml; charset=utf-8');
+      res.setHeader('Cache-Control', 'public, max-age=86400');
+      return res.sendFile(candidate);
+    }
+  }
+  return res.status(404).end();
+});
+
+app.get('/site.webmanifest', (req, res) => {
+  const candidates = [
+    path.resolve(__dirname, 'public', 'site.webmanifest'),
+    path.resolve(__dirname, 'dist', 'site.webmanifest'),
+  ];
+  for (const candidate of candidates) {
+    if (fs.existsSync(candidate)) {
+      res.setHeader('Content-Type', 'application/manifest+json; charset=utf-8');
+      res.setHeader('Cache-Control', 'public, max-age=86400');
+      return res.sendFile(candidate);
+    }
+  }
+  return res.status(404).end();
+});
+
+// SEO Route mapping for Server-Side Canonical, Metadata & Unique SSR Pre-Hydration Content
+interface ServerRouteSeo {
+  title: string;
+  description: string;
+  h1: string;
+  heroSummary: string;
+  highlights: string[];
+}
+
+const SERVER_ROUTE_SEO_MAP: Record<string, ServerRouteSeo> = {
   '/': {
     title: 'Dubai Desert Safari, Buggy & Quad Tours | The Phoenix',
     description:
       'Book Dubai desert safaris from AED 120. Lahbab red dune bashing, Can-Am buggies, quad biking, 5-star BBQ camp & free hotel pickup. Pay on arrival.',
+    h1: 'Explore Dubai With The Phoenix Tours',
+    heroSummary:
+      'Official DTCM-licensed direct Dubai desert safari, 1000cc Can-Am dune buggy, quad bike, and UAE city tour operator. Free 4x4 hotel pickup across Dubai and 100% Pay on Arrival.',
+    highlights: [
+      'Evening Desert Safari (Lahbab Red Dunes) from AED 120 / adult — 45-min red dune bashing, camel ride, sandboarding & 5-star BBQ buffet.',
+      'Private VIP Land Cruiser 300 Safari at AED 850 flat (up to 6 guests) with custom pickup time & Majlis table service.',
+      'Can-Am Maverick X3 & Polaris RZR 1000cc Dune Buggies from AED 600 — no driving license required.',
+      'Quad Bike ATV Rentals (220cc & 350cc Raptor) from AED 120 with helmets, goggles & desert marshal escort.',
+      'Abu Dhabi Grand Mosque Tour from AED 150, Marina Dhow Cruise from AED 110 & Burj Khalifa Tickets AED 175.',
+    ],
   },
   '/evening-desert-safari': {
     title: 'Evening Desert Safari Dubai | Red Dunes & BBQ Dinner',
     description:
       'Book Dubai evening desert safari from AED 120. Includes 45-min Lahbab red dune bashing, camel rides, sandboarding & live BBQ buffet.',
+    h1: 'Evening Desert Safari Dubai — Lahbab Red Dunes & BBQ',
+    heroSummary:
+      '7-hour signature desert expedition from AED 120 per adult with complimentary 4x4 hotel pickup across Dubai, 45 minutes of high-dune red sand bashing, sunset photography, and live Bedouin camp shows.',
+    highlights: [
+      'Standard Shared 4x4 Evening Safari: AED 120 / adult (free hotel pickup, Lahbab red dunes & live BBQ dinner).',
+      'Morning Sunrise Desert Safari (Private 4x4): AED 450 per Land Cruiser — crisp morning dunes, camel ride & sandboarding.',
+      'Includes Tanoura spin show, fire acrobatics, belly dancing, henna painting & unlimited Arabic coffee, dates, and soft drinks.',
+      'Zero upfront deposit required — 100% Pay on Arrival with free cancellation up to 12 hours prior.',
+    ],
   },
   '/dune-buggy-dubai': {
     title: 'Can-Am & Polaris Dune Buggy Rental Dubai | 1000cc Turbo',
     description:
       'Self-drive 1000cc turbo Can-Am Maverick X3 & Polaris RZR buggies in Dubai Red Dunes. No license needed. Safety gear & desert marshal escort included.',
+    h1: 'Can-Am Maverick X3 & Polaris Dune Buggy Rental Dubai',
+    heroSummary:
+      'Command factory-tuned 1000cc turbo Can-Am Maverick X3 and Polaris RZR dune buggies across private Lahbab Red Dunes tracks. No UAE or international driving license required.',
+    highlights: [
+      'Polaris RZR 1000cc 2-Seater: AED 600 (30 min) or AED 950 (60 min) self-drive across high Lahbab dunes.',
+      'Can-Am Maverick X3 1000cc Turbo 2-Seater: AED 700 (30 min) or AED 1,200 (60 min); 4-Seater Family Buggy from AED 900.',
+      'Full 4-point harness roll cages, helmets, racing goggles, cold bottled water & lead safety marshal escort included.',
+      'Optional private 4x4 Dubai hotel round-trip transfer and evening BBQ camp upgrade available.',
+    ],
   },
   '/quad-biking-dubai': {
     title: 'Quad Biking Dubai (250cc & 350cc) | Desert ATV Rental',
     description:
       'Ride 250cc & 350cc Raptor quad bikes in Dubai Lahbab red dunes. Open desert tracks, safety gear, marshal escort & optional private 4x4 transfer.',
+    h1: 'Quad Biking Dubai — 220cc & 350cc Yamaha Raptor ATVs',
+    heroSummary:
+      'Ride powerful automatic 220cc and sport 350cc Yamaha Raptor quad bikes across inside-circle tracks or open Lahbab red dunes from AED 120 with zero hidden fees.',
+    highlights: [
+      'Inside Circle 220cc Quad Bike: AED 120 (30 min) or AED 220 (60 min) ideal for beginners and younger riders.',
+      'Open Desert Single Quad (250cc): AED 150 (30 min) or AED 250 (60 min) guided across natural red dune ridges.',
+      '350cc Sport Raptor ATV (60 min): AED 350 or Double-Seater 300cc ATV from AED 220.',
+      'Helmets, goggles, safety briefing & lead marshal included; no driving license needed.',
+    ],
   },
   '/private-vip-safari': {
     title: 'Private VIP Desert Safari Dubai | Land Cruiser 300',
     description:
       'Exclusive private VIP desert safari for up to 6 guests at AED 850 flat rate. Dedicated 4x4 vehicle, VIP majlis table service & live BBQ buffet.',
+    h1: 'Private VIP Desert Safari Dubai — Land Cruiser 300 Convoy',
+    heroSummary:
+      'Enjoy an exclusive private 4x4 Toyota Land Cruiser 300 for your family or group (up to 6 guests) at AED 850 flat rate with custom pickup timing and VIP Majlis waiter service.',
+    highlights: [
+      'Flat AED 850 per private Land Cruiser 300 (up to 6 passengers) — zero shared seating.',
+      'Flexible doorstep pickup schedule from any Dubai hotel, villa, residence, or cruise terminal.',
+      'Private VIP Majlis lounge seating at the desert camp with waiter-served gourmet BBQ dinner & shisha at table.',
+      'Complimentary falcon photography session, sunset high-dune stop, sandboarding & camel trek.',
+    ],
   },
   '/abu-dhabi-city-tour-ferrari-world': {
     title: 'Abu Dhabi City Tour & Sheikh Zayed Grand Mosque | Dubai',
     description:
       'Full-day Abu Dhabi sightseeing tour from Dubai with Sheikh Zayed Grand Mosque, Emirates Palace stop, Corniche & optional Ferrari World tickets.',
+    h1: 'Abu Dhabi City Tour & Sheikh Zayed Grand Mosque From Dubai',
+    heroSummary:
+      'Full-day guided capital city expedition from Dubai covering the Sheikh Zayed Grand Mosque, Abu Dhabi Corniche, Emirates Palace photo stop, Heritage Village, and Yas Island Ferrari World.',
+    highlights: [
+      'Shared Full-Day Abu Dhabi Grand Mosque Tour from Dubai: AED 150 / guest with round-trip hotel pickup.',
+      'Private VIP Abu Dhabi Car Tour (up to 6 guests) or Dubai Half-Day City Tour from AED 75.',
+      'Guided architectural entry to Sheikh Zayed Grand Mosque with abaya attire assistance if needed.',
+      'Optional fast-track Ferrari World Yas Island or Louvre Abu Dhabi admission add-ons.',
+    ],
   },
   '/miracle-garden-global-village-combo': {
     title: 'Dubai Miracle Garden & Global Village Combo Tour',
     description:
       'Explore Dubai Miracle Garden and Global Village in one evening. Includes private car transfer (AED 250) and official combo tickets (AED 130/pp).',
+    h1: 'Dubai Miracle Garden & Global Village Private Combo Tour',
+    heroSummary:
+      'Visit two of Dubai’s most iconic seasonal attractions seamlessly in one afternoon-to-evening itinerary with dedicated private chauffeur transport and official entry tickets.',
+    highlights: [
+      'Private Chauffeur Transfer Package: AED 250 flat per car (up to 6 guests) with flexible stay timing.',
+      'Official Miracle Garden & Global Village Entry Combo Tickets: AED 130 per person (optional add-on).',
+      'Afternoon floral walk through 150 million blooms followed by evening dining across 90+ country pavilions.',
+      'Direct hotel drop-off at the end of your Global Village visit with 100% Pay on Arrival.',
+    ],
   },
   '/alexandra-dhow-cruise-dubai-marina': {
     title: 'Alexandra Dhow Cruise Dubai Marina | 5-Star Dinner',
     description:
       '2-hour luxury wooden dhow dinner cruise in Dubai Marina & Ain Dubai with 5-star international buffet, live entertainment, and upper deck views.',
+    h1: 'Dubai Marina Luxury Dhow Dinner Cruise — Ain Dubai Views',
+    heroSummary:
+      'Board a glass-enclosed traditional wooden dhow in Dubai Marina for a 2-hour sunset and skyline dinner cruise past Bluewaters Island, JBR, and Ain Dubai.',
+    highlights: [
+      'Lower Deck or Open-Air Upper Sky Deck dining from AED 110 per guest with red-carpet boarding.',
+      '5-star international buffet dinner with live BBQ grill, vegetarian stations & complimentary soft beverages.',
+      'Live traditional Tanoura dance show and ambient background music along the illuminated Marina canal.',
+      'Optional private or shared Dubai hotel transfers available.',
+    ],
   },
   '/burj-khalifa-tickets': {
     title: 'Burj Khalifa At The Top & Fountain Lake Tickets | Dubai',
     description:
       'Official Burj Khalifa levels 124 & 125 admission tickets (AED 175) and Dubai Fountain Lake Abra cruise (AED 100). Instant confirmation.',
+    h1: 'Burj Khalifa At The Top (124/125) & Fountain Lake Tickets',
+    heroSummary:
+      'Book official timed-entry admission to Burj Khalifa Levels 124 & 125 observation decks (AED 175) and front-row Dubai Fountain Lake traditional Abra boat rides (AED 100).',
+    highlights: [
+      'Burj Khalifa At The Top Levels 124 & 125 Non-Prime Admission: AED 175 with instant digital QR barcode.',
+      'Dubai Fountain Lake Traditional Abra Ride: AED 100 for front-row evening water show views.',
+      'Access the world’s fastest double-deck elevators at 10m/s and 360-degree Downtown Dubai telescopes.',
+      'Bundle easily with Dubai Half-Day City Tour or hotel transfers via our 24/7 WhatsApp concierge.',
+    ],
   },
   '/skydive-dubai-palm': {
     title: 'Skydive Dubai Tandem Jump Palm Jumeirah | AED 2,700',
     description:
       '13,000-ft tandem skydiving freefall over Palm Jumeirah at AED 2,700. Includes USPA master instructor, flight gear, photos & full HD video.',
+    h1: 'Skydive Dubai Tandem Jump Over Palm Jumeirah (13,000 ft)',
+    heroSummary:
+      'Experience a 120mph tandem freefall from 13,000 feet above the iconic Palm Jumeirah Dropzone with a USPA-licensed tandem instructor, professional camera flyer, and HD video.',
+    highlights: [
+      'All-inclusive Palm Jumeirah Tandem Jump Package: AED 2,700 per jumper.',
+      'Includes safety harness, briefing, digital still photos, edited Instagram reel & full HD flight video.',
+      'Panoramic coastal ascent overlooking Palm Jumeirah, Burj Al Arab & Dubai Marina skyline.',
+      'Complimentary private hotel drop-off coordination available.',
+    ],
   },
   '/aya-universe-dubai-experience': {
     title: 'AYA Universe Dubai Tickets | Immersive Light Park',
     description:
       'Official tickets to AYA Universe at WAFI City Mall Dubai (AED 135). 12 immersive cosmic zones with interactive lighting and soundscapes.',
+    h1: 'AYA Universe Dubai Tickets — WAFI City Immersive Park',
+    heroSummary:
+      'Step inside 40,000 sq. ft. of interactive projection art, cosmic light chambers, and motion-reactive soundscapes at AYA Universe inside WAFI City Mall Dubai (AED 135).',
+    highlights: [
+      'Official AYA Universe Admission Ticket: AED 135 per adult with instant mobile e-ticket delivery.',
+      'Explore 12 distinct sensory worlds including Aurora, The Source, Drift, Celestia, Flora & Falls.',
+      'Air-conditioned indoor attraction in WAFI City Mall ideal for families, couples & photographers.',
+      'Easy same-day WhatsApp booking support and optional private chauffeur transfer.',
+    ],
   },
   '/faq': {
     title: 'Dubai Desert Safari FAQs | Timings, Rates & Safety',
     description:
       'Answers to frequently asked questions about Dubai desert safaris, pickup timings, 100% pay on arrival, child safety, and 5-star BBQ camp menus.',
+    h1: 'Dubai Desert Safari & Dune Buggy FAQs (2026 Guide)',
+    heroSummary:
+      'Verified operational answers on Dubai desert safari prices, hotel pickup windows, dress code, child and pregnancy safety guidelines, 100% Pay on Arrival, and free cancellation.',
+    highlights: [
+      'How much is a Dubai Desert Safari? Shared Evening Safari AED 120/pp; Morning Safari AED 450/car; Private VIP AED 850/car.',
+      'Do I need a driving license for dune buggies or quads? No — our private Lahbab desert tracks require no license.',
+      'Payment & Cancellation: 100% Pay on Arrival (Cash, Card, Apple Pay) and free cancellation up to 12 hours before pickup.',
+      'Pickup Coverage: Free 4x4 hotel & home pickup across Downtown, Business Bay, Marina, Palm Jumeirah, JBR, Deira & Bur Dubai.',
+    ],
   },
 };
 
-function renderHtmlWithDynamicCanonical(html: string, req: express.Request): string {
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function setRobotsMetaTag(html: string, content: string): string {
+  if (/<meta\s+name="robots"/i.test(html)) {
+    return html.replace(/<meta\s+name="robots"\s+content="[^"]*"\s*\/?>/i, `<meta name="robots" content="${content}" />`);
+  }
+  return html.replace('</head>', `  <meta name="robots" content="${content}" />\n</head>`);
+}
+
+function renderNotFoundHtml(reqPath: string): string {
+  const safePath = escapeHtml(reqPath);
+  return `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Page Not Found (404) | The Phoenix Desert Safari Dubai</title>
+</head>
+<body style="margin:0;background:#071727;color:#f8fafc;font-family:system-ui,-apple-system,sans-serif;">
+  <main style="max-width:720px;margin:0 auto;padding:64px 20px;">
+    <p style="color:#f59e0b;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;margin:0 0 12px;">HTTP 404 — Page Not Found</p>
+    <h1 style="font-size:32px;line-height:1.2;margin:0 0 16px;">We couldn't find ${safePath}</h1>
+    <p style="color:#cbd5e1;line-height:1.6;margin:0 0 28px;">This URL does not exist or has been retired. Explore our official DTCM-licensed Dubai desert safaris, dune buggies, and city tours below.</p>
+    <nav aria-label="Primary tours" style="display:grid;gap:10px;max-width:420px;">
+      <a href="/" style="color:#38bdf8;text-decoration:none;font-weight:600;">Homepage — All Dubai Tours &rarr;</a>
+      <a href="/evening-desert-safari" style="color:#38bdf8;text-decoration:none;">Evening Desert Safari Dubai (From AED 120)</a>
+      <a href="/dune-buggy-dubai" style="color:#38bdf8;text-decoration:none;">Can-Am &amp; Polaris Dune Buggy Rentals</a>
+      <a href="/quad-biking-dubai" style="color:#38bdf8;text-decoration:none;">Quad Biking Dubai ATVs</a>
+      <a href="/private-vip-safari" style="color:#38bdf8;text-decoration:none;">Private VIP Land Cruiser 300 Safari</a>
+      <a href="/abu-dhabi-city-tour-ferrari-world" style="color:#38bdf8;text-decoration:none;">Abu Dhabi Grand Mosque Tour</a>
+      <a href="/faq" style="color:#38bdf8;text-decoration:none;">Dubai Desert Safari FAQs</a>
+    </nav>
+  </main>
+</body>
+</html>`;
+}
+
+function renderHtmlWithDynamicCanonical(
+  html: string,
+  req: express.Request
+): { status: number; html: string; isNoIndex: boolean } {
   try {
     const CANONICAL_SITE_URL = 'https://desertsafaridxbpro.com';
     const rawUrl = req.originalUrl || req.url || req.path || '/';
     const rawPath = rawUrl.split('?')[0].split('#')[0] || '/';
-    const cleanPath = rawPath === '/' ? '/' : rawPath.replace(/\/+$/, '').toLowerCase();
+    const decoded = safeDecodePathname(rawPath);
+    if (decoded === null) {
+      return { status: 404, html: renderNotFoundHtml(rawPath), isNoIndex: true };
+    }
+    const cleanPath = decoded === '/' ? '/' : decoded.replace(/\/+$/, '').toLowerCase() || '/';
+
+    if (cleanPath === '/admin') {
+      let adminHtml = setRobotsMetaTag(html, 'noindex, nofollow');
+      adminHtml = adminHtml.replace(/<title>[^<]*<\/title>/i, '<title>Admin Console | The Phoenix</title>');
+      adminHtml = adminHtml.replace(
+        /<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/i,
+        `<link rel="canonical" href="${CANONICAL_SITE_URL}/admin" />`
+      );
+      return { status: 200, html: adminHtml, isNoIndex: true };
+    }
+
+    const meta = SERVER_ROUTE_SEO_MAP[cleanPath];
+    if (!meta) {
+      return { status: 404, html: renderNotFoundHtml(cleanPath), isNoIndex: true };
+    }
 
     const canonicalUrl = `${CANONICAL_SITE_URL}${cleanPath === '/' ? '/' : cleanPath}`;
-
     let transformed = html;
 
-    // 1. Dynamic canonical link replacement
+    // 1. Dynamic canonical link replacement (strips UTM/query params cleanly)
     if (transformed.includes('<link rel="canonical"')) {
       transformed = transformed.replace(
         /<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/i,
         `<link rel="canonical" href="${canonicalUrl}" />`
       );
     } else {
-      transformed = transformed.replace(
-        '</head>',
-        `  <link rel="canonical" href="${canonicalUrl}" />\n</head>`
-      );
+      transformed = transformed.replace('</head>', `  <link rel="canonical" href="${canonicalUrl}" />\n</head>`);
     }
 
     // 2. Dynamic og:url replacement
@@ -3079,114 +3393,142 @@ function renderHtmlWithDynamicCanonical(html: string, req: express.Request): str
       );
     }
 
-    // 3. Dynamic Title & Description if matching specific page
-    const meta = SERVER_ROUTE_SEO_MAP[cleanPath];
-    if (meta) {
-      if (meta.title) {
-        transformed = transformed.replace(/<title>[^<]*<\/title>/i, `<title>${meta.title}</title>`);
-        transformed = transformed.replace(
-          /<meta\s+property="og:title"\s+content="[^"]*"\s*\/?>/i,
-          `<meta property="og:title" content="${meta.title}" />`
-        );
-        transformed = transformed.replace(
-          /<meta\s+name="twitter:title"\s+content="[^"]*"\s*\/?>/i,
-          `<meta name="twitter:title" content="${meta.title}" />`
-        );
-      }
-      if (meta.description) {
-        transformed = transformed.replace(
-          /<meta\s+name="description"\s+content="[^"]*"\s*\/?>/i,
-          `<meta name="description" content="${meta.description}" />`
-        );
-        transformed = transformed.replace(
-          /<meta\s+property="og:description"\s+content="[^"]*"\s*\/?>/i,
-          `<meta property="og:description" content="${meta.description}" />`
-        );
-        transformed = transformed.replace(
-          /<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/?>/i,
-          `<meta name="twitter:description" content="${meta.description}" />`
-        );
-      }
-    }
+    // 3. Dynamic Title & Description per canonical route
+    transformed = transformed.replace(/<title>[^<]*<\/title>/i, `<title>${escapeHtml(meta.title)}</title>`);
+    transformed = transformed.replace(
+      /<meta\s+property="og:title"\s+content="[^"]*"\s*\/?>/i,
+      `<meta property="og:title" content="${escapeHtml(meta.title)}" />`
+    );
+    transformed = transformed.replace(
+      /<meta\s+name="twitter:title"\s+content="[^"]*"\s*\/?>/i,
+      `<meta name="twitter:title" content="${escapeHtml(meta.title)}" />`
+    );
+    transformed = transformed.replace(
+      /<meta\s+name="description"\s+content="[^"]*"\s*\/?>/i,
+      `<meta name="description" content="${escapeHtml(meta.description)}" />`
+    );
+    transformed = transformed.replace(
+      /<meta\s+property="og:description"\s+content="[^"]*"\s*\/?>/i,
+      `<meta property="og:description" content="${escapeHtml(meta.description)}" />`
+    );
+    transformed = transformed.replace(
+      /<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/?>/i,
+      `<meta name="twitter:description" content="${escapeHtml(meta.description)}" />`
+    );
 
-    // 4. Server-Side JSON-LD Baseline Injection for non-JS Search & AI Answer Crawlers
+    // 4. Server-Side Schema.org @graph customized per canonical route
     if (!transformed.includes('id="phoenix-ssr-json-ld"')) {
-      const ssrJsonLd = {
+      const ssrGraph = {
         '@context': 'https://schema.org',
-        '@type': ['TravelAgency', 'LocalBusiness'],
-        '@id': `${CANONICAL_SITE_URL}/#organization`,
-        name: 'The Phoenix Desert Safari Dubai',
-        legalName: 'The Phoenix Tourism LLC',
-        url: CANONICAL_SITE_URL,
-        telephone: '+971561505270',
-        email: 'info@desertsafaridxbpro.com',
-        priceRange: 'AED 75 - AED 2700',
-        address: {
-          '@type': 'PostalAddress',
-          streetAddress: 'DAMAC XL Tower, Marasi Dr, Business Bay',
-          addressLocality: 'Dubai',
-          addressRegion: 'Dubai',
-          addressCountry: 'AE',
-        },
-        geo: {
-          '@type': 'GeoCoordinates',
-          latitude: 25.1856,
-          longitude: 55.2708,
-        },
-        areaServed: [
-          'Downtown Dubai',
-          'Business Bay',
-          'Dubai Marina',
-          'Palm Jumeirah',
-          'JBR',
-          'Deira',
-          'Bur Dubai',
-          'Al Barsha',
-          'Lahbab Red Dunes',
+        '@graph': [
+          {
+            '@type': ['TravelAgency', 'LocalBusiness'],
+            '@id': `${CANONICAL_SITE_URL}/#organization`,
+            name: 'The Phoenix Desert Safari Dubai',
+            legalName: 'The Phoenix Travel & Tours LLC',
+            alternateName: ['Phoenix Desert Safari', 'Desert Safari DXB Pro'],
+            description:
+              'Official DTCM-licensed (#102357) direct Dubai desert safari, Can-Am Maverick dune buggy, quad bike, and UAE sightseeing tour operator based in Business Bay, Dubai.',
+            url: `${CANONICAL_SITE_URL}/`,
+            telephone: '+971561505270',
+            email: 'info@desertsafaridxbpro.com',
+            priceRange: 'AED 75 - AED 2700',
+            currenciesAccepted: 'AED, USD, EUR, GBP',
+            paymentAccepted: 'Pay on Arrival, Cash, Credit Card, Apple Pay',
+            hasMap: 'https://www.google.com/maps/search/?api=1&query=DAMAC+XL+Tower+Business+Bay+Dubai',
+            address: {
+              '@type': 'PostalAddress',
+              streetAddress: 'DAMAC XL Tower, Marasi Drive, Business Bay',
+              addressLocality: 'Dubai',
+              addressRegion: 'Dubai',
+              addressCountry: 'AE',
+            },
+            geo: {
+              '@type': 'GeoCoordinates',
+              latitude: 25.1856,
+              longitude: 55.2708,
+            },
+            areaServed: [
+              'Downtown Dubai',
+              'Business Bay',
+              'DIFC',
+              'Dubai Marina',
+              'Palm Jumeirah',
+              'JBR (Jumeirah Beach Residence)',
+              'Jumeirah',
+              'Al Barsha',
+              'Dubai Hills Estate',
+              'Deira',
+              'Bur Dubai',
+              'Lahbab Red Dunes',
+            ],
+            aggregateRating: {
+              '@type': 'AggregateRating',
+              ratingValue: '4.9',
+              reviewCount: '2450',
+              bestRating: '5',
+              worstRating: '1',
+            },
+            sameAs: ['https://www.instagram.com/phoenixdesertsafari', 'https://wa.me/971561505270'],
+          },
+          {
+            '@type': 'WebSite',
+            '@id': `${CANONICAL_SITE_URL}/#website`,
+            url: `${CANONICAL_SITE_URL}/`,
+            name: 'The Phoenix Desert Safari Dubai',
+            publisher: { '@id': `${CANONICAL_SITE_URL}/#organization` },
+            inLanguage: 'en',
+          },
+          {
+            '@type': 'WebPage',
+            '@id': `${canonicalUrl}#webpage`,
+            url: canonicalUrl,
+            name: meta.h1,
+            description: meta.description,
+            isPartOf: { '@id': `${CANONICAL_SITE_URL}/#website` },
+            about: { '@id': `${CANONICAL_SITE_URL}/#organization` },
+            speakable: {
+              '@type': 'SpeakableSpecification',
+              cssSelector: ['h1', '#faq-quick-answers', '#direct-advantage'],
+            },
+          },
+          {
+            '@type': 'BreadcrumbList',
+            itemListElement:
+              cleanPath === '/'
+                ? [{ '@type': 'ListItem', position: 1, name: 'Home', item: `${CANONICAL_SITE_URL}/` }]
+                : [
+                    { '@type': 'ListItem', position: 1, name: 'Home', item: `${CANONICAL_SITE_URL}/` },
+                    { '@type': 'ListItem', position: 2, name: meta.h1, item: canonicalUrl },
+                  ],
+          },
         ],
-        aggregateRating: {
-          '@type': 'AggregateRating',
-          ratingValue: '4.9',
-          reviewCount: '2450',
-          bestRating: '5',
-        },
       };
       transformed = transformed.replace(
         '</head>',
-        `  <script id="phoenix-ssr-json-ld" type="application/ld+json">${JSON.stringify(ssrJsonLd)}</script>\n</head>`
+        `  <script id="phoenix-ssr-json-ld" type="application/ld+json">${JSON.stringify(ssrGraph)}</script>\n</head>`
       );
     }
 
-    return transformed;
+    // 5. Unique Per-Route Semantic Pre-Hydration Content in #root (gives every canonical URL distinct H1, copy & internal links)
+    if (transformed.includes('<div id="root"></div>')) {
+      const escapedH1 = escapeHtml(meta.h1);
+      const escapedSummary = escapeHtml(meta.heroSummary);
+      const highlightsHtml = meta.highlights.map((item) => `<li>${escapeHtml(item)}</li>`).join('');
+      const navLinksHtml = Object.entries(SERVER_ROUTE_SEO_MAP)
+        .filter(([route]) => route !== cleanPath)
+        .map(([route, info]) => `<a href="${route}" style="margin-right:14px;color:#0284c7;">${escapeHtml(info.h1)}</a>`)
+        .join('');
+
+      const ssrSemanticShell = `<div id="root"><header style="background:#071727;color:#fff;padding:24px 16px"><div style="max-width:1200px;margin:0 auto"><strong>The Phoenix Desert Safari Dubai</strong> — Official DTCM Licensed Operator (#102357) | 24/7 WhatsApp: +971 56 150 5270 | Business Bay, Dubai</div></header><main style="max-width:1200px;margin:0 auto;padding:32px 16px;font-family:sans-serif;color:#1c1917"><h1>${escapedH1}</h1><p>${escapedSummary}</p><section id="direct-advantage"><h2>Highlights &amp; Verified Direct Rates (AED)</h2><ul>${highlightsHtml}</ul></section><section id="faq-quick-answers"><h2>Booking Guarantee &amp; Pickup Coverage</h2><p><strong>Payment:</strong> 100% Pay on Arrival (Cash, Card, Apple Pay) with zero upfront deposit. <strong>Cancellation:</strong> Free cancellation up to 12 hours prior. <strong>Pickup Coverage:</strong> Free doorstep 4x4 pickup across Downtown Dubai, Business Bay, DIFC, Dubai Marina, Palm Jumeirah, JBR, Jumeirah, Al Barsha, Dubai Hills, Deira, and Bur Dubai.</p></section><nav aria-label="Explore all Dubai tours" style="margin-top:24px;line-height:1.8">${navLinksHtml}</nav><address style="margin-top:24px">The Phoenix Travel &amp; Tours LLC — DAMAC XL Tower, Marasi Drive, Business Bay, Dubai, UAE | Camp: Lahbab Red Dunes | Phone: +971 56 150 5270 | Email: info@desertsafaridxbpro.com</address></main></div>`;
+      transformed = transformed.replace('<div id="root"></div>', ssrSemanticShell);
+    }
+
+    return { status: 200, html: transformed, isNoIndex: false };
   } catch (err: any) {
     console.warn('[SEO] Dynamic canonical injection notice:', err.message);
-    return html;
+    return { status: 200, html, isNoIndex: false };
   }
-}
-
-// SEO: Serve the prerendered static page for a route (e.g. /evening-desert-safari ->
-// evening-desert-safari/index.html) when one exists, instead of the SPA shell.
-// These static pages carry each tour's unique H1, copy and internal links in raw
-// HTML, so crawlers that do not render JavaScript get the real page content.
-function tryServeStaticRoutePage(req: express.Request, res: express.Response, baseDirs: string[]): boolean {
-  try {
-    const cleanPath = decodeURIComponent((req.path || req.url || '/').split('?')[0]).replace(/\/+$/, '');
-    if (!cleanPath || cleanPath === '/') return false;
-    if (cleanPath.startsWith('/api/') || cleanPath.startsWith('/assets/') || cleanPath.includes('.')) return false;
-    const slug = cleanPath.replace(/^\/+/, '');
-    if (slug.includes('..')) return false;
-    for (const baseDir of baseDirs) {
-      const candidate = path.resolve(baseDir, slug, 'index.html');
-      if (!candidate.startsWith(path.resolve(baseDir))) continue;
-      if (fs.existsSync(candidate) && fs.statSync(candidate).isFile()) {
-        res.setHeader('Content-Type', 'text/html; charset=utf-8');
-        res.setHeader('Cache-Control', 'no-cache');
-        res.send(fs.readFileSync(candidate, 'utf-8'));
-        return true;
-      }
-    }
-  } catch {}
-  return false;
 }
 
 // Vite Integration & Static Assets
@@ -3204,14 +3546,24 @@ async function startServer() {
     });
     app.use(vite.middlewares);
 
-    // Dynamic HTML serving in development with canonical injection
+    // Dynamic HTML serving in development with canonical & strict 404 enforcement
     app.use('*', async (req, res, next) => {
+      if (req.method !== 'GET' && req.method !== 'HEAD') {
+        return next();
+      }
+      if (req.path.includes('.')) {
+        res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+        return res.status(404).end('Not Found');
+      }
       const url = req.originalUrl;
       try {
         let template = fs.readFileSync(path.resolve(__dirname, 'index.html'), 'utf-8');
         template = await vite.transformIndexHtml(url, template);
-        const html = renderHtmlWithDynamicCanonical(template, req);
-        res.status(200).set({ 'Content-Type': 'text/html' }).end(html);
+        const rendered = renderHtmlWithDynamicCanonical(template, req);
+        if (rendered.isNoIndex) {
+          res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+        }
+        res.status(rendered.status).set({ 'Content-Type': 'text/html; charset=utf-8' }).end(rendered.html);
       } catch (e: any) {
         vite.ssrFixStacktrace(e);
         next(e);
@@ -3234,27 +3586,39 @@ async function startServer() {
         })
       );
       app.get('*', (req, res) => {
-        if (tryServeStaticRoutePage(req, res, [distPath, __dirname])) return;
+        if (req.path.includes('.')) {
+          res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+          return res.status(404).end('Not Found');
+        }
         try {
           const rawHtml = fs.readFileSync(path.join(distPath, 'index.html'), 'utf-8');
-          const finalHtml = renderHtmlWithDynamicCanonical(rawHtml, req);
+          const rendered = renderHtmlWithDynamicCanonical(rawHtml, req);
           res.setHeader('Content-Type', 'text/html; charset=utf-8');
           res.setHeader('Cache-Control', 'no-cache');
-          res.send(finalHtml);
+          if (rendered.isNoIndex) {
+            res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+          }
+          res.status(rendered.status).send(rendered.html);
         } catch (e) {
-          res.sendFile(path.join(distPath, 'index.html'));
+          res.status(503).send('Application error loading index.');
         }
       });
     } else {
       app.get('*', (req, res) => {
-        if (tryServeStaticRoutePage(req, res, [__dirname])) return;
+        if (req.path.includes('.')) {
+          res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+          return res.status(404).end('Not Found');
+        }
         const rootIndex = path.resolve(__dirname, 'index.html');
         if (fs.existsSync(rootIndex)) {
           const rawHtml = fs.readFileSync(rootIndex, 'utf-8');
-          const finalHtml = renderHtmlWithDynamicCanonical(rawHtml, req);
+          const rendered = renderHtmlWithDynamicCanonical(rawHtml, req);
           res.setHeader('Content-Type', 'text/html; charset=utf-8');
           res.setHeader('Cache-Control', 'no-cache');
-          return res.send(finalHtml);
+          if (rendered.isNoIndex) {
+            res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+          }
+          return res.status(rendered.status).send(rendered.html);
         }
         res.status(503).send('Application is building or dist folder not found. Please run "npm run build".');
       });

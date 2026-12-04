@@ -215,18 +215,24 @@ export const AiBookingAgentWidget: React.FC<AiBookingAgentWidgetProps> = ({
   return (
     <>
       {/* Floating AI Concierge Trigger (Bottom-Left to avoid WhatsApp FAB on Bottom-Right) */}
-      <div className="fixed bottom-4 left-4 sm:bottom-5 sm:left-5 z-40">
+      <div className="fixed bottom-4 left-3 sm:bottom-5 sm:left-5 z-40">
         <button
           type="button"
           onClick={() => setIsOpen((prev) => !prev)}
           aria-label="Toggle Phoenix AI Desert Concierge"
-          title="AI Safari Concierge"
-          className="flex items-center justify-center gap-2.5 w-12 h-12 2xl:w-auto 2xl:h-auto 2xl:px-4 2xl:py-3 rounded-full bg-[#1C1917] hover:bg-stone-800 text-white border border-amber-500/50 shadow-2xl transition-all hover:scale-105 active:scale-95 cursor-pointer"
+          title="Ask Phoenix AI Safari Concierge"
+          className="group flex items-center justify-center gap-2 px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-full bg-[#0F172A]/95 hover:bg-[#1E293B] text-white border border-amber-400/70 ring-2 ring-amber-500/25 shadow-[0_8px_28px_rgba(234,88,12,0.35)] backdrop-blur-md transition-all hover:scale-105 active:scale-95 cursor-pointer"
         >
-          <span className="w-7 h-7 rounded-full bg-gradient-to-br from-[#EA580C] to-[#D97706] flex items-center justify-center shrink-0">
-            <MaterialIcon name="smart_toy" className="text-[18px] text-white" />
+          <span className="relative w-7 h-7 rounded-full bg-gradient-to-br from-[#EA580C] to-[#F59E0B] flex items-center justify-center shrink-0 shadow-sm">
+            <MaterialIcon name="smart_toy" className="text-[17px] text-white" />
+            <span className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-[#0F172A] animate-pulse"></span>
           </span>
-          <span className="text-xs font-bold tracking-wide hidden 2xl:inline">AI Safari Concierge</span>
+          <span className="text-[11px] font-bold tracking-wide text-amber-100 group-hover:text-white sm:hidden">
+            AI Chat
+          </span>
+          <span className="text-xs font-bold tracking-wide text-amber-50 group-hover:text-white hidden sm:inline">
+            AI Concierge
+          </span>
         </button>
       </div>
 

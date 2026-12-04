@@ -1,0 +1,17 @@
+{
+  "name": "The Phoenix Desert Safari Dubai",
+  "short_name": "Phoenix Safari",
+  "description": "Direct DTCM-licensed Dubai desert safari, Can-Am dune buggy, quad bike, and UAE city tour operator in Business Bay, Dubai.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAF6F0",
+  "theme_color": "#0B1E33",
+  "icons": [
+    {
+      "src": "/PhoenixLogo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

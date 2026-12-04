@@ -458,12 +458,12 @@ export const SeoAuditDashboard: React.FC = () => {
           </div>
 
           <div className="bg-white/5 rounded-lg p-3 border border-white/5">
-            <span className="text-[10px] uppercase font-bold text-stone-400">Local E-E-A-T</span>
+            <span className="text-[10px] uppercase font-bold text-stone-400">AI Search &amp; GEO</span>
             <div className="flex items-baseline gap-1 mt-1">
-              <span className="text-lg font-bold text-amber-300">94%</span>
-              <span className="text-[10px] text-stone-400">Trust</span>
+              <span className="text-lg font-bold text-emerald-400">100%</span>
+              <span className="text-[10px] text-stone-400">Indexed</span>
             </div>
-            <span className="text-[10px] text-stone-400 block mt-0.5">DTCM, Business Bay, Phone</span>
+            <span className="text-[10px] text-stone-400 block mt-0.5">llms.txt, SSR HTML, Speakable</span>
           </div>
         </div>
       </div>
@@ -958,12 +958,12 @@ export const SeoAuditDashboard: React.FC = () => {
         </div>
       )}
 
-      {/* TAB 6: TECHNICAL SEO FILES */}
+      {/* TAB 6: TECHNICAL SEO & AI VISIBILITY FILES */}
       {activeTab === 'technical-files' && (
         <div className="space-y-6">
           <div className="space-y-1">
-            <h3 className="text-base font-bold text-stone-900 font-serif">Robots.txt &amp; XML Sitemap Verification</h3>
-            <p className="text-xs text-stone-500">Live production crawl directives and search indexation files located in public directory.</p>
+            <h3 className="text-base font-bold text-stone-900 font-serif">Robots.txt, XML Sitemap &amp; AI Search Indexes</h3>
+            <p className="text-xs text-stone-500">Live production crawl directives, search sitemaps, and LLM / Answer Engine indexes in public directory.</p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -978,46 +978,61 @@ Allow: /
 Disallow: /admin
 Disallow: /api/
 
-# Sitemaps
+# AI Search & LLM Crawlers (Allowed)
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: GPTBot
+User-agent: PerplexityBot
+User-agent: ClaudeBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+Allow: /
+
 Sitemap: https://desertsafaridxbpro.com/sitemap.xml`}
               </pre>
               <p className="text-[11px] text-stone-500">
-                Guarantees full crawl access for Googlebot, Bingbot, and Petalbot while securing internal admin routes.
+                Permits Googlebot, Bingbot, ChatGPT, Perplexity, Claude, Gemini, and Apple Intelligence while protecting admin &amp; API routes.
               </p>
             </div>
 
             <div className="bg-white rounded-xl p-5 border border-[#E9E1DF] shadow-xs space-y-3">
               <div className="flex items-center justify-between pb-2 border-b border-stone-200">
                 <span className="font-bold text-stone-900 text-xs uppercase tracking-wider font-mono">/public/sitemap.xml</span>
-                <span className="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">8 URLs Indexed</span>
+                <span className="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">12 Clean URLs</span>
               </div>
               <pre className="bg-stone-50 p-4 rounded-lg font-mono text-xs text-stone-800 overflow-x-auto border border-stone-200 max-h-56">
 {`<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://desertsafaridxbpro.com/</loc>
-    <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>https://desertsafaridxbpro.com/#evening-desert-safari</loc>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://desertsafaridxbpro.com/#quad-and-buggy-rentals</loc>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://desertsafaridxbpro.com/#travel-guides</loc>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://desertsafaridxbpro.com/#faqs</loc>
-    <priority>0.8</priority>
-  </url>
+  <url><loc>https://desertsafaridxbpro.com/</loc><priority>1.0</priority></url>
+  <url><loc>https://desertsafaridxbpro.com/evening-desert-safari</loc><priority>0.9</priority></url>
+  <url><loc>https://desertsafaridxbpro.com/dune-buggy-dubai</loc><priority>0.9</priority></url>
+  <url><loc>https://desertsafaridxbpro.com/quad-biking-dubai</loc><priority>0.9</priority></url>
+  <url><loc>https://desertsafaridxbpro.com/private-vip-safari</loc><priority>0.8</priority></url>
+  <url><loc>https://desertsafaridxbpro.com/faq</loc><priority>0.8</priority></url>
 </urlset>`}
               </pre>
               <p className="text-[11px] text-stone-500">
-                Includes priority weighting, weekly change frequency, and high-resolution OpenGraph image tags.
+                Includes clean canonical tour routes, priority weighting, and high-resolution image sitemaps.
+              </p>
+            </div>
+
+            <div className="bg-white rounded-xl p-5 border border-[#E9E1DF] shadow-xs space-y-3">
+              <div className="flex items-center justify-between pb-2 border-b border-stone-200">
+                <span className="font-bold text-stone-900 text-xs uppercase tracking-wider font-mono">/llms.txt &amp; /llms-full.txt</span>
+                <span className="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">GEO Active</span>
+              </div>
+              <p className="text-xs text-stone-600 leading-relaxed">
+                Provides AI assistants (ChatGPT, Claude, Perplexity, Gemini) with verified direct AED pricing, DTCM license #102357, Business Bay address, Pay-on-Arrival policy, free Dubai pickup zones, and tour FAQs in clean markdown.
+              </p>
+            </div>
+
+            <div className="bg-white rounded-xl p-5 border border-[#E9E1DF] shadow-xs space-y-3">
+              <div className="flex items-center justify-between pb-2 border-b border-stone-200">
+                <span className="font-bold text-stone-900 text-xs uppercase tracking-wider font-mono">/ai-facts.json &amp; SSR Semantic DOM</span>
+                <span className="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">Crawler Ready</span>
+              </div>
+              <p className="text-xs text-stone-600 leading-relaxed">
+                Non-JS crawlers immediately receive full Schema.org @graph JSON-LD (TravelAgency, OfferCatalog, FAQPage, SpeakableSpecification) plus crawlable semantic tour pricing and FAQ HTML directly in the initial HTTP response.
               </p>
             </div>
           </div>

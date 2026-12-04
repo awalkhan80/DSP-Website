@@ -2,22 +2,27 @@
   RewriteEngine On
   RewriteBase /
 
-  # Redirect HTTP to HTTPS
-  RewriteCond %{HTTPS} off
-  RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+  # Single-hop canonical redirect: HTTP or www -> https://desertsafaridxbpro.com
+  RewriteCond %{HTTPS} off [OR]
+  RewriteCond %{HTTP_HOST} ^www\.desertsafaridxbpro\.com$ [NC]
+  RewriteCond %{HTTP_HOST} ^(?:www\.)?(desertsafaridxbpro\.com)$ [NC]
+  RewriteRule ^(.*)$ https://%1/$1 [L,R=301]
 
-  # If dist directory exists, route requests to dist/
+  # Never rewrite inside /dist again (prevents rewrite loops / 500s)
+  RewriteCond %{REQUEST_URI} ^/dist/
+  RewriteRule ^ - [L]
+
+  # Serve existing files inside dist/ if built
   RewriteCond %{DOCUMENT_ROOT}/dist%{REQUEST_URI} -f
   RewriteRule ^(.*)$ dist/$1 [L]
 
-  RewriteCond %{DOCUMENT_ROOT}/dist%{REQUEST_URI} -d
-  RewriteRule ^(.*)$ dist/$1/ [L]
-
-  # If dist/index.html exists, forward all SPA routes to dist/index.html
+  # Forward non-file SPA routes to dist/index.html if present
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
   RewriteCond %{DOCUMENT_ROOT}/dist/index.html -f
   RewriteRule ^ dist/index.html [L]
 
-  # Fallback: if files are directly in root
+  # Fallback if deployed directly from web root
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
   RewriteRule . /index.html [L]

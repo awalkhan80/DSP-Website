@@ -14,6 +14,21 @@ interface FooterProps {
   experiences?: Experience[];
 }
 
+const TOUR_CANONICAL_HREFS: Record<string, string> = {
+  'evening-desert-safari': '/evening-desert-safari',
+  'morning-desert-safari': '/evening-desert-safari',
+  'private-vip-safari': '/private-vip-safari',
+  'quad-bike-atv': '/quad-biking-dubai',
+  'can-am-buggy-safari': '/dune-buggy-dubai',
+  'dubai-half-day-city-tour': '/abu-dhabi-city-tour-ferrari-world',
+  'abu-dhabi-tour-from-dubai': '/abu-dhabi-city-tour-ferrari-world',
+  'marina-luxury-dhow-cruise': '/alexandra-dhow-cruise-dubai-marina',
+  'burj-khalifa-124-125': '/burj-khalifa-tickets',
+  'burj-khalifa-fountain-lake-ride': '/burj-khalifa-tickets',
+  'skydive-dubai-tandem-palm': '/skydive-dubai-palm',
+  'miracle-garden-global-village-combo': '/miracle-garden-global-village-combo',
+};
+
 export const Footer: React.FC<FooterProps> = ({
   onSelectExperience,
   onOpenPrivacy,
@@ -34,7 +49,18 @@ export const Footer: React.FC<FooterProps> = ({
           {/* Column 1: Brand & Licenses */}
           <div className="space-y-4">
             <div className="flex items-center gap-2">
-              <a href="#" className="cursor-pointer">
+              <a
+                href="/"
+                onClick={(e) => {
+                  e.preventDefault();
+                  if (window.location.pathname !== '/') {
+                    window.history.pushState({}, '', '/');
+                    window.dispatchEvent(new PopStateEvent('popstate'));
+                  }
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+                className="cursor-pointer"
+              >
                 <PhoenixLogo className="h-10 w-auto" />
               </a>
             </div>
@@ -57,62 +83,124 @@ export const Footer: React.FC<FooterProps> = ({
             </div>
           </div>
 
-          {/* Column 2: Experiences */}
+          {/* Column 2: Experiences (Crawlable Canonical Internal Links) */}
           <div className="space-y-4">
             <h3 className="text-lg text-white font-bold font-serif">Experiences</h3>
             <ul className="space-y-2 text-xs text-stone-400">
               {toursList.length > 0 ? (
-                toursList.map((tour) => (
-                  <li key={tour.id}>
-                    <button
-                      type="button"
-                      onClick={() => onSelectExperience(tour.id)}
-                      className="min-h-[36px] py-1 hover:text-[#38BDF8] transition-colors cursor-pointer text-left truncate max-w-full"
-                    >
-                      {tour.title}
-                    </button>
-                  </li>
-                ))
+                toursList.map((tour) => {
+                  const href = TOUR_CANONICAL_HREFS[tour.id] || '/evening-desert-safari';
+                  return (
+                    <li key={tour.id}>
+                      <a
+                        href={href}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          window.history.pushState({}, '', href);
+                          window.dispatchEvent(new PopStateEvent('popstate'));
+                          onSelectExperience(tour.id);
+                        }}
+                        className="inline-block min-h-[36px] py-1 hover:text-[#38BDF8] transition-colors cursor-pointer text-left truncate max-w-full"
+                      >
+                        {tour.title}
+                      </a>
+                    </li>
+                  );
+                })
               ) : (
                 <>
                   <li>
-                    <button
-                      type="button"
-                      onClick={() => onSelectExperience('evening-desert-safari')}
+                    <a
+                      href="/evening-desert-safari"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        onSelectExperience('evening-desert-safari');
+                      }}
                       className="hover:text-[#38BDF8] transition-colors cursor-pointer text-left"
                     >
                       Evening Red Dune Safari
-                    </button>
+                    </a>
                   </li>
                   <li>
-                    <button
-                      type="button"
-                      onClick={() => onSelectExperience('morning-desert-safari')}
+                    <a
+                      href="/dune-buggy-dubai"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        onSelectExperience('can-am-buggy-safari');
+                      }}
                       className="hover:text-[#38BDF8] transition-colors cursor-pointer text-left"
                     >
-                      Morning Sunrise Dune Tour
-                    </button>
+                      Can-Am Buggy &amp; Polaris RZR
+                    </a>
                   </li>
                   <li>
-                    <button
-                      type="button"
-                      onClick={() => onSelectExperience('can-am-buggy-safari')}
+                    <a
+                      href="/quad-biking-dubai"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        onSelectExperience('quad-bike-atv');
+                      }}
                       className="hover:text-[#38BDF8] transition-colors cursor-pointer text-left"
                     >
-                      Can-Am Buggy &amp; Yamaha Quad 1000cc
-                    </button>
+                      Quad Biking Dubai (220cc &amp; 350cc)
+                    </a>
                   </li>
                   <li>
-                    <button
-                      type="button"
-                      onClick={() => onSelectExperience('private-vip-safari')}
+                    <a
+                      href="/private-vip-safari"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        onSelectExperience('private-vip-safari');
+                      }}
                       className="hover:text-[#38BDF8] transition-colors cursor-pointer text-left"
                     >
                       Private VIP Desert Convoy
-                    </button>
+                    </a>
                   </li>
                 </>
               )}
+              <li>
+                <a
+                  href="/abu-dhabi-city-tour-ferrari-world"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    window.history.pushState({}, '', '/abu-dhabi-city-tour-ferrari-world');
+                    window.dispatchEvent(new PopStateEvent('popstate'));
+                    onSelectExperience('abu-dhabi-tour-from-dubai');
+                  }}
+                  className="inline-block min-h-[36px] py-1 hover:text-[#38BDF8] transition-colors cursor-pointer"
+                >
+                  Abu Dhabi &amp; Grand Mosque Tour
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/burj-khalifa-tickets"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    window.history.pushState({}, '', '/burj-khalifa-tickets');
+                    window.dispatchEvent(new PopStateEvent('popstate'));
+                    onSelectExperience('burj-khalifa-124-125');
+                  }}
+                  className="inline-block min-h-[36px] py-1 hover:text-[#38BDF8] transition-colors cursor-pointer"
+                >
+                  Burj Khalifa &amp; Fountain Tickets
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/faq"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    window.history.pushState({}, '', '/faq');
+                    window.dispatchEvent(new PopStateEvent('popstate'));
+                    document.getElementById('faqs')?.scrollIntoView({ behavior: 'smooth' });
+                  }}
+                  className="inline-block min-h-[36px] py-1 hover:text-[#38BDF8] transition-colors cursor-pointer"
+                >
+                  Dubai Desert Safari FAQs
+                </a>
+              </li>
             </ul>
           </div>
 

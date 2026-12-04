@@ -105,9 +105,13 @@ export const Header: React.FC<HeaderProps> = ({
           {/* Brand Logo */}
           <div className="flex items-center min-w-0 shrink-0">
             <a
-              href="#"
+              href="/"
               onClick={(e) => {
                 e.preventDefault();
+                if (window.location.pathname !== '/') {
+                  window.history.pushState({}, '', '/');
+                  window.dispatchEvent(new PopStateEvent('popstate'));
+                }
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
               className="flex items-center group cursor-pointer"
