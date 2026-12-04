@@ -2,6 +2,7 @@ import express from 'express';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import fs from 'fs';
+import crypto from 'crypto';
 import nodemailer from 'nodemailer';
 import dotenv from 'dotenv';
 import { GoogleGenAI } from '@google/genai';
@@ -156,6 +157,7 @@ app.use((req, res, next) => {
     req.path.startsWith('/src/') ||
     req.path.startsWith('/node_modules/') ||
     req.path.startsWith('/assets/') ||
+    req.path.startsWith('/uploads/') ||
     req.path === '/robots.txt' ||
     req.path === '/llms.txt' ||
     req.path === '/llms-full.txt' ||
@@ -536,6 +538,126 @@ app.post('/api/test-email', emailRateLimiter, requireAdminAuth, async (req, res)
       error: 'Failed to dispatch test email',
       details: error?.message || 'SMTP Connection Error',
     });
+  }
+});
+
+// 2B. API: Admin Image Upload & Safe /uploads Static Delivery
+const UPLOADS_DIR = path.resolve(__dirname, 'uploads');
+const CMS_DATA_DIR = path.resolve(__dirname, 'data');
+const CMS_STATE_FILE = path.resolve(CMS_DATA_DIR, 'cms-state.json');
+
+const ALLOWED_IMAGE_MIMES: Record<string, string> = {
+  'image/jpeg': 'jpg',
+  'image/jpg': 'jpg',
+  'image/png': 'png',
+  'image/webp': 'webp',
+  'image/gif': 'gif',
+};
+
+function detectImageExtension(buffer: Buffer, declaredMime?: string): string | null {
+  if (!buffer || buffer.length < 12) return null;
+  if (buffer[0] === 0xff && buffer[1] === 0xd8 && buffer[2] === 0xff) return 'jpg';
+  if (buffer[0] === 0x89 && buffer[1] === 0x50 && buffer[2] === 0x4e && buffer[3] === 0x47) return 'png';
+  if (
+    buffer.subarray(0, 4).toString('ascii') === 'RIFF' &&
+    buffer.subarray(8, 12).toString('ascii') === 'WEBP'
+  ) {
+    return 'webp';
+  }
+  if (buffer.subarray(0, 4).toString('ascii') === 'GIF8') return 'gif';
+  if (declaredMime && ALLOWED_IMAGE_MIMES[declaredMime.toLowerCase()]) {
+    return null;
+  }
+  return null;
+}
+
+app.get('/uploads/:filename', (req, res) => {
+  const filename = String(req.params.filename || '');
+  if (!/^[a-zA-Z0-9_-]+\.(jpg|jpeg|png|webp|gif)$/i.test(filename)) {
+    res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+    return res.status(404).send('Not Found');
+  }
+  const resolvedPath = path.resolve(UPLOADS_DIR, filename);
+  if (!resolvedPath.startsWith(UPLOADS_DIR + path.sep) || !fs.existsSync(resolvedPath)) {
+    res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+    return res.status(404).send('Not Found');
+  }
+  res.setHeader('Cache-Control', 'public, max-age=2592000');
+  return res.sendFile(resolvedPath);
+});
+
+app.post('/api/admin/upload-image', requireAdminAuth, (req, res) => {
+  try {
+    const rawData = typeof req.body?.dataBase64 === 'string' ? req.body.dataBase64.trim() : '';
+    const mimeType = typeof req.body?.mimeType === 'string' ? req.body.mimeType.trim().toLowerCase() : '';
+    if (!rawData) {
+      return res.status(400).json({ ok: false, error: 'Missing image payload.' });
+    }
+    const base64Body = rawData.includes(',') ? rawData.split(',')[1] : rawData;
+    const buffer = Buffer.from(base64Body, 'base64');
+    if (buffer.length === 0 || buffer.length > 6 * 1024 * 1024) {
+      return res.status(400).json({ ok: false, error: 'Image must be between 1 byte and 6 MB.' });
+    }
+    const safeExt = detectImageExtension(buffer, mimeType);
+    if (!safeExt) {
+      return res.status(400).json({ ok: false, error: 'Unsupported or corrupted image file. Use JPG, PNG, WebP, or GIF.' });
+    }
+    fs.mkdirSync(UPLOADS_DIR, { recursive: true });
+    const safeName = `${crypto.randomUUID()}.${safeExt}`;
+    const targetPath = path.resolve(UPLOADS_DIR, safeName);
+    if (!targetPath.startsWith(UPLOADS_DIR + path.sep)) {
+      return res.status(400).json({ ok: false, error: 'Invalid upload destination.' });
+    }
+    fs.writeFileSync(targetPath, buffer);
+    return res.json({
+      ok: true,
+      url: `/uploads/${safeName}`,
+      filename: safeName,
+      sizeBytes: buffer.length,
+    });
+  } catch (err: any) {
+    return res.status(500).json({ ok: false, error: err?.message || 'Image upload failed' });
+  }
+});
+
+// 2C. API: Storefront CMS & Catalog Persistence
+app.get('/api/cms-state', (req, res) => {
+  try {
+    if (!fs.existsSync(CMS_STATE_FILE)) {
+      return res.json({ ok: true, state: null });
+    }
+    const raw = fs.readFileSync(CMS_STATE_FILE, 'utf-8');
+    const parsed = JSON.parse(raw);
+    return res.json({ ok: true, state: parsed });
+  } catch {
+    return res.json({ ok: true, state: null });
+  }
+});
+
+app.post('/api/admin/cms-state', requireAdminAuth, (req, res) => {
+  try {
+    const body = req.body || {};
+    const payload = {
+      updatedAt: new Date().toISOString(),
+      cmsConfig: body.cmsConfig && typeof body.cmsConfig === 'object' ? body.cmsConfig : undefined,
+      experiences: Array.isArray(body.experiences) ? body.experiences : undefined,
+      offRoadPricing: body.offRoadPricing && typeof body.offRoadPricing === 'object' ? body.offRoadPricing : undefined,
+    };
+    fs.mkdirSync(CMS_DATA_DIR, { recursive: true });
+    const existing = fs.existsSync(CMS_STATE_FILE)
+      ? JSON.parse(fs.readFileSync(CMS_STATE_FILE, 'utf-8') || '{}')
+      : {};
+    const merged = {
+      ...existing,
+      ...(payload.cmsConfig ? { cmsConfig: payload.cmsConfig } : {}),
+      ...(payload.experiences ? { experiences: payload.experiences } : {}),
+      ...(payload.offRoadPricing ? { offRoadPricing: payload.offRoadPricing } : {}),
+      updatedAt: payload.updatedAt,
+    };
+    fs.writeFileSync(CMS_STATE_FILE, JSON.stringify(merged, null, 2), 'utf-8');
+    return res.json({ ok: true, updatedAt: merged.updatedAt });
+  } catch (err: any) {
+    return res.status(500).json({ ok: false, error: err?.message || 'Failed to persist CMS state' });
   }
 });
 

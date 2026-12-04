@@ -4,12 +4,21 @@ import { MaterialIcon } from './icons/MaterialIcon';
 interface AboutExperienceSectionProps {
   onLearnMore?: () => void;
   onOpenBooking?: () => void;
+  aboutImage?: string;
+  aboutAlt?: string;
 }
 
 export const AboutExperienceSection: React.FC<AboutExperienceSectionProps> = ({
   onLearnMore,
   onOpenBooking,
+  aboutImage,
+  aboutAlt,
 }) => {
+  const imageUrl = aboutImage || '/assets/images/about-phoenix-tours.jpg';
+  const imageAlt =
+    aboutAlt ||
+    'Luxury white 4x4 Toyota Land Cruiser and Bedouin Arabian desert camp overlooking Lahbab dunes at sunset';
+
   return (
     <section id="about-experience" className="w-full py-12 sm:py-20 bg-white border-b border-stone-200/60 scroll-mt-20">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-16">
@@ -18,8 +27,8 @@ export const AboutExperienceSection: React.FC<AboutExperienceSectionProps> = ({
           <div className="lg:col-span-5 relative min-w-0">
             <div className="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white aspect-[4/5] bg-stone-100 max-w-md mx-auto lg:max-w-none">
               <img
-                src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=900&auto=format&fit=crop&q=80"
-                alt="Traveler exploring Arabian desert landscape"
+                src={imageUrl}
+                alt={imageAlt}
                 className="w-full h-full object-cover"
                 loading="lazy"
               />

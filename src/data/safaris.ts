@@ -226,7 +226,7 @@ export const EXPERIENCES: Experience[] = [
     priceAED: 1000,
     priceUnit: '/ Buggy',
     description: 'Drive 2-seater or 4-seater Can-Am Maverick X3 Turbo buggies with roll cages, 4-point harnesses, and desert guides. Direct meeting point at Lahbab camp or private 4x4 luxury transfer available.',
-    image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBmUuhU2zvZss3m2z-biFjAJWSc-FFBbo1m6ZnN3dfwWCVNQG6SnfV_9_rKM4lG_4ZxVczonwj4fFA8ROhBmd3wkntbAFTYyWk5iVKcvLmfug4xiWYsSITDwsR4KLWVGBghcaRz5lIZ-3lZl4hKk4yEG5pD_1nxWvvUe2jR7HOnv1ZMSUb2WelPbcAkCKqeglh2mmFr64taMzfh-Z42tEhCHT2lzyKMiOgMV3-AEgDrmDbgWeGZEJmFPw',
+    image: '/assets/images/can-am-maverick-buggy.jpg',
     altText: 'A customized high-performance Can-Am Maverick dune buggy racing over the crest of high desert dunes near Dubai kicking up sand with passengers wearing protective helmets',
     highlights: [
       'Can-Am Maverick X3 Turbo',

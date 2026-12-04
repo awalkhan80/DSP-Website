@@ -67,8 +67,7 @@ export const TRAVEL_GUIDES: GuideArticle[] = [
     readTime: '5 min read',
     publishedDate: 'Dec 2026',
     author: 'Marshal Zaid • Lead Off-Road Instructor',
-    image:
-      'https://lh3.googleusercontent.com/aida-public/AB6AXuBmUuhU2zvZss3m2z-biFjAJWSc-FFBbo1m6ZnN3dfwWCVNQG6SnfV_9_rKM4lG_4ZxVczonwj4fFA8ROhBmd3wkntbAFTYyWk5iVKcvLmfug4xiWYsSITDwsR4KLWVGBghcaRz5lIZ-3lZl4hKk4yEG5pD_1nxWvvUe2jR7HOnv1ZMSUb2WelPbcAkCKqeglh2mmFr64taMzfh-Z42tEhCHT2lzyKMiOgMV3-AEgDrmDbgWeGZEJmFPw',
+    image: '/assets/images/can-am-maverick-buggy.jpg',
     altText: 'Can-Am Maverick X3 Turbo dune buggy powering across the crest of high Dubai desert sand dunes',
     content: {
       intro:
@@ -127,12 +126,25 @@ export const TRAVEL_GUIDES: GuideArticle[] = [
   },
 ];
 
+import { TravelGuidePhotoItem } from '../types';
+
 interface TravelGuidesSectionProps {
   onOpenArticle?: (article: GuideArticle) => void;
+  guidePhotos?: Record<string, TravelGuidePhotoItem>;
 }
 
-export const TravelGuidesSection: React.FC<TravelGuidesSectionProps> = () => {
+export const TravelGuidesSection: React.FC<TravelGuidesSectionProps> = ({ guidePhotos }) => {
   const [selectedArticle, setSelectedArticle] = useState<GuideArticle | null>(null);
+
+  const resolvedGuides = TRAVEL_GUIDES.map((g) => {
+    const override = guidePhotos?.[g.id];
+    if (!override) return g;
+    return {
+      ...g,
+      image: override.image || g.image,
+      altText: override.altText || g.altText,
+    };
+  });
 
   return (
     <section id="travel-guides" className="w-full py-12 sm:py-16 bg-[#F5ECE1] scroll-mt-24 border-t border-amber-200/60">
@@ -160,7 +172,7 @@ export const TravelGuidesSection: React.FC<TravelGuidesSectionProps> = () => {
 
         {/* 3 Articles Grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
-          {TRAVEL_GUIDES.map((guide) => (
+          {resolvedGuides.map((guide) => (
             <article
               key={guide.id}
               className="bg-white rounded-2xl overflow-hidden border border-amber-100 shadow-[0_4px_20px_rgba(0,0,0,0.04)] flex flex-col justify-between hover:shadow-lg transition-all group min-w-0"

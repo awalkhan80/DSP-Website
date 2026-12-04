@@ -4,8 +4,9 @@
  */
 
 import React, { useState, useEffect } from 'react';
-import { Currency, Experience, OffRoadPricingConfig, Review } from './types';
+import { Currency, Experience, OffRoadPricingConfig, Review, CMSConfig } from './types';
 import { DEFAULT_OFF_ROAD_PRICING, EXPERIENCES, REVIEWS } from './data/safaris';
+import { mergeCmsWithDefaults } from './data/pageMediaDefaults';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { TopDestinationsSection } from './components/TopDestinationsSection';
@@ -30,8 +31,9 @@ import { ReviewModal } from './components/ReviewModal';
 import { WhatsAppDrawer } from './components/WhatsAppDrawer';
 import { AiBookingAgentWidget } from './components/AiBookingAgentWidget';
 import { InfoModal } from './components/InfoModal';
-import { AdminDashboard, CMSConfig } from './components/admin/AdminDashboard';
+import { AdminDashboard } from './components/admin/AdminDashboard';
 import { AdminLoginModal } from './components/admin/AdminLoginModal';
+import { persistCmsStateToServer } from './components/admin/mediaUploadHelper';
 import { getStoredAdminSession, clearAdminSession, AdminSession } from './utils/adminAuth';
 import { getRouteSeoForPath, useCanonicalSeo } from './utils/useCanonicalSeo';
 import { MaterialIcon } from './components/icons/MaterialIcon';
@@ -54,8 +56,6 @@ export default function App() {
 
   // Dynamic CMS Configuration
   const [cmsConfig, setCmsConfig] = useState<CMSConfig>(() => {
-    const defaultTicker =
-      'Direct Tour Operator • Free Home & Hotel Pickup Across Dubai | Instant Confirmation';
     try {
       const saved = localStorage.getItem('phoenix_cms_config');
       if (saved) {
@@ -66,31 +66,28 @@ export default function App() {
             .replace(/DTCM\s*Licensed\s*/gi, '')
             .trim();
         }
-        return parsed;
+        return mergeCmsWithDefaults(parsed);
       }
     } catch (e) {
       console.warn('Error reading stored cmsConfig', e);
     }
-    return {
-      heroTitle: "Explore Dubai With The Phoenix Tours",
-      heroSubtitle:
-        'Discover breathtaking red dunes, unforgettable Bedouin camp experiences, and expertly crafted luxury tours across Dubai and beyond.',
-      heroImage:
-        'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=1800&auto=format&fit=crop&q=85',
-      announcementTicker: defaultTicker,
-      showAnnouncement: true,
-      defaultBookingExperience: 'evening-desert-safari',
-      directPhone: '+971 56 150 5270',
-      headquarters: 'DAMAC XL Tower - Business Bay, Dubai',
-      whatsappWebhook: 'UltraMsg v2.4 (Active Webhook)',
-    };
+    return mergeCmsWithDefaults();
   });
 
   // Dynamic Tours Catalog
   const [experiences, setExperiences] = useState<Experience[]>(() => {
     try {
       const saved = localStorage.getItem('phoenix_experiences');
-      if (saved) return JSON.parse(saved);
+      if (saved) {
+        const parsed: Experience[] = JSON.parse(saved);
+        const legacyBuggyUrl =
+          'https://lh3.googleusercontent.com/aida-public/AB6AXuBmUuhU2zvZss3m2z-biFjAJWSc-FFBbo1m6ZnN3dfwWCVNQG6SnfV_9_rKM4lG_4ZxVczonwj4fFA8ROhBmd3wkntbAFTYyWk5iVKcvLmfug4xiWYsSITDwsR4KLWVGBghcaRz5lIZ-3lZl4hKk4yEG5pD_1nxWvvUe2jR7HOnv1ZMSUb2WelPbcAkCKqeglh2mmFr64taMzfh-Z42tEhCHT2lzyKMiOgMV3-AEgDrmDbgWeGZEJmFPw';
+        return parsed.map((exp) =>
+          exp.id === 'can-am-buggy-safari' && exp.image === legacyBuggyUrl
+            ? { ...exp, image: '/assets/images/can-am-maverick-buggy.jpg' }
+            : exp
+        );
+      }
     } catch (e) {
       console.warn('Error reading stored experiences', e);
     }
@@ -135,7 +132,16 @@ export default function App() {
   // Path-based Canonical & OpenGraph SEO Sync (matches SSR canonical 1:1)
   useCanonicalSeo(currentPath);
   const routeSeo = getRouteSeoForPath(currentPath);
-  const isSubRoute = routeSeo && routeSeo.canonicalPath !== '/';
+  const isSubRoute = !!(routeSeo && routeSeo.canonicalPath !== '/');
+  const activeRouteKey = routeSeo?.canonicalPath || '/';
+  const routeMedia = cmsConfig.pageMedia?.routePages?.[activeRouteKey];
+  const resolvedHeroImage = routeMedia?.heroImage || cmsConfig.heroImage;
+  const resolvedHeroTitle =
+    (routeMedia?.heroTitle && routeMedia.heroTitle.trim()) ||
+    (isSubRoute && routeSeo ? routeSeo.h1 : cmsConfig.heroTitle);
+  const resolvedHeroSubtitle =
+    (routeMedia?.heroSubtitle && routeMedia.heroSubtitle.trim()) ||
+    (isSubRoute && routeSeo ? routeSeo.subtitle : cmsConfig.heroSubtitle);
 
   // Toast Notification
   const [toastMessage, setToastMessage] = useState<string | null>(null);
@@ -199,14 +205,72 @@ export default function App() {
     }
   };
 
+  // Hydrate server-persisted CMS & tour edits across visitors if newer than local cache
+  useEffect(() => {
+    let cancelled = false;
+    fetch('/api/cms-state')
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (cancelled || !data?.state) return;
+        const serverTs = data.state.updatedAt ? Date.parse(data.state.updatedAt) : 0;
+        const localTsStr = localStorage.getItem('phoenix_cms_updated_at');
+        const localTs = localTsStr ? Date.parse(localTsStr) : 0;
+        if (serverTs > localTs) {
+          if (data.state.cmsConfig) {
+            const merged = mergeCmsWithDefaults(data.state.cmsConfig);
+            setCmsConfig(merged);
+            try {
+              localStorage.setItem('phoenix_cms_config', JSON.stringify(merged));
+            } catch {}
+          }
+          if (Array.isArray(data.state.experiences) && data.state.experiences.length > 0) {
+            setExperiences(data.state.experiences);
+            try {
+              localStorage.setItem('phoenix_experiences', JSON.stringify(data.state.experiences));
+            } catch {}
+          }
+          if (data.state.offRoadPricing) {
+            setOffRoadPricing(data.state.offRoadPricing);
+            try {
+              localStorage.setItem('phoenix_offroad_pricing', JSON.stringify(data.state.offRoadPricing));
+            } catch {}
+          }
+          if (data.state.updatedAt) {
+            try {
+              localStorage.setItem('phoenix_cms_updated_at', data.state.updatedAt);
+            } catch {}
+          }
+        }
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const syncServerState = (nextCms: CMSConfig, nextExps: Experience[], nextOffRoad: OffRoadPricingConfig) => {
+    try {
+      localStorage.setItem('phoenix_cms_updated_at', new Date().toISOString());
+    } catch {}
+    if (adminSession) {
+      persistCmsStateToServer({
+        cmsConfig: nextCms,
+        experiences: nextExps,
+        offRoadPricing: nextOffRoad,
+      });
+    }
+  };
+
   // CMS Handlers
   const handleUpdateCmsConfig = (updated: CMSConfig) => {
-    setCmsConfig(updated);
+    const merged = mergeCmsWithDefaults(updated);
+    setCmsConfig(merged);
     try {
-      localStorage.setItem('phoenix_cms_config', JSON.stringify(updated));
+      localStorage.setItem('phoenix_cms_config', JSON.stringify(merged));
     } catch (e) {
       console.warn('Error saving cmsConfig', e);
     }
+    syncServerState(merged, experiences, offRoadPricing);
   };
 
   // Tour Handlers
@@ -218,6 +282,7 @@ export default function App() {
     } catch (e) {
       console.warn('Error saving experiences', e);
     }
+    syncServerState(cmsConfig, next, offRoadPricing);
   };
 
   const handleAddExperience = (newExp: Experience) => {
@@ -228,6 +293,7 @@ export default function App() {
     } catch (e) {
       console.warn('Error saving experiences', e);
     }
+    syncServerState(cmsConfig, next, offRoadPricing);
   };
 
   const handleDeleteExperience = (id: string) => {
@@ -238,6 +304,7 @@ export default function App() {
     } catch (e) {
       console.warn('Error saving experiences', e);
     }
+    syncServerState(cmsConfig, next, offRoadPricing);
   };
 
   // Off-Road Machine Pricing Handler
@@ -248,6 +315,7 @@ export default function App() {
     } catch (e) {
       console.warn('Error saving offroad pricing', e);
     }
+    syncServerState(cmsConfig, experiences, updated);
   };
 
   // Full System Restore Handler
@@ -256,7 +324,9 @@ export default function App() {
     newExperiences: Experience[],
     newOffRoadPricing?: OffRoadPricingConfig
   ) => {
-    setCmsConfig(newCmsConfig);
+    const mergedCms = mergeCmsWithDefaults(newCmsConfig);
+    const nextOffRoad = newOffRoadPricing || offRoadPricing;
+    setCmsConfig(mergedCms);
     setExperiences(newExperiences);
     if (newOffRoadPricing) {
       setOffRoadPricing(newOffRoadPricing);
@@ -267,11 +337,12 @@ export default function App() {
       }
     }
     try {
-      localStorage.setItem('phoenix_cms_config', JSON.stringify(newCmsConfig));
+      localStorage.setItem('phoenix_cms_config', JSON.stringify(mergedCms));
       localStorage.setItem('phoenix_experiences', JSON.stringify(newExperiences));
     } catch (e) {
       console.warn('Error saving restored data', e);
     }
+    syncServerState(mergedCms, newExperiences, nextOffRoad);
   };
 
   // Admin Authentication Actions
@@ -419,9 +490,10 @@ export default function App() {
         <Hero
           onCheckLiveRates={handleCheckLiveRates}
           onOpenConcierge={() => setWhatsAppOpen(true)}
-          heroTitle={isSubRoute && routeSeo ? routeSeo.h1 : cmsConfig.heroTitle}
-          heroSubtitle={isSubRoute && routeSeo ? routeSeo.subtitle : cmsConfig.heroSubtitle}
-          heroImage={cmsConfig.heroImage}
+          heroTitle={resolvedHeroTitle}
+          heroSubtitle={resolvedHeroSubtitle}
+          heroImage={resolvedHeroImage}
+          scrimStrength={cmsConfig.pageMedia?.heroScrimStrength || 'medium'}
           experiences={experiences}
           phone={cmsConfig.directPhone}
           announcementText={cmsConfig.announcementTicker}
@@ -433,12 +505,15 @@ export default function App() {
           onBookExperience={(id) => handleOpenBooking(id)}
           onViewItinerary={handleViewItinerary}
           experiences={experiences}
+          destinationsConfig={cmsConfig.pageMedia?.destinations}
         />
 
         {/* Section 3: More Than Just a Trip, It's a Lifetime Experience (About from reference design) */}
         <AboutExperienceSection
           onLearnMore={() => scrollToSection('about-experience')}
           onOpenBooking={() => handleOpenBooking()}
+          aboutImage={cmsConfig.pageMedia?.aboutImage}
+          aboutAlt={cmsConfig.pageMedia?.aboutAlt}
         />
 
         {/* Section 4: Travel Services We Offer (Deep Navy Grid from reference design) */}
@@ -484,6 +559,7 @@ export default function App() {
         <TestimonialsSection
           onOpenWriteReview={() => setReviewModalOpen(true)}
           onSeeMoreReviews={() => scrollToSection('reviews')}
+          avatarOverrides={cmsConfig.pageMedia?.testimonialAvatars}
         />
 
         {/* Verified Google Reviews & Filterable Guest Wall */}
@@ -496,13 +572,14 @@ export default function App() {
         <PlanTripCtaBanner
           onPlanTrip={() => handleOpenBooking()}
           onOpenWhatsApp={() => setWhatsAppOpen(true)}
+          ctaBannerImage={cmsConfig.pageMedia?.ctaBannerImage}
         />
 
         {/* Section 8: Bottom Gallery Strip with 'Travel More ✈️' */}
-        <GalleryStrip />
+        <GalleryStrip photos={cmsConfig.pageMedia?.galleryPhotos} />
 
         {/* Safari Guides & FAQs */}
-        <TravelGuidesSection />
+        <TravelGuidesSection guidePhotos={cmsConfig.pageMedia?.travelGuides} />
         <FAQSection />
 
         <DirectOperatorSection

@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Experience, OffRoadPricingConfig } from '../../types';
+import { CMSConfig, Experience, OffRoadPricingConfig } from '../../types';
 import { DEFAULT_OFF_ROAD_PRICING, EXPERIENCES, getBuggyPrice, getQuadBikePrice } from '../../data/safaris';
+import { DEFAULT_HERO_IMAGE, DEFAULT_PAGE_MEDIA, mergePageMediaWithDefaults } from '../../data/pageMediaDefaults';
 import { SeoAuditDashboard } from './SeoAuditDashboard';
 import { AdminSession } from '../../utils/adminAuth';
 import { PhoenixLogo } from '../icons/PhoenixLogo';
@@ -8,19 +9,11 @@ import { B2BIntegrationManager } from './B2BIntegrationManager';
 import { KnowledgeBaseTab } from './KnowledgeBaseTab';
 import { ToursAvailabilityTab } from './ToursAvailabilityTab';
 import { ChatbotManagerTab } from './ChatbotManagerTab';
+import { PageMediaManagerTab } from './PageMediaManagerTab';
+import { TourEditorDrawer } from './TourEditorDrawer';
 import { MaterialIcon } from '../icons/MaterialIcon';
 
-export interface CMSConfig {
-  heroTitle: string;
-  heroSubtitle: string;
-  heroImage: string;
-  announcementTicker: string;
-  showAnnouncement: boolean;
-  defaultBookingExperience: string;
-  directPhone: string;
-  headquarters: string;
-  whatsappWebhook: string;
-}
+export type { CMSConfig } from '../../types';
 
 export interface AdminBooking {
   id: string;
@@ -99,7 +92,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
 }) => {
   // Navigation tabs
   const [activeNav, setActiveNav] = useState<
-    'overview-analytics' | 'homepage-cms' | 'tour-catalog-pricing' | 'tours-availability' | 'b2b-integration' | 'offroad-pricing' | 'bookings-convoys' | 'customer-inquiries-whatsapp' | 'chatbot-settings' | 'chatbot-manager' | 'ai-knowledge-base' | 'seo-audit' | 'backup-restore' | 'settings'
+    'overview-analytics' | 'homepage-cms' | 'page-media' | 'tour-catalog-pricing' | 'tours-availability' | 'b2b-integration' | 'offroad-pricing' | 'bookings-convoys' | 'customer-inquiries-whatsapp' | 'chatbot-settings' | 'chatbot-manager' | 'ai-knowledge-base' | 'seo-audit' | 'backup-restore' | 'settings'
   >('tour-catalog-pricing');
 
   // Off-Road Pricing local state
@@ -196,38 +189,21 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
     setHqText(cmsConfig.headquarters);
   }, [cmsConfig]);
 
-  // Drawer modal state for editing or creating a tour
+  // Drawer modal state for complete tour editing or creating
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const [drawerMode, setDrawerMode] = useState<'edit' | 'create'>('edit');
   const [selectedTour, setSelectedTour] = useState<Experience | null>(null);
+  const [drawerFocusSection, setDrawerFocusSection] = useState<string | undefined>(undefined);
 
-  // Drawer form fields
-  const [drawerTitle, setDrawerTitle] = useState('');
-  const [drawerSubtitle, setDrawerSubtitle] = useState('');
-  const [drawerDescription, setDrawerDescription] = useState('');
-  const [drawerImage, setDrawerImage] = useState('');
-  const [drawerPrice, setDrawerPrice] = useState<number>(120);
-  const [drawerBadge, setDrawerBadge] = useState('');
-  const [drawerCategory, setDrawerCategory] = useState<'desert-safaris' | 'city-tours' | 'buggies' | 'private-convoys'>('desert-safaris');
-  const [drawerDuration, setDrawerDuration] = useState('7 Hours');
-  const [drawerTiming, setDrawerTiming] = useState('02:30 PM - 09:30 PM');
-  const [drawerPickup, setDrawerPickup] = useState('DAMAC XL Tower, Business Bay / Hotel Lobby');
-  const [drawerFeatured, setDrawerFeatured] = useState(true);
-  const [drawerVoucherAuto, setDrawerVoucherAuto] = useState(true);
-  const [drawerInstantConfirm, setDrawerInstantConfirm] = useState(true);
-
-  // Drawer itinerary state for timeline steps
-  const [drawerItinerary, setDrawerItinerary] = useState<{ time: string; title: string; description: string }[]>([]);
-
-  // Capacity stats mock data mapping
+  // Capacity stats mapping
   const [capacities, setCapacities] = useState<Record<string, { booked: number; max: number }>>({
     'evening-desert-safari': { booked: 38, max: 45 },
     'morning-desert-safari': { booked: 12, max: 20 },
-    'private-desert-safari': { booked: 4, max: 6 },
-    'quad-bike-atv-rental': { booked: 22, max: 25 },
-    'can-am-dune-buggy': { booked: 7, max: 8 },
-    'dubai-city-tour': { booked: 28, max: 35 },
-    'abu-dhabi-tour': { booked: 18, max: 25 },
+    'private-vip-safari': { booked: 4, max: 6 },
+    'quad-bike-atv': { booked: 22, max: 25 },
+    'can-am-buggy-safari': { booked: 7, max: 8 },
+    'dubai-half-day-city-tour': { booked: 28, max: 35 },
+    'abu-dhabi-tour-from-dubai': { booked: 18, max: 25 },
     'marina-dhow-cruise': { booked: 32, max: 40 },
   });
 
@@ -372,7 +348,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
         timestamp: '2026-09-24T12:00:00.000Z',
         label: 'DTCM Factory Gold Baseline Master',
         exportedBy: 'system@phoenixdesertsafari.com',
-        toursCount: 8,
+        toursCount: EXPERIENCES.length,
         type: 'baseline',
         data: {
           version: '1.0.0',
@@ -624,22 +600,22 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
     saveLocalSnapshot(currentPayload, 'Auto-Snapshot Before Factory Reset', 'auto-pre-restore');
 
     const defaultCms: CMSConfig = {
-      heroTitle: "Experience the Untamed Spirit of Dubai's Golden Dunes",
+      heroTitle: 'Explore Dubai With The Phoenix Tours',
       heroSubtitle:
-        'Phoenix Desert Safari is a Dubai tour operator offering authentic Bedouin desert experiences, 5-star camp hospitality, private convoys, and 1000HP dune buggies.',
-      heroImage:
-        'https://lh3.googleusercontent.com/aida-public/AB6AXuCwh3IxGfRyabThS2IkAAkO8dgF-efStfsRxJ1OeVcgXu3uJ4GtgqV_Ma90tHpmLrmvedQGkOkh0VKcZlNh8e5DBmZy2TtfVPWAKzOJ2cZlwKwdVahe2FQVZ-BwAqh3Pi2Cpg_Y--XbSM36LrxiBL5HqQ55NT_aE_KkRfbdCo1qqbXXXhkZNoiG6yGKjm_Dzi9nmdUz_ADZ9vR_MmbdmkTNoWUG5oPjljsrmRK8AUVCrFZWyKzGs4vZ_A',
+        'Discover breathtaking red dunes, unforgettable Bedouin camp experiences, and expertly crafted luxury tours across Dubai and beyond.',
+      heroImage: DEFAULT_HERO_IMAGE,
       announcementTicker:
-        'Direct Tour Operator • Business Bay, Dubai | Instant Voucher Confirmation',
+        'Direct Tour Operator • Free Home & Hotel Pickup Across Dubai | Instant Confirmation',
       showAnnouncement: true,
       defaultBookingExperience: 'evening-desert-safari',
       directPhone: '+971 56 150 5270',
       headquarters: 'DAMAC XL Tower - Business Bay, Dubai',
       whatsappWebhook: 'UltraMsg v2.4 (Active Webhook)',
+      pageMedia: DEFAULT_PAGE_MEDIA,
     };
 
     if (onRestoreAll) {
-      onRestoreAll(defaultCms, EXPERIENCES);
+      onRestoreAll(defaultCms, EXPERIENCES, DEFAULT_OFF_ROAD_PRICING);
     } else {
       onUpdateCmsConfig(defaultCms);
       EXPERIENCES.forEach((e) => onUpdateExperience(e));
@@ -653,208 +629,51 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
     setHqText(defaultCms.headquarters);
 
     setShowFactoryResetModal(false);
-    showToast('Factory baseline restored. Original 8 DTCM tours & settings active.');
+    showToast(`Factory baseline restored. Original ${EXPERIENCES.length} tours, photos & settings active.`);
   };
 
-  // Open Edit Drawer for an existing tour
+  // Open Edit Drawer for an existing tour (supports 'photos', 'itinerary', or general edit)
   const handleOpenEdit = (tour: Experience, focusSection?: string) => {
     setSelectedTour(tour);
     setDrawerMode('edit');
-    setDrawerTitle(tour.title);
-    setDrawerSubtitle(tour.subtitle || '');
-    setDrawerDescription(tour.description || '');
-    setDrawerImage(tour.image || '');
-    setDrawerPrice(tour.priceAED);
-    setDrawerBadge(tour.badge);
-    setDrawerCategory(tour.category);
-    setDrawerDuration(tour.duration);
-    setDrawerTiming(tour.departureTime || '02:30 PM - 09:30 PM');
-    setDrawerPickup(tour.hotelPickup ? 'Doorstep Home & Hotel Pickup across Dubai & Sharjah' : 'Desert Base Camp Meeting Point');
-    setDrawerFeatured(tour.featured ?? true);
-
-    if (tour.itinerary && tour.itinerary.length > 0) {
-      setDrawerItinerary(tour.itinerary.map((item) => ({ ...item })));
-    } else {
-      setDrawerItinerary([
-        { time: '02:30 PM - 03:30 PM', title: 'Doorstep 4x4 Pickup', description: 'Air-conditioned Land Cruiser pick up from your hotel or home in Dubai/Sharjah.' },
-        { time: '04:00 PM - 05:00 PM', title: 'Red Dune Bashing & Sandboarding', description: 'Thrilling 30-45 mins dune bashing over Lahbab red sand dunes and sandboarding.' },
-        { time: '05:30 PM - 06:15 PM', title: 'Sunset Dune Photography', description: 'Golden hour stop atop high dunes for panoramic sunset photos.' },
-        { time: '06:30 PM - 09:00 PM', title: '5-Star Bedouin Camp Hospitality', description: 'Arabic coffee, BBQ buffet dinner, shisha, camel rides, falcon photos & 3 live dance shows.' },
-        { time: '09:00 PM - 09:45 PM', title: 'Hotel Drop-Off', description: 'Comfortable chauffeur drop-off directly back to your residence.' },
-      ]);
-    }
-
+    setDrawerFocusSection(focusSection);
     setIsDrawerOpen(true);
-
-    if (focusSection === 'itinerary') {
-      setTimeout(() => {
-        const el = document.getElementById('drawer-itinerary-section');
-        if (el) {
-          el.scrollIntoView({ behavior: 'smooth' });
-        }
-      }, 200);
-    }
   };
 
   // Open Drawer to create a new tour
   const handleOpenCreate = () => {
     setSelectedTour(null);
     setDrawerMode('create');
-    setDrawerTitle('');
-    setDrawerSubtitle('Curated Phoenix Dubai Experience');
-    setDrawerDescription('Experience the pinnacle of Arabian desert heritage, sunset dune bashing, and authentic Bedouin 5-star camp hospitality in the Dubai Desert Conservation Reserve.');
-    setDrawerImage('https://lh3.googleusercontent.com/aida-public/AB6AXuD-WGzdpK8MS1oA3hauA_Ygx6gWG9_iDxkJhAkQyV5wuzUwmRq0ijeyHwq3h7p9z02MkR7BZE-vSYaLQwFsvp5MExNqXcROyPeCHHjDrUvM9bx70FlWEd_J2KOTqNcG-z7by7k8TKZvYm4gqz_sNTzbUj2XGT9NwvAOEI1l-7xTYTLJklG39UiXhzFbHysO08Qy-SRI5J9bPEztGnzm3Z-UC7hqAcsV6QYDodQ8Ykn4iQ3n7OPoPVohXg');
-    setDrawerPrice(250);
-    setDrawerBadge('New Experience');
-    setDrawerCategory('desert-safaris');
-    setDrawerDuration('4 Hours');
-    setDrawerTiming('03:30 PM - 07:30 PM');
-    setDrawerPickup('Doorstep Home & Hotel Pickup across Dubai & Sharjah');
-    setDrawerFeatured(true);
-
-    setDrawerItinerary([
-      { time: '02:30 PM - 03:30 PM', title: 'Doorstep 4x4 Pickup', description: 'Air-conditioned Land Cruiser pick up from your hotel or home in Dubai/Sharjah.' },
-      { time: '04:00 PM - 05:00 PM', title: 'Red Dune Bashing & Sandboarding', description: 'Thrilling 30-45 mins dune bashing over Lahbab red sand dunes and sandboarding.' },
-      { time: '05:30 PM - 06:15 PM', title: 'Sunset Dune Photography', description: 'Golden hour stop atop high dunes for panoramic sunset photos.' },
-      { time: '06:30 PM - 09:00 PM', title: '5-Star Bedouin Camp Hospitality', description: 'Arabic coffee, BBQ buffet dinner, shisha, camel rides, falcon photos & 3 live dance shows.' },
-      { time: '09:00 PM - 09:45 PM', title: 'Hotel Drop-Off', description: 'Comfortable chauffeur drop-off directly back to your residence.' },
-    ]);
-
+    setDrawerFocusSection(undefined);
     setIsDrawerOpen(true);
   };
 
-  // Itinerary Helper Functions
-  const handleAddItineraryStep = () => {
-    setDrawerItinerary((prev) => [
-      ...prev,
-      {
-        time: `Step ${prev.length + 1}`,
-        title: 'New Timeline Activity',
-        description: 'Provide details for this activity step...',
-      },
-    ]);
-  };
-
-  const handleUpdateItineraryStep = (index: number, field: 'time' | 'title' | 'description', value: string) => {
-    setDrawerItinerary((prev) => {
-      const updated = [...prev];
-      updated[index] = { ...updated[index], [field]: value };
-      return updated;
-    });
-  };
-
-  const handleRemoveItineraryStep = (index: number) => {
-    setDrawerItinerary((prev) => prev.filter((_, i) => i !== index));
-  };
-
-  const handleMoveItineraryStep = (index: number, direction: 'up' | 'down') => {
-    setDrawerItinerary((prev) => {
-      const targetIndex = direction === 'up' ? index - 1 : index + 1;
-      if (targetIndex < 0 || targetIndex >= prev.length) return prev;
-      const updated = [...prev];
-      const temp = updated[index];
-      updated[index] = updated[targetIndex];
-      updated[targetIndex] = temp;
-      return updated;
-    });
-  };
-
-  const handleLoadItineraryPreset = (presetType: 'safari' | 'offroad' | 'city' | 'clear') => {
-    if (presetType === 'clear') {
-      setDrawerItinerary([]);
-      return;
-    }
-    if (presetType === 'safari') {
-      setDrawerItinerary([
-        { time: '02:30 PM - 03:30 PM', title: 'Doorstep 4x4 Pickup', description: 'Air-conditioned Land Cruiser pick up from your hotel or home in Dubai/Sharjah.' },
-        { time: '04:00 PM - 05:00 PM', title: 'Red Dune Bashing & Sandboarding', description: 'Thrilling 30-45 mins dune bashing over Lahbab red sand dunes and sandboarding.' },
-        { time: '05:30 PM - 06:15 PM', title: 'Sunset Dune Photography', description: 'Golden hour stop atop high dunes for panoramic sunset photos.' },
-        { time: '06:30 PM - 09:00 PM', title: '5-Star Bedouin Camp Hospitality', description: 'Arabic coffee, BBQ buffet dinner, shisha, camel rides, falcon photos & 3 live dance shows.' },
-        { time: '09:00 PM - 09:45 PM', title: 'Hotel Drop-Off', description: 'Comfortable chauffeur drop-off directly back to your residence.' },
-      ]);
-    } else if (presetType === 'offroad') {
-      setDrawerItinerary([
-        { time: '0-15 Min', title: 'Gear Fitting & Safety Briefing', description: 'Full helmet, goggles fitting, and professional briefing on vehicle throttle & safety controls.' },
-        { time: '15-45 Min', title: 'Self-Drive Quad or Buggy Run', description: 'Ride across open red dunes or circle track with lead marshal guide escort.' },
-        { time: '45-60 Min', title: 'High Dune Sunset Photo Stop & Refreshment', description: 'Stop at cresting dunes for photos and chilled mineral water.' },
-      ]);
-    } else if (presetType === 'city') {
-      setDrawerItinerary([
-        { time: '09:00 AM', title: 'Hotel Chauffeur Pickup', description: 'Luxury Mercedes or SUV pick-up from your hotel lobby.' },
-        { time: '09:30 AM - 11:30 AM', title: 'Old Dubai & Gold Souk Heritage Walk', description: 'Al Fahidi Fort, Abra boat creek crossing, Gold & Spice Souk guided walk.' },
-        { time: '12:00 PM - 01:30 PM', title: 'Modern Dubai Landmarks', description: 'Photo stops at Burj Al Arab, Palm Jumeirah, Atlantis, and Dubai Marina.' },
-        { time: '02:00 PM', title: 'Burj Khalifa & Dubai Mall Drop-Off', description: 'Conclude tour at Dubai Mall / Burj Khalifa entrance or return to hotel.' },
-      ]);
-    }
-  };
-
-  // Save changes from drawer
-  const handleSaveDrawer = () => {
-    if (!drawerTitle.trim()) {
-      showToast('Please enter a tour title.');
-      return;
-    }
-
-    const cleanItinerary = drawerItinerary.filter(
-      (step) => step.title.trim() !== '' || step.time.trim() !== ''
-    );
-
-    if (drawerMode === 'edit' && selectedTour) {
-      const updated: Experience = {
-        ...selectedTour,
-        title: drawerTitle,
-        subtitle: drawerSubtitle.trim() || selectedTour.subtitle,
-        description: drawerDescription.trim() || selectedTour.description,
-        image: drawerImage.trim() || selectedTour.image,
-        altText: drawerTitle,
-        priceAED: Number(drawerPrice),
-        badge: drawerBadge,
-        category: drawerCategory,
-        duration: drawerDuration,
-        departureTime: drawerTiming,
-        featured: drawerFeatured,
-        itinerary: cleanItinerary,
-      };
-      onUpdateExperience(updated);
-      showToast(`Updated "${drawerTitle}" (AED ${drawerPrice}) & itinerary timeline!`);
+  // Save completed tour from TourEditorDrawer
+  const handleSaveTourDrawer = (savedTour: Experience) => {
+    if (drawerMode === 'edit') {
+      onUpdateExperience(savedTour);
+      showToast(`Updated "${savedTour.title}" (AED ${savedTour.priceAED}) across storefront & catalog!`);
     } else {
-      const newId = 'tour-' + Date.now();
-      const newExp: Experience = {
-        id: newId,
-        title: drawerTitle,
-        subtitle: drawerSubtitle.trim() || 'Curated Phoenix Dubai Experience',
-        category: drawerCategory,
-        categoryLabel:
-          drawerCategory === 'desert-safaris'
-            ? 'Desert Safaris'
-            : drawerCategory === 'city-tours'
-            ? 'City Tours'
-            : drawerCategory === 'buggies'
-            ? 'Buggies & Quad ATVs'
-            : 'Private Convoys',
-        badge: drawerBadge,
-        duration: drawerDuration,
-        priceAED: Number(drawerPrice),
-        priceUnit: 'From',
-        description: drawerDescription.trim() || 'Exclusive desert adventure crafted to the highest DTCM Dubai luxury standards.',
-        image:
-          drawerImage.trim() ||
-          'https://lh3.googleusercontent.com/aida-public/AB6AXuD-WGzdpK8MS1oA3hauA_Ygx6gWG9_iDxkJhAkQyV5wuzUwmRq0ijeyHwq3h7p9z02MkR7BZE-vSYaLQwFsvp5MExNqXcROyPeCHHjDrUvM9bx70FlWEd_J2KOTqNcG-z7by7k8TKZvYm4gqz_sNTzbUj2XGT9NwvAOEI1l-7xTYTLJklG39UiXhzFbHysO08Qy-SRI5J9bPEztGnzm3Z-UC7hqAcsV6QYDodQ8Ykn4iQ3n7OPoPVohXg',
-        altText: drawerTitle,
-        highlights: ['Desert Safari Convoy', 'Hotel Chauffeur', '5-Star Hospitality'],
-        departureTime: drawerTiming,
-        hotelPickup: true,
-        featured: drawerFeatured,
-        itinerary: cleanItinerary,
-      };
-      onAddExperience(newExp);
+      onAddExperience(savedTour);
       setCapacities((prev) => ({
         ...prev,
-        [newId]: { booked: 0, max: 30 },
+        [savedTour.id]: { booked: 0, max: 30 },
       }));
-      showToast(`Created new tour "${drawerTitle}" with itinerary timeline!`);
+      showToast(`Created new tour "${savedTour.title}"!`);
     }
     setIsDrawerOpen(false);
+  };
+
+  const handleAdjustSelectedTourCapacity = (delta: number) => {
+    if (!selectedTour) return;
+    setCapacities((prev) => {
+      const current = prev[selectedTour.id] || { booked: 10, max: 30 };
+      const nextMax = Math.max(5, Math.min(150, current.max + delta));
+      return {
+        ...prev,
+        [selectedTour.id]: { ...current, max: nextMax },
+      };
+    });
   };
 
   // Duplicate Tour
@@ -886,6 +705,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
 
   // Save CMS Hero and Announcement changes
   const handlePublishCMS = () => {
+    const mergedMedia = mergePageMediaWithDefaults(cmsConfig.pageMedia);
     onUpdateCmsConfig({
       ...cmsConfig,
       heroTitle: heroH1,
@@ -894,6 +714,17 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
       showAnnouncement: announcementActive,
       directPhone: phoneText,
       headquarters: hqText,
+      pageMedia: {
+        ...mergedMedia,
+        routePages: {
+          ...mergedMedia.routePages,
+          '/': {
+            ...mergedMedia.routePages['/'],
+            heroTitle: heroH1,
+            heroSubtitle: heroSub,
+          },
+        },
+      },
     });
     showToast('Published CMS changes! Live Storefront now updated in real-time.');
   };
@@ -980,6 +811,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                   { id: 'chatbot-manager', label: 'Chatbot Transcripts', icon: 'forum', badge: 'Live Logs' },
                   { id: 'ai-knowledge-base', label: 'AI Knowledge Base', icon: 'psychology', badge: 'Live' },
                   { id: 'homepage-cms', label: 'Homepage CMS & Showcase', icon: 'view_quilt', badge: 'Live' },
+                  { id: 'page-media', label: 'Page Photos & Media', icon: 'photo_library', badge: 'All Pages' },
                   { id: 'tour-catalog-pricing', label: 'Tour Pricing & Slots', icon: 'explore', badge: `${experiences.length} Tours` },
                   { id: 'tours-availability', label: 'Tours Availability & Slots', icon: 'calendar_month', badge: 'Bulk' },
                   { id: 'b2b-integration', label: 'B2B Supplier & API Sync', icon: 'hub', badge: 'Agency #1650' },
@@ -1107,6 +939,27 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
             >
               <MaterialIcon name="view_quilt" className="text-[20px]" />
               Homepage CMS
+            </button>
+
+            <button
+              onClick={() => setActiveNav('page-media')}
+              className={`flex items-center justify-between px-4 py-3 rounded-lg text-sm font-semibold transition-all text-left cursor-pointer ${
+                activeNav === 'page-media'
+                  ? 'bg-[#8D4B00] text-white shadow-sm'
+                  : 'text-[#554336] hover:bg-[#EFE6E4] hover:text-[#1E1B1A]'
+              }`}
+            >
+              <div className="flex items-center gap-3">
+                <MaterialIcon name="photo_library" className="text-[20px]" />
+                <span>Page Photos &amp; Media</span>
+              </div>
+              <span
+                className={`text-[9px] font-bold px-1.5 py-0.5 rounded-full uppercase tracking-wider ${
+                  activeNav === 'page-media' ? 'bg-white/20 text-white' : 'bg-[#FFDCC3] text-[#8D4B00]'
+                }`}
+              >
+                All Pages
+              </span>
             </button>
 
             <button
@@ -1514,6 +1367,8 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                 <span className="text-[#8D4B00]">
                   {activeNav === 'homepage-cms'
                     ? 'Homepage CMS & Tour Inventory'
+                    : activeNav === 'page-media'
+                    ? 'All Pages Photos & Media Library'
                     : activeNav === 'tour-catalog-pricing'
                     ? 'Tour Catalog & Pricing Matrix'
                     : activeNav === 'tours-availability'
@@ -1540,6 +1395,8 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
               <h1 className="font-serif font-bold text-xl sm:text-2xl lg:text-3xl text-[#1E1B1A] tracking-tight leading-tight">
                 {activeNav === 'homepage-cms'
                   ? 'Expeditions & Showcase Manager'
+                  : activeNav === 'page-media'
+                  ? 'Page Photos & Visual Media Studio'
                   : activeNav === 'tour-catalog-pricing'
                   ? 'Tour Pricing & Capacity Matrix'
                   : activeNav === 'tours-availability'
@@ -1752,21 +1609,31 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                           <div className="flex items-center gap-2">
                             <button
                               type="button"
-                              onClick={() => {
-                                showToast('Visual asset swapped with alternative high-definition sunset convoy photo.');
-                              }}
+                              onClick={() => setActiveNav('page-media')}
                               className="px-3 py-1.5 rounded-lg bg-white/95 backdrop-blur text-[#1E1B1A] text-xs font-bold hover:bg-white shadow-xs flex items-center gap-1.5 transition-all cursor-pointer"
                             >
-                              <MaterialIcon name="sync" className="text-[16px]" /> Replace Visual
+                              <MaterialIcon name="photo_library" className="text-[16px]" /> Replace Visual
                             </button>
                             <button
                               type="button"
                               onClick={() => {
-                                showToast('Hero contrast scrim calibrated for maximum typography legibility.');
+                                const mergedMedia = mergePageMediaWithDefaults(cmsConfig.pageMedia);
+                                const order: ('light' | 'medium' | 'dark')[] = ['light', 'medium', 'dark'];
+                                const current = mergedMedia.heroScrimStrength || 'medium';
+                                const nextStrength = order[(order.indexOf(current) + 1) % order.length];
+                                onUpdateCmsConfig({
+                                  ...cmsConfig,
+                                  pageMedia: {
+                                    ...mergedMedia,
+                                    heroScrimStrength: nextStrength,
+                                  },
+                                });
+                                showToast(`Hero contrast scrim updated to: ${nextStrength.toUpperCase()}`);
                               }}
                               className="px-3 py-1.5 rounded-lg bg-[#8D4B00] text-white text-xs font-bold hover:bg-[#B15F00] shadow-xs flex items-center gap-1.5 transition-all cursor-pointer"
                             >
-                              <MaterialIcon name="tune" className="text-[16px]" /> Adjust Scrim
+                              <MaterialIcon name="tune" className="text-[16px]" /> Scrim:{' '}
+                              {(cmsConfig.pageMedia?.heroScrimStrength || 'medium').toUpperCase()}
                             </button>
                           </div>
                         </div>
@@ -2036,7 +1903,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                         : 'bg-white text-[#554336] hover:text-[#1E1B1A] border border-[#E9E1DF]'
                     }`}
                   >
-                    Desert Safaris (3)
+                    Desert Safaris ({experiences.filter((t) => t.category === 'desert-safaris').length})
                   </button>
                   <button
                     onClick={() => setSelectedCategory('buggies')}
@@ -2046,7 +1913,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                         : 'bg-white text-[#554336] hover:text-[#1E1B1A] border border-[#E9E1DF]'
                     }`}
                   >
-                    Buggies &amp; Quad ATVs (2)
+                    Buggies &amp; Quad ATVs ({experiences.filter((t) => t.category === 'buggies').length})
                   </button>
                   <button
                     onClick={() => setSelectedCategory('city')}
@@ -2056,7 +1923,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                         : 'bg-white text-[#554336] hover:text-[#1E1B1A] border border-[#E9E1DF]'
                     }`}
                   >
-                    City Excursions (3)
+                    City Excursions ({experiences.filter((t) => t.category === 'city-tours').length})
                   </button>
                   <button
                     onClick={() => setSelectedCategory('vip')}
@@ -2066,7 +1933,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                         : 'bg-white text-[#554336] hover:text-[#1E1B1A] border border-[#E9E1DF]'
                     }`}
                   >
-                    Seasonal &amp; VIP Retreats
+                    VIP &amp; Private ({experiences.filter((t) => t.category === 'private-convoys' || t.badge?.includes('VIP')).length})
                   </button>
                 </div>
 
@@ -2138,6 +2005,15 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                           <div className="flex items-center gap-1.5 shrink-0">
                             <button
                               type="button"
+                              onClick={() => handleOpenEdit(tour, 'photos')}
+                              className="px-2 py-1 rounded-lg bg-[#EFE6E4] border border-[#E9E1DF] flex items-center gap-1 text-[#1E1B1A] font-bold text-[10px] shadow-2xs hover:bg-[#FFDCC3] cursor-pointer"
+                              title="Edit Primary Photo & Gallery"
+                            >
+                              <MaterialIcon name="photo_library" className="text-[14px] text-[#8D4B00]" />
+                              <span>Photos ({1 + (tour.galleryImages?.length || 0)})</span>
+                            </button>
+                            <button
+                              type="button"
                               onClick={() => handleOpenEdit(tour, 'itinerary')}
                               className="px-2 py-1 rounded-lg bg-[#FFDCC3] border border-[#8D4B00]/20 flex items-center gap-1 text-[#2F1500] font-bold text-[10px] shadow-2xs hover:bg-[#FFCBB0] cursor-pointer"
                               title="Edit & Add Itinerary Steps"
@@ -2149,7 +2025,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                               type="button"
                               onClick={() => handleOpenEdit(tour)}
                               className="w-8 h-8 rounded-lg bg-white border border-[#E9E1DF] flex items-center justify-center text-[#1E1B1A] hover:text-[#8D4B00] shadow-2xs cursor-pointer"
-                              title="Edit tour"
+                              title="Complete Tour Editor"
                             >
                               <MaterialIcon name="edit" className="text-[16px]" />
                             </button>
@@ -2279,23 +2155,33 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
 
                               {/* Action Buttons */}
                               <td className="py-4 px-5 text-right">
-                                <div className="flex items-center justify-end gap-2">
+                                <div className="flex items-center justify-end gap-1.5">
+                                  <button
+                                    type="button"
+                                    onClick={() => handleOpenEdit(tour, 'photos')}
+                                    className="px-2.5 py-1 rounded-lg bg-[#F5ECEA] hover:bg-[#FFDCC3] border border-[#E9E1DF] text-[#1E1B1A] font-bold text-[11px] transition-colors cursor-pointer flex items-center gap-1 shadow-2xs"
+                                    title="Edit Primary Photo & Gallery"
+                                  >
+                                    <MaterialIcon name="photo_library" className="text-[15px] text-[#8D4B00]" />
+                                    <span>Photos ({1 + (tour.galleryImages?.length || 0)})</span>
+                                  </button>
                                   <button
                                     type="button"
                                     onClick={() => handleOpenEdit(tour, 'itinerary')}
                                     className="px-2.5 py-1 rounded-lg bg-[#FFDCC3] hover:bg-[#FFCBB0] border border-[#8D4B00]/20 text-[#2F1500] font-bold text-[11px] transition-colors cursor-pointer flex items-center gap-1 shadow-2xs"
-                                    title="Edit & Add Itinerary Steps"
+                                    title="Edit Highlights & Itinerary"
                                   >
-                                    <MaterialIcon name="route" className="text-[16px]" />
+                                    <MaterialIcon name="route" className="text-[15px]" />
                                     <span>Itinerary ({tour.itinerary?.length || 0})</span>
                                   </button>
                                   <button
                                     type="button"
                                     onClick={() => handleOpenEdit(tour)}
-                                    className="p-1.5 rounded-lg bg-[#F5ECEA] hover:bg-[#EFE6E4] text-[#554336] hover:text-[#1E1B1A] transition-colors cursor-pointer"
-                                    title="Quick Edit Parameters"
+                                    className="px-2.5 py-1 rounded-lg bg-[#8D4B00] hover:bg-[#B15F00] text-white font-bold text-[11px] transition-colors cursor-pointer flex items-center gap-1 shadow-2xs"
+                                    title="Complete Tour Editor"
                                   >
-                                    <MaterialIcon name="edit" className="text-[18px]" />
+                                    <MaterialIcon name="edit" className="text-[15px]" />
+                                    <span>Edit</span>
                                   </button>
                                   <button
                                     type="button"
@@ -2357,49 +2243,92 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
             </>
           )}
 
+          {/* VIEW TAB: ALL PAGES PHOTOS & MEDIA STUDIO */}
+          {activeNav === 'page-media' && (
+            <PageMediaManagerTab
+              cmsConfig={cmsConfig}
+              onUpdateCmsConfig={onUpdateCmsConfig}
+              onNotify={showToast}
+              onSwitchToStorefront={onSwitchToStorefront}
+            />
+          )}
+
           {/* VIEW TAB 2: TOUR CATALOG & PRICING */}
           {activeNav === 'tour-catalog-pricing' && (
             <div className="space-y-6">
               <div className="bg-white p-6 rounded-xl border border-[#E9E1DF] shadow-xs">
-                <div className="flex items-center justify-between mb-4">
-                  <h3 className="font-serif font-bold text-lg text-[#1E1B1A]">Expedition Rates &amp; Multi-Tier Matrix</h3>
-                  <button
-                    onClick={handleOpenCreate}
-                    className="px-4 py-2 rounded-lg bg-[#8D4B00] text-white text-xs font-bold cursor-pointer"
-                  >
-                    + Add New Rate Category
-                  </button>
+                <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+                  <div>
+                    <h3 className="font-serif font-bold text-lg text-[#1E1B1A]">Complete Tour Catalog &amp; Pricing Matrix</h3>
+                    <p className="text-xs text-[#554336]">Edit every tour photo, multi-image gallery, price, pickup logistics, highlights, and timeline.</p>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setActiveNav('page-media')}
+                      className="px-3.5 py-2 rounded-lg bg-[#F5ECEA] hover:bg-[#EFE6E4] border border-[#E9E1DF] text-[#1E1B1A] text-xs font-bold cursor-pointer flex items-center gap-1.5"
+                    >
+                      <MaterialIcon name="photo_library" className="text-[16px] text-[#8D4B00]" />
+                      <span>Edit All Page Photos</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleOpenCreate}
+                      className="px-4 py-2 rounded-lg bg-[#8D4B00] hover:bg-[#B15F00] text-white text-xs font-bold cursor-pointer flex items-center gap-1.5"
+                    >
+                      <MaterialIcon name="add" className="text-[16px]" />
+                      <span>Add New Tour</span>
+                    </button>
+                  </div>
                 </div>
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                   {experiences.map((exp) => (
-                    <div key={exp.id} className="p-4 rounded-xl bg-[#FBF2F0] border border-[#E9E1DF] flex flex-col justify-between">
+                    <div key={exp.id} className="rounded-xl bg-[#FBF2F0] border border-[#E9E1DF] overflow-hidden flex flex-col justify-between shadow-2xs hover:shadow-md transition-shadow">
                       <div>
-                        <div className="flex items-center justify-between">
-                          <span className="text-xs font-bold text-[#8D4B00] uppercase">{exp.categoryLabel}</span>
-                          <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-[#FFDCC3] text-[#2F1500]">{exp.badge}</span>
+                        <div className="relative h-36 w-full bg-stone-200 overflow-hidden group cursor-pointer" onClick={() => handleOpenEdit(exp, 'photos')}>
+                          <img src={exp.image} alt={exp.altText} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
+                          <span className="absolute top-2.5 left-2.5 px-2 py-0.5 rounded text-[10px] font-bold bg-[#FFDCC3] text-[#2F1500]">{exp.badge || exp.categoryLabel}</span>
+                          <span className="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/65 text-white text-[10px] font-semibold flex items-center gap-1">
+                            <MaterialIcon name="photo_camera" className="text-[13px]" />
+                            {1 + (exp.galleryImages?.length || 0)} photo{exp.galleryImages?.length ? 's' : ''}
+                          </span>
                         </div>
-                        <h4 className="font-bold text-sm text-[#1E1B1A] mt-1">{exp.title}</h4>
-                        <div className="my-3 flex items-baseline gap-2">
-                          <span className="font-serif font-bold text-2xl text-[#8D4B00]">AED {exp.priceAED}</span>
-                          <span className="text-xs text-[#554336]">{exp.priceUnit || 'Base'}</span>
+                        <div className="p-4">
+                          <span className="text-[10px] font-bold text-[#8D4B00] uppercase">{exp.categoryLabel}</span>
+                          <h4 className="font-bold text-sm text-[#1E1B1A] mt-0.5 line-clamp-1">{exp.title}</h4>
+                          <div className="my-2 flex items-baseline gap-2">
+                            <span className="font-serif font-bold text-2xl text-[#8D4B00]">AED {exp.priceAED}</span>
+                            <span className="text-xs text-[#554336]">{exp.priceUnit || 'From'}</span>
+                          </div>
+                          <p className="text-xs text-[#554336] line-clamp-2">{exp.description}</p>
                         </div>
-                        <p className="text-xs text-[#554336] line-clamp-2">{exp.description}</p>
                       </div>
-                      <div className="mt-4 pt-3 border-t border-[#E9E1DF] flex items-center justify-between">
+                      <div className="px-4 pb-4 pt-3 border-t border-[#E9E1DF] flex items-center justify-between gap-2 flex-wrap">
                         <span className="text-[11px] text-[#554336] font-medium">{exp.duration}</span>
-                        <div className="flex items-center gap-3">
+                        <div className="flex items-center gap-2">
                           <button
-                            onClick={() => handleOpenEdit(exp, 'itinerary')}
-                            className="text-xs font-bold text-[#8D4B00] hover:underline cursor-pointer flex items-center gap-1"
+                            type="button"
+                            onClick={() => handleOpenEdit(exp, 'photos')}
+                            className="text-[11px] font-bold text-[#554336] hover:text-[#8D4B00] cursor-pointer flex items-center gap-1 px-2 py-1 rounded bg-white border border-[#E9E1DF]"
                           >
-                            <MaterialIcon name="route" className="text-[14px]" />
-                            <span>Itinerary ({exp.itinerary?.length || 0})</span>
+                            <MaterialIcon name="image" className="text-[14px]" />
+                            <span>Photos</span>
                           </button>
                           <button
-                            onClick={() => handleOpenEdit(exp)}
-                            className="text-xs font-bold text-[#8D4B00] hover:underline cursor-pointer"
+                            type="button"
+                            onClick={() => handleOpenEdit(exp, 'itinerary')}
+                            className="text-[11px] font-bold text-[#554336] hover:text-[#8D4B00] cursor-pointer flex items-center gap-1 px-2 py-1 rounded bg-white border border-[#E9E1DF]"
                           >
-                            Modify Rate
+                            <MaterialIcon name="route" className="text-[14px]" />
+                            <span>{exp.itinerary?.length || 0} Steps</span>
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => handleOpenEdit(exp)}
+                            className="text-[11px] font-bold text-white bg-[#8D4B00] hover:bg-[#B15F00] cursor-pointer px-2.5 py-1 rounded"
+                          >
+                            Complete Edit
                           </button>
                         </div>
                       </div>
@@ -3728,522 +3657,18 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
         </main>
       </div>
 
-      {/* BACKDROP FOR SLIDE-OVER DRAWER (MOBILE & DESKTOP) */}
-      {isDrawerOpen && (
-        <div
-          className="fixed inset-0 bg-black/60 backdrop-blur-xs z-[99] transition-opacity animate-in fade-in duration-200"
-          onClick={() => setIsDrawerOpen(false)}
-        ></div>
-      )}
-
-      {/* QUICK EDIT / CREATE SLIDE-OVER DRAWER (Mobile-optimized bottom/side sheet) */}
-      <div
-        className={`fixed inset-y-0 right-0 w-full sm:max-w-md bg-white border-l border-[#E9E1DF] shadow-2xl z-[100] transform transition-transform duration-300 flex flex-col justify-between ${
-          isDrawerOpen ? 'translate-x-0' : 'translate-x-full'
-        }`}
-      >
-        <div className="p-5 sm:p-6 overflow-y-auto flex-1">
-          {/* Tactile Drag Handle for Mobile */}
-          <div className="w-12 h-1.5 rounded-full bg-[#E9E1DF] mx-auto mb-3 sm:hidden"></div>
-
-          {/* Drawer Header */}
-          <div className="flex items-center justify-between pb-4 border-b border-[#E9E1DF]">
-            <div className="flex flex-col">
-              <span className="text-[10px] font-bold text-[#8D4B00] uppercase tracking-wider flex items-center gap-1">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                Direct Tour Modifier • DTCM Live
-              </span>
-              <h3 className="font-serif font-bold text-lg sm:text-xl text-[#1E1B1A]">
-                {drawerMode === 'edit' ? selectedTour?.title : 'Add New Tour Experience'}
-              </h3>
-            </div>
-            <button
-              onClick={() => setIsDrawerOpen(false)}
-              className="p-2 rounded-full hover:bg-[#F5ECEA] text-[#554336] transition-colors cursor-pointer"
-              aria-label="Close drawer"
-            >
-              <MaterialIcon name="close" className="text-[20px]" />
-            </button>
-          </div>
-
-          {/* Drawer Form Fields */}
-          <div className="flex flex-col gap-4 sm:gap-5 pt-4">
-            {/* Real-Time Capacity Stepper (Mobile Touch Optimized) */}
-            <div className="p-3.5 rounded-xl bg-[#FBF2F0] border border-[#E9E1DF] flex items-center justify-between gap-3 shadow-2xs">
-              <div className="flex flex-col">
-                <span className="text-[10px] font-bold text-[#8D4B00] uppercase tracking-wider">Today's Real-time Slots</span>
-                <span className="text-xs font-semibold text-[#1E1B1A]">Camp Permitted Capacity</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => {
-                    if (selectedTour) {
-                      setCapacities((prev) => ({
-                        ...prev,
-                        [selectedTour.id]: {
-                          ...prev[selectedTour.id],
-                          max: Math.max(10, (prev[selectedTour.id]?.max || 30) - 5),
-                        },
-                      }));
-                    }
-                  }}
-                  className="w-8 h-8 rounded-lg bg-white border border-[#E9E1DF] flex items-center justify-center font-bold text-[#1E1B1A] shadow-2xs hover:bg-[#F5ECEA] cursor-pointer active:scale-95 transition-transform"
-                  title="Decrease 5 slots"
-                >
-                  -
-                </button>
-                <span className="font-serif font-bold text-sm sm:text-base text-[#8D4B00] min-w-[70px] text-center">
-                  {selectedTour ? `${capacities[selectedTour.id]?.booked || 0} / ${capacities[selectedTour.id]?.max || 30}` : '30 Max'}
-                </span>
-                <button
-                  type="button"
-                  onClick={() => {
-                    if (selectedTour) {
-                      setCapacities((prev) => ({
-                        ...prev,
-                        [selectedTour.id]: {
-                          ...prev[selectedTour.id],
-                          max: Math.min(120, (prev[selectedTour.id]?.max || 30) + 5),
-                        },
-                      }));
-                    }
-                  }}
-                  className="w-8 h-8 rounded-lg bg-white border border-[#E9E1DF] flex items-center justify-center font-bold text-[#1E1B1A] shadow-2xs hover:bg-[#F5ECEA] cursor-pointer active:scale-95 transition-transform"
-                  title="Increase 5 slots"
-                >
-                  +
-                </button>
-              </div>
-            </div>
-
-            <div className="flex flex-col gap-1.5">
-              <label className="text-xs font-bold text-[#554336]">Tour Title</label>
-              <input
-                type="text"
-                value={drawerTitle}
-                onChange={(e) => setDrawerTitle(e.target.value)}
-                placeholder="e.g. Evening Desert Safari"
-                className="w-full px-3.5 py-2.5 rounded-lg bg-[#F5ECEA] text-xs font-bold text-[#1E1B1A] focus:outline-none focus:ring-2 focus:ring-[#8D4B00] border border-[#E9E1DF]"
-              />
-            </div>
-
-            {/* Tour Image Showcase & Link Input */}
-            <div className="flex flex-col gap-2 p-3.5 rounded-xl bg-[#FBF2F0] border border-[#E9E1DF]">
-              <div className="flex items-center justify-between">
-                <label className="text-xs font-bold text-[#554336] flex items-center gap-1.5">
-                  <MaterialIcon name="image" className="text-[16px] text-[#8D4B00]" />
-                  Tour Showcase Image
-                </label>
-                <span className="text-[10px] text-[#8D4B00] font-bold uppercase tracking-wider">Live Preview</span>
-              </div>
-
-              {/* Visual Preview Box */}
-              <div className="relative w-full h-36 rounded-lg overflow-hidden bg-stone-200 border border-[#E9E1DF] group shadow-inner">
-                {drawerImage ? (
-                  <img
-                    src={drawerImage}
-                    alt={drawerTitle || 'Tour preview'}
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    onError={(e) => {
-                      (e.currentTarget as HTMLImageElement).src =
-                        'https://lh3.googleusercontent.com/aida-public/AB6AXuD-WGzdpK8MS1oA3hauA_Ygx6gWG9_iDxkJhAkQyV5wuzUwmRq0ijeyHwq3h7p9z02MkR7BZE-vSYaLQwFsvp5MExNqXcROyPeCHHjDrUvM9bx70FlWEd_J2KOTqNcG-z7by7k8TKZvYm4gqz_sNTzbUj2XGT9NwvAOEI1l-7xTYTLJklG39UiXhzFbHysO08Qy-SRI5J9bPEztGnzm3Z-UC7hqAcsV6QYDodQ8Ykn4iQ3n7OPoPVohXg';
-                    }}
-                  />
-                ) : (
-                  <div className="w-full h-full flex flex-col items-center justify-center text-stone-400 gap-1">
-                    <MaterialIcon name="broken_image" className="text-[28px]" />
-                    <span className="text-xs">No image link provided</span>
-                  </div>
-                )}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent flex items-end justify-between p-2.5">
-                  <div className="min-w-0 pr-2">
-                    <span className="text-[10px] font-bold text-[#FFDCC3] uppercase tracking-wider block">
-                      {drawerBadge || 'Curated Tour'}
-                    </span>
-                    <span className="text-xs font-bold text-white truncate block">
-                      {drawerTitle || 'Experience Title'}
-                    </span>
-                  </div>
-                  <span className="px-2 py-0.5 rounded bg-white/90 backdrop-blur-xs text-[#8D4B00] text-[10px] font-bold shrink-0 shadow-xs">
-                    AED {drawerPrice}
-                  </span>
-                </div>
-              </div>
-
-              {/* Direct Image URL Link Input */}
-              <div className="flex flex-col gap-1 pt-1">
-                <div className="flex items-center justify-between text-[11px] text-[#554336]">
-                  <span className="font-semibold">Image URL Link (HTTPS)</span>
-                  {drawerImage && (
-                    <button
-                      type="button"
-                      onClick={() => setDrawerImage('')}
-                      className="text-[10px] text-red-600 hover:underline cursor-pointer font-semibold"
-                    >
-                      Clear Link
-                    </button>
-                  )}
-                </div>
-                <div className="relative">
-                  <MaterialIcon name="link" className="absolute left-3 top-1/2 -translate-y-1/2 text-[#554336] text-[16px]" />
-                  <input
-                    type="url"
-                    value={drawerImage}
-                    onChange={(e) => setDrawerImage(e.target.value)}
-                    placeholder="https://example.com/tour-photo.jpg"
-                    className="w-full pl-9 pr-3 py-2 rounded-lg bg-white text-xs text-[#1E1B1A] placeholder:text-[#554336]/60 focus:outline-none focus:ring-2 focus:ring-[#8D4B00] border border-[#E9E1DF]"
-                  />
-                </div>
-              </div>
-
-              {/* Curated Dubai Preset Badges */}
-              <div className="flex flex-col gap-1.5 pt-1">
-                <span className="text-[10px] font-bold text-[#554336] uppercase tracking-wider">
-                  Or pick a curated 4K asset preset:
-                </span>
-                <div className="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar">
-                  {[
-                    {
-                      label: 'Evening Sunset',
-                      url: 'https://lh3.googleusercontent.com/aida-public/AB6AXuD-WGzdpK8MS1oA3hauA_Ygx6gWG9_iDxkJhAkQyV5wuzUwmRq0ijeyHwq3h7p9z02MkR7BZE-vSYaLQwFsvp5MExNqXcROyPeCHHjDrUvM9bx70FlWEd_J2KOTqNcG-z7by7k8TKZvYm4gqz_sNTzbUj2XGT9NwvAOEI1l-7xTYTLJklG39UiXhzFbHysO08Qy-SRI5J9bPEztGnzm3Z-UC7hqAcsV6QYDodQ8Ykn4iQ3n7OPoPVohXg',
-                    },
-                    {
-                      label: 'Morning Falconry',
-                      url: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAfQTyycIShtNZY1IGG2YE6iI1BuJWbUOsfJNJ61gKLO7mQrl2-meoa5-Gmy6Jqp9yXEDUzye7H3nor3OHqBKqE4YeBbDxGhk5oRz6b_LjOJVlFbZK8Co2chrezHifZs5nLliPx3iemmVjLizVmk-Up001f7763-bL3Ti8L2y80d9YJgZrzudJS1xtbQ644JSyBa7a1bko3FZPyU4S8YXnTCi2cuQ0PiT7izULeWvPOFIx7xpACsll4tw',
-                    },
-                    {
-                      label: 'VIP Luxury Camp',
-                      url: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAUe6c4XbtkCWu4pIFYnpZkBPQH3O-lTy9CcguRtQ45IZM9M05HI0gRtzPEdu4BaSfySyo9SSrvtbIX_J_qmMO0BzuRxmfMiu4Ui8oPLZ3PEXknuBp1gf1vyAjrDuY9HQcBiD_IMokRfK6KiUr_L0oOfCgXu5QxRBIHfRSgR56AGCKmkIn3VwKYsTjrJeuSqAccMEzilDFy4UYM1iY-fe1pO00TBnZaUUKho6Nfm7nFRaVfiM9qh9Ac2A',
-                    },
-                    {
-                      label: 'ATV Quad Rush',
-                      url: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDvgtD4J-CCb2q95-AEEZivJSFNld4MC7WUtHkFEjDa8toVFC-VIZkHgy5ohOFf2OW_hHUk8VdWEwCCLSIDDWhIB674BTFDcUCGw7z4AgmTa6AfTxHyYGQCpjD73ZTUbqTlBGERN9GMGrxRdj8-gVIAAaLzeFChg2_zwgDSN45iIEBhIhtyT5qXQvHIV-7jN9R0sGXuPGv627zjVpdMsQBo00utZbb8nJPArhUr3KvdETzpFV--n7T9kA',
-                    },
-                    {
-                      label: 'Can-Am Buggy',
-                      url: 'https://lh3.googleusercontent.com/aida-public/AB6AXuB-TxXaiA4ximXtZzxDZDHtEF8cviLK2dvS3XgmJ7EXrZ3e7QYSJbMY8JoFIJt70Tpk6aeeOE-Ph_UC8bTLqvVd9CB5POfGXeHQr8kpKgrlfHX-Ibjo7PZw74sKn0DQXKn_cZkV8npxhWFfMIIGHlB6Kp7EN6tE0rQnMCV7CYUywQN04G6O_aGSUlEF6GllnHMNq1Vxu4TRQFzDYDdKzYAFhCh_bMRYuQ4sc0XO7051rR7e6AYYfIyAeg',
-                    },
-                    {
-                      label: 'City Heritage',
-                      url: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDz7AMgdCOpI2Gg3Z6XEbD6KbeN6oBkUUWyfauZR9m2V2I_7bJGMen2YRBCT7XomkDSw1JBqO9hCuPzQ8fNcUmZDkIDiYTG1hY1ZBCQeZRXBWoOWhIhu4SgmBuB8yku7MSFDrwqC7MLHsbgHP5sEVqDMG21qVg3WwEDCOMq_J1FIz3EcoWMvmgruN24kDMWlSo6yJZZMUN_NWokbiLIW-M7qt3yqnxKitNBXKqXWEhhUh5OksXgfjtw0w',
-                    },
-                    {
-                      label: 'Marina Dhow',
-                      url: 'https://lh3.googleusercontent.com/aida-public/AB6AXuA7pKMN_yYnPnptWbnoNksYgVGMMu4IDLfJHZ5Bg70TzsbfGTIotF26k5iiPmzj0QbgHo4xV4KrEvgOQMGRrN7QOgt6n86MfUC6lW3QG6xnIqFkRol87hi3HG0YjEQduhHqedaWPTYVpnwxuBismZMSseLQZjpdKzL6gfUYZh_ykmlplUHCxBsYPfpFsZ_-FKynGJT-9BPag2g14Vpi1dqFeOkLc92pNNHJHOcZmmoHqIwf5aIJAmuDhQ',
-                    },
-                  ].map((preset, pIdx) => (
-                    <button
-                      key={pIdx}
-                      type="button"
-                      onClick={() => setDrawerImage(preset.url)}
-                      className={`px-2.5 py-1 rounded-md text-[10px] font-bold whitespace-nowrap transition-all flex items-center gap-1 cursor-pointer border ${
-                        drawerImage === preset.url
-                          ? 'bg-[#8D4B00] text-white border-[#8D4B00]'
-                          : 'bg-white text-[#554336] border-[#E9E1DF] hover:bg-[#F5ECEA]'
-                      }`}
-                    >
-                      <span className="w-1.5 h-1.5 rounded-full bg-current"></span>
-                      <span>{preset.label}</span>
-                    </button>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            {/* Short Subtitle / Highlight Hook */}
-            <div className="flex flex-col gap-1.5">
-              <div className="flex items-center justify-between text-xs">
-                <label className="font-bold text-[#554336]">Short Highlight Hook (Subtitle)</label>
-                <span className="text-[10px] text-stone-400">Card &amp; Search preview</span>
-              </div>
-              <input
-                type="text"
-                value={drawerSubtitle}
-                onChange={(e) => setDrawerSubtitle(e.target.value)}
-                placeholder="e.g. Dune Bashing, BBQ Dinner, Fire & Tanoura Show"
-                className="w-full px-3.5 py-2.5 rounded-lg bg-[#F5ECEA] text-xs text-[#1E1B1A] focus:outline-none focus:ring-2 focus:ring-[#8D4B00] border border-[#E9E1DF]"
-              />
-            </div>
-
-            {/* Detailed Tour Description */}
-            <div className="flex flex-col gap-1.5">
-              <div className="flex items-center justify-between text-xs">
-                <label className="font-bold text-[#554336]">Detailed Tour Description</label>
-                <span className="text-[10px] text-stone-400">{drawerDescription.length} chars</span>
-              </div>
-              <textarea
-                value={drawerDescription}
-                onChange={(e) => setDrawerDescription(e.target.value)}
-                rows={4}
-                placeholder="Full description of the experience, what is included, schedule details, hospitality, and safety protocols..."
-                className="w-full px-3.5 py-2.5 rounded-lg bg-[#F5ECEA] text-xs text-[#1E1B1A] focus:outline-none focus:ring-2 focus:ring-[#8D4B00] border border-[#E9E1DF] resize-none leading-relaxed"
-              />
-            </div>
-
-            <div className="flex flex-col gap-1.5">
-              <label className="text-xs font-bold text-[#554336]">Category</label>
-              <select
-                value={drawerCategory}
-                onChange={(e) => setDrawerCategory(e.target.value as any)}
-                className="w-full px-3.5 py-2.5 rounded-lg bg-[#F5ECEA] text-xs font-bold text-[#1E1B1A] focus:outline-none focus:ring-2 focus:ring-[#8D4B00] border border-[#E9E1DF]"
-              >
-                <option value="desert-safaris">Desert Safaris</option>
-                <option value="buggies">Buggies &amp; Quad ATVs</option>
-                <option value="city-tours">City Excursions</option>
-                <option value="private-convoys">Private Royal Convoys</option>
-              </select>
-            </div>
-
-            <div className="flex flex-col gap-1.5">
-              <label className="text-xs font-bold text-[#554336]">Headline Base Rate (AED)</label>
-              <div className="relative">
-                <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#554336] font-bold text-xs">AED</span>
-                <input
-                  type="number"
-                  value={drawerPrice}
-                  onChange={(e) => setDrawerPrice(Number(e.target.value))}
-                  className="w-full pl-14 pr-4 py-2.5 rounded-lg bg-[#F5ECEA] text-xs font-bold text-[#1E1B1A] focus:outline-none focus:ring-2 focus:ring-[#8D4B00] border border-[#E9E1DF]"
-                />
-              </div>
-            </div>
-
-            <div className="flex flex-col gap-1.5">
-              <label className="text-xs font-bold text-[#554336]">Promotional Badge Tag</label>
-              <input
-                type="text"
-                value={drawerBadge}
-                onChange={(e) => setDrawerBadge(e.target.value)}
-                placeholder="e.g. Best Seller, VIP Private, Sunrise"
-                className="w-full px-3.5 py-2.5 rounded-lg bg-[#F5ECEA] text-xs text-[#1E1B1A] focus:outline-none focus:ring-2 focus:ring-[#8D4B00] border border-[#E9E1DF]"
-              />
-            </div>
-
-            <div className="flex flex-col gap-1.5">
-              <label className="text-xs font-bold text-[#554336]">Departure &amp; Timing Window</label>
-              <input
-                type="text"
-                value={drawerTiming}
-                onChange={(e) => setDrawerTiming(e.target.value)}
-                placeholder="02:30 PM - 09:30 PM"
-                className="w-full px-3.5 py-2.5 rounded-lg bg-[#F5ECEA] text-xs text-[#1E1B1A] focus:outline-none focus:ring-2 focus:ring-[#8D4B00] border border-[#E9E1DF]"
-              />
-            </div>
-
-            <div className="flex flex-col gap-1.5">
-              <label className="text-xs font-bold text-[#554336]">Pickup Hub &amp; Meeting Point</label>
-              <input
-                type="text"
-                value={drawerPickup}
-                onChange={(e) => setDrawerPickup(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-lg bg-[#F5ECEA] text-xs text-[#1E1B1A] focus:outline-none focus:ring-2 focus:ring-[#8D4B00] border border-[#E9E1DF]"
-              />
-            </div>
-
-            {/* EXPEDITION ITINERARY TIMELINE BUILDER */}
-            <div id="drawer-itinerary-section" className="p-4 rounded-xl bg-[#FBF2F0] border border-[#8D4B00]/30 space-y-3 shadow-2xs">
-              <div className="flex items-center justify-between border-b border-[#E9E1DF] pb-2.5">
-                <div className="flex items-center gap-2">
-                  <MaterialIcon name="route" className="text-[#8D4B00] text-[20px]" />
-                  <div className="flex flex-col">
-                    <div className="flex items-center gap-1.5">
-                      <span className="font-serif font-bold text-sm text-[#1E1B1A]">Expedition Itinerary Timeline</span>
-                      <span className="px-2 py-0.2 rounded-full bg-[#8D4B00] text-white text-[10px] font-bold">
-                        {drawerItinerary.length} Steps
-                      </span>
-                    </div>
-                    <span className="text-[10px] text-[#554336]">Customer viewable schedule &amp; time breakdown</span>
-                  </div>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={handleAddItineraryStep}
-                  className="px-2.5 py-1.5 rounded-lg bg-[#8D4B00] hover:bg-[#B15F00] text-white text-xs font-bold transition-all flex items-center gap-1 cursor-pointer shadow-xs"
-                >
-                  <MaterialIcon name="add" className="text-[14px]" />
-                  <span>Add Step</span>
-                </button>
-              </div>
-
-              {/* Preset Template Controls */}
-              <div className="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar">
-                <span className="text-[10px] text-[#554336] font-bold shrink-0 uppercase tracking-wider">Presets:</span>
-                <button
-                  type="button"
-                  onClick={() => handleLoadItineraryPreset('safari')}
-                  className="px-2 py-1 rounded bg-white border border-[#E9E1DF] hover:bg-[#F5ECEA] text-[10px] font-bold text-[#8D4B00] shrink-0 cursor-pointer"
-                >
-                  Desert Safari
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleLoadItineraryPreset('offroad')}
-                  className="px-2 py-1 rounded bg-white border border-[#E9E1DF] hover:bg-[#F5ECEA] text-[10px] font-bold text-[#8D4B00] shrink-0 cursor-pointer"
-                >
-                  Quad &amp; Buggy
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleLoadItineraryPreset('city')}
-                  className="px-2 py-1 rounded bg-white border border-[#E9E1DF] hover:bg-[#F5ECEA] text-[10px] font-bold text-[#8D4B00] shrink-0 cursor-pointer"
-                >
-                  City Excursion
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleLoadItineraryPreset('clear')}
-                  className="px-2 py-1 rounded bg-white border border-red-200 hover:bg-red-50 text-[10px] font-bold text-red-600 shrink-0 cursor-pointer ml-auto"
-                >
-                  Clear All
-                </button>
-              </div>
-
-              {/* Itinerary Step Cards List */}
-              {drawerItinerary.length === 0 ? (
-                <div className="p-4 rounded-lg bg-white border border-dashed border-[#E9E1DF] text-center text-xs text-[#554336]">
-                  No itinerary steps added yet. Click <strong>+ Add Step</strong> or select a preset above.
-                </div>
-              ) : (
-                <div className="space-y-3 max-h-80 overflow-y-auto pr-1">
-                  {drawerItinerary.map((step, idx) => (
-                    <div
-                      key={idx}
-                      className="p-3 rounded-lg bg-white border border-[#E9E1DF] shadow-2xs space-y-2 relative group"
-                    >
-                      {/* Step Header with Reorder and Delete controls */}
-                      <div className="flex items-center justify-between gap-2 border-b border-stone-100 pb-1.5">
-                        <div className="flex items-center gap-1.5">
-                          <span className="w-5 h-5 rounded-full bg-[#FFDCC3] text-[#2F1500] text-[10px] font-bold flex items-center justify-center shrink-0">
-                            {idx + 1}
-                          </span>
-                          <span className="text-[11px] font-bold text-[#8D4B00]">Timeline Event #{idx + 1}</span>
-                        </div>
-
-                        <div className="flex items-center gap-1">
-                          <button
-                            type="button"
-                            disabled={idx === 0}
-                            onClick={() => handleMoveItineraryStep(idx, 'up')}
-                            className="p-1 rounded hover:bg-stone-100 text-stone-600 disabled:opacity-30 disabled:hover:bg-transparent cursor-pointer"
-                            title="Move Up"
-                          >
-                            <MaterialIcon name="arrow_upward" className="text-[16px]" />
-                          </button>
-                          <button
-                            type="button"
-                            disabled={idx === drawerItinerary.length - 1}
-                            onClick={() => handleMoveItineraryStep(idx, 'down')}
-                            className="p-1 rounded hover:bg-stone-100 text-stone-600 disabled:opacity-30 disabled:hover:bg-transparent cursor-pointer"
-                            title="Move Down"
-                          >
-                            <MaterialIcon name="arrow_downward" className="text-[16px]" />
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => handleRemoveItineraryStep(idx)}
-                            className="p-1 rounded hover:bg-red-50 text-red-600 cursor-pointer ml-1"
-                            title="Delete Step"
-                          >
-                            <MaterialIcon name="delete" className="text-[16px]" />
-                          </button>
-                        </div>
-                      </div>
-
-                      {/* Step Inputs */}
-                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                        <div className="sm:col-span-1">
-                          <label className="text-[10px] font-bold text-[#554336] block mb-0.5">Time / Duration</label>
-                          <input
-                            type="text"
-                            value={step.time}
-                            onChange={(e) => handleUpdateItineraryStep(idx, 'time', e.target.value)}
-                            placeholder="02:30 PM - 03:30 PM"
-                            className="w-full px-2.5 py-1.5 rounded bg-[#F5ECEA] text-xs font-bold text-[#1E1B1A] border border-[#E9E1DF] focus:outline-none focus:ring-1 focus:ring-[#8D4B00]"
-                          />
-                        </div>
-
-                        <div className="sm:col-span-2">
-                          <label className="text-[10px] font-bold text-[#554336] block mb-0.5">Step Heading / Title</label>
-                          <input
-                            type="text"
-                            value={step.title}
-                            onChange={(e) => handleUpdateItineraryStep(idx, 'title', e.target.value)}
-                            placeholder="e.g. Red Dune Bashing & Sandboarding"
-                            className="w-full px-2.5 py-1.5 rounded bg-[#F5ECEA] text-xs font-bold text-[#1E1B1A] border border-[#E9E1DF] focus:outline-none focus:ring-1 focus:ring-[#8D4B00]"
-                          />
-                        </div>
-                      </div>
-
-                      <div>
-                        <label className="text-[10px] font-bold text-[#554336] block mb-0.5">Activity Details &amp; Description</label>
-                        <textarea
-                          rows={2}
-                          value={step.description}
-                          onChange={(e) => handleUpdateItineraryStep(idx, 'description', e.target.value)}
-                          placeholder="Describe what guests experience during this timeline window..."
-                          className="w-full px-2.5 py-1.5 rounded bg-[#F5ECEA] text-xs text-[#1E1B1A] border border-[#E9E1DF] focus:outline-none focus:ring-1 focus:ring-[#8D4B00] resize-none"
-                        />
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              )}
-            </div>
-
-            {/* Display & Automation Toggles */}
-            <div className="flex flex-col gap-2.5 pt-1">
-              <span className="text-xs font-bold text-[#554336]">Display &amp; Automation Toggles</span>
-              <div className="p-3 rounded-lg bg-[#F5ECEA] border border-[#E9E1DF] flex items-center justify-between">
-                <span className="text-xs text-[#1E1B1A]">Feature on Storefront Hero Grid</span>
-                <input
-                  type="checkbox"
-                  checked={drawerFeatured}
-                  onChange={(e) => setDrawerFeatured(e.target.checked)}
-                  className="h-4 w-4 rounded text-[#8D4B00] focus:ring-[#8D4B00] accent-[#8D4B00] cursor-pointer"
-                />
-              </div>
-              <div className="p-3 rounded-lg bg-[#F5ECEA] border border-[#E9E1DF] flex items-center justify-between">
-                <span className="text-xs text-[#1E1B1A]">Auto-generate PDF Voucher to WhatsApp</span>
-                <input
-                  type="checkbox"
-                  checked={drawerVoucherAuto}
-                  onChange={(e) => setDrawerVoucherAuto(e.target.checked)}
-                  className="h-4 w-4 rounded text-[#8D4B00] focus:ring-[#8D4B00] accent-[#8D4B00] cursor-pointer"
-                />
-              </div>
-              <div className="p-3 rounded-lg bg-[#F5ECEA] border border-[#E9E1DF] flex items-center justify-between">
-                <span className="text-xs text-[#1E1B1A]">Instant Confirmation Badge</span>
-                <input
-                  type="checkbox"
-                  checked={drawerInstantConfirm}
-                  onChange={(e) => setDrawerInstantConfirm(e.target.checked)}
-                  className="h-4 w-4 rounded text-[#8D4B00] focus:ring-[#8D4B00] accent-[#8D4B00] cursor-pointer"
-                />
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Drawer Footer Actions */}
-        <div className="p-4 sm:p-6 bg-[#FBF2F0] border-t border-[#E9E1DF] flex items-center gap-3">
-          <button
-            type="button"
-            onClick={() => setIsDrawerOpen(false)}
-            className="flex-1 py-3 rounded-lg bg-[#F5ECEA] hover:bg-[#EFE6E4] text-xs font-bold uppercase tracking-wider text-[#1E1B1A] transition-colors cursor-pointer"
-          >
-            Cancel
-          </button>
-          <button
-            type="button"
-            onClick={handleSaveDrawer}
-            className="flex-1 py-3 rounded-lg bg-[#8D4B00] hover:bg-[#B15F00] text-white text-xs font-bold uppercase tracking-wider shadow-sm transition-all cursor-pointer flex items-center justify-center gap-1.5 active:scale-98"
-          >
-            <MaterialIcon name="bolt" className="text-[16px]" />
-            <span>Save Changes</span>
-          </button>
-        </div>
-      </div>
+      {/* COMPLETE TOUR EDITOR SLIDE-OVER DRAWER */}
+      <TourEditorDrawer
+        isOpen={isDrawerOpen}
+        mode={drawerMode}
+        initialTour={selectedTour}
+        initialFocusSection={drawerFocusSection}
+        capacity={selectedTour ? capacities[selectedTour.id] || { booked: 10, max: 30 } : undefined}
+        onAdjustCapacity={handleAdjustSelectedTourCapacity}
+        onClose={() => setIsDrawerOpen(false)}
+        onSave={handleSaveTourDrawer}
+        onNotify={showToast}
+      />
 
       {/* ======================================================== */}
       {/* BACKUP & RESTORE MODALS: RESTORE AUDIT, SNAPSHOT, RESET */}
@@ -4734,13 +4159,13 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
         <div className="grid grid-cols-5 items-center h-16 px-1 w-full max-w-lg mx-auto">
           <button
             type="button"
-            onClick={() => setActiveNav('homepage-cms')}
+            onClick={() => setActiveNav('page-media')}
             className={`flex flex-col items-center justify-center min-w-0 h-12 px-0.5 transition-colors cursor-pointer ${
-              activeNav === 'homepage-cms' ? 'text-[#8D4B00] font-bold' : 'text-[#554336] hover:text-[#1E1B1A]'
+              activeNav === 'page-media' ? 'text-[#8D4B00] font-bold' : 'text-[#554336] hover:text-[#1E1B1A]'
             }`}
           >
-            <MaterialIcon name="view_quilt" className="text-[22px]" />
-            <span className="text-[10px] mt-0.5 font-medium truncate max-w-full">CMS &amp; Hero</span>
+            <MaterialIcon name="photo_library" className="text-[22px]" />
+            <span className="text-[10px] mt-0.5 font-medium truncate max-w-full">Photos</span>
           </button>
 
           <button
@@ -4767,13 +4192,13 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
 
           <button
             type="button"
-            onClick={() => setActiveNav('seo-audit')}
+            onClick={() => setActiveNav('homepage-cms')}
             className={`flex flex-col items-center justify-center min-w-0 h-12 px-0.5 transition-colors cursor-pointer ${
-              activeNav === 'seo-audit' ? 'text-[#8D4B00] font-bold' : 'text-[#554336] hover:text-[#1E1B1A]'
+              activeNav === 'homepage-cms' ? 'text-[#8D4B00] font-bold' : 'text-[#554336] hover:text-[#1E1B1A]'
             }`}
           >
-            <MaterialIcon name="travel_explore" className="text-[22px]" />
-            <span className="text-[10px] mt-0.5 font-medium truncate max-w-full">SEO Audit</span>
+            <MaterialIcon name="view_quilt" className="text-[22px]" />
+            <span className="text-[10px] mt-0.5 font-medium truncate max-w-full">CMS &amp; Hero</span>
           </button>
 
           <button

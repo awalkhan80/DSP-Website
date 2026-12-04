@@ -1,14 +1,17 @@
 import React from 'react';
+import { TestimonialAvatarItem } from '../types';
 import { MaterialIcon } from './icons/MaterialIcon';
 
 interface TestimonialsSectionProps {
   onOpenWriteReview?: () => void;
   onSeeMoreReviews?: () => void;
+  avatarOverrides?: Record<string, TestimonialAvatarItem>;
 }
 
 export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({
   onOpenWriteReview,
   onSeeMoreReviews,
+  avatarOverrides,
 }) => {
   const reviews = [
     {
@@ -83,33 +86,35 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({
 
         {/* 3 Review Cards (Matches reference design) */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
-          {reviews.map((rev) => (
-            <div
-              key={rev.id}
-              className="bg-white p-5 sm:p-7 rounded-2xl border border-stone-200/80 shadow-xs hover:shadow-lg transition-all flex flex-col justify-between min-w-0"
-            >
-              <div>
-                {/* 5 Gold Stars */}
-                <div className="flex items-center gap-1 text-amber-400 mb-3">
-                  {[...Array(rev.stars)].map((_, i) => (
-                    <MaterialIcon name="star" key={i} className="text-[18px]" style={{ fontVariationSettings:"'FILL' 1" }} />
-                  ))}
+          {reviews.map((rev) => {
+            const avatarSrc = avatarOverrides?.[rev.id]?.avatar || rev.avatar;
+            return (
+              <div
+                key={rev.id}
+                className="bg-white p-5 sm:p-7 rounded-2xl border border-stone-200/80 shadow-xs hover:shadow-lg transition-all flex flex-col justify-between min-w-0"
+              >
+                <div>
+                  {/* 5 Gold Stars */}
+                  <div className="flex items-center gap-1 text-amber-400 mb-3">
+                    {[...Array(rev.stars)].map((_, i) => (
+                      <MaterialIcon name="star" key={i} className="text-[18px]" style={{ fontVariationSettings:"'FILL' 1" }} />
+                    ))}
+                  </div>
+
+                  {/* Quote */}
+                  <p className="text-xs sm:text-sm text-stone-700 leading-relaxed italic mb-6">
+                    &ldquo;{rev.quote}&rdquo;
+                  </p>
                 </div>
 
-                {/* Quote */}
-                <p className="text-xs sm:text-sm text-stone-700 leading-relaxed italic mb-6">
-                  &ldquo;{rev.quote}&rdquo;
-                </p>
-              </div>
-
-              {/* Reviewer Info Row */}
-              <div className="flex items-center gap-3.5 pt-4 border-t border-stone-100">
-                <img
-                  src={rev.avatar}
-                  alt={rev.author}
-                  className="w-11 h-11 rounded-full object-cover border-2 border-stone-100 shrink-0"
-                  loading="lazy"
-                />
+                {/* Reviewer Info Row */}
+                <div className="flex items-center gap-3.5 pt-4 border-t border-stone-100">
+                  <img
+                    src={avatarSrc}
+                    alt={rev.author}
+                    className="w-11 h-11 rounded-full object-cover border-2 border-stone-100 shrink-0"
+                    loading="lazy"
+                  />
                 <div>
                   <div className="text-sm font-bold text-[#0F172A] leading-tight">{rev.author}</div>
                   <div className="text-xs text-stone-500 flex items-center gap-1 mt-0.5">
@@ -118,8 +123,9 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({
                   </div>
                 </div>
               </div>
-            </div>
-          ))}
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>

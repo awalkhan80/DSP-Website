@@ -1,6 +1,7 @@
 import React from 'react';
-import { Currency, Experience } from '../types';
+import { Currency, DestinationPhotoItem, Experience } from '../types';
 import { CURRENCY_RATES } from '../data/safaris';
+import { DEFAULT_PAGE_MEDIA } from '../data/pageMediaDefaults';
 import { MaterialIcon } from './icons/MaterialIcon';
 
 interface TopDestinationsSectionProps {
@@ -8,70 +9,18 @@ interface TopDestinationsSectionProps {
   onBookExperience: (id: string) => void;
   onViewItinerary?: (id: string) => void;
   experiences?: Experience[];
+  destinationsConfig?: DestinationPhotoItem[];
 }
 
 export const TopDestinationsSection: React.FC<TopDestinationsSectionProps> = ({
   currency,
   onBookExperience,
-  onViewItinerary,
-  experiences,
+  destinationsConfig,
 }) => {
-  // Destination cards modeled directly on the design reference
-  const destinations = [
-    {
-      id: 'evening-desert-safari',
-      location: 'Dubai Desert',
-      title: 'Lahbab Red Dunes',
-      tagline: 'The Dunes That Never Sleep',
-      priceAED: 120,
-      image:
-        'https://lh3.googleusercontent.com/aida-public/AB6AXuAnHfQ_xD50mSdKpb_AX87krGRMEnUDwIXco_BEGwEs4j-EpVpiuGkmIUB5RwaW2iC42DL2UjCqzYVjEnvSEtZA-pMdChCLUsegIFFlflTsUd2y3BvsvfP5Q2Qunr7sWjRY9BCYTi9ANBMbBZ2SZ2Ps4ve8rYtJGe19JPv4az0YV1li5eXxA6Qd7PkZWZ3hpkfjU0G-jePPYEo66vWaKMQgeOdgBW4H_xBquYIVqQu8oHMDw6l00wWd8g',
-    },
-    {
-      id: 'dubai-half-day-city-tour',
-      location: 'Dubai City',
-      title: 'Dubai Marina & Creek',
-      tagline: 'Modern City, Endless Wonders',
-      priceAED: 120,
-      image:
-        'https://lh3.googleusercontent.com/aida-public/AB6AXuA7c0zK-wO7fF_hL00r3V_14dK2x_kK2_hD3Z32r4hX04B-yQ3x33rF-cZ2Y1hA04B-yQ3x33rF-cZ2Y1hA04B-yQ3x33rF-cZ2Y1hA04B-yQ3x33rF-cZ2Y1hA04B-yQ3x33rF-cZ2Y1hA04B-yQ3x33rF?w=800&auto=format&fit=crop',
-      fallbackImage:
-        'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=800&auto=format&fit=crop&q=80',
-    },
-    {
-      id: 'abu-dhabi-tour-from-dubai',
-      location: 'Abu Dhabi',
-      title: 'Grand Mosque & Palace',
-      tagline: 'Culture, Luxury, Adventure',
-      priceAED: 150,
-      image:
-        'https://lh3.googleusercontent.com/aida-public/AB6AXuA0zK14dK2x_kK2_hD3Z32r4hX04B-yQ3x33rF-cZ2Y1hA04B-yQ3x33rF-cZ2Y1hA04B-yQ3x33rF-cZ2Y1hA04B-yQ3x33rF-cZ2Y1hA04B-yQ3x33rF-cZ2Y1hA04B-yQ3x33rF?w=800&auto=format&fit=crop',
-      fallbackImage:
-        'https://images.unsplash.com/photo-1578895101408-1a36b834405b?w=800&auto=format&fit=crop&q=80',
-    },
-    {
-      id: 'can-am-buggy-safari',
-      location: 'Lahbab Arena',
-      title: 'Can-Am Maverick Buggy',
-      tagline: 'Lights, Fun & Unforgettable',
-      priceAED: 600,
-      image:
-        'https://lh3.googleusercontent.com/aida-public/AB6AXuDTp1P8j5e9Z_14dK2x_kK2_hD3Z32r4hX04B-yQ3x33rF-cZ2Y1hA04B-yQ3x33rF-cZ2Y1hA04B-yQ3x33rF-cZ2Y1hA04B-yQ3x33rF-cZ2Y1hA04B-yQ3x33rF-cZ2Y1hA04B-yQ3x33rF?w=800&auto=format&fit=crop',
-      fallbackImage:
-        'https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?w=800&auto=format&fit=crop&q=80',
-    },
-    {
-      id: 'morning-desert-safari',
-      location: 'Red Dunes Oasis',
-      title: 'Bedouin Sunrise & Camp',
-      tagline: 'Paradise in Golden Sands',
-      priceAED: 350,
-      image:
-        'https://lh3.googleusercontent.com/aida-public/AB6AXuC1_hD3Z32r4hX04B-yQ3x33rF-cZ2Y1hA04B-yQ3x33rF-cZ2Y1hA04B-yQ3x33rF-cZ2Y1hA04B-yQ3x33rF-cZ2Y1hA04B-yQ3x33rF-cZ2Y1hA04B-yQ3x33rF?w=800&auto=format&fit=crop',
-      fallbackImage:
-        'https://images.unsplash.com/photo-1547234935-80c7145ec969?w=800&auto=format&fit=crop&q=80',
-    },
-  ];
+  const destinations =
+    destinationsConfig && destinationsConfig.length > 0
+      ? destinationsConfig
+      : DEFAULT_PAGE_MEDIA.destinations;
 
   return (
     <section id="destinations" className="w-full py-12 sm:py-16 bg-[#F8FAFC] border-b border-stone-200/60 scroll-mt-20">
@@ -114,7 +63,7 @@ export const TopDestinationsSection: React.FC<TopDestinationsSectionProps> = ({
                 <div className="relative h-44 w-full overflow-hidden bg-stone-100">
                   <img
                     src={item.image}
-                    alt={item.title}
+                    alt={item.altText || item.title}
                     onError={(e) => {
                       if (item.fallbackImage) {
                         (e.target as HTMLImageElement).src = item.fallbackImage;

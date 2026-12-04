@@ -11,11 +11,13 @@ export interface Experience {
   priceUnit?: string;
   description: string;
   image: string;
+  galleryImages?: string[];
   altText: string;
   highlights: string[];
   departureTime?: string;
   returnTime?: string;
   hotelPickup: boolean;
+  pickupNotes?: string;
   featured?: boolean;
   vehicleType?: string;
   itinerary?: {
@@ -27,6 +29,69 @@ export interface Experience {
   b2bTourId?: string | number;
   b2bOfferId?: string | number;
   b2bSupplierPriceAED?: number;
+}
+
+export interface RoutePageMedia {
+  path: string;
+  label: string;
+  heroImage: string;
+  heroTitle?: string;
+  heroSubtitle?: string;
+}
+
+export interface DestinationPhotoItem {
+  id: string;
+  location: string;
+  title: string;
+  tagline: string;
+  priceAED: number;
+  image: string;
+  altText?: string;
+  fallbackImage?: string;
+}
+
+export interface GalleryStripPhoto {
+  id: string;
+  title: string;
+  url: string;
+}
+
+export interface TravelGuidePhotoItem {
+  id: string;
+  title: string;
+  image: string;
+  altText: string;
+}
+
+export interface TestimonialAvatarItem {
+  id: string;
+  author: string;
+  avatar: string;
+}
+
+export interface PageMediaConfig {
+  heroScrimStrength?: 'light' | 'medium' | 'dark';
+  aboutImage: string;
+  aboutAlt: string;
+  ctaBannerImage: string;
+  destinations: DestinationPhotoItem[];
+  galleryPhotos: GalleryStripPhoto[];
+  travelGuides: Record<string, TravelGuidePhotoItem>;
+  testimonialAvatars: Record<string, TestimonialAvatarItem>;
+  routePages: Record<string, RoutePageMedia>;
+}
+
+export interface CMSConfig {
+  heroTitle: string;
+  heroSubtitle: string;
+  heroImage: string;
+  announcementTicker: string;
+  showAnnouncement: boolean;
+  defaultBookingExperience: string;
+  directPhone: string;
+  headquarters: string;
+  whatsappWebhook: string;
+  pageMedia?: PageMediaConfig;
 }
 
 export interface Review {

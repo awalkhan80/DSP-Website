@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Currency, Experience } from '../types';
 import { CURRENCY_RATES, EXPERIENCES } from '../data/safaris';
 import { MaterialIcon } from './icons/MaterialIcon';
@@ -22,6 +22,18 @@ export const ItineraryModal: React.FC<ItineraryModalProps> = ({
   const experience: Experience =
     allExperiences.find((e) => e.id === experienceId) || allExperiences[0] || EXPERIENCES[0];
 
+  const allPhotos = [
+    experience.image,
+    ...(experience.galleryImages || []).filter((img) => img && img !== experience.image),
+  ].filter(Boolean);
+
+  const [activePhotoIndex, setActivePhotoIndex] = useState(0);
+
+  useEffect(() => {
+    setActivePhotoIndex(0);
+  }, [experienceId]);
+
+  const activePhotoUrl = allPhotos[activePhotoIndex] || experience.image;
   const rateInfo = CURRENCY_RATES[currency];
   const converted = Math.round(experience.priceAED * rateInfo.rate);
 
@@ -29,11 +41,11 @@ export const ItineraryModal: React.FC<ItineraryModalProps> = ({
     <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4 animate-in fade-in duration-200">
       <div className="bg-[#FAF6F0] rounded-t-2xl sm:rounded-3xl border border-amber-200/80 shadow-2xl max-w-2xl w-full max-h-[92dvh] flex flex-col overflow-hidden text-stone-900 relative">
         {/* Banner with Image */}
-        <div className="relative h-48 sm:h-60 w-full overflow-hidden shrink-0">
+        <div className="relative h-48 sm:h-64 w-full overflow-hidden shrink-0">
           <img
-            src={experience.image}
+            src={activePhotoUrl}
             alt={experience.altText}
-            className="w-full h-full object-cover"
+            className="w-full h-full object-cover transition-all duration-300"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-black/20"></div>
 
@@ -59,7 +71,7 @@ export const ItineraryModal: React.FC<ItineraryModalProps> = ({
             </div>
             <div className="text-right shrink-0">
               <span className="text-[10px] uppercase font-bold text-amber-200 block drop-shadow">
-                Rate From
+                {experience.priceUnit || 'Rate From'}
               </span>
               <span className="text-lg sm:text-2xl font-bold text-white drop-shadow">
                 {currency} {converted.toLocaleString()}
@@ -67,6 +79,27 @@ export const ItineraryModal: React.FC<ItineraryModalProps> = ({
             </div>
           </div>
         </div>
+
+        {/* Clickable Multi-Photo Thumbnail Strip (when gallery photos configured) */}
+        {allPhotos.length > 1 && (
+          <div className="flex items-center gap-2 px-4 sm:px-6 py-2.5 bg-white border-b border-amber-200/70 overflow-x-auto shrink-0">
+            {allPhotos.map((photoUrl, idx) => (
+              <button
+                key={`${photoUrl}-${idx}`}
+                type="button"
+                onClick={() => setActivePhotoIndex(idx)}
+                className={`relative w-16 h-11 rounded-lg overflow-hidden shrink-0 border-2 transition-all cursor-pointer ${
+                  activePhotoIndex === idx
+                    ? 'border-[#EA580C] ring-2 ring-amber-400/40 scale-105'
+                    : 'border-stone-200 opacity-75 hover:opacity-100'
+                }`}
+                aria-label={`View photo ${idx + 1}`}
+              >
+                <img src={photoUrl} alt={`${experience.title} ${idx + 1}`} className="w-full h-full object-cover" />
+              </button>
+            ))}
+          </div>
+        )}
 
         {/* Content Body */}
         <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-5 sm:space-y-6">
@@ -76,15 +109,24 @@ export const ItineraryModal: React.FC<ItineraryModalProps> = ({
               <MaterialIcon name="schedule" className="text-[16px] text-[#EA580C]" />
               Duration: {experience.duration}
             </span>
+            {experience.departureTime && (
+              <span className="px-3 py-1 bg-white border border-stone-200 rounded-full font-semibold text-stone-800 flex items-center gap-1.5 shadow-2xs">
+                <MaterialIcon name="departure_board" className="text-[16px] text-[#EA580C]" />
+                {experience.departureTime}
+                {experience.returnTime ? ` → ${experience.returnTime}` : ''}
+              </span>
+            )}
             {experience.vehicleType && (
               <span className="px-3 py-1 bg-white border border-stone-200 rounded-full font-semibold text-stone-800 flex items-center gap-1.5 shadow-2xs">
-<MaterialIcon name="directions_car" className="text-[16px] text-[#EA580C]" />
+                <MaterialIcon name="directions_car" className="text-[16px] text-[#EA580C]" />
                 Vehicle: {experience.vehicleType}
               </span>
             )}
             <span className="px-3 py-1 bg-white border border-stone-200 rounded-full font-semibold text-stone-800 flex items-center gap-1.5 shadow-2xs">
-<MaterialIcon name="done_all" className="text-[16px] text-emerald-600" />
-              {experience.hotelPickup
+              <MaterialIcon name="done_all" className="text-[16px] text-emerald-600" />
+              {experience.pickupNotes
+                ? experience.pickupNotes
+                : experience.hotelPickup
                 ? 'Home & Hotel Pick & Drop: Included'
                 : 'Direct Meeting Point (Free) • Private 4x4 Available'}
             </span>
@@ -156,7 +198,9 @@ export const ItineraryModal: React.FC<ItineraryModalProps> = ({
         {/* Modal Bottom CTA */}
         <div className="p-4 sm:p-6 bg-white border-t border-amber-200 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 shrink-0 pb-safe">
           <div className="flex items-center justify-between sm:block">
-            <span className="text-[10px] text-stone-400 uppercase font-bold block">Rate</span>
+            <span className="text-[10px] text-stone-400 uppercase font-bold block">
+              {experience.priceUnit || 'Rate'}
+            </span>
             <span className="text-xl font-bold font-serif text-[#EA580C]">
               {currency} {converted.toLocaleString()}{' '}
               <span className="text-xs text-stone-500 font-sans font-normal">

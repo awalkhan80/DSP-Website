@@ -14,6 +14,7 @@ interface HeroProps {
   heroTitle?: string;
   heroSubtitle?: string;
   heroImage?: string;
+  scrimStrength?: 'light' | 'medium' | 'dark';
   experiences?: Experience[];
   phone?: string;
   announcementText?: string;
@@ -25,6 +26,7 @@ export const Hero: React.FC<HeroProps> = ({
   heroTitle,
   heroSubtitle,
   heroImage,
+  scrimStrength = 'medium',
   experiences,
   phone = '+971 56 150 5270',
 }) => {
@@ -80,6 +82,20 @@ export const Hero: React.FC<HeroProps> = ({
     heroImage ||
     'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=1800&auto=format&fit=crop&q=85';
 
+  const verticalScrim =
+    scrimStrength === 'light'
+      ? 'from-[#071727]/90 via-[#071727]/45 to-[#071727]/20'
+      : scrimStrength === 'dark'
+      ? 'from-[#071727] via-[#071727]/88 to-[#071727]/65'
+      : 'from-[#071727] via-[#071727]/75 to-[#071727]/40';
+
+  const horizontalScrim =
+    scrimStrength === 'light'
+      ? 'from-[#071727]/75 via-[#071727]/45 to-transparent'
+      : scrimStrength === 'dark'
+      ? 'from-[#071727]/95 via-[#071727]/85 to-[#071727]/25'
+      : 'from-[#071727]/90 via-[#071727]/70 to-transparent';
+
   return (
     <section id="home" className="relative w-full pt-20 sm:pt-32 lg:pt-36 pb-0 overflow-hidden bg-[#071727]">
       {/* Cinematic Panoramic Background with Gradient Overlays */}
@@ -89,8 +105,8 @@ export const Hero: React.FC<HeroProps> = ({
           backgroundImage: `url('${bgImageUrl}')`,
         }}
       >
-        <div className="absolute inset-0 bg-gradient-to-t from-[#071727] via-[#071727]/75 to-[#071727]/40"></div>
-        <div className="absolute inset-0 bg-gradient-to-r from-[#071727]/90 via-[#071727]/70 to-transparent"></div>
+        <div className={`absolute inset-0 bg-gradient-to-t ${verticalScrim} transition-all duration-500`}></div>
+        <div className={`absolute inset-0 bg-gradient-to-r ${horizontalScrim} transition-all duration-500`}></div>
       </div>
 
       {/* Main Hero Content */}

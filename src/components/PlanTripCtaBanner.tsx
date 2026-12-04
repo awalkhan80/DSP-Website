@@ -4,12 +4,18 @@ import { MaterialIcon } from './icons/MaterialIcon';
 interface PlanTripCtaBannerProps {
   onPlanTrip: () => void;
   onOpenWhatsApp?: () => void;
+  ctaBannerImage?: string;
 }
 
 export const PlanTripCtaBanner: React.FC<PlanTripCtaBannerProps> = ({
   onPlanTrip,
   onOpenWhatsApp,
+  ctaBannerImage,
 }) => {
+  const bannerBg =
+    ctaBannerImage ||
+    'https://images.unsplash.com/photo-1518684079-3c830dcef090?w=1400&auto=format&fit=crop&q=80';
+
   return (
     <section className="w-full py-10 sm:py-12 bg-white">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-16">
@@ -18,7 +24,7 @@ export const PlanTripCtaBanner: React.FC<PlanTripCtaBannerProps> = ({
           <div
             className="absolute inset-0 bg-cover bg-center opacity-30 mix-blend-overlay pointer-events-none"
             style={{
-              backgroundImage: `url('https://images.unsplash.com/photo-1518684079-3c830dcef090?w=1400&auto=format&fit=crop&q=80')`,
+              backgroundImage: `url('${bannerBg}')`,
             }}
           ></div>
           <div className="absolute -right-20 -bottom-20 w-80 h-80 bg-[#0284C7]/30 rounded-full blur-3xl pointer-events-none"></div>

@@ -1,39 +1,15 @@
 import React from 'react';
+import { GalleryStripPhoto } from '../types';
+import { DEFAULT_PAGE_MEDIA } from '../data/pageMediaDefaults';
 import { MaterialIcon } from './icons/MaterialIcon';
 
-export const GalleryStrip: React.FC = () => {
-  const photos = [
-    {
-      id: 'g-1',
-      title: 'Golden Sunset Dunes',
-      url: 'https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?w=500&auto=format&fit=crop&q=80',
-    },
-    {
-      id: 'g-2',
-      title: 'Dubai Skyline & Marina',
-      url: 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=500&auto=format&fit=crop&q=80',
-    },
-    {
-      id: 'g-3',
-      title: 'Dune Buggy Convoy',
-      url: 'https://images.unsplash.com/photo-1547234935-80c7145ec969?w=500&auto=format&fit=crop&q=80',
-    },
-    {
-      id: 'g-4',
-      title: 'Airplane Over Sunset',
-      url: 'https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=500&auto=format&fit=crop&q=80',
-    },
-    {
-      id: 'g-5',
-      title: 'Desert Oasis Palms',
-      url: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=500&auto=format&fit=crop&q=80',
-    },
-    {
-      id: 'g-6',
-      title: 'Arabian Heritage Coast',
-      url: 'https://images.unsplash.com/photo-1578895101408-1a36b834405b?w=500&auto=format&fit=crop&q=80',
-    },
-  ];
+interface GalleryStripProps {
+  photos?: GalleryStripPhoto[];
+}
+
+export const GalleryStrip: React.FC<GalleryStripProps> = ({ photos: photosProp }) => {
+  const photos =
+    photosProp && photosProp.length > 0 ? photosProp : DEFAULT_PAGE_MEDIA.galleryPhotos;
 
   return (
     <section className="w-full py-8 sm:py-10 bg-white border-b border-stone-200/60 overflow-hidden">
