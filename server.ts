@@ -126,6 +126,8 @@ const SERVER_ALIAS_REDIRECTS: Record<string, string> = {
   '/faqs': '/faq',
   '/travel-guides': '/faq',
   '/guides': '/faq',
+  '/nye-cruise': '/nye-burj-khalifa-fireworks-dinner-cruise',
+  '/new-years-eve-cruise': '/nye-burj-khalifa-fireworks-dinner-cruise',
 };
 
 function safeDecodePathname(rawPath: string): string | null {

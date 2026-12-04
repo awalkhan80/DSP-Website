@@ -12,6 +12,7 @@ import { Hero } from './components/Hero';
 import { TopDestinationsSection } from './components/TopDestinationsSection';
 import { AboutExperienceSection } from './components/AboutExperienceSection';
 import { TravelServicesSection } from './components/TravelServicesSection';
+import { NewYearsEveSection } from './components/NewYearsEveSection';
 import { TestimonialsSection } from './components/TestimonialsSection';
 import { PlanTripCtaBanner } from './components/PlanTripCtaBanner';
 import { GalleryStrip } from './components/GalleryStrip';
@@ -497,6 +498,14 @@ export default function App() {
           experiences={experiences}
           phone={cmsConfig.directPhone}
           announcementText={cmsConfig.announcementTicker}
+        />
+
+        {/* New Year's Eve 2027 Burj Khalifa Fireworks Dinner Cruise Featured Banner (Placed at the Top) */}
+        <NewYearsEveSection
+          currency={currency}
+          onBookExperience={(id) => handleOpenBooking(id)}
+          onViewItinerary={handleViewItinerary}
+          experiences={experiences}
         />
 
         {/* Section 2: Top Destinations (5 Cards from reference design) */}

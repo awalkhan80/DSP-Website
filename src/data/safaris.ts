@@ -78,6 +78,46 @@ export function calculatePrivateVehiclePrice(totalPax: number): number {
 }
 
 export const EXPERIENCES: Experience[] = [
+  // --- NEW YEAR'S EVE EXCLUSIVE ---
+  {
+    id: 'nye-burj-khalifa-fireworks-dinner-cruise',
+    category: 'city-tours',
+    categoryLabel: 'City Sightseeing',
+    title: "Dubai New Year's Eve Burj Khalifa Fireworks Dinner Cruise",
+    subtitle: 'Lower Deck (AED 900) & Upper Deck (AED 1,500)',
+    badge: 'NYE 2027 Special',
+    badgeColor: 'from-amber-600 to-purple-700',
+    duration: '4.5 Hours',
+    priceAED: 900,
+    priceUnit: 'Lower / Upper Deck',
+    description: 'Ring in New Year 2027 in spectacular style aboard our luxury dhow dinner cruise. Enjoy unobstructed frontline views of the iconic Burj Khalifa midnight fireworks, international 5-star buffet dinner, unlimited beverages, and live onboard entertainment.',
+    image: 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=1400&auto=format&fit=crop&q=85',
+    galleryImages: [
+      'https://images.unsplash.com/photo-1580674684081-7617fbf3d745?w=1000&auto=format&fit=crop&q=80',
+      'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=1000&auto=format&fit=crop&q=80',
+    ],
+    altText: 'Dubai New Years Eve Burj Khalifa fireworks dinner cruise luxury dhow experience',
+    highlights: [
+      'Lower Deck (900 AED) & Upper Deck (1,500 AED)',
+      'Frontline Burj Khalifa Fireworks View',
+      '5-Star International Buffet Dinner',
+      'Unlimited Soft Drinks & Sparkling Toast',
+      'Live Tanoura & Background Music',
+      'Independent Boarding at Dubai Creek / Marina'
+    ],
+    departureTime: '08:30 PM - 09:00 PM',
+    returnTime: '01:30 AM',
+    hotelPickup: false,
+    pickupNotes: 'Independent Boarding at Pier / Creek Quay (Hotel Pickup Optional Add-on)',
+    featured: true,
+    vehicleType: 'Luxury Dhow Cruise Vessel',
+    itinerary: [
+      { time: '08:30 PM', title: 'Boarding & Red Carpet Welcome', description: 'Arrive at the designated pier for welcome drinks, dates, and Arabic coffee.' },
+      { time: '09:30 PM', title: 'Cruise Departure & Buffet Opening', description: 'Set sail along the glittering waterfront while savoring our gourmet international buffet dinner.' },
+      { time: '11:45 PM', title: 'Midnight Countdown & Fireworks Viewing', description: 'Positioned at prime vantage points for the spectacular Burj Khalifa and city skyline midnight fireworks.' },
+      { time: '01:00 AM', title: 'Return Docking', description: 'Concluding a magical New Year celebration with seamless pier disembarkation.' }
+    ]
+  },
   // --- DESERT SAFARIS ---
   {
     id: 'evening-desert-safari',

@@ -12,6 +12,15 @@ export interface RouteMetadata {
 
 // Authoritative 12 canonical indexable routes matching sitemap.xml 1:1
 export const CANONICAL_ROUTES: Record<string, RouteMetadata> = {
+  '/nye-burj-khalifa-fireworks-dinner-cruise': {
+    canonicalPath: '/nye-burj-khalifa-fireworks-dinner-cruise',
+    title: "Dubai New Year's Eve 2027 Burj Khalifa Fireworks Dinner Cruise",
+    description:
+      'Book Dubai New Year Eve 2027 Burj Khalifa fireworks dinner cruise on a luxury dhow. Lower Deck AED 900 & Upper Deck AED 1,500 with 5-star buffet & waterfront views.',
+    h1: "Dubai New Year's Eve 2027 Burj Khalifa Fireworks Dinner Cruise",
+    subtitle:
+      'Ring in New Year 2027 with front-row waterfront views of the iconic Burj Khalifa midnight fireworks aboard our luxury dhow dinner cruise. Lower Deck AED 900 and Upper Deck AED 1,500.',
+  },
   '/': {
     canonicalPath: '/',
     title: 'Dubai Desert Safari, Buggy & Quad Tours | The Phoenix',
