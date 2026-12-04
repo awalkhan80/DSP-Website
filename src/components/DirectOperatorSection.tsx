@@ -93,17 +93,34 @@ export const DirectOperatorSection: React.FC<DirectOperatorSectionProps> = ({
                   Headquarters &amp; Dispatch
                 </span>
                 <h3 className="text-xl sm:text-2xl text-stone-900 font-bold mt-1 font-serif">
-                  Desert Safari Dubai - The Phoenix
+                  The Phoenix Desert Safari Dubai
                 </h3>
               </div>
 
               <div className="space-y-2.5 text-xs text-stone-700">
-                <div className="flex items-start gap-2">
+                <address className="not-italic flex items-start gap-2">
                   <span className="material-symbols-outlined text-[#EA580C] shrink-0 text-[20px]">
                     apartment
                   </span>
+                  <div className="min-w-0 leading-snug">
+                    <span>{address}</span>
+                    <a
+                      href="https://www.google.com/maps/search/?api=1&query=DAMAC+XL+Tower+Business+Bay+Dubai"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 ml-2 text-[#0284C7] font-bold hover:underline"
+                    >
+                      <span>Directions</span>
+                      <span className="material-symbols-outlined text-[13px]">open_in_new</span>
+                    </a>
+                  </div>
+                </address>
+                <div className="flex items-start gap-2">
+                  <span className="material-symbols-outlined text-[#EA580C] shrink-0 text-[20px]">
+                    landscape
+                  </span>
                   <span className="leading-snug">
-                    {address}
+                    Desert Base: <strong>Lahbab Red Dunes Camp</strong> (45 mins from Downtown Dubai)
                   </span>
                 </div>
                 <div className="flex items-center gap-2">
@@ -143,6 +160,19 @@ export const DirectOperatorSection: React.FC<DirectOperatorSectionProps> = ({
                 </button>
               </div>
             </div>
+          </div>
+
+          {/* Local SEO Service Area Coverage Strip */}
+          <div className="mt-6 pt-5 border-t border-amber-200/70 flex flex-col md:flex-row md:items-center justify-between gap-3 relative z-10">
+            <div className="flex items-center gap-2 shrink-0">
+              <span className="material-symbols-outlined text-[#EA580C] text-[18px]">directions_car</span>
+              <span className="text-xs font-bold text-stone-900 uppercase tracking-wider">
+                Free 4x4 Pickup Zones in Dubai:
+              </span>
+            </div>
+            <p className="text-xs text-stone-700 leading-relaxed">
+              Downtown Dubai • Business Bay • DIFC • Dubai Marina • Palm Jumeirah • JBR • Deira • Bur Dubai • Al Barsha • Dubai Hills
+            </p>
           </div>
         </div>
       </div>

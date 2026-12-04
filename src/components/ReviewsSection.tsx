@@ -32,7 +32,7 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({ reviews, onOpenW
                 ))}
               </div>
               <span className="text-base sm:text-xl text-stone-900 font-bold ml-1 font-serif">
-                5.0 / 5.0 Official Rating
+                4.9 / 5.0 Official Rating (2,450+ Reviews)
               </span>
             </div>
             <h2 className="text-2xl sm:text-4xl text-stone-900 font-semibold font-serif">

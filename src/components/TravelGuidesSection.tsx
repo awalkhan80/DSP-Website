@@ -30,7 +30,7 @@ export const TRAVEL_GUIDES: GuideArticle[] = [
       'A deep comparison between crisp sunrise golden dunes and sunset Bedouin camp experiences with BBQ dinners and fire shows.',
     category: 'Safari Tips',
     readTime: '4 min read',
-    publishedDate: 'May 2025',
+    publishedDate: 'Dec 2026',
     author: 'Captain Tariq • Senior Desert Marshal',
     image:
       'https://lh3.googleusercontent.com/aida-public/AB6AXuAnHfQ_xD50mSdKpb_AX87krGRMEnUDwIXco_BEGwEs4j-EpVpiuGkmIUB5RwaW2iC42DL2UjCqzYVjEnvSEtZA-pMdChCLUsegIFFlflTsUd2y3BvsvfP5Q2Qunr7sWjRY9BCYTi9ANBMbBZ2SZ2Ps4ve8rYtJGe19JPv4az0YV1li5eXxA6Qd7PkZWZ3hpkfjU0G-jePPYEo66vWaKMQgeOdgBW4H_xBquYIVqQu8oHMDw6l00wWd8g',
@@ -64,7 +64,7 @@ export const TRAVEL_GUIDES: GuideArticle[] = [
       'Everything you need to know about self-driving high-horsepower Can-Am Maverick turbos versus open-air Yamaha and Polaris ATVs.',
     category: 'Adventure Guides',
     readTime: '5 min read',
-    publishedDate: 'May 2025',
+    publishedDate: 'Dec 2026',
     author: 'Marshal Zaid • Lead Off-Road Instructor',
     image:
       'https://lh3.googleusercontent.com/aida-public/AB6AXuBmUuhU2zvZss3m2z-biFjAJWSc-FFBbo1m6ZnN3dfwWCVNQG6SnfV_9_rKM4lG_4ZxVczonwj4fFA8ROhBmd3wkntbAFTYyWk5iVKcvLmfug4xiWYsSITDwsR4KLWVGBghcaRz5lIZ-3lZl4hKk4yEG5pD_1nxWvvUe2jR7HOnv1ZMSUb2WelPbcAkCKqeglh2mmFr64taMzfh-Z42tEhCHT2lzyKMiOgMV3-AEgDrmDbgWeGZEJmFPw',
@@ -98,7 +98,7 @@ export const TRAVEL_GUIDES: GuideArticle[] = [
       'Practical tips on desert clothing, footwear, sun protection, and seasonal evening temperature drops in the Arabian sands.',
     category: 'Dubai Travel',
     readTime: '3 min read',
-    publishedDate: 'May 2025',
+    publishedDate: 'Dec 2026',
     author: 'Elena Lindqvist • Travel Concierge',
     image:
       'https://lh3.googleusercontent.com/aida-public/AB6AXuDhLKdZSpsI-THhAJCLrcsZPNj-gOSpy8oKdNCLk_Zbr7pJwpG0jCxyp74F-3k7VZkmFRWFZbnaUpoPIH789ox6geGZguTZMFP8P0kNyi2i-PY8OU5uSU2q5W64R-ZCeVSYZ9fkU-5ow2gcgYY9c06-rE3xXfSpfRXLh6fhnP4-y4kRs2vLFL-8TPusZfPXu8neq_IKYLv0jhNER6PQK0Ng-Ijnzn4LL0IgWfLjrxBHGnr51csBfKnYPg',
@@ -152,7 +152,7 @@ export const TravelGuidesSection: React.FC<TravelGuidesSectionProps> = () => {
           </div>
           <div className="shrink-0 self-start md:self-auto">
             <span className="inline-block text-xs text-stone-700 bg-white/80 border border-amber-200 px-4 py-1.5 rounded-full font-bold shadow-2xs">
-              Updated for 2025 Season
+              Updated for 2026 Season
             </span>
           </div>
         </div>

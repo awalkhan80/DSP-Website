@@ -1,30 +1,50 @@
 import React, { useEffect } from 'react';
 import { EXPERIENCES, REVIEWS } from '../data/safaris';
+import { FAQ_DATA } from './FAQSection';
+import { TRAVEL_GUIDES } from './TravelGuidesSection';
+
+const TOUR_CANONICAL_PATHS: Record<string, string> = {
+  'evening-desert-safari': '/evening-desert-safari',
+  'morning-desert-safari': '/evening-desert-safari',
+  'private-vip-safari': '/private-vip-safari',
+  'can-am-buggy-safari': '/dune-buggy-dubai',
+  'quad-bike-atv': '/quad-biking-dubai',
+  'dubai-half-day-city-tour': '/abu-dhabi-city-tour-ferrari-world',
+  'abu-dhabi-tour-from-dubai': '/abu-dhabi-city-tour-ferrari-world',
+  'marina-luxury-dhow-cruise': '/alexandra-dhow-cruise-dubai-marina',
+  'burj-khalifa-124-125': '/burj-khalifa-tickets',
+  'burj-khalifa-fountain-lake-ride': '/burj-khalifa-tickets',
+  'skydive-dubai-tandem-palm': '/skydive-dubai-palm',
+  'miracle-garden-global-village-combo': '/miracle-garden-global-village-combo',
+};
 
 export const JsonLdStructuredData: React.FC = () => {
   useEffect(() => {
+    const baseUrl = 'https://desertsafaridxbpro.com';
+
     // 1. Organization & LocalBusiness (TravelAgency) Schema
     const localBusinessSchema = {
       '@context': 'https://schema.org',
       '@type': ['TravelAgency', 'LocalBusiness'],
-      '@id': 'https://desertsafaridxbpro.com/#organization',
+      '@id': `${baseUrl}/#organization`,
       name: 'The Phoenix Desert Safari Dubai',
-      legalName: 'The Phoenix Tourism LLC',
+      legalName: 'The Phoenix Travel & Tours LLC',
       alternateName: ['Phoenix Desert Safari', 'Desert Safari DXB Pro'],
       description:
-        'Official DTCM-licensed Dubai desert safari tour operator offering luxury Arabian dune expeditions, Can-Am Maverick dune buggies, quad bike rentals, and private convoys.',
-      url: 'https://desertsafaridxbpro.com',
+        'Direct Dubai desert safari tour operator offering luxury Arabian dune expeditions in Red Lahbab sands, 1000cc Can-Am Maverick dune buggies, quad bike rentals, and private VIP convoys.',
+      url: baseUrl,
       telephone: '+971561505270',
-      email: 'concierge@phoenixdesertsafari.com',
+      email: 'info@desertsafaridxbpro.com',
+      hasMap: 'https://www.google.com/maps/search/?api=1&query=DAMAC+XL+Tower+Business+Bay+Dubai',
       image: [
         'https://lh3.googleusercontent.com/aida-public/AB6AXuAnHfQ_xD50mSdKpb_AX87krGRMEnUDwIXco_BEGwEs4j-EpVpiuGkmIUB5RwaW2iC42DL2UjCqzYVjEnvSEtZA-pMdChCLUsegIFFlflTsUd2y3BvsvfP5Q2Qunr7sWjRY9BCYTi9ANBMbBZ2SZ2Ps4ve8rYtJGe19JPv4az0YV1li5eXxA6Qd7PkZWZ3hpkfjU0G-jePPYEo66vWaKMQgeOdgBW4H_xBquYIVqQu8oHMDw6l00wWd8g',
       ],
-      priceRange: 'AED 75 - AED 1500',
+      priceRange: 'AED 75 - AED 2700',
       currenciesAccepted: 'AED, USD, EUR, GBP',
-      paymentAccepted: 'Cash, Credit Card, Apple Pay',
+      paymentAccepted: 'Cash, Credit Card, Apple Pay, Pay on Arrival',
       address: {
         '@type': 'PostalAddress',
-        streetAddress: 'DAMAC XL Tower, Business Bay',
+        streetAddress: 'DAMAC XL Tower, Marasi Drive, Business Bay',
         addressLocality: 'Dubai',
         addressRegion: 'Dubai',
         postalCode: '00000',
@@ -35,6 +55,38 @@ export const JsonLdStructuredData: React.FC = () => {
         latitude: 25.1856,
         longitude: 55.2708,
       },
+      contactPoint: [
+        {
+          '@type': 'ContactPoint',
+          telephone: '+971561505270',
+          contactType: 'reservations',
+          areaServed: 'AE',
+          availableLanguage: ['English', 'Arabic', 'French', 'German'],
+        },
+      ],
+      areaServed: [
+        { '@type': 'City', name: 'Dubai' },
+        { '@type': 'Place', name: 'Downtown Dubai' },
+        { '@type': 'Place', name: 'Business Bay, Dubai' },
+        { '@type': 'Place', name: 'DIFC, Dubai' },
+        { '@type': 'Place', name: 'Dubai Marina' },
+        { '@type': 'Place', name: 'Palm Jumeirah, Dubai' },
+        { '@type': 'Place', name: 'Jumeirah Beach Residence (JBR), Dubai' },
+        { '@type': 'Place', name: 'Deira, Dubai' },
+        { '@type': 'Place', name: 'Bur Dubai' },
+        { '@type': 'Place', name: 'Al Barsha, Dubai' },
+        { '@type': 'Place', name: 'Dubai Hills Estate' },
+        { '@type': 'Place', name: 'Lahbab Red Dunes, Dubai' },
+      ],
+      knowsAbout: [
+        'Evening Desert Safari Dubai',
+        'Morning Sunrise Desert Safari',
+        'Lahbab Red Dunes Dune Bashing',
+        'Can-Am Maverick X3 Dune Buggy Rental',
+        'Yamaha Raptor Quad Bike ATV Tours',
+        'Private VIP Bedouin Camp Dining',
+        'Abu Dhabi & Dubai City Sightseeing',
+      ],
       openingHoursSpecification: [
         {
           '@type': 'OpeningHoursSpecification',
@@ -53,89 +105,141 @@ export const JsonLdStructuredData: React.FC = () => {
       ],
       aggregateRating: {
         '@type': 'AggregateRating',
-        ratingValue: '5.0',
-        reviewCount: '1840',
+        ratingValue: '4.9',
+        reviewCount: '2450',
         bestRating: '5',
         worstRating: '1',
       },
+      review: REVIEWS.map((rev) => ({
+        '@type': 'Review',
+        author: {
+          '@type': 'Person',
+          name: rev.author,
+        },
+        reviewRating: {
+          '@type': 'Rating',
+          ratingValue: rev.rating.toString(),
+          bestRating: '5',
+          worstRating: '1',
+        },
+        reviewBody: rev.content.replace(/^"|"$/g, ''),
+      })),
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog',
+        name: 'Dubai Desert Safaris, Buggies & City Tours',
+        itemListElement: EXPERIENCES.slice(0, 6).map((exp) => ({
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'TouristTrip',
+            name: exp.title,
+            description: exp.description,
+          },
+          price: exp.priceAED.toString(),
+          priceCurrency: 'AED',
+          availability: 'https://schema.org/InStock',
+        })),
+      },
       sameAs: [
-        'https://www.tripadvisor.com',
         'https://www.instagram.com/phoenixdesertsafari',
+        'https://wa.me/971561505270',
       ],
     };
 
-    // 2. Product & Tour Schemas
+    // 2. WebPage + SpeakableSpecification Schema (AEO Voice & AI Overview Target)
+    const webPageSchema = {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      '@id': `${baseUrl}/#webpage`,
+      url: `${baseUrl}/`,
+      name: 'Dubai Desert Safari, Buggy & Quad Tours | The Phoenix',
+      description:
+        'Book Dubai desert safaris from AED 120. Lahbab red dune bashing, Can-Am buggies, quad biking, 5-star BBQ camp & free hotel pickup. Pay on arrival.',
+      inLanguage: 'en',
+      isPartOf: { '@id': `${baseUrl}/#organization` },
+      speakable: {
+        '@type': 'SpeakableSpecification',
+        cssSelector: ['h1', '#faq-quick-answers', '#direct-advantage'],
+      },
+    };
+
+    // 3. Product & Tour Schemas
     const productSchemas = {
       '@context': 'https://schema.org',
       '@type': 'ItemList',
-      itemListElement: EXPERIENCES.map((exp, idx) => ({
-        '@type': 'ListItem',
-        position: idx + 1,
-        item: {
-          '@type': ['Product', 'TouristTrip'],
-          '@id': `https://desertsafaridxbpro.com/#${exp.id}`,
-          name: `${exp.title} - Dubai Desert Safari`,
-          description: exp.description,
-          image: exp.image,
-          touristType: ['Adventure', 'Couples', 'Families', 'Luxury'],
-          offers: {
-            '@type': 'Offer',
-            price: exp.priceAED.toString(),
-            priceCurrency: 'AED',
-            availability: 'https://schema.org/InStock',
-            validFrom: '2025-01-01',
-            url: `https://desertsafaridxbpro.com/#${exp.id}`,
+      itemListElement: EXPERIENCES.map((exp, idx) => {
+        const cleanPath = TOUR_CANONICAL_PATHS[exp.id] || '/';
+        const tourUrl = `${baseUrl}${cleanPath}`;
+        return {
+          '@type': 'ListItem',
+          position: idx + 1,
+          item: {
+            '@type': ['Product', 'TouristTrip'],
+            '@id': `${baseUrl}/#${exp.id}`,
+            name: `${exp.title} - Dubai Desert Safari`,
+            description: exp.description,
+            image: exp.image,
+            url: tourUrl,
+            touristType: ['Adventure', 'Couples', 'Families', 'Luxury'],
+            offers: {
+              '@type': 'Offer',
+              price: exp.priceAED.toString(),
+              priceCurrency: 'AED',
+              availability: 'https://schema.org/InStock',
+              validFrom: '2026-01-01',
+              url: tourUrl,
+            },
+            aggregateRating: {
+              '@type': 'AggregateRating',
+              ratingValue: '4.9',
+              reviewCount: '420',
+            },
           },
-          aggregateRating: {
-            '@type': 'AggregateRating',
-            ratingValue: '5.0',
-            reviewCount: '420',
-          },
+        };
+      }),
+    };
+
+    // 4. FAQPage Schema (100% synced from visible FAQ_DATA)
+    const faqSchema = {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: FAQ_DATA.map((item) => ({
+        '@type': 'Question',
+        name: item.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: item.answer,
         },
       })),
     };
 
-    // 3. FAQPage Schema
-    const faqSchema = {
+    // 5. Travel Guides Article Schemas
+    const travelGuideArticlesSchema = {
       '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      mainEntity: [
-        {
-          '@type': 'Question',
-          name: 'What is the best desert safari in Dubai: Morning or Evening?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'The Evening Desert Safari is the most popular choice for first-time visitors because it includes 45-minute dune bashing on high Red Lahbab dunes, sunset photography stops, camel rides, sandboarding, and an authentic Bedouin desert camp with live BBQ dinner buffet, Tanoura dancing, fire shows, and belly dancing. The Morning Desert Safari is ideal for early risers seeking cool sunrise lighting.',
+      '@type': 'ItemList',
+      name: 'Dubai Desert Safari Travel Guides',
+      itemListElement: TRAVEL_GUIDES.map((guide, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 1,
+        item: {
+          '@type': 'Article',
+          headline: guide.title,
+          description: guide.excerpt,
+          image: guide.image,
+          datePublished: '2026-12-01',
+          dateModified: '2026-12-04',
+          author: {
+            '@type': 'Person',
+            name: guide.author.split('•')[0].trim(),
           },
-        },
-        {
-          '@type': 'Question',
-          name: 'How much does a Dubai desert safari cost in 2025?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Standard Evening Desert Safaris at The Phoenix start from AED 120 per adult including 4x4 hotel pickup and buffet dinner. Morning Desert Safaris start from AED 450 per vehicle, and exclusive Private VIP Desert Safaris start from AED 850 per vehicle.',
+          publisher: {
+            '@id': `${baseUrl}/#organization`,
           },
+          mainEntityOfPage: `${baseUrl}/faq`,
         },
-        {
-          '@type': 'Question',
-          name: 'Do I need a driving license to drive a dune buggy or quad bike in Dubai?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'No driving license is required. Self-drive dune buggies (1000cc Can-Am Maverick Turbo) and quad bikes (220cc to 700cc ATVs) operate off-road in designated desert tracks under professional marshal escort.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'What should I wear for a desert safari in Dubai?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Wear loose-fitting, comfortable cotton clothing, sunglasses, and open sandals or flip-flops. During winter months (November to March), bring a light jacket or shawl as desert temperatures drop after sunset.',
-          },
-        },
-      ],
+      })),
     };
 
-    // 4. BreadcrumbList Schema
+    // 6. BreadcrumbList Schema (Clean Non-Hash URLs)
     const breadcrumbSchema = {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
@@ -144,25 +248,31 @@ export const JsonLdStructuredData: React.FC = () => {
           '@type': 'ListItem',
           position: 1,
           name: 'Home',
-          item: 'https://desertsafaridxbpro.com/',
+          item: `${baseUrl}/`,
         },
         {
           '@type': 'ListItem',
           position: 2,
-          name: 'Desert Safaris',
-          item: 'https://desertsafaridxbpro.com/#desert-safaris',
+          name: 'Evening Desert Safari Dubai',
+          item: `${baseUrl}/evening-desert-safari`,
         },
         {
           '@type': 'ListItem',
           position: 3,
-          name: 'Dune Buggy & Quad Bikes',
-          item: 'https://desertsafaridxbpro.com/#quad-and-buggy-rentals',
+          name: 'Dune Buggy & Quad Bikes Dubai',
+          item: `${baseUrl}/dune-buggy-dubai`,
         },
         {
           '@type': 'ListItem',
           position: 4,
-          name: 'UAE City Sightseeing',
-          item: 'https://desertsafaridxbpro.com/#city-tours',
+          name: 'UAE City Sightseeing & Attractions',
+          item: `${baseUrl}/abu-dhabi-city-tour-ferrari-world`,
+        },
+        {
+          '@type': 'ListItem',
+          position: 5,
+          name: 'Dubai Desert Safari FAQs',
+          item: `${baseUrl}/faq`,
         },
       ],
     };
@@ -179,8 +289,10 @@ export const JsonLdStructuredData: React.FC = () => {
 
     scriptElement.textContent = JSON.stringify([
       localBusinessSchema,
+      webPageSchema,
       productSchemas,
       faqSchema,
+      travelGuideArticlesSchema,
       breadcrumbSchema,
     ]);
 

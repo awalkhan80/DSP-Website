@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-  <!-- Homepage -->
+  <!-- Homepage Hub -->
   <url>
     <loc>https://desertsafaridxbpro.com/</loc>
-    <lastmod>2025-05-18</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -14,75 +14,91 @@
     </image:image>
   </url>
 
-  <!-- Evening Desert Safari -->
+  <!-- Evening & Morning Desert Safaris -->
   <url>
-    <loc>https://desertsafaridxbpro.com/#evening-desert-safari</loc>
-    <lastmod>2025-05-18</lastmod>
+    <loc>https://desertsafaridxbpro.com/evening-desert-safari</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
 
-  <!-- Dune Buggy & Quad Bike Tours -->
+  <!-- Can-Am & Polaris Dune Buggy Rentals -->
   <url>
-    <loc>https://desertsafaridxbpro.com/#quad-and-buggy-rentals</loc>
-    <lastmod>2025-05-18</lastmod>
+    <loc>https://desertsafaridxbpro.com/dune-buggy-dubai</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
 
-  <!-- Morning Desert Safari -->
+  <!-- Quad Biking Dubai ATVs -->
   <url>
-    <loc>https://desertsafaridxbpro.com/#morning-desert-safari</loc>
-    <lastmod>2025-05-18</lastmod>
+    <loc>https://desertsafaridxbpro.com/quad-biking-dubai</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.9</priority>
   </url>
 
   <!-- Private VIP Safari -->
   <url>
-    <loc>https://desertsafaridxbpro.com/#private-vip-safari</loc>
-    <lastmod>2025-05-18</lastmod>
+    <loc>https://desertsafaridxbpro.com/private-vip-safari</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
 
-  <!-- Dubai City Tour & Sightseeing -->
+  <!-- Abu Dhabi City Tour & Sheikh Zayed Grand Mosque -->
   <url>
-    <loc>https://desertsafaridxbpro.com/#city-tours</loc>
-    <lastmod>2025-05-18</lastmod>
+    <loc>https://desertsafaridxbpro.com/abu-dhabi-city-tour-ferrari-world</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Miracle Garden & Global Village Combo -->
+  <url>
+    <loc>https://desertsafaridxbpro.com/miracle-garden-global-village-combo</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Alexandra Dhow Cruise Dubai Marina -->
+  <url>
+    <loc>https://desertsafaridxbpro.com/alexandra-dhow-cruise-dubai-marina</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
 
-  <!-- Desert Safari Travel Guides & Knowledge Base -->
+  <!-- Burj Khalifa & Fountain Lake Tickets -->
   <url>
-    <loc>https://desertsafaridxbpro.com/#travel-guides</loc>
-    <lastmod>2025-05-18</lastmod>
+    <loc>https://desertsafaridxbpro.com/burj-khalifa-tickets</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
 
-  <!-- High-Intent Frequently Asked Questions -->
+  <!-- Skydive Dubai Palm Jumeirah -->
   <url>
-    <loc>https://desertsafaridxbpro.com/#faqs</loc>
-    <lastmod>2025-05-18</lastmod>
+    <loc>https://desertsafaridxbpro.com/skydive-dubai-palm</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- AYA Universe Dubai -->
+  <url>
+    <loc>https://desertsafaridxbpro.com/aya-universe-dubai-experience</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- Frequently Asked Questions & Travel Guides -->
+  <url>
+    <loc>https://desertsafaridxbpro.com/faq</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
-  </url>
-
-  <!-- Guest Reviews & Testimonials -->
-  <url>
-    <loc>https://desertsafaridxbpro.com/#reviews</loc>
-    <lastmod>2025-05-18</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-
-  <!-- Direct DTCM Operator Info -->
-  <url>
-    <loc>https://desertsafaridxbpro.com/#direct-operator</loc>
-    <lastmod>2025-05-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
 </urlset>

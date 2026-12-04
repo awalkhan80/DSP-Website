@@ -325,7 +325,7 @@ export const SeoAuditDashboard: React.FC = () => {
     },
     {
       category: 'F. Transactional / Price',
-      keyword: 'desert safari Dubai price 2025',
+      keyword: 'desert safari Dubai price 2026',
       intent: 'Comparison & Decision',
       volume: '18,100 / mo',
       difficulty: 'Medium (KD 42)',

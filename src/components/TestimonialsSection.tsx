@@ -43,7 +43,7 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({
   ];
 
   return (
-    <section id="reviews" className="w-full py-12 sm:py-20 bg-[#F8FAFC] border-b border-stone-200/60 scroll-mt-20">
+    <section id="testimonials" className="w-full py-12 sm:py-20 bg-[#F8FAFC] border-b border-stone-200/60 scroll-mt-20">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-16">
         {/* Header Row */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-10 gap-4">

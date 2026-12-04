@@ -14,13 +14,13 @@ export const SEO_CANONICAL_MAP: Record<string, RouteMetadata> = {
     canonicalPath: '/',
     title: 'Dubai Desert Safari, Buggy & Quad Tours | The Phoenix',
     description:
-      'Book Dubai desert safaris from AED 120. Lahbab red dune bashing, Can-Am buggies, quad biking, 5-star BBQ camp & free hotel pickup.',
+      'Book Dubai desert safaris from AED 120. Lahbab red dune bashing, Can-Am buggies, quad biking, 5-star BBQ camp & free hotel pickup. Pay on arrival.',
   },
   '/': {
     canonicalPath: '/',
     title: 'Dubai Desert Safari, Buggy & Quad Tours | The Phoenix',
     description:
-      'Book Dubai desert safaris from AED 120. Lahbab red dune bashing, Can-Am buggies, quad biking, 5-star BBQ camp & free hotel pickup.',
+      'Book Dubai desert safaris from AED 120. Lahbab red dune bashing, Can-Am buggies, quad biking, 5-star BBQ camp & free hotel pickup. Pay on arrival.',
   },
   'desert-safaris': {
     canonicalPath: '/evening-desert-safari',
@@ -146,7 +146,7 @@ export const SEO_CANONICAL_MAP: Record<string, RouteMetadata> = {
     canonicalPath: '/miracle-garden-global-village-combo',
     title: 'Dubai Miracle Garden & Global Village Combo Tour',
     description:
-      'Explore Dubai Miracle Garden and Global Village in one evening. Includes private car transfer (AED 500) and official combo tickets (AED 130/pp).',
+      'Explore Dubai Miracle Garden and Global Village in one evening. Includes private car transfer (AED 250) and official combo tickets (AED 130/pp).',
   },
   'alexandra-dhow-cruise-dubai-marina': {
     canonicalPath: '/alexandra-dhow-cruise-dubai-marina',
@@ -155,6 +155,12 @@ export const SEO_CANONICAL_MAP: Record<string, RouteMetadata> = {
       '2-hour luxury wooden dhow dinner cruise in Dubai Marina & Ain Dubai with 5-star international buffet, live entertainment, and upper deck views.',
   },
   'burj-khalifa-124-125': {
+    canonicalPath: '/burj-khalifa-tickets',
+    title: 'Burj Khalifa At The Top (124 & 125) Official Tickets',
+    description:
+      'Official entry tickets to Burj Khalifa observation decks on levels 124 and 125 (AED 175). 360-degree skyline views and outdoor terrace access.',
+  },
+  'burj-khalifa-tickets': {
     canonicalPath: '/burj-khalifa-tickets',
     title: 'Burj Khalifa At The Top (124 & 125) Official Tickets',
     description:
@@ -171,6 +177,24 @@ export const SEO_CANONICAL_MAP: Record<string, RouteMetadata> = {
     title: 'Skydive Dubai Tandem Jump Palm Jumeirah | Booking',
     description:
       '13,000-ft tandem skydiving freefall over Palm Jumeirah (AED 2,700). Includes USPA instructor, flight gear, photos, and full HD video package.',
+  },
+  'skydive-dubai-palm': {
+    canonicalPath: '/skydive-dubai-palm',
+    title: 'Skydive Dubai Tandem Jump Palm Jumeirah | Booking',
+    description:
+      '13,000-ft tandem skydiving freefall over Palm Jumeirah (AED 2,700). Includes USPA instructor, flight gear, photos, and full HD video package.',
+  },
+  'dune-buggy-dubai': {
+    canonicalPath: '/dune-buggy-dubai',
+    title: 'Can-Am & Polaris Dune Buggy Rental Dubai | 1000cc Turbo',
+    description:
+      'Self-drive 1000cc turbo Can-Am Maverick X3 & Polaris RZR buggies in Dubai Red Dunes. No license needed. Safety gear & desert marshal escort included.',
+  },
+  'quad-biking-dubai': {
+    canonicalPath: '/quad-biking-dubai',
+    title: 'Quad Biking Dubai (250cc & 350cc) | Desert ATV Rental',
+    description:
+      'Ride 250cc & 350cc Raptor quad bikes in Dubai Lahbab red dunes. Open desert tracks, safety gear, marshal escort & optional private 4x4 transfer.',
   },
   'aya-universe-dubai': {
     canonicalPath: '/aya-universe-dubai-experience',
@@ -195,8 +219,9 @@ export const SEO_CANONICAL_MAP: Record<string, RouteMetadata> = {
 export function useCanonicalSeo(activeSection?: string, modalTourId?: string) {
   useEffect(() => {
     try {
-      const targetKey = (modalTourId || activeSection || 'home').toLowerCase().replace(/^#/, '');
-      const seoData = SEO_CANONICAL_MAP[targetKey] || SEO_CANONICAL_MAP['home'];
+      const pathSlug = (window.location.pathname || '/').replace(/^\/+|\/+$/g, '').toLowerCase() || '/';
+      const targetKey = (modalTourId || activeSection || pathSlug || 'home').toLowerCase().replace(/^#/, '');
+      const seoData = SEO_CANONICAL_MAP[targetKey] || SEO_CANONICAL_MAP[pathSlug] || SEO_CANONICAL_MAP['home'];
       const canonicalPath = seoData ? seoData.canonicalPath : window.location.pathname || '/';
 
       const isCustomDomain =

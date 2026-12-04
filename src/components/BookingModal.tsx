@@ -896,7 +896,8 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                       <button
                         type="button"
                         onClick={() => setAdults((prev) => Math.max(1, prev - 1))}
-                        className="w-9 h-9 hover:bg-amber-100 text-stone-800 font-bold cursor-pointer flex items-center justify-center"
+                        aria-label="Decrease adults"
+                        className="w-11 h-11 hover:bg-amber-100 text-stone-800 font-bold cursor-pointer flex items-center justify-center"
                       >
                         -
                       </button>
@@ -904,7 +905,8 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                       <button
                         type="button"
                         onClick={() => setAdults((prev) => prev + 1)}
-                        className="w-9 h-9 hover:bg-amber-100 text-stone-800 font-bold cursor-pointer flex items-center justify-center"
+                        aria-label="Increase adults"
+                        className="w-11 h-11 hover:bg-amber-100 text-stone-800 font-bold cursor-pointer flex items-center justify-center"
                       >
                         +
                       </button>
@@ -918,7 +920,8 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                       <button
                         type="button"
                         onClick={() => setChildren((prev) => Math.max(0, prev - 1))}
-                        className="w-9 h-9 hover:bg-amber-100 text-stone-800 font-bold cursor-pointer flex items-center justify-center"
+                        aria-label="Decrease children"
+                        className="w-11 h-11 hover:bg-amber-100 text-stone-800 font-bold cursor-pointer flex items-center justify-center"
                       >
                         -
                       </button>
@@ -926,7 +929,8 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                       <button
                         type="button"
                         onClick={() => setChildren((prev) => prev + 1)}
-                        className="w-9 h-9 hover:bg-amber-100 text-stone-800 font-bold cursor-pointer flex items-center justify-center"
+                        aria-label="Increase children"
+                        className="w-11 h-11 hover:bg-amber-100 text-stone-800 font-bold cursor-pointer flex items-center justify-center"
                       >
                         +
                       </button>

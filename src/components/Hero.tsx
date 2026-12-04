@@ -246,7 +246,7 @@ export const Hero: React.FC<HeroProps> = ({
                     type="button"
                     onClick={handleMinus}
                     aria-label="Decrease adults"
-                    className="w-9 h-9 rounded-lg bg-stone-200 hover:bg-stone-300 text-stone-800 flex items-center justify-center font-bold text-base transition-colors cursor-pointer"
+                    className="w-11 h-11 rounded-lg bg-stone-200 hover:bg-stone-300 text-stone-800 flex items-center justify-center font-bold text-base transition-colors cursor-pointer"
                   >
                     -
                   </button>
@@ -254,7 +254,7 @@ export const Hero: React.FC<HeroProps> = ({
                     type="button"
                     onClick={handlePlus}
                     aria-label="Increase adults"
-                    className="w-9 h-9 rounded-lg bg-[#0084FF] hover:bg-[#0070db] text-white flex items-center justify-center font-bold text-base transition-colors cursor-pointer"
+                    className="w-11 h-11 rounded-lg bg-[#0084FF] hover:bg-[#0070db] text-white flex items-center justify-center font-bold text-base transition-colors cursor-pointer"
                   >
                     +
                   </button>

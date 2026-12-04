@@ -3,5 +3,25 @@ Allow: /
 Disallow: /admin
 Disallow: /api/
 
-# Sitemaps
+# AI Search & Answer Engine Crawlers (AEO)
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+# Sitemaps & AI Knowledge Index
 Sitemap: https://desertsafaridxbpro.com/sitemap.xml
+# LLMs Knowledge Index: https://desertsafaridxbpro.com/llms.txt

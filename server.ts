@@ -90,11 +90,13 @@ function requireAdminAuth(req: express.Request, res: express.Response, next: exp
 
 // 301 Canonical Normalization & Duplicate URL Prevention Middleware
 app.use((req, res, next) => {
-  // Ignore API requests, assets with file extensions, sitemaps, robots.txt
+  // Ignore API requests, assets with file extensions, sitemaps, robots.txt, llms.txt
   if (
     req.path.startsWith('/api') ||
     req.path.includes('.') ||
     req.path === '/robots.txt' ||
+    req.path === '/llms.txt' ||
+    req.path === '/llms-full.txt' ||
     req.path === '/sitemap.xml' ||
     req.path === '/sitemap_index.xml'
   ) {
@@ -2967,12 +2969,26 @@ app.get('/robots.txt', (req, res) => {
   return res.send(`User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /api/\nSitemap: https://desertsafaridxbpro.com/sitemap.xml`);
 });
 
+// 12b. AEO: Direct LLMs.txt Endpoint for AI Answer Engines
+app.get(['/llms.txt', '/llms-full.txt'], (req, res) => {
+  const llmsPath = path.resolve(__dirname, 'public', 'llms.txt');
+  if (fs.existsSync(llmsPath)) {
+    res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+    res.setHeader('Cache-Control', 'public, max-age=86400');
+    return res.sendFile(llmsPath);
+  }
+  res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+  return res.send(
+    `# The Phoenix Desert Safari Dubai\nAddress: DAMAC XL Tower, Business Bay, Dubai, UAE\nPhone/WhatsApp: +971 56 150 5270\nEmail: info@desertsafaridxbpro.com\nRates: Evening Safari from AED 120, Private VIP AED 850/car, Can-Am Buggy from AED 700, Quad Bike from AED 120.\nPolicy: 100% Pay on Arrival, Free Hotel Pickup.`
+  );
+});
+
 // SEO Route mapping for Server-Side Canonical & Metadata Injection
 const SERVER_ROUTE_SEO_MAP: Record<string, { title: string; description: string }> = {
   '/': {
     title: 'Dubai Desert Safari, Buggy & Quad Tours | The Phoenix',
     description:
-      'Book Dubai desert safaris from AED 120. Lahbab red dune bashing, Can-Am buggies, quad biking, 5-star BBQ camp & free hotel pickup.',
+      'Book Dubai desert safaris from AED 120. Lahbab red dune bashing, Can-Am buggies, quad biking, 5-star BBQ camp & free hotel pickup. Pay on arrival.',
   },
   '/evening-desert-safari': {
     title: 'Evening Desert Safari Dubai | Red Dunes & BBQ Dinner',
@@ -3002,12 +3018,22 @@ const SERVER_ROUTE_SEO_MAP: Record<string, { title: string; description: string 
   '/miracle-garden-global-village-combo': {
     title: 'Dubai Miracle Garden & Global Village Combo Tour',
     description:
-      'Explore Dubai Miracle Garden and Global Village in one evening. Includes private car transfer (AED 500) and official combo tickets (AED 130/pp).',
+      'Explore Dubai Miracle Garden and Global Village in one evening. Includes private car transfer (AED 250) and official combo tickets (AED 130/pp).',
   },
   '/alexandra-dhow-cruise-dubai-marina': {
     title: 'Alexandra Dhow Cruise Dubai Marina | 5-Star Dinner',
     description:
       '2-hour luxury wooden dhow dinner cruise in Dubai Marina & Ain Dubai with 5-star international buffet, live entertainment, and upper deck views.',
+  },
+  '/burj-khalifa-tickets': {
+    title: 'Burj Khalifa At The Top & Fountain Lake Tickets | Dubai',
+    description:
+      'Official Burj Khalifa levels 124 & 125 admission tickets (AED 175) and Dubai Fountain Lake Abra cruise (AED 100). Instant confirmation.',
+  },
+  '/skydive-dubai-palm': {
+    title: 'Skydive Dubai Tandem Jump Palm Jumeirah | AED 2,700',
+    description:
+      '13,000-ft tandem skydiving freefall over Palm Jumeirah at AED 2,700. Includes USPA master instructor, flight gear, photos & full HD video.',
   },
   '/aya-universe-dubai-experience': {
     title: 'AYA Universe Dubai Tickets | Immersive Light Park',
@@ -3081,6 +3107,54 @@ function renderHtmlWithDynamicCanonical(html: string, req: express.Request): str
           `<meta name="twitter:description" content="${meta.description}" />`
         );
       }
+    }
+
+    // 4. Server-Side JSON-LD Baseline Injection for non-JS Search & AI Answer Crawlers
+    if (!transformed.includes('id="phoenix-ssr-json-ld"')) {
+      const ssrJsonLd = {
+        '@context': 'https://schema.org',
+        '@type': ['TravelAgency', 'LocalBusiness'],
+        '@id': `${CANONICAL_SITE_URL}/#organization`,
+        name: 'The Phoenix Desert Safari Dubai',
+        legalName: 'The Phoenix Tourism LLC',
+        url: CANONICAL_SITE_URL,
+        telephone: '+971561505270',
+        email: 'info@desertsafaridxbpro.com',
+        priceRange: 'AED 75 - AED 2700',
+        address: {
+          '@type': 'PostalAddress',
+          streetAddress: 'DAMAC XL Tower, Marasi Dr, Business Bay',
+          addressLocality: 'Dubai',
+          addressRegion: 'Dubai',
+          addressCountry: 'AE',
+        },
+        geo: {
+          '@type': 'GeoCoordinates',
+          latitude: 25.1856,
+          longitude: 55.2708,
+        },
+        areaServed: [
+          'Downtown Dubai',
+          'Business Bay',
+          'Dubai Marina',
+          'Palm Jumeirah',
+          'JBR',
+          'Deira',
+          'Bur Dubai',
+          'Al Barsha',
+          'Lahbab Red Dunes',
+        ],
+        aggregateRating: {
+          '@type': 'AggregateRating',
+          ratingValue: '4.9',
+          reviewCount: '2450',
+          bestRating: '5',
+        },
+      };
+      transformed = transformed.replace(
+        '</head>',
+        `  <script id="phoenix-ssr-json-ld" type="application/ld+json">${JSON.stringify(ssrJsonLd)}</script>\n</head>`
+      );
     }
 
     return transformed;

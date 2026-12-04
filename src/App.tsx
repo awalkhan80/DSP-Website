@@ -44,7 +44,10 @@ export default function App() {
   const [adminLoginModalOpen, setAdminLoginModalOpen] = useState(false);
 
   const [currency, setCurrency] = useState<Currency>('AED');
-  const [activeSection, setActiveSection] = useState<string>('desert-safaris');
+  const [activeSection, setActiveSection] = useState<string>(() => {
+    const slug = (window.location.pathname || '/').replace(/^\/+|\/+$/g, '').toLowerCase();
+    return slug || 'home';
+  });
   const [reviewsList, setReviewsList] = useState<Review[]>(REVIEWS);
 
   // Dynamic CMS Configuration
@@ -292,6 +295,40 @@ export default function App() {
     return () => window.removeEventListener('hashchange', handleUrlTrigger);
   }, [adminSession]);
 
+  // Clean URL Deep-Link Routing for Sitemap & SEO Paths
+  useEffect(() => {
+    const routeTargetMap: Record<string, string> = {
+      'evening-desert-safari': 'desert-safaris',
+      'morning-desert-safari': 'desert-safaris',
+      'private-vip-safari': 'desert-safaris',
+      'dune-buggy-dubai': 'quad-and-buggy-rentals',
+      'quad-biking-dubai': 'quad-and-buggy-rentals',
+      'abu-dhabi-city-tour-ferrari-world': 'city-tours',
+      'miracle-garden-global-village-combo': 'city-tours',
+      'alexandra-dhow-cruise-dubai-marina': 'city-tours',
+      'burj-khalifa-tickets': 'city-tours',
+      'skydive-dubai-palm': 'city-tours',
+      'aya-universe-dubai-experience': 'city-tours',
+      faq: 'faqs',
+    };
+
+    const syncFromPathname = () => {
+      const slug = (window.location.pathname || '/').replace(/^\/+|\/+$/g, '').toLowerCase();
+      setActiveSection(slug || 'home');
+      const targetDomId = routeTargetMap[slug];
+      if (targetDomId) {
+        requestAnimationFrame(() => {
+          const el = document.getElementById(targetDomId);
+          if (el) el.scrollIntoView({ behavior: 'smooth' });
+        });
+      }
+    };
+
+    syncFromPathname();
+    window.addEventListener('popstate', syncFromPathname);
+    return () => window.removeEventListener('popstate', syncFromPathname);
+  }, []);
+
   const handleAdminLoginSuccess = (session: AdminSession) => {
     setAdminSession(session);
     setAdminLoginModalOpen(false);
@@ -446,6 +483,12 @@ export default function App() {
         <TestimonialsSection
           onOpenWriteReview={() => setReviewModalOpen(true)}
           onSeeMoreReviews={() => scrollToSection('reviews')}
+        />
+
+        {/* Verified Google Reviews & Filterable Guest Wall */}
+        <ReviewsSection
+          reviews={reviewsList}
+          onOpenWriteReview={() => setReviewModalOpen(true)}
         />
 
         {/* Section 7: Let's Plan Your Dream Trip Today (Call to Action Banner from reference design) */}

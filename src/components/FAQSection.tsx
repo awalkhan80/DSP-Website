@@ -15,15 +15,15 @@ export const FAQ_DATA: FAQItem[] = [
   },
   {
     category: 'booking',
-    question: 'How much does a Dubai desert safari cost in 2025?',
+    question: 'How much does a Dubai desert safari cost in 2026?',
     answer:
-      'Desert safari prices in Dubai vary by package tier. At The Phoenix Desert Safari (direct DTCM licensed operator), standard Evening Desert Safaris start at AED 120 per adult (approx. $32 USD) including 4x4 hotel pickup and dinner buffet. Morning Desert Safaris start from AED 450 per vehicle, while exclusive Private VIP Desert Safaris in a dedicated Land Cruiser 300 Series start at AED 850 per vehicle (up to 6 guests). We do not require upfront deposits—you can pay directly upon hotel pickup via cash or card.',
+      'Desert safari prices in Dubai vary by package tier. At The Phoenix Desert Safari (direct Business Bay operator), standard Evening Desert Safaris start at AED 120 per adult (approx. $33 USD) including 4x4 hotel pickup and dinner buffet. Morning Desert Safaris start from AED 450 per vehicle, and exclusive Private VIP Desert Safaris in a dedicated Land Cruiser 300 Series start at AED 850 per vehicle (up to 6 guests). We do not require upfront deposits—you can pay directly upon hotel pickup via cash or card.',
   },
   {
     category: 'dune-buggy',
     question: 'Do I need an international driving license to drive a dune buggy or quad bike in Dubai?',
     answer:
-      'No driving license is required. Self-drive dune buggies (such as our 1000cc Can-Am Maverick X3 Turbo) and quad bikes (220cc to 700cc Raptor ATVs) are operated off-road in designated desert tracks and open dunes. Our DTCM-certified marshals provide a comprehensive 15-minute safety briefing, helmets, and goggles, and an escort marshal car leads your convoy to ensure safe, thrilling navigation across the Lahbab red dunes.',
+      'No driving license is required. Self-drive dune buggies (such as our 1000cc Can-Am Maverick X3 Turbo) and quad bikes (220cc to 700cc Raptor ATVs) are operated off-road in designated desert tracks and open dunes. Our certified marshals provide a comprehensive 15-minute safety briefing, helmets, and goggles, and an escort marshal car leads your convoy to ensure safe, thrilling navigation across the Lahbab red dunes.',
   },
   {
     category: 'dress-code',
@@ -35,7 +35,7 @@ export const FAQ_DATA: FAQItem[] = [
     category: 'safety',
     question: 'Is dune bashing safe for children and pregnant women?',
     answer:
-      'All our Toyota Land Cruisers are equipped with reinforced roll cages, first-aid trauma kits, and GPS tracking, driven by DTCM-certified desert marshals. However, vigorous dune bashing is not recommended for pregnant women, infants under 3 years old, or guests with severe spinal or cardiac conditions. For these guests, we gladly arrange a gentle panoramic scenic drive or direct luxury transfer straight to the Bedouin desert camp.',
+      'All our Toyota Land Cruisers are equipped with reinforced roll cages, first-aid trauma kits, and GPS tracking, driven by certified desert marshals. However, vigorous dune bashing is not recommended for pregnant women, infants under 3 years old, or guests with severe spinal or cardiac conditions. For these guests, we gladly arrange a gentle panoramic scenic drive or direct luxury transfer straight to the Bedouin desert camp.',
   },
   {
     category: 'dune-buggy',
@@ -74,7 +74,7 @@ export const FAQSection: React.FC = () => {
     <section id="faqs" className="w-full py-12 sm:py-16 bg-[#FAF6F0] scroll-mt-24 border-t border-amber-200/60">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-16">
         {/* Section Header */}
-        <div className="max-w-3xl mb-8 sm:mb-10 space-y-2">
+        <div className="max-w-3xl mb-6 sm:mb-8 space-y-2">
           <span className="text-[11px] uppercase tracking-widest text-[#C2410C] font-bold">
             Frequently Asked Questions • Dubai Tourism Guide
           </span>
@@ -85,6 +85,49 @@ export const FAQSection: React.FC = () => {
             Clear, honest answers to essential questions regarding safari timings, dune buggy safety,
             dress codes, pickup logistics, and payment options.
           </p>
+        </div>
+
+        {/* At-a-Glance AEO Quick Answers Grid */}
+        <div
+          id="faq-quick-answers"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-7 max-w-5xl"
+        >
+          <div className="bg-white border border-amber-200/80 rounded-xl p-3.5 shadow-2xs">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-[#C2410C] block">
+              Starting Rate (2026)
+            </span>
+            <p className="text-sm font-serif font-bold text-stone-900 mt-0.5">From AED 120 / Adult</p>
+            <p className="text-xs text-stone-600 mt-1">
+              Includes 4x4 pickup, 45-min Red Lahbab dune bashing, camel trek &amp; BBQ dinner.
+            </p>
+          </div>
+          <div className="bg-white border border-amber-200/80 rounded-xl p-3.5 shadow-2xs">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-[#C2410C] block">
+              Hotel &amp; Home Pickup
+            </span>
+            <p className="text-sm font-serif font-bold text-stone-900 mt-0.5">Free Dubai-Wide 4x4</p>
+            <p className="text-xs text-stone-600 mt-1">
+              Doorstep pickup across Downtown, Marina, Palm Jumeirah, Deira, JBR &amp; Business Bay.
+            </p>
+          </div>
+          <div className="bg-white border border-amber-200/80 rounded-xl p-3.5 shadow-2xs">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-[#C2410C] block">
+              Buggy &amp; Quad License
+            </span>
+            <p className="text-sm font-serif font-bold text-stone-900 mt-0.5">No License Needed</p>
+            <p className="text-xs text-stone-600 mt-1">
+              Self-drive 1000cc Can-Am buggies &amp; Raptor ATVs run on off-road tracks with marshals.
+            </p>
+          </div>
+          <div className="bg-white border border-amber-200/80 rounded-xl p-3.5 shadow-2xs">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-[#C2410C] block">
+              Payment &amp; Flexibility
+            </span>
+            <p className="text-sm font-serif font-bold text-stone-900 mt-0.5">100% Pay on Arrival</p>
+            <p className="text-xs text-stone-600 mt-1">
+              Zero advance deposit online; free cancellation or rescheduling up to 12 hours prior.
+            </p>
+          </div>
         </div>
 
         {/* Category Filters */}

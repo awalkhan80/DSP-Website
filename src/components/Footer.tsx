@@ -51,7 +51,7 @@ export const Footer: React.FC<FooterProps> = ({
                   star
                 </span>
                 <span className="text-[11px] text-stone-200 font-bold">
-                  5.0 / 5.0 Google Reviews
+                  4.9 / 5.0 Google Reviews (2,450+)
                 </span>
               </div>
               <div className="px-3 py-1 rounded-full bg-white/5 border border-white/10 flex items-center gap-1.5 shadow-xs">
@@ -73,7 +73,7 @@ export const Footer: React.FC<FooterProps> = ({
                     <button
                       type="button"
                       onClick={() => onSelectExperience(tour.id)}
-                      className="hover:text-[#38BDF8] transition-colors cursor-pointer text-left truncate max-w-full"
+                      className="min-h-[36px] py-1 hover:text-[#38BDF8] transition-colors cursor-pointer text-left truncate max-w-full"
                     >
                       {tour.title}
                     </button>
@@ -200,7 +200,7 @@ export const Footer: React.FC<FooterProps> = ({
 
         {/* Legal & Copyright */}
         <div className="pt-6 border-t border-white/10 flex flex-col md:flex-row items-center justify-between text-xs text-stone-400 gap-3 text-center md:text-left">
-          <p>© 2025 The Phoenix Travel &amp; Tours Dubai. All rights reserved. DAMAC XL Tower, Business Bay.</p>
+          <p>© 2026 The Phoenix Travel &amp; Tours Dubai. All rights reserved. DAMAC XL Tower, Business Bay.</p>
           <div className="flex flex-wrap items-center justify-center md:justify-end gap-x-4 gap-y-2">
             <button
               onClick={() => onOpenPrivacy('privacy')}
