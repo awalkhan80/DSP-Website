@@ -1,9 +1,14 @@
-// Production-safe CommonJS entry point for Hostinger (LiteSpeed lsnode.js), cPanel Passenger, Cloud Run, and VPS.
-// Works with both `require('./server.js')` (LiteSpeed lsnode.js) and `node server.js` (`npm start`)
-// without requiring `tsx` at runtime, and includes built-in HTTP fallbacks so it never crashes with 503.
-const http = require('node:http');
-const path = require('node:path');
-const fs = require('node:fs');
+// Production-safe ES Module entry point for Hostinger (LiteSpeed lsnode.js), cPanel Passenger, Cloud Run, and VPS.
+// Works natively with `node server.js` under `"type": "module"` and falls back to built-in HTTP if `express` is missing.
+import http from 'node:http';
+import path from 'node:path';
+import fs from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { createRequire } from 'node:module';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const require = createRequire(import.meta.url);
 
 process.env.NODE_ENV = process.env.NODE_ENV || 'production';
 
@@ -3143,7 +3148,9 @@ async function startServer() {
     } = await import('vite');
     const vite = await createViteServer({
       server: {
-        middlewareMode: true
+        middlewareMode: true,
+        allowedHosts: true,
+        hmr: process.env.DISABLE_HMR !== 'true'
       },
       appType: 'custom'
     });
