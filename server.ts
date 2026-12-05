@@ -44,6 +44,8 @@ app.use((req, res, next) => {
   next();
 });
 
+app.use(express.static(path.resolve(__dirname, 'public'), { maxAge: '1y', immutable: true }));
+
 // Lightweight In-Memory Per-IP Rate Limiter
 function createRateLimiter(windowMs: number, maxRequests: number) {
   const hits = new Map<string, { count: number; resetAt: number }>();

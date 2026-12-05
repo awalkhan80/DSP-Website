@@ -78,44 +78,45 @@ export function calculatePrivateVehiclePrice(totalPax: number): number {
 }
 
 export const EXPERIENCES: Experience[] = [
-  // --- NEW YEAR'S EVE EXCLUSIVE ---
+  // --- NEW YEAR'S EVE EXCLUSIVE (DEIRA CREEK DHOW CRUISE) ---
   {
     id: 'nye-burj-khalifa-fireworks-dinner-cruise',
     category: 'city-tours',
-    categoryLabel: 'City Sightseeing',
-    title: "Dubai New Year's Eve Burj Khalifa Fireworks Dinner Cruise",
-    subtitle: 'Lower Deck (AED 900) & Upper Deck (AED 1,500)',
-    badge: 'NYE 2027 Special',
+    categoryLabel: 'Deira Creek NYE Dhow Cruise',
+    title: "Dubai New Year's Eve 2027 Burj Khalifa Fireworks Dinner Cruise",
+    subtitle: 'Deira Creek • Lower Deck AED 900 | Upper Deck AED 1,500',
+    badge: 'NYE 2027 • Deira Creek',
     badgeColor: 'from-amber-600 to-purple-700',
-    duration: '4.5 Hours',
+    duration: '4–5 Hours (Dec 31)',
     priceAED: 900,
     priceUnit: 'Lower / Upper Deck',
-    description: 'Ring in New Year 2027 in spectacular style aboard our luxury dhow dinner cruise. Enjoy unobstructed frontline views of the iconic Burj Khalifa midnight fireworks, international 5-star buffet dinner, unlimited beverages, and live onboard entertainment.',
-    image: 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=1400&auto=format&fit=crop&q=85',
+    description: 'Celebrate New Year’s Eve 2027 aboard a traditional double-decker wooden Arabian dhow departing from historic Deira Creek (Baniyas Road, opposite Deira Twin Towers). Sail past Old Dubai landmarks toward prime Creek waters to watch the iconic Burj Khalifa and Dubai skyline midnight fireworks from the water, complete with a 5-star international gala buffet, unlimited soft drinks, non-alcoholic sparkling midnight toast, and live Tanoura & festive entertainment.',
+    image: '/assets/images/nye-deira-creek-dhow-fireworks.jpg',
     galleryImages: [
-      'https://images.unsplash.com/photo-1580674684081-7617fbf3d745?w=1000&auto=format&fit=crop&q=80',
-      'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=1000&auto=format&fit=crop&q=80',
+      '/assets/images/nye-deira-creek-dhow-fireworks.jpg',
+      'https://images.unsplash.com/photo-1580674684081-7617fbf3d745?w=1200&auto=format&fit=crop&q=80',
+      'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=1200&auto=format&fit=crop&q=80',
     ],
-    altText: 'Dubai New Years Eve Burj Khalifa fireworks dinner cruise luxury dhow experience',
+    altText: 'Traditional illuminated wooden Arabian dhow dinner cruise sailing on Deira Creek Dubai with Burj Khalifa New Year Eve midnight fireworks in the skyline',
     highlights: [
-      'Lower Deck (900 AED) & Upper Deck (1,500 AED)',
-      'Frontline Burj Khalifa Fireworks View',
-      '5-Star International Buffet Dinner',
-      'Unlimited Soft Drinks & Sparkling Toast',
-      'Live Tanoura & Background Music',
-      'Independent Boarding at Dubai Creek / Marina'
+      'Lower Deck AC (900 AED) & Upper Open Deck (1,500 AED)',
+      'Watch Burj Khalifa Midnight Fireworks from Deira Creek',
+      '5-Star International Gala Buffet (Veg & Non-Veg)',
+      'Unlimited Soft Drinks, Tea, Coffee & Sparkling Toast',
+      'Live Tanoura Show & Festive NYE Music Onboard',
+      'Direct Boarding at Deira Creek (Baniyas Road Pier)'
     ],
-    departureTime: '08:30 PM - 09:00 PM',
-    returnTime: '01:30 AM',
+    departureTime: '08:30 PM Boarding • 09:00 PM Sailing',
+    returnTime: '01:00 AM - 01:30 AM',
     hotelPickup: false,
-    pickupNotes: 'Independent Boarding at Pier / Creek Quay (Hotel Pickup Optional Add-on)',
+    pickupNotes: 'Direct Pier Boarding at Deira Creek Waterfront (Baniyas Road, opposite Deira Twin Towers)',
     featured: true,
-    vehicleType: 'Luxury Dhow Cruise Vessel',
+    vehicleType: 'Traditional Wooden Arabian Dhow (Deira Creek)',
     itinerary: [
-      { time: '08:30 PM', title: 'Boarding & Red Carpet Welcome', description: 'Arrive at the designated pier for welcome drinks, dates, and Arabic coffee.' },
-      { time: '09:30 PM', title: 'Cruise Departure & Buffet Opening', description: 'Set sail along the glittering waterfront while savoring our gourmet international buffet dinner.' },
-      { time: '11:45 PM', title: 'Midnight Countdown & Fireworks Viewing', description: 'Positioned at prime vantage points for the spectacular Burj Khalifa and city skyline midnight fireworks.' },
-      { time: '01:00 AM', title: 'Return Docking', description: 'Concluding a magical New Year celebration with seamless pier disembarkation.' }
+      { time: '08:00 PM - 08:45 PM', title: 'Red Carpet Boarding at Deira Creek Pier', description: 'Check in directly at our traditional wooden dhow moored along Baniyas Road waterfront on Deira Creek (opposite Deira Twin Towers). Enjoy welcome drinks, Arabic coffee (Gahwa), and fresh dates.' },
+      { time: '09:00 PM - 11:30 PM', title: 'Deira Creek Departure & 5-Star Gala Buffet', description: 'Cruise peacefully through historic Deira Creek passing Old Souk, heritage abras, and illuminated bridges while savoring a lavish international buffet dinner, live BBQ grill, and Tanoura dance show.' },
+      { time: '11:45 PM - 12:15 AM', title: 'Midnight Countdown & Burj Khalifa Fireworks View', description: 'Gather on the open-air upper deck or window-lined lower deck as the dhow positions on the Creek for panoramic views of the Burj Khalifa and Dubai skyline New Year 2027 fireworks with a celebratory non-alcoholic sparkling toast.' },
+      { time: '01:00 AM - 01:30 AM', title: 'Deira Creek Return Docking', description: 'Celebrate the first hour of 2027 on board before seamless disembarkation back at Deira Creek Pier (Baniyas Road).' }
     ]
   },
   // --- DESERT SAFARIS ---
