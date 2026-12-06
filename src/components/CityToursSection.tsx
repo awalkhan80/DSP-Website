@@ -68,6 +68,7 @@ export const CityToursSection: React.FC<CityToursSectionProps> = ({
                     alt={tour.altText || tour.title}
                     width={600}
                     height={400}
+                    referrerPolicy="no-referrer"
                     loading="lazy"
                     decoding="async"
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"

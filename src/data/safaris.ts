@@ -168,8 +168,8 @@ export const EXPERIENCES: Experience[] = [
     priceAED: 450,
     priceUnit: 'From',
     description: 'Ideal for travelers tight on schedule or those wishing to beat the midday warmth. Witness magical first light over pristine windswept crests with coffee and dates.',
-    image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDhLKdZSpsI-THhAJCLrcsZPNj-gOSpy8oKdNCLk_Zbr7pJwpG0jCxyp74F-3k7VZkmFRWFZbnaUpoPIH789ox6geGZguTZMFP8P0kNyi2i-PY8OU5uSU2q5W64R-ZCeVSYZ9fkU-5ow2gcgYY9c06-rE3xXfSpfRXLh6fhnP4-y4kRs2vLFL-8TPusZfPXu8neq_IKYLv0jhNER6PQK0Ng-Ijnzn4LL0IgWfLjrxBHGnr51csBfKnYPg',
-    altText: 'Serene Dubai desert dunes at sunrise with golden morning rays glistening over untouched sand ridges, accompanied by a luxury white 4x4 vehicle parked quietly and an adventurer sandboarding down a dune',
+    image: '/assets/images/bedouin-sunrise-camp.jpg',
+    altText: 'Luxury Bedouin desert camp at golden sunrise with warm lanterns and camel caravan across Dubai red sand dunes',
     highlights: [
       'Sunrise Golden Dune Run',
       'Camel Ride Experience',
@@ -458,8 +458,8 @@ export const EXPERIENCES: Experience[] = [
     priceAED: 2700,
     priceUnit: '/ Person',
     description: 'The pinnacle of skydiving in Dubai. Freefall at over 120 mph (190 km/h) harnessed to a world-class USPA-licensed tandem master from 13,000 feet directly above the legendary Palm Jumeirah. Includes dedicated camera flyer with high-definition video and photo package.',
-    image: 'https://images.unsplash.com/photo-1521673845931-7b0fb2a73dd7?auto=format&fit=crop&w=1200&q=80',
-    altText: 'Tandem skydiver in freefall over the Palm Jumeirah island in Dubai with blue ocean and skyline in the background',
+    image: '/assets/images/skydive-dubai-palm.jpg',
+    altText: 'Tandem skydivers in mid-air freefall above the iconic Palm Jumeirah island and Dubai Marina skyline',
     highlights: [
       '13,000 Feet Tandem Skydiving (AED 2700)',
       'Iconic Palm Jumeirah Dropzone (Premium DZ)',
@@ -490,8 +490,8 @@ export const EXPERIENCES: Experience[] = [
     priceAED: 250,
     priceUnit: 'Car + Tkts',
     description: 'Dual iconic Dubai attraction combo featuring a dedicated private luxury vehicle (AED 250 flat per car) and official combo entry tickets (AED 130 per person). Explore 150 million blooming flowers at Dubai Miracle Garden in the afternoon, followed by 90+ cultural country pavilions and night shows at Global Village.',
-    image: 'https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?auto=format&fit=crop&w=1200&q=80',
-    altText: 'Dubai Miracle Garden giant flower sculptures and arched floral walkways under sunny sky',
+    image: '/assets/images/miracle-garden-global-village.jpg',
+    altText: 'Dubai Miracle Garden giant blooming floral arches and Emirates A380 flower sculpture with illuminated Global Village pavilions in the background',
     highlights: [
       'Private Dedicated Car for Your Group (AED 250 Flat)',
       'Combo Entry Tickets Included (AED 130 / Person)',

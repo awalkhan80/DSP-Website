@@ -60,14 +60,19 @@ export const CURATED_PHOTO_PRESETS: { label: string; category: string; url: stri
     url: 'https://images.unsplash.com/photo-1580674684081-7617fbf3d745?auto=format&fit=crop&w=1200&q=80',
   },
   {
-    label: 'Skydive Palm Jumeirah',
-    category: 'Attractions',
-    url: 'https://images.unsplash.com/photo-1521673845931-7b0fb2a73dd7?auto=format&fit=crop&w=1200&q=80',
+    label: 'Bedouin Sunrise & Camp',
+    category: 'Desert Safari',
+    url: '/assets/images/bedouin-sunrise-camp.jpg',
   },
   {
-    label: 'Miracle Garden Floral Displays',
+    label: 'Skydive Palm Jumeirah',
     category: 'Attractions',
-    url: 'https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?auto=format&fit=crop&w=1200&q=80',
+    url: '/assets/images/skydive-dubai-palm.jpg',
+  },
+  {
+    label: 'Miracle Garden + Global Village',
+    category: 'Attractions',
+    url: '/assets/images/miracle-garden-global-village.jpg',
   },
   {
     label: 'Golden Red Sand Ridges',
@@ -144,9 +149,8 @@ export const DEFAULT_PAGE_MEDIA: PageMediaConfig = {
       title: 'Bedouin Sunrise & Camp',
       tagline: 'Paradise in Golden Sands',
       priceAED: 450,
-      image:
-        'https://images.unsplash.com/photo-1547234935-80c7145ec969?w=800&auto=format&fit=crop&q=80',
-      altText: 'Morning sunrise over Arabian desert dunes in Dubai',
+      image: '/assets/images/bedouin-sunrise-camp.jpg',
+      altText: 'Luxury Bedouin Arabian desert camp at golden sunrise with camel caravan on Dubai red dunes',
       fallbackImage:
         'https://images.unsplash.com/photo-1547234935-80c7145ec969?w=800&auto=format&fit=crop&q=80',
     },
@@ -263,8 +267,7 @@ export const DEFAULT_PAGE_MEDIA: PageMediaConfig = {
     '/miracle-garden-global-village-combo': {
       path: '/miracle-garden-global-village-combo',
       label: 'Miracle Garden + Global Village',
-      heroImage:
-        'https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?auto=format&fit=crop&w=1400&q=80',
+      heroImage: '/assets/images/miracle-garden-global-village.jpg',
     },
     '/alexandra-dhow-cruise-dubai-marina': {
       path: '/alexandra-dhow-cruise-dubai-marina',
@@ -281,8 +284,7 @@ export const DEFAULT_PAGE_MEDIA: PageMediaConfig = {
     '/skydive-dubai-palm': {
       path: '/skydive-dubai-palm',
       label: 'Skydive Dubai Palm',
-      heroImage:
-        'https://images.unsplash.com/photo-1521673845931-7b0fb2a73dd7?auto=format&fit=crop&w=1400&q=80',
+      heroImage: '/assets/images/skydive-dubai-palm.jpg',
     },
     '/aya-universe-dubai-experience': {
       path: '/aya-universe-dubai-experience',
@@ -304,6 +306,15 @@ const LEGACY_ABOUT_BEACH_URL =
 const LEGACY_BUGGY_AIDA_URL =
   'https://lh3.googleusercontent.com/aida-public/AB6AXuBmUuhU2zvZss3m2z-biFjAJWSc-FFBbo1m6ZnN3dfwWCVNQG6SnfV_9_rKM4lG_4ZxVczonwj4fFA8ROhBmd3wkntbAFTYyWk5iVKcvLmfug4xiWYsSITDwsR4KLWVGBghcaRz5lIZ-3lZl4hKk4yEG5pD_1nxWvvUe2jR7HOnv1ZMSUb2WelPbcAkCKqeglh2mmFr64taMzfh-Z42tEhCHT2lzyKMiOgMV3-AEgDrmDbgWeGZEJmFPw';
 
+const LEGACY_BEDOUIN_SUNRISE_URL =
+  'https://images.unsplash.com/photo-1547234935-80c7145ec969?w=800&auto=format&fit=crop&q=80';
+const LEGACY_MIRACLE_GARDEN_URL =
+  'https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?auto=format&fit=crop&w=1400&q=80';
+const LEGACY_SKYDIVE_URLS = [
+  'https://images.unsplash.com/photo-1521673845931-7b0fb2a73dd7?auto=format&fit=crop&w=1400&q=80',
+  'https://images.unsplash.com/photo-1508614589041-895b88991e3e?auto=format&fit=crop&w=1200&q=80',
+];
+
 export function mergePageMediaWithDefaults(raw?: Partial<PageMediaConfig> | null): PageMediaConfig {
   const source = raw || {};
   const resolvedAboutImage =
@@ -313,19 +324,32 @@ export function mergePageMediaWithDefaults(raw?: Partial<PageMediaConfig> | null
 
   const resolvedDestinations =
     Array.isArray(source.destinations) && source.destinations.length > 0
-      ? source.destinations.map((d) =>
-          d.id === 'can-am-buggy-safari' &&
-          (!d.image ||
-            d.image === LEGACY_BUGGY_AIDA_URL ||
-            d.image ===
-              'https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?w=800&auto=format&fit=crop&q=80')
-            ? {
-                ...d,
-                image: '/assets/images/can-am-maverick-buggy.jpg',
-                altText: 'Can-Am Maverick X3 Turbo dune buggy powering across Lahbab red sand dunes',
-              }
-            : d
-        )
+      ? source.destinations.map((d) => {
+          if (
+            d.id === 'can-am-buggy-safari' &&
+            (!d.image ||
+              d.image === LEGACY_BUGGY_AIDA_URL ||
+              d.image ===
+                'https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?w=800&auto=format&fit=crop&q=80')
+          ) {
+            return {
+              ...d,
+              image: '/assets/images/can-am-maverick-buggy.jpg',
+              altText: 'Can-Am Maverick X3 Turbo dune buggy powering across Lahbab red sand dunes',
+            };
+          }
+          if (
+            d.id === 'morning-desert-safari' &&
+            (!d.image || d.image === LEGACY_BEDOUIN_SUNRISE_URL)
+          ) {
+            return {
+              ...d,
+              image: '/assets/images/bedouin-sunrise-camp.jpg',
+              altText: 'Luxury Bedouin Arabian desert camp at golden sunrise with camel caravan on Dubai red dunes',
+            };
+          }
+          return d;
+        })
       : DEFAULT_PAGE_MEDIA.destinations;
 
   return {
@@ -349,10 +373,21 @@ export function mergePageMediaWithDefaults(raw?: Partial<PageMediaConfig> | null
     routePages: Object.fromEntries(
       Object.entries(DEFAULT_PAGE_MEDIA.routePages).map(([routeKey, defVal]) => {
         const savedRoute = source.routePages?.[routeKey];
-        const upgradedHero =
-          routeKey === '/dune-buggy-dubai' && savedRoute?.heroImage === LEGACY_BUGGY_AIDA_URL
-            ? '/assets/images/can-am-maverick-buggy.jpg'
-            : savedRoute?.heroImage;
+        let upgradedHero = savedRoute?.heroImage;
+        if (routeKey === '/dune-buggy-dubai' && savedRoute?.heroImage === LEGACY_BUGGY_AIDA_URL) {
+          upgradedHero = '/assets/images/can-am-maverick-buggy.jpg';
+        } else if (
+          routeKey === '/miracle-garden-global-village-combo' &&
+          savedRoute?.heroImage === LEGACY_MIRACLE_GARDEN_URL
+        ) {
+          upgradedHero = '/assets/images/miracle-garden-global-village.jpg';
+        } else if (
+          routeKey === '/skydive-dubai-palm' &&
+          savedRoute?.heroImage &&
+          LEGACY_SKYDIVE_URLS.includes(savedRoute.heroImage)
+        ) {
+          upgradedHero = '/assets/images/skydive-dubai-palm.jpg';
+        }
         return [
           routeKey,
           {

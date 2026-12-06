@@ -102,11 +102,29 @@ export default function App() {
         const parsed: Experience[] = JSON.parse(saved);
         const legacyBuggyUrl =
           'https://lh3.googleusercontent.com/aida-public/AB6AXuBmUuhU2zvZss3m2z-biFjAJWSc-FFBbo1m6ZnN3dfwWCVNQG6SnfV_9_rKM4lG_4ZxVczonwj4fFA8ROhBmd3wkntbAFTYyWk5iVKcvLmfug4xiWYsSITDwsR4KLWVGBghcaRz5lIZ-3lZl4hKk4yEG5pD_1nxWvvUe2jR7HOnv1ZMSUb2WelPbcAkCKqeglh2mmFr64taMzfh-Z42tEhCHT2lzyKMiOgMV3-AEgDrmDbgWeGZEJmFPw';
-        return parsed.map((exp) =>
-          exp.id === 'can-am-buggy-safari' && exp.image === legacyBuggyUrl
-            ? { ...exp, image: '/assets/images/can-am-maverick-buggy.jpg' }
-            : exp
-        );
+        const legacyMorningSafariUrl =
+          'https://lh3.googleusercontent.com/aida-public/AB6AXuDhLKdZSpsI-THhAJCLrcsZPNj-gOSpy8oKdNCLk_Zbr7pJwpG0jCxyp74F-3k7VZkmFRWFZbnaUpoPIH789ox6geGZguTZMFP8P0kNyi2i-PY8OU5uSU2q5W64R-ZCeVSYZ9fkU-5ow2gcgYY9c06-rE3xXfSpfRXLh6fhnP4-y4kRs2vLFL-8TPusZfPXu8neq_IKYLv0jhNER6PQK0Ng-Ijnzn4LL0IgWfLjrxBHGnr51csBfKnYPg';
+        const legacySkydiveUrls = [
+          'https://images.unsplash.com/photo-1521673845931-7b0fb2a73dd7?auto=format&fit=crop&w=1200&q=80',
+          'https://images.unsplash.com/photo-1508614589041-895b88991e3e?auto=format&fit=crop&w=1200&q=80',
+        ];
+        const legacyMiracleGardenUrl =
+          'https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?auto=format&fit=crop&w=1200&q=80';
+        return parsed.map((exp) => {
+          if (exp.id === 'can-am-buggy-safari' && exp.image === legacyBuggyUrl) {
+            return { ...exp, image: '/assets/images/can-am-maverick-buggy.jpg' };
+          }
+          if (exp.id === 'morning-desert-safari' && exp.image === legacyMorningSafariUrl) {
+            return { ...exp, image: '/assets/images/bedouin-sunrise-camp.jpg' };
+          }
+          if (exp.id === 'skydive-dubai-tandem-palm' && legacySkydiveUrls.includes(exp.image)) {
+            return { ...exp, image: '/assets/images/skydive-dubai-palm.jpg' };
+          }
+          if (exp.id === 'miracle-garden-global-village-combo' && exp.image === legacyMiracleGardenUrl) {
+            return { ...exp, image: '/assets/images/miracle-garden-global-village.jpg' };
+          }
+          return exp;
+        });
       }
     } catch (e) {
       console.warn('Error reading stored experiences', e);

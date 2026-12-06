@@ -71,6 +71,7 @@ export const TopDestinationsSection: React.FC<TopDestinationsSectionProps> = ({
                     alt={item.altText || item.title}
                     width={400}
                     height={300}
+                    referrerPolicy="no-referrer"
                     onError={(e) => {
                       if (item.fallbackImage) {
                         (e.target as HTMLImageElement).src = item.fallbackImage;
