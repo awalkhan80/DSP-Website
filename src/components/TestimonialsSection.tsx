@@ -52,7 +52,7 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({
         {/* Header Row */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-10 gap-4">
           <div className="min-w-0">
-            <span className="text-xs font-bold text-[#0284C7] uppercase tracking-widest block mb-1">
+            <span className="text-xs font-bold text-[#0369A1] uppercase tracking-widest block mb-1">
               TESTIMONIALS
             </span>
             <h2 className="text-2xl sm:text-4xl font-serif font-bold text-[#0F172A] tracking-tight">
@@ -67,16 +67,16 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({
               <button
                 type="button"
                 onClick={onOpenWriteReview}
-                className="inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2 rounded-full border border-stone-300 hover:border-[#0284C7] bg-white text-xs font-bold text-stone-700 hover:text-[#0284C7] transition-all cursor-pointer shadow-xs"
+                className="inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2 rounded-full border border-stone-300 hover:border-[#0369A1] bg-white text-xs font-bold text-stone-700 hover:text-[#0369A1] transition-all cursor-pointer shadow-xs"
               >
-                <MaterialIcon name="rate_review" className="text-[16px] text-amber-500" />
+                <MaterialIcon name="rate_review" className="text-[16px] text-amber-600" />
                 <span>Write a Review</span>
               </button>
             )}
             <button
               type="button"
               onClick={onSeeMoreReviews}
-              className="inline-flex items-center gap-1.5 min-h-[44px] text-xs sm:text-sm font-bold text-[#0284C7] hover:text-[#0369A1] transition-colors cursor-pointer group"
+              className="inline-flex items-center gap-1.5 min-h-[44px] text-xs sm:text-sm font-bold text-[#0369A1] hover:text-[#075985] transition-colors cursor-pointer group"
             >
               <span>See More Reviews</span>
               <MaterialIcon name="arrow_forward" className="text-[18px] group-hover:translate-x-1 transition-transform" />
@@ -112,12 +112,15 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({
                   <img
                     src={avatarSrc}
                     alt={rev.author}
+                    width={44}
+                    height={44}
                     className="w-11 h-11 rounded-full object-cover border-2 border-stone-100 shrink-0"
                     loading="lazy"
+                    decoding="async"
                   />
                 <div>
                   <div className="text-sm font-bold text-[#0F172A] leading-tight">{rev.author}</div>
-                  <div className="text-xs text-stone-500 flex items-center gap-1 mt-0.5">
+                  <div className="text-xs text-stone-600 flex items-center gap-1 mt-0.5">
                     <span>{rev.flag}</span>
                     <span>{rev.country}</span>
                   </div>

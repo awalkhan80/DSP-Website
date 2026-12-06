@@ -38,11 +38,11 @@ export const WhatsAppDrawer: React.FC<WhatsAppDrawerProps> = ({ isOpen, onClose,
         <button
           type="button"
           onClick={() => (isOpen ? onClose() : onOpen())}
-          className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700 text-white shadow-xl shadow-emerald-600/30 flex items-center justify-center transition-all transform hover:scale-105 active:scale-95 cursor-pointer relative"
+          className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-gradient-to-r from-emerald-700 to-emerald-800 hover:from-emerald-800 hover:to-emerald-900 text-white shadow-xl shadow-emerald-600/30 flex items-center justify-center transition-all transform hover:scale-105 active:scale-95 cursor-pointer relative"
           aria-label="WhatsApp VIP Concierge"
         >
           <MaterialIcon name="chat" className="text-[24px] sm:text-[28px]" />
-          <span className="absolute -top-1 -right-1 w-4 h-4 bg-[#EA580C] text-white text-[10px] font-bold rounded-full flex items-center justify-center">
+          <span className="absolute -top-1 -right-1 w-4 h-4 bg-[#C2410C] text-white text-[10px] font-bold rounded-full flex items-center justify-center">
             1
           </span>
         </button>
@@ -50,18 +50,23 @@ export const WhatsAppDrawer: React.FC<WhatsAppDrawerProps> = ({ isOpen, onClose,
 
       {/* Concierge Chat Popup Box */}
       {isOpen && (
-        <div className="fixed bottom-20 left-3 right-3 sm:bottom-24 sm:left-auto sm:right-6 z-50 w-auto sm:w-96 bg-white rounded-2xl shadow-2xl border border-amber-200 overflow-hidden flex flex-col max-h-[75dvh] animate-in fade-in slide-in-from-bottom-5 duration-200">
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="whatsapp-drawer-title"
+          className="fixed bottom-20 left-3 right-3 sm:bottom-24 sm:left-auto sm:right-6 z-50 w-auto sm:w-96 bg-white rounded-2xl shadow-2xl border border-amber-200 overflow-hidden flex flex-col max-h-[75dvh] animate-in fade-in slide-in-from-bottom-5 duration-200"
+        >
           {/* Header */}
-          <div className="bg-gradient-to-r from-emerald-600 to-teal-700 text-white p-3.5 sm:p-4 flex items-center justify-between gap-2 shrink-0">
+          <div className="bg-gradient-to-r from-emerald-700 to-teal-800 text-white p-3.5 sm:p-4 flex items-center justify-between gap-2 shrink-0">
             <div className="flex items-center gap-3 min-w-0">
               <div className="relative shrink-0">
                 <div className="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center font-bold text-white">
                   <MaterialIcon name="support_agent" className="text-[22px]" />
                 </div>
-                <div className="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-emerald-300 border-2 border-emerald-700"></div>
+                <div className="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-emerald-300 border-2 border-emerald-800"></div>
               </div>
               <div className="min-w-0">
-                <h4 className="font-bold text-sm leading-tight truncate">Phoenix VIP Concierge</h4>
+                <h2 id="whatsapp-drawer-title" className="font-bold text-sm leading-tight truncate">Phoenix VIP Concierge</h2>
                 <span className="text-[11px] text-emerald-100 flex items-center gap-1">
                   <span className="inline-block w-1.5 h-1.5 rounded-full bg-emerald-300 animate-pulse shrink-0"></span>
                   <span className="truncate">Replies in &lt; 2 minutes</span>
@@ -72,7 +77,7 @@ export const WhatsAppDrawer: React.FC<WhatsAppDrawerProps> = ({ isOpen, onClose,
               type="button"
               onClick={onClose}
               aria-label="Close WhatsApp Concierge"
-              className="w-10 h-10 rounded-full bg-black/15 hover:bg-black/25 text-white flex items-center justify-center transition-colors cursor-pointer shrink-0"
+              className="w-10 h-10 rounded-full bg-black/20 hover:bg-black/30 text-white flex items-center justify-center transition-colors cursor-pointer shrink-0"
             >
               <MaterialIcon name="close" className="text-[18px]" />
             </button>
@@ -89,12 +94,12 @@ export const WhatsAppDrawer: React.FC<WhatsAppDrawerProps> = ({ isOpen, onClose,
                 I am your direct safari marshal and guest coordinator at our Business Bay office. How
                 may I assist your Arabian adventure today?
               </p>
-              <span className="text-[10px] text-stone-400 block text-right">Just now</span>
+              <span className="text-[10px] text-stone-600 block text-right">Just now</span>
             </div>
 
             {/* Quick action buttons */}
             <div className="space-y-1.5 pt-1">
-              <span className="text-[10px] uppercase font-bold text-stone-400 block tracking-wider">
+              <span className="text-[10px] uppercase font-bold text-stone-600 block tracking-wider">
                 Frequent Inquiries:
               </span>
               {quickQueries.map((query, idx) => (
@@ -105,7 +110,7 @@ export const WhatsAppDrawer: React.FC<WhatsAppDrawerProps> = ({ isOpen, onClose,
                   className="w-full min-h-[44px] text-left text-xs bg-white hover:bg-amber-50 p-2.5 rounded-xl border border-stone-200 text-stone-800 transition-colors flex items-center justify-between gap-2 group cursor-pointer"
                 >
                   <span className="min-w-0 flex-1 leading-snug">{query}</span>
-                  <MaterialIcon name="arrow_forward" className="text-[16px] text-stone-400 group-hover:text-emerald-600 shrink-0" />
+                  <MaterialIcon name="arrow_forward" className="text-[16px] text-stone-600 group-hover:text-emerald-700 shrink-0" />
                 </button>
               ))}
             </div>
@@ -115,6 +120,7 @@ export const WhatsAppDrawer: React.FC<WhatsAppDrawerProps> = ({ isOpen, onClose,
               <div className="flex items-center gap-1 bg-white border border-stone-200 rounded-xl p-1 shadow-2xs">
                 <input
                   type="text"
+                  aria-label="Type your WhatsApp inquiry"
                   placeholder="Type inquiry here..."
                   value={customQuery}
                   onChange={(e) => setCustomQuery(e.target.value)}
@@ -129,7 +135,7 @@ export const WhatsAppDrawer: React.FC<WhatsAppDrawerProps> = ({ isOpen, onClose,
                   type="button"
                   onClick={() => customQuery.trim() && handleSend(customQuery)}
                   aria-label="Send WhatsApp Inquiry"
-                  className="w-10 h-10 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white flex items-center justify-center shrink-0 cursor-pointer"
+                  className="w-10 h-10 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white flex items-center justify-center shrink-0 cursor-pointer"
                 >
                   <MaterialIcon name="send" className="text-[16px]" />
                 </button>
@@ -140,7 +146,7 @@ export const WhatsAppDrawer: React.FC<WhatsAppDrawerProps> = ({ isOpen, onClose,
             <div className="text-center pt-1">
               <a
                 href="tel:0561505270"
-                className="min-h-[36px] text-[11px] font-bold text-[#EA580C] hover:underline flex items-center justify-center gap-1"
+                className="min-h-[36px] text-[11px] font-bold text-[#C2410C] hover:underline flex items-center justify-center gap-1"
               >
                 <MaterialIcon name="call" className="text-[14px]" />
                 <span>Prefer a quick phone call? 056 150 5270</span>

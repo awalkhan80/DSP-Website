@@ -29,19 +29,22 @@ export const AboutExperienceSection: React.FC<AboutExperienceSectionProps> = ({
               <img
                 src={imageUrl}
                 alt={imageAlt}
+                width={800}
+                height={1000}
                 className="w-full h-full object-cover"
                 loading="lazy"
+                decoding="async"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#0B1E33]/60 via-transparent to-transparent"></div>
 
               {/* Floating Badge on Image */}
               <div className="absolute bottom-3 left-3 right-3 sm:bottom-6 sm:left-6 sm:right-6 bg-white/95 backdrop-blur-md p-3 sm:p-4 rounded-2xl border border-stone-200/60 shadow-lg flex items-center gap-3">
-                <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#0284C7]/15 text-[#0284C7] flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#0369A1]/15 text-[#0369A1] flex items-center justify-center shrink-0">
                   <MaterialIcon name="verified" className="text-[22px] sm:text-[24px]" />
                 </div>
                 <div className="min-w-0">
                   <div className="text-xs font-bold text-stone-900">Direct Operator Guarantee</div>
-                  <div className="text-[11px] text-stone-500 font-medium">100% Pay on Arrival • Zero Upfront Risk</div>
+                  <div className="text-[11px] text-stone-600 font-medium">100% Pay on Arrival • Zero Upfront Risk</div>
                 </div>
               </div>
             </div>
@@ -49,7 +52,7 @@ export const AboutExperienceSection: React.FC<AboutExperienceSectionProps> = ({
 
           {/* Center Column: Story & Narrative */}
           <div className="lg:col-span-4 space-y-5 min-w-0">
-            <span className="text-xs font-bold text-[#0284C7] uppercase tracking-widest block">
+            <span className="text-xs font-bold text-[#0369A1] uppercase tracking-widest block">
               ABOUT PHOENIX TOURS
             </span>
             <h2 className="text-2xl sm:text-4xl font-serif font-bold text-[#0F172A] tracking-tight leading-[1.18]">
@@ -69,7 +72,7 @@ export const AboutExperienceSection: React.FC<AboutExperienceSectionProps> = ({
               <button
                 type="button"
                 onClick={onLearnMore || onOpenBooking}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 min-h-[44px] py-3 rounded-full bg-[#0284C7] hover:bg-[#0369A1] text-white text-xs sm:text-sm font-bold shadow-md shadow-sky-500/25 hover:shadow-sky-500/40 transition-all cursor-pointer active:scale-98"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 min-h-[44px] py-3 rounded-full bg-[#0369A1] hover:bg-[#075985] text-white text-xs sm:text-sm font-bold shadow-md shadow-sky-500/25 hover:shadow-sky-500/40 transition-all cursor-pointer active:scale-98"
               >
                 <span>Learn More About Us</span>
                 <MaterialIcon name="arrow_forward" className="text-[18px]" />
@@ -81,12 +84,12 @@ export const AboutExperienceSection: React.FC<AboutExperienceSectionProps> = ({
           <div className="lg:col-span-3 space-y-6">
             {/* Feature 1 */}
             <div className="flex items-start gap-3.5">
-              <div className="w-10 h-10 rounded-xl bg-sky-50 border border-sky-100 text-[#0284C7] flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-xl bg-sky-50 border border-sky-100 text-[#0369A1] flex items-center justify-center shrink-0">
                 <MaterialIcon name="flight_takeoff" className="text-[22px]" />
               </div>
               <div>
-                <h4 className="text-sm font-bold text-[#0F172A]">Customized Travel Packages</h4>
-                <p className="text-xs text-stone-500 mt-0.5 leading-relaxed">
+                <h3 className="text-sm font-bold text-[#0F172A]">Customized Travel Packages</h3>
+                <p className="text-xs text-stone-600 mt-0.5 leading-relaxed">
                   Tailor-made trips to fit your schedule, group size, and budget.
                 </p>
               </div>
@@ -94,12 +97,12 @@ export const AboutExperienceSection: React.FC<AboutExperienceSectionProps> = ({
 
             {/* Feature 2 */}
             <div className="flex items-start gap-3.5">
-              <div className="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-100 text-[#059669] flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-100 text-[#047857] flex items-center justify-center shrink-0">
                 <MaterialIcon name="explore" className="text-[22px]" />
               </div>
               <div>
-                <h4 className="text-sm font-bold text-[#0F172A]">Professional Tour Guides</h4>
-                <p className="text-xs text-stone-500 mt-0.5 leading-relaxed">
+                <h3 className="text-sm font-bold text-[#0F172A]">Professional Tour Guides</h3>
+                <p className="text-xs text-stone-600 mt-0.5 leading-relaxed">
                   Local licensed desert captains for a richer, safer adventure.
                 </p>
               </div>
@@ -107,12 +110,12 @@ export const AboutExperienceSection: React.FC<AboutExperienceSectionProps> = ({
 
             {/* Feature 3 */}
             <div className="flex items-start gap-3.5">
-              <div className="w-10 h-10 rounded-xl bg-amber-50 border border-amber-100 text-[#D97706] flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-xl bg-amber-50 border border-amber-100 text-[#B45309] flex items-center justify-center shrink-0">
                 <MaterialIcon name="favorite" className="text-[22px]" />
               </div>
               <div>
-                <h4 className="text-sm font-bold text-[#0F172A]">Best Direct Travel Deals</h4>
-                <p className="text-xs text-stone-500 mt-0.5 leading-relaxed">
+                <h3 className="text-sm font-bold text-[#0F172A]">Best Direct Travel Deals</h3>
+                <p className="text-xs text-stone-600 mt-0.5 leading-relaxed">
                   Unbeatable fleet rates with zero middleman markup.
                 </p>
               </div>
@@ -120,12 +123,12 @@ export const AboutExperienceSection: React.FC<AboutExperienceSectionProps> = ({
 
             {/* Feature 4 */}
             <div className="flex items-start gap-3.5">
-              <div className="w-10 h-10 rounded-xl bg-indigo-50 border border-indigo-100 text-[#4F46E5] flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-xl bg-indigo-50 border border-indigo-100 text-[#4338CA] flex items-center justify-center shrink-0">
                 <MaterialIcon name="public" className="text-[22px]" />
               </div>
               <div>
-                <h4 className="text-sm font-bold text-[#0F172A]">Complete Dubai Excursions</h4>
-                <p className="text-xs text-stone-500 mt-0.5 leading-relaxed">
+                <h3 className="text-sm font-bold text-[#0F172A]">Complete Dubai Excursions</h3>
+                <p className="text-xs text-stone-600 mt-0.5 leading-relaxed">
                   Red dunes, city skylines, and premier attractions all in one.
                 </p>
               </div>

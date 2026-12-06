@@ -173,7 +173,7 @@ export const FAQSection: React.FC = () => {
                   <h3 className="text-sm sm:text-lg font-serif font-semibold text-stone-900 leading-snug">
                     {faq.question}
                   </h3>
-                  <MaterialIcon name="expand_more" className={`text-[#EA580C] text-[24px] transition-transform duration-200 shrink-0 ${ isOpen ? 'rotate-180' : '' }`} />
+                  <MaterialIcon name="expand_more" className={`text-[#C2410C] text-[24px] transition-transform duration-200 shrink-0 ${ isOpen ? 'rotate-180' : '' }`} />
                 </button>
                 {isOpen && (
                   <div className="px-4 sm:px-5 pb-4 sm:pb-5 text-xs sm:text-sm text-stone-700 leading-relaxed border-t border-amber-50 pt-3">
@@ -188,9 +188,9 @@ export const FAQSection: React.FC = () => {
         {/* Additional Concierge Callout */}
         <div className="mt-8 p-4 sm:p-5 rounded-2xl bg-amber-50/80 border border-amber-200 max-w-4xl flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
           <div className="flex items-start sm:items-center gap-3 min-w-0">
-            <MaterialIcon name="contact_support" className="text-[#EA580C] text-[28px] shrink-0" />
+            <MaterialIcon name="contact_support" className="text-[#C2410C] text-[28px] shrink-0" />
             <div className="min-w-0">
-              <h4 className="text-sm font-bold text-stone-900">Have a custom inquiry or large group?</h4>
+              <h3 className="text-sm font-bold text-stone-900">Have a custom inquiry or large group?</h3>
               <p className="text-xs text-stone-600">
                 Our local safari dispatch team in Business Bay is online 24/7 on WhatsApp.
               </p>
@@ -200,7 +200,7 @@ export const FAQSection: React.FC = () => {
             href="https://wa.me/971561505270?text=Hello%20Phoenix%20Safari%2C%20I%20have%20a%20question%20about%20booking"
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full sm:w-auto min-h-[44px] px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-1.5 shadow-xs transition-colors shrink-0"
+            className="w-full sm:w-auto min-h-[44px] px-4 py-2.5 bg-emerald-700 hover:bg-emerald-800 text-white rounded-lg text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-1.5 shadow-xs transition-colors shrink-0"
           >
             <MaterialIcon name="chat" className="text-[16px]" />
             <span>WhatsApp Concierge</span>

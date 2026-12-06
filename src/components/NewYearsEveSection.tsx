@@ -51,17 +51,22 @@ export const NewYearsEveSection: React.FC<NewYearsEveSectionProps> = ({
         {/* Featured Card */}
         <div className="bg-stone-900/90 rounded-3xl overflow-hidden border border-amber-500/30 shadow-2xl grid grid-cols-1 lg:grid-cols-12 gap-0 max-w-6xl mx-auto">
           {/* Left: Image / Slideshow */}
-          <div className="lg:col-span-6 relative min-h-[320px] lg:min-h-full bg-stone-950">
-            <div
-              className="absolute inset-0 bg-cover bg-center"
-              style={{ backgroundImage: `url('${nyeTour.image}')` }}
-            ></div>
+          <div className="lg:col-span-6 relative min-h-[320px] lg:min-h-full bg-stone-950 overflow-hidden">
+            <img
+              src={nyeTour.image}
+              alt={nyeTour.altText || nyeTour.title}
+              width={800}
+              height={600}
+              loading="lazy"
+              decoding="async"
+              className="absolute inset-0 w-full h-full object-cover"
+            />
             <div className="absolute inset-0 bg-gradient-to-t from-stone-950 via-transparent to-black/30"></div>
             <div className="absolute top-4 left-4 flex flex-wrap gap-2">
-              <span className="px-3.5 py-1.5 rounded-full bg-gradient-to-r from-amber-600 to-purple-700 text-white text-xs font-extrabold uppercase tracking-wider shadow-lg">
+              <span className="px-3.5 py-1.5 rounded-full bg-gradient-to-r from-[#B45309] to-purple-800 text-white text-xs font-extrabold uppercase tracking-wider shadow-lg">
                 {nyeTour.badge}
               </span>
-              <span className="px-3.5 py-1.5 rounded-full bg-white/90 backdrop-blur-md text-stone-900 text-xs font-bold shadow-md">
+              <span className="px-3.5 py-1.5 rounded-full bg-white/95 backdrop-blur-md text-stone-900 text-xs font-bold shadow-md">
                 {nyeTour.duration}
               </span>
             </div>
@@ -74,7 +79,7 @@ export const NewYearsEveSection: React.FC<NewYearsEveSectionProps> = ({
                 <span className="text-xs uppercase font-bold tracking-widest text-[#38BDF8]">
                   {nyeTour.categoryLabel}
                 </span>
-                <span className="text-xs font-semibold text-emerald-400 bg-emerald-950/60 px-3 py-1 rounded-full border border-emerald-800/40">
+                <span className="text-xs font-semibold text-emerald-300 bg-emerald-950/80 px-3 py-1 rounded-full border border-emerald-700/60">
                   Instant Confirmation
                 </span>
               </div>
@@ -92,7 +97,7 @@ export const NewYearsEveSection: React.FC<NewYearsEveSectionProps> = ({
                   <div className="text-xs font-bold text-amber-300 uppercase tracking-wider">Lower Deck Seating</div>
                   <div className="my-2 flex items-baseline gap-1">
                     <span className="text-2xl font-bold font-serif text-white">{formatPrice(900)}</span>
-                    <span className="text-[11px] text-stone-400">(AED 900)</span>
+                    <span className="text-[11px] text-stone-300">(AED 900)</span>
                   </div>
                   <span className="text-[11px] text-stone-300">Cozy indoor air-conditioned deck with buffet access</span>
                 </div>
@@ -104,7 +109,7 @@ export const NewYearsEveSection: React.FC<NewYearsEveSectionProps> = ({
                   </div>
                   <div className="my-2 flex items-baseline gap-1">
                     <span className="text-2xl font-bold font-serif text-amber-200">{formatPrice(1500)}</span>
-                    <span className="text-[11px] text-amber-300/80">(AED 1,500)</span>
+                    <span className="text-[11px] text-amber-200">(AED 1,500)</span>
                   </div>
                   <span className="text-[11px] text-amber-100">Best panoramic views &amp; starlit open-air countdown</span>
                 </div>

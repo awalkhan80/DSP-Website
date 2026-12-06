@@ -108,6 +108,13 @@ export const AiBookingAgentWidget: React.FC<AiBookingAgentWidgetProps> = ({
             timestamp: m.timestamp || new Date().toISOString(),
           }));
           setMessages(restored);
+        } else if (data && data.ok === false) {
+          try {
+            localStorage.removeItem(CONVERSATION_STORAGE_KEY);
+          } catch {
+            // Ignore storage error
+          }
+          setConversationId('');
         }
       })
       .catch(() => {});
@@ -223,7 +230,7 @@ export const AiBookingAgentWidget: React.FC<AiBookingAgentWidgetProps> = ({
           title="Ask Phoenix AI Safari Concierge"
           className="group flex items-center justify-center gap-2 px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-full bg-[#0F172A]/95 hover:bg-[#1E293B] text-white border border-amber-400/70 ring-2 ring-amber-500/25 shadow-[0_8px_28px_rgba(234,88,12,0.35)] backdrop-blur-md transition-all hover:scale-105 active:scale-95 cursor-pointer"
         >
-          <span className="relative w-7 h-7 rounded-full bg-gradient-to-br from-[#EA580C] to-[#F59E0B] flex items-center justify-center shrink-0 shadow-sm">
+          <span className="relative w-7 h-7 rounded-full bg-gradient-to-br from-[#C2410C] to-[#B45309] flex items-center justify-center shrink-0 shadow-sm">
             <MaterialIcon name="smart_toy" className="text-[17px] text-white" />
             <span className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-[#0F172A] animate-pulse"></span>
           </span>
@@ -238,15 +245,20 @@ export const AiBookingAgentWidget: React.FC<AiBookingAgentWidgetProps> = ({
 
       {/* Chat Drawer */}
       {isOpen && (
-        <div className="fixed bottom-20 left-3 right-3 sm:bottom-24 sm:left-6 sm:right-auto z-50 w-auto sm:w-[400px] bg-white rounded-2xl shadow-2xl border border-amber-200 overflow-hidden flex flex-col max-h-[75dvh] sm:max-h-[78vh]">
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="ai-concierge-title"
+          className="fixed bottom-20 left-3 right-3 sm:bottom-24 sm:left-6 sm:right-auto z-50 w-auto sm:w-[400px] bg-white rounded-2xl shadow-2xl border border-amber-200 overflow-hidden flex flex-col max-h-[75dvh] sm:max-h-[78vh]"
+        >
           {/* Header */}
           <div className="bg-gradient-to-r from-[#1C1917] via-[#292524] to-[#44403C] text-white px-4 py-3 flex items-center justify-between gap-2 border-b border-amber-500/30 shrink-0">
             <div className="flex items-center gap-3 min-w-0">
-              <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#EA580C] to-[#D97706] flex items-center justify-center shrink-0">
+              <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#C2410C] to-[#B45309] flex items-center justify-center shrink-0">
                 <MaterialIcon name="explore" className="text-[20px] text-white" />
               </div>
               <div className="min-w-0">
-                <h4 className="font-bold text-sm truncate">{botName}</h4>
+                <h2 id="ai-concierge-title" className="font-bold text-sm truncate">{botName}</h2>
                 <p className="text-[11px] text-amber-300 flex items-center gap-1">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0"></span>
                   <span className="truncate">Live Quotes &amp; Itinerary Guide</span>
@@ -273,7 +285,7 @@ export const AiBookingAgentWidget: React.FC<AiBookingAgentWidgetProps> = ({
                 <div
                   className={`max-w-[88%] rounded-2xl px-3.5 py-2.5 text-xs leading-relaxed whitespace-pre-line shadow-2xs ${
                     msg.role === 'user'
-                      ? 'bg-[#EA580C] text-white rounded-br-xs'
+                      ? 'bg-[#C2410C] text-white rounded-br-xs'
                       : 'bg-white text-stone-800 border border-stone-200 rounded-tl-xs'
                   }`}
                 >
@@ -287,7 +299,7 @@ export const AiBookingAgentWidget: React.FC<AiBookingAgentWidgetProps> = ({
                         {msg.actionCard.data.tour}
                       </span>
                       {typeof msg.actionCard.data.total_aed === 'number' && (
-                        <span className="text-xs font-extrabold text-[#EA580C] shrink-0">
+                        <span className="text-xs font-extrabold text-[#C2410C] shrink-0">
                           {currency}{' '}
                           {Math.round(msg.actionCard.data.total_aed * rateInfo.rate)}
                         </span>
@@ -300,7 +312,7 @@ export const AiBookingAgentWidget: React.FC<AiBookingAgentWidgetProps> = ({
                       <button
                         type="button"
                         onClick={() => onOpenBooking(matchExperienceId(msg.actionCard?.data?.tour))}
-                        className="flex-1 py-2 px-3 rounded-lg bg-[#EA580C] hover:bg-[#C2410C] text-white text-[11px] font-bold cursor-pointer transition-colors"
+                        className="flex-1 py-2 px-3 rounded-lg bg-[#C2410C] hover:bg-[#9A3412] text-white text-[11px] font-bold cursor-pointer transition-colors"
                       >
                         Book Now
                       </button>
@@ -319,8 +331,8 @@ export const AiBookingAgentWidget: React.FC<AiBookingAgentWidgetProps> = ({
 
             {isLoading && (
               <div className="flex items-start">
-                <div className="bg-white border border-stone-200 rounded-2xl px-3.5 py-2.5 text-xs text-stone-500 flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+                <div className="bg-white border border-stone-200 rounded-2xl px-3.5 py-2.5 text-xs text-stone-600 flex items-center gap-2">
+                  <span className="w-2 h-2 rounded-full bg-amber-600 animate-pulse"></span>
                   <span>Checking fleet rates...</span>
                 </div>
               </div>
@@ -354,16 +366,17 @@ export const AiBookingAgentWidget: React.FC<AiBookingAgentWidgetProps> = ({
           >
             <input
               type="text"
+              aria-label="Ask Phoenix AI Concierge a question"
               value={input}
               onChange={(e) => setInput(e.target.value)}
               placeholder="Ask about safaris, buggies, or rates..."
-              className="flex-1 min-w-0 min-h-[40px] bg-stone-50 border border-stone-200 rounded-xl px-3 py-2 text-xs text-stone-900 focus:outline-none focus:ring-2 focus:ring-[#EA580C]"
+              className="flex-1 min-w-0 min-h-[40px] bg-stone-50 border border-stone-200 rounded-xl px-3 py-2 text-xs text-stone-900 focus:outline-none focus:ring-2 focus:ring-[#C2410C]"
             />
             <button
               type="submit"
               disabled={!input.trim() || isLoading}
               aria-label="Send message"
-              className="w-10 h-10 rounded-xl bg-[#EA580C] hover:bg-[#C2410C] disabled:opacity-50 text-white flex items-center justify-center shrink-0 cursor-pointer transition-colors"
+              className="w-10 h-10 rounded-xl bg-[#C2410C] hover:bg-[#9A3412] disabled:opacity-50 text-white flex items-center justify-center shrink-0 cursor-pointer transition-colors"
             >
               <MaterialIcon name="send" className="text-[18px]" />
             </button>

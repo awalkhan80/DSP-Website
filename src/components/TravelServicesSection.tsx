@@ -84,27 +84,32 @@ export const TravelServicesSection: React.FC<TravelServicesSectionProps> = ({
         {/* 6 Glassmorphic Services Grid (Matches reference design) */}
         <div className="grid grid-cols-1 min-[380px]:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3.5 sm:gap-5">
           {services.map((svc) => (
-            <div
+            <article
               key={svc.id}
-              onClick={() => {
-                if (svc.id === 'support') {
-                  onOpenWhatsApp?.();
-                } else {
-                  onOpenBooking?.();
-                }
-              }}
-              className="group p-4 sm:p-5 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-sky-400/50 backdrop-blur-md transition-all duration-300 flex flex-col items-center text-center cursor-pointer shadow-lg hover:-translate-y-1 min-w-0"
+              className="relative group p-4 sm:p-5 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-sky-400/50 backdrop-blur-md transition-all duration-300 flex flex-col items-center text-center shadow-lg hover:-translate-y-1 min-w-0"
             >
-              <div className="w-12 h-12 rounded-xl bg-white/10 group-hover:bg-[#0284C7] text-white flex items-center justify-center mb-3 sm:mb-4 transition-colors">
+              <button
+                type="button"
+                aria-label={`${svc.title}: ${svc.subtitle}`}
+                onClick={() => {
+                  if (svc.id === 'support') {
+                    onOpenWhatsApp?.();
+                  } else {
+                    onOpenBooking?.();
+                  }
+                }}
+                className="absolute inset-0 z-10 cursor-pointer rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#38BDF8]"
+              />
+              <div className="w-12 h-12 rounded-xl bg-white/10 group-hover:bg-[#0369A1] text-white flex items-center justify-center mb-3 sm:mb-4 transition-colors pointer-events-none">
                 <MaterialIcon name={svc.icon} className="text-[26px]" />
               </div>
-              <h3 className="text-sm font-bold text-white mb-1.5 leading-snug group-hover:text-[#38BDF8] transition-colors">
+              <h3 className="text-sm font-bold text-white mb-1.5 leading-snug group-hover:text-[#38BDF8] transition-colors pointer-events-none">
                 {svc.title}
               </h3>
-              <p className="text-[11px] text-stone-400 leading-relaxed">
+              <p className="text-[11px] text-stone-300 leading-relaxed pointer-events-none">
                 {svc.subtitle}
               </p>
-            </div>
+            </article>
           ))}
         </div>
       </div>

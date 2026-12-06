@@ -40,7 +40,7 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({ reviews, onOpenW
 
           <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 w-full sm:w-auto">
             <a
-              className="min-h-[44px] px-4 py-2.5 rounded-full bg-white border border-stone-200 text-stone-800 hover:text-[#EA580C] flex items-center justify-center gap-2 text-xs font-semibold transition-colors shadow-sm"
+              className="min-h-[44px] px-4 py-2.5 rounded-full bg-white border border-stone-200 text-stone-800 hover:text-[#C2410C] flex items-center justify-center gap-2 text-xs font-semibold transition-colors shadow-sm"
               href="https://instagram.com"
               target="_blank"
               rel="noopener noreferrer"
@@ -51,7 +51,7 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({ reviews, onOpenW
             <button
               type="button"
               onClick={onOpenWriteReview}
-              className="min-h-[44px] px-4 py-2.5 rounded-full bg-gradient-to-r from-[#EA580C] to-[#D97706] text-white flex items-center justify-center gap-2 text-xs font-bold shadow-md shadow-orange-500/20 hover:brightness-105 transition-all cursor-pointer"
+              className="min-h-[44px] px-4 py-2.5 rounded-full bg-gradient-to-r from-[#C2410C] to-[#B45309] hover:from-[#9A3412] hover:to-[#C2410C] text-white flex items-center justify-center gap-2 text-xs font-bold shadow-md shadow-orange-500/20 transition-all cursor-pointer"
             >
               <MaterialIcon name="reviews" className="text-[18px]" />
               <span>Write a Google Review</span>
@@ -61,7 +61,7 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({ reviews, onOpenW
 
         {/* Filter tags */}
         <div className="flex items-center gap-2 overflow-x-auto pb-4 mb-2 scrollbar-none">
-          <span className="text-xs text-stone-500 font-semibold uppercase tracking-wider mr-1 shrink-0">
+          <span className="text-xs text-stone-600 font-semibold uppercase tracking-wider mr-1 shrink-0">
             Filter:
           </span>
           {[
@@ -99,7 +99,7 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({ reviews, onOpenW
                       <MaterialIcon name="star" key={i} className="text-[18px]" style={{ fontVariationSettings:"'FILL' 1" }} />
                     ))}
                   </div>
-                  <span className="text-[11px] text-emerald-700 font-bold bg-emerald-50 px-2 py-0.5 rounded">
+                  <span className="text-[11px] text-emerald-800 font-bold bg-emerald-50 px-2 py-0.5 rounded">
                     Verified Google Traveler
                   </span>
                 </div>
@@ -116,7 +116,7 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({ reviews, onOpenW
                   <span className="text-xs text-stone-900 block font-bold truncate">
                     {rev.author}
                   </span>
-                  <span className="text-[11px] text-stone-500 truncate block">
+                  <span className="text-[11px] text-stone-600 truncate block">
                     {rev.location} • {rev.experienceType}
                   </span>
                 </div>

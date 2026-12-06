@@ -39,12 +39,20 @@ export const ItineraryModal: React.FC<ItineraryModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4 animate-in fade-in duration-200">
-      <div className="bg-[#FAF6F0] rounded-t-2xl sm:rounded-3xl border border-amber-200/80 shadow-2xl max-w-2xl w-full max-h-[92dvh] flex flex-col overflow-hidden text-stone-900 relative">
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="itinerary-modal-title"
+        className="bg-[#FAF6F0] rounded-t-2xl sm:rounded-3xl border border-amber-200/80 shadow-2xl max-w-2xl w-full max-h-[92dvh] flex flex-col overflow-hidden text-stone-900 relative"
+      >
         {/* Banner with Image */}
         <div className="relative h-48 sm:h-64 w-full overflow-hidden shrink-0">
           <img
             src={activePhotoUrl}
             alt={experience.altText}
+            width={800}
+            height={450}
+            decoding="async"
             className="w-full h-full object-cover transition-all duration-300"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-black/20"></div>
@@ -53,8 +61,8 @@ export const ItineraryModal: React.FC<ItineraryModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="absolute top-3 right-3 sm:top-4 sm:right-4 w-10 h-10 rounded-full bg-black/50 hover:bg-black/75 text-white flex items-center justify-center backdrop-blur-md transition-colors cursor-pointer"
-            aria-label="Close"
+            className="absolute top-3 right-3 sm:top-4 sm:right-4 w-10 h-10 rounded-full bg-black/60 hover:bg-black/80 text-white flex items-center justify-center backdrop-blur-md transition-colors cursor-pointer"
+            aria-label="Close itinerary"
           >
             <MaterialIcon name="close" className="text-[20px]" />
           </button>
@@ -65,9 +73,9 @@ export const ItineraryModal: React.FC<ItineraryModalProps> = ({
               <span className="text-[11px] sm:text-xs uppercase tracking-wider text-amber-300 font-bold drop-shadow block truncate">
                 {experience.subtitle}
               </span>
-              <h3 className="text-lg sm:text-3xl font-serif font-bold text-white drop-shadow leading-tight">
+              <h2 id="itinerary-modal-title" className="text-lg sm:text-3xl font-serif font-bold text-white drop-shadow leading-tight">
                 {experience.title}
-              </h3>
+              </h2>
             </div>
             <div className="text-right shrink-0">
               <span className="text-[10px] uppercase font-bold text-amber-200 block drop-shadow">
@@ -90,12 +98,19 @@ export const ItineraryModal: React.FC<ItineraryModalProps> = ({
                 onClick={() => setActivePhotoIndex(idx)}
                 className={`relative w-16 h-11 rounded-lg overflow-hidden shrink-0 border-2 transition-all cursor-pointer ${
                   activePhotoIndex === idx
-                    ? 'border-[#EA580C] ring-2 ring-amber-400/40 scale-105'
+                    ? 'border-[#C2410C] ring-2 ring-amber-400/40 scale-105'
                     : 'border-stone-200 opacity-75 hover:opacity-100'
                 }`}
                 aria-label={`View photo ${idx + 1}`}
               >
-                <img src={photoUrl} alt={`${experience.title} ${idx + 1}`} className="w-full h-full object-cover" />
+                <img
+                  src={photoUrl}
+                  alt={`${experience.title} ${idx + 1}`}
+                  width={64}
+                  height={44}
+                  decoding="async"
+                  className="w-full h-full object-cover"
+                />
               </button>
             ))}
           </div>
@@ -106,24 +121,24 @@ export const ItineraryModal: React.FC<ItineraryModalProps> = ({
           {/* Quick Specs Pill Row */}
           <div className="flex flex-wrap gap-2 text-xs">
             <span className="px-3 py-1 bg-white border border-stone-200 rounded-full font-semibold text-stone-800 flex items-center gap-1.5 shadow-2xs">
-              <MaterialIcon name="schedule" className="text-[16px] text-[#EA580C]" />
+              <MaterialIcon name="schedule" className="text-[16px] text-[#C2410C]" />
               Duration: {experience.duration}
             </span>
             {experience.departureTime && (
               <span className="px-3 py-1 bg-white border border-stone-200 rounded-full font-semibold text-stone-800 flex items-center gap-1.5 shadow-2xs">
-                <MaterialIcon name="departure_board" className="text-[16px] text-[#EA580C]" />
+                <MaterialIcon name="departure_board" className="text-[16px] text-[#C2410C]" />
                 {experience.departureTime}
                 {experience.returnTime ? ` → ${experience.returnTime}` : ''}
               </span>
             )}
             {experience.vehicleType && (
               <span className="px-3 py-1 bg-white border border-stone-200 rounded-full font-semibold text-stone-800 flex items-center gap-1.5 shadow-2xs">
-                <MaterialIcon name="directions_car" className="text-[16px] text-[#EA580C]" />
+                <MaterialIcon name="directions_car" className="text-[16px] text-[#C2410C]" />
                 Vehicle: {experience.vehicleType}
               </span>
             )}
             <span className="px-3 py-1 bg-white border border-stone-200 rounded-full font-semibold text-stone-800 flex items-center gap-1.5 shadow-2xs">
-              <MaterialIcon name="done_all" className="text-[16px] text-emerald-600" />
+              <MaterialIcon name="done_all" className="text-[16px] text-emerald-700" />
               {experience.pickupNotes
                 ? experience.pickupNotes
                 : experience.hotelPickup
@@ -134,21 +149,21 @@ export const ItineraryModal: React.FC<ItineraryModalProps> = ({
 
           {/* Description */}
           <div>
-            <h4 className="text-xs font-bold uppercase tracking-wider text-stone-500 mb-1">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-stone-600 mb-1">
               Overview
-            </h4>
+            </h3>
             <p className="text-sm text-stone-700 leading-relaxed">{experience.description}</p>
           </div>
 
           {/* Inclusions Highlights */}
           <div>
-            <h4 className="text-xs font-bold uppercase tracking-wider text-stone-500 mb-2">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-stone-600 mb-2">
               Key Inclusions
-            </h4>
+            </h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-stone-800">
               {experience.highlights.map((h, i) => (
                 <div key={i} className="flex items-center gap-2">
-                  <MaterialIcon name="check_circle" className="text-[#EA580C] text-[18px]" />
+                  <MaterialIcon name="check_circle" className="text-[#C2410C] text-[18px]" />
                   <span>{h}</span>
                 </div>
               ))}
@@ -158,15 +173,15 @@ export const ItineraryModal: React.FC<ItineraryModalProps> = ({
           {/* Detailed Timeline Steps */}
           {experience.itinerary && experience.itinerary.length > 0 && (
             <div>
-              <h4 className="text-xs font-bold uppercase tracking-wider text-stone-500 mb-3">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-stone-600 mb-3">
                 Expedition Itinerary Timeline
-              </h4>
+              </h3>
               <div className="space-y-4 border-l-2 border-amber-200 pl-4 ml-2">
                 {experience.itinerary.map((step, idx) => (
                   <div key={idx} className="relative">
-                    <div className="absolute -left-[23px] top-1 w-3 h-3 rounded-full bg-[#EA580C] border-2 border-[#FAF6F0]"></div>
-                    <span className="text-[11px] font-bold text-[#EA580C] block">{step.time}</span>
-                    <h5 className="text-sm font-bold text-stone-900">{step.title}</h5>
+                    <div className="absolute -left-[23px] top-1 w-3 h-3 rounded-full bg-[#C2410C] border-2 border-[#FAF6F0]"></div>
+                    <span className="text-[11px] font-bold text-[#C2410C] block">{step.time}</span>
+                    <h4 className="text-sm font-bold text-stone-900">{step.title}</h4>
                     <p className="text-xs text-stone-600 mt-0.5">{step.description}</p>
                   </div>
                 ))}
@@ -176,10 +191,10 @@ export const ItineraryModal: React.FC<ItineraryModalProps> = ({
 
           {/* Important Advice */}
           <div className="bg-amber-50 p-4 rounded-xl border border-amber-200 text-xs text-stone-700 space-y-1">
-            <h5 className="font-bold text-amber-950 flex items-center gap-1.5">
-              <MaterialIcon name="info" className="text-[16px] text-[#EA580C]" />
+            <h3 className="font-bold text-amber-950 flex items-center gap-1.5">
+              <MaterialIcon name="info" className="text-[16px] text-[#C2410C]" />
               Good to Know Before You Go
-            </h5>
+            </h3>
             <p>
               • <strong>Attire:</strong> Comfortable loose casual clothes, sandals or sneakers, and
               sunglasses.
@@ -198,12 +213,12 @@ export const ItineraryModal: React.FC<ItineraryModalProps> = ({
         {/* Modal Bottom CTA */}
         <div className="p-4 sm:p-6 bg-white border-t border-amber-200 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 shrink-0 pb-safe">
           <div className="flex items-center justify-between sm:block">
-            <span className="text-[10px] text-stone-400 uppercase font-bold block">
+            <span className="text-[10px] text-stone-600 uppercase font-bold block">
               {experience.priceUnit || 'Rate'}
             </span>
-            <span className="text-xl font-bold font-serif text-[#EA580C]">
+            <span className="text-xl font-bold font-serif text-[#C2410C]">
               {currency} {converted.toLocaleString()}{' '}
-              <span className="text-xs text-stone-500 font-sans font-normal">
+              <span className="text-xs text-stone-600 font-sans font-normal">
                 (AED {experience.priceAED})
               </span>
             </span>
@@ -223,7 +238,7 @@ export const ItineraryModal: React.FC<ItineraryModalProps> = ({
                 onClose();
                 onBookNow(experience.id);
               }}
-              className="flex-2 sm:flex-initial min-h-[44px] px-5 py-2.5 rounded-lg bg-gradient-to-r from-[#EA580C] to-[#D97706] hover:from-[#C2410C] hover:to-[#EA580C] text-white text-xs uppercase tracking-wider font-bold shadow-md shadow-orange-500/20 cursor-pointer"
+              className="flex-2 sm:flex-initial min-h-[44px] px-5 py-2.5 rounded-lg bg-gradient-to-r from-[#C2410C] to-[#B45309] hover:from-[#9A3412] hover:to-[#C2410C] text-white text-xs uppercase tracking-wider font-bold shadow-md shadow-orange-500/20 cursor-pointer"
             >
               Book This Tour Now
             </button>

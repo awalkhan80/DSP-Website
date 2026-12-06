@@ -1906,7 +1906,7 @@ app.get('/api/chat/conversation/:id', (req, res) => {
   const conversations = getConversations();
   const found = conversations.find((c: any) => c.id === convId);
   if (!found) {
-    return res.status(404).json({ ok: false, error: 'Conversation not found' });
+    return res.json({ ok: false, conversation: null });
   }
   return res.json({ ok: true, conversation: found });
 });
@@ -2922,13 +2922,25 @@ app.post(['/check_availability', '/api/check_availability', '/api/agent/check_av
     const { tour = 'evening-desert-safari', date } = req.body;
     const tourDate = date || new Date(Date.now() + 86400000).toISOString().split('T')[0];
 
-    const slots = tour.toLowerCase().includes('burj') && tour.toLowerCase().includes('fountain')
+    const tourLower = tour.toLowerCase();
+    const isAbuDhabi = tourLower.includes('abu dhabi') || tourLower.includes('abu-dhabi');
+    const isDubaiCity =
+      tourLower.includes('dubai-half-day-city-tour') ||
+      tourLower.includes('dubai-city-tour') ||
+      tourLower.includes('dubai half-day city') ||
+      tourLower.includes('dubai city tour');
+
+    const slots = tourLower.includes('burj') && tourLower.includes('fountain')
       ? ['06:00 PM', '07:00 PM', '08:00 PM', '08:30 PM', '09:00 PM', '09:30 PM', '10:00 PM']
-      : tour.toLowerCase().includes('burj') || tour.toLowerCase().includes('khalifa')
+      : tourLower.includes('burj') || tourLower.includes('khalifa')
       ? ['10:00 AM', '02:00 PM', '04:30 PM (Prime Sunset)', '06:30 PM', '08:00 PM (Night Panorama)', '08:30 PM', '09:00 PM']
-      : tour.toLowerCase().includes('morning')
+      : isAbuDhabi
+      ? ['08:00 AM - 08:30 AM (Morning Pickup)', '08:30 AM - 09:00 AM (Morning Departure)', '09:00 AM - 09:30 AM (Late Morning)']
+      : isDubaiCity
+      ? ['08:30 AM - 09:00 AM (Morning Pickup)', '09:00 AM - 09:30 AM (Morning Departure)', '09:30 AM - 10:00 AM (Late Morning)']
+      : tourLower.includes('morning')
       ? ['05:00 AM - 05:30 AM (Sunrise)', '07:30 AM - 08:00 AM (Morning Safari)']
-      : tour.toLowerCase().includes('buggy') || tour.toLowerCase().includes('quad')
+      : tourLower.includes('buggy') || tourLower.includes('quad')
       ? ['08:00 AM (Morning Dunes)', '03:30 PM (Sunset Convoy)', '05:00 PM (Twilight Ride)']
       : ['02:30 PM - 03:00 PM (Early Pickup)', '03:00 PM - 03:30 PM (Golden Sunset Standard)'];
 
@@ -2973,9 +2985,15 @@ app.post(['/create_booking', '/api/create_booking', '/api/agent/create_booking']
     const tourDate = date || new Date(Date.now() + 86400000).toISOString().split('T')[0];
     const totalAED = quote?.total_aed || 120 * Number(adults);
 
-    const pickupWindow = tour.toLowerCase().includes('morning')
-      ? '05:00 AM - 05:30 AM'
-      : '02:30 PM - 03:30 PM';
+    const tourLower = tour.toLowerCase();
+    const pickupWindow =
+      tourLower.includes('abu dhabi') || tourLower.includes('abu-dhabi')
+        ? '08:00 AM - 09:00 AM (Morning Only)'
+        : tourLower.includes('dubai city') || tourLower.includes('half-day city')
+        ? '08:30 AM - 09:30 AM (Morning Only)'
+        : tourLower.includes('morning')
+        ? '05:00 AM - 05:30 AM'
+        : '02:30 PM - 03:30 PM';
 
     const voucherText = `THE PHOENIX DESERT SAFARI DUBAI — OFFICIAL E-VOUCHER
 Booking Ref: ${bookingRef}

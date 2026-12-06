@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, Suspense, lazy } from 'react';
 import { Currency, Experience, OffRoadPricingConfig, Review, CMSConfig } from './types';
 import { DEFAULT_OFF_ROAD_PRICING, EXPERIENCES, REVIEWS } from './data/safaris';
 import { mergeCmsWithDefaults } from './data/pageMediaDefaults';
@@ -24,20 +24,39 @@ import { TravelGuidesSection } from './components/TravelGuidesSection';
 import { FAQSection } from './components/FAQSection';
 import { ReviewsSection } from './components/ReviewsSection';
 import { DirectOperatorSection } from './components/DirectOperatorSection';
-import { JsonLdStructuredData } from './components/JsonLdStructuredData';
 import { Footer } from './components/Footer';
-import { BookingModal } from './components/BookingModal';
-import { ItineraryModal } from './components/ItineraryModal';
-import { ReviewModal } from './components/ReviewModal';
-import { WhatsAppDrawer } from './components/WhatsAppDrawer';
-import { AiBookingAgentWidget } from './components/AiBookingAgentWidget';
-import { InfoModal } from './components/InfoModal';
-import { AdminDashboard } from './components/admin/AdminDashboard';
-import { AdminLoginModal } from './components/admin/AdminLoginModal';
 import { persistCmsStateToServer } from './components/admin/mediaUploadHelper';
 import { getStoredAdminSession, clearAdminSession, AdminSession } from './utils/adminAuth';
 import { getRouteSeoForPath, useCanonicalSeo } from './utils/useCanonicalSeo';
 import { MaterialIcon } from './components/icons/MaterialIcon';
+
+const JsonLdStructuredData = lazy(() =>
+  import('./components/JsonLdStructuredData').then((m) => ({ default: m.JsonLdStructuredData }))
+);
+const BookingModal = lazy(() =>
+  import('./components/BookingModal').then((m) => ({ default: m.BookingModal }))
+);
+const ItineraryModal = lazy(() =>
+  import('./components/ItineraryModal').then((m) => ({ default: m.ItineraryModal }))
+);
+const ReviewModal = lazy(() =>
+  import('./components/ReviewModal').then((m) => ({ default: m.ReviewModal }))
+);
+const WhatsAppDrawer = lazy(() =>
+  import('./components/WhatsAppDrawer').then((m) => ({ default: m.WhatsAppDrawer }))
+);
+const AiBookingAgentWidget = lazy(() =>
+  import('./components/AiBookingAgentWidget').then((m) => ({ default: m.AiBookingAgentWidget }))
+);
+const InfoModal = lazy(() =>
+  import('./components/InfoModal').then((m) => ({ default: m.InfoModal }))
+);
+const AdminDashboard = lazy(() =>
+  import('./components/admin/AdminDashboard').then((m) => ({ default: m.AdminDashboard }))
+);
+const AdminLoginModal = lazy(() =>
+  import('./components/admin/AdminLoginModal').then((m) => ({ default: m.AdminLoginModal }))
+);
 
 export default function App() {
   // Navigation View State: 'storefront' or 'admin'
@@ -421,36 +440,46 @@ export default function App() {
     if (!adminSession) {
       return (
         <div className="bg-[#181514] min-h-screen flex items-center justify-center p-4">
-          <AdminLoginModal
-            isOpen={true}
-            onClose={() => setCurrentView('storefront')}
-            onSuccess={handleAdminLoginSuccess}
-          />
+          <Suspense fallback={<div className="text-white text-sm">Loading Admin Login...</div>}>
+            <AdminLoginModal
+              isOpen={true}
+              onClose={() => setCurrentView('storefront')}
+              onSuccess={handleAdminLoginSuccess}
+            />
+          </Suspense>
         </div>
       );
     }
 
     return (
-      <AdminDashboard
-        cmsConfig={cmsConfig}
-        onUpdateCmsConfig={handleUpdateCmsConfig}
-        experiences={experiences}
-        onUpdateExperience={handleUpdateExperience}
-        onAddExperience={handleAddExperience}
-        onDeleteExperience={handleDeleteExperience}
-        onSwitchToStorefront={() => setCurrentView('storefront')}
-        adminSession={adminSession}
-        onSignOut={handleAdminSignOut}
-        onRestoreAll={handleRestoreAll}
-        offRoadPricing={offRoadPricing}
-        onUpdateOffRoadPricing={handleUpdateOffRoadPricing}
-      />
+      <Suspense fallback={<div className="bg-[#181514] min-h-screen flex items-center justify-center text-white text-sm">Loading Admin Dashboard...</div>}>
+        <AdminDashboard
+          cmsConfig={cmsConfig}
+          onUpdateCmsConfig={handleUpdateCmsConfig}
+          experiences={experiences}
+          onUpdateExperience={handleUpdateExperience}
+          onAddExperience={handleAddExperience}
+          onDeleteExperience={handleDeleteExperience}
+          onSwitchToStorefront={() => setCurrentView('storefront')}
+          adminSession={adminSession}
+          onSignOut={handleAdminSignOut}
+          onRestoreAll={handleRestoreAll}
+          offRoadPricing={offRoadPricing}
+          onUpdateOffRoadPricing={handleUpdateOffRoadPricing}
+        />
+      </Suspense>
     );
   }
 
   // Otherwise, render the customer-facing Storefront
   return (
     <div className="bg-[#FAF6F0] text-[#1C1917] min-h-screen flex flex-col overflow-x-clip selection:bg-amber-100 selection:text-amber-900 font-sans relative">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:bg-[#0B1E33] focus:text-white focus:px-4 focus:py-2 focus:rounded-lg focus:text-xs focus:font-bold focus:shadow-xl"
+      >
+        Skip to main content
+      </a>
       {/* Toast Notification */}
       {toastMessage && (
         <div
@@ -486,7 +515,7 @@ export default function App() {
       />
 
       {/* Main Experience Layout */}
-      <main className="flex-1 flex flex-col min-w-0">
+      <main id="main-content" tabIndex={-1} className="flex-1 flex flex-col min-w-0 outline-none">
         {/* Section 1: Hero with 5-Column Trust Pillars Bar & Quick Rate Checker */}
         <Hero
           onCheckLiveRates={handleCheckLiveRates}
@@ -597,7 +626,9 @@ export default function App() {
         />
       </main>
 
-      <JsonLdStructuredData />
+      <Suspense fallback={null}>
+        <JsonLdStructuredData />
+      </Suspense>
 
       {/* Luxury Footer */}
       <Footer
@@ -610,78 +641,92 @@ export default function App() {
 
       {/* Booking Checkout Modal */}
       {bookingModalOpen && (
-        <BookingModal
-          initialExperienceId={bookingModalParams.experienceId}
-          initialDate={bookingModalParams.date}
-          initialAdults={bookingModalParams.adults}
-          initialChildren={bookingModalParams.children}
-          initialDuration={bookingModalParams.duration}
-          initialMachine={bookingModalParams.machine}
-          initialTimeSlot={bookingModalParams.timeSlot}
-          initialQuadRider={bookingModalParams.quadRider}
-          initialQuadTerrain={bookingModalParams.quadTerrain}
-          initialQuadEngine={bookingModalParams.quadEngine}
-          initialBuggyModel={bookingModalParams.buggyModel}
-          initialBuggySeater={bookingModalParams.buggySeater}
-          currency={currency}
-          onClose={() => setBookingModalOpen(false)}
-          experiences={experiences}
-          offRoadPricing={offRoadPricing}
-        />
+        <Suspense fallback={null}>
+          <BookingModal
+            initialExperienceId={bookingModalParams.experienceId}
+            initialDate={bookingModalParams.date}
+            initialAdults={bookingModalParams.adults}
+            initialChildren={bookingModalParams.children}
+            initialDuration={bookingModalParams.duration}
+            initialMachine={bookingModalParams.machine}
+            initialTimeSlot={bookingModalParams.timeSlot}
+            initialQuadRider={bookingModalParams.quadRider}
+            initialQuadTerrain={bookingModalParams.quadTerrain}
+            initialQuadEngine={bookingModalParams.quadEngine}
+            initialBuggyModel={bookingModalParams.buggyModel}
+            initialBuggySeater={bookingModalParams.buggySeater}
+            currency={currency}
+            onClose={() => setBookingModalOpen(false)}
+            experiences={experiences}
+            offRoadPricing={offRoadPricing}
+          />
+        </Suspense>
       )}
 
       {/* Itinerary Viewer Modal */}
       {itineraryModalOpen && (
-        <ItineraryModal
-          experienceId={itineraryExperienceId}
-          currency={currency}
-          onClose={() => setItineraryModalOpen(false)}
-          onBookNow={(id) => {
-            setItineraryModalOpen(false);
-            handleOpenBooking(id);
-          }}
-          experiences={experiences}
-        />
+        <Suspense fallback={null}>
+          <ItineraryModal
+            experienceId={itineraryExperienceId}
+            currency={currency}
+            onClose={() => setItineraryModalOpen(false)}
+            onBookNow={(id) => {
+              setItineraryModalOpen(false);
+              handleOpenBooking(id);
+            }}
+            experiences={experiences}
+          />
+        </Suspense>
       )}
 
       {/* Review Submission Modal */}
       {reviewModalOpen && (
-        <ReviewModal
-          onClose={() => setReviewModalOpen(false)}
-          onSubmitReview={handleAddReview}
-        />
+        <Suspense fallback={null}>
+          <ReviewModal
+            onClose={() => setReviewModalOpen(false)}
+            onSubmitReview={handleAddReview}
+          />
+        </Suspense>
       )}
 
       {/* Admin Login Modal */}
       {adminLoginModalOpen && (
-        <AdminLoginModal
-          isOpen={adminLoginModalOpen}
-          onClose={() => setAdminLoginModalOpen(false)}
-          onSuccess={handleAdminLoginSuccess}
-        />
+        <Suspense fallback={null}>
+          <AdminLoginModal
+            isOpen={adminLoginModalOpen}
+            onClose={() => setAdminLoginModalOpen(false)}
+            onSuccess={handleAdminLoginSuccess}
+          />
+        </Suspense>
       )}
 
       {/* Phoenix AI Booking Concierge Widget */}
-      <AiBookingAgentWidget
-        currency={currency}
-        onOpenBooking={(id) => handleOpenBooking(id)}
-        onOpenWhatsApp={() => setWhatsAppOpen(true)}
-        experiences={experiences}
-      />
+      <Suspense fallback={null}>
+        <AiBookingAgentWidget
+          currency={currency}
+          onOpenBooking={(id) => handleOpenBooking(id)}
+          onOpenWhatsApp={() => setWhatsAppOpen(true)}
+          experiences={experiences}
+        />
+      </Suspense>
 
       {/* UltraMsg WhatsApp Direct Concierge Drawer */}
-      <WhatsAppDrawer
-        isOpen={whatsAppOpen}
-        onClose={() => setWhatsAppOpen(false)}
-        onOpen={() => setWhatsAppOpen(true)}
-      />
+      <Suspense fallback={null}>
+        <WhatsAppDrawer
+          isOpen={whatsAppOpen}
+          onClose={() => setWhatsAppOpen(false)}
+          onOpen={() => setWhatsAppOpen(true)}
+        />
+      </Suspense>
 
       {/* Privacy, Terms, and Safety Modal */}
       {infoModalTopic && (
-        <InfoModal
-          topic={infoModalTopic}
-          onClose={() => setInfoModalTopic(null)}
-        />
+        <Suspense fallback={null}>
+          <InfoModal
+            topic={infoModalTopic}
+            onClose={() => setInfoModalTopic(null)}
+          />
+        </Suspense>
       )}
     </div>
   );

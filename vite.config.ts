@@ -15,11 +15,18 @@ export default defineConfig(() => {
       },
     },
     build: {
+      sourcemap: true,
       chunkSizeWarningLimit: 1500,
       rollupOptions: {
         output: {
           manualChunks(id) {
             if (id.includes('node_modules')) {
+              if (id.includes('react-dom') || id.includes('/react/')) {
+                return 'react-vendor';
+              }
+              if (id.includes('lucide-react')) {
+                return 'lucide-icons';
+              }
               return 'vendor';
             }
           },

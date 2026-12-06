@@ -30,6 +30,90 @@ interface BookingModalProps {
   offRoadPricing?: OffRoadPricingConfig;
 }
 
+const checkIsAbuDhabiTour = (exp: Experience) =>
+  exp.id.toLowerCase().includes('abu-dhabi') || exp.title.toLowerCase().includes('abu dhabi');
+
+const checkIsDubaiCityTour = (exp: Experience) => {
+  const idLower = exp.id.toLowerCase();
+  const titleLower = exp.title.toLowerCase();
+  return (
+    idLower === 'dubai-half-day-city-tour' ||
+    idLower.includes('dubai-city-tour') ||
+    titleLower.includes('dubai half-day city tour') ||
+    titleLower.includes('dubai city tour')
+  );
+};
+
+const getAvailableTimeSlotsForExperience = (
+  exp: Experience,
+  isQuad: boolean,
+  isBuggy: boolean
+): string[] => {
+  if (isQuad || isBuggy) {
+    return [
+      '07:30 AM (Sunrise Desert Run)',
+      '09:00 AM (Cool Morning)',
+      '10:30 AM (Mid-Morning Track)',
+      '03:30 PM (Afternoon Dunes)',
+      '04:30 PM (Golden Sunset Slot)',
+      '05:30 PM (Twilight & Stargazing)',
+    ];
+  }
+  if (checkIsAbuDhabiTour(exp)) {
+    return [
+      '08:00 AM - 08:30 AM (Morning Pickup)',
+      '08:30 AM - 09:00 AM (Morning Departure)',
+      '09:00 AM - 09:30 AM (Late Morning)',
+    ];
+  }
+  if (checkIsDubaiCityTour(exp)) {
+    return [
+      '08:30 AM - 09:00 AM (Morning Pickup)',
+      '09:00 AM - 09:30 AM (Morning Departure)',
+      '09:30 AM - 10:00 AM (Late Morning)',
+    ];
+  }
+  if (exp.id === 'burj-khalifa-124-125') {
+    return [
+      '10:00 AM (Morning Panorama)',
+      '02:00 PM (Afternoon Clear View)',
+      '04:30 PM (Prime Sunset - High Demand)',
+      '06:30 PM (Evening Skyline & City Lights)',
+      '08:30 PM (Night Panorama)',
+    ];
+  }
+  if (exp.id === 'burj-khalifa-fountain-lake-ride') {
+    return [
+      '06:00 PM (Sunset Fountain Show)',
+      '07:00 PM (Evening Fountain Display)',
+      '08:00 PM (Prime Gala Fountain Show)',
+      '09:00 PM (Night Lake Abra Cruise)',
+      '10:00 PM (Late Night Water Dance)',
+    ];
+  }
+  if (exp.id === 'skydive-dubai-tandem-palm') {
+    return [
+      '07:30 AM (Sunrise Early Jump DZ)',
+      '09:00 AM (Morning Clear Skies)',
+      '10:30 AM (Mid-Morning Tandem)',
+      '12:00 PM (Noon Sky Dive Session)',
+    ];
+  }
+  if (exp.id === 'miracle-garden-global-village-combo') {
+    return [
+      '02:30 PM (Recommended Dual Itinerary)',
+      '03:00 PM (Afternoon Departure)',
+      '03:30 PM (Evening-Focused Tour)',
+    ];
+  }
+  return [
+    '03:00 PM (Afternoon / Golden Sunset)',
+    '05:00 AM (Crisp Sunrise Run)',
+    '08:30 AM (Morning City / Safari Excursion)',
+    'VIP Custom Convoy Timing',
+  ];
+};
+
 export const BookingModal: React.FC<BookingModalProps> = ({
   initialExperienceId,
   initialDate,
@@ -50,17 +134,31 @@ export const BookingModal: React.FC<BookingModalProps> = ({
 }) => {
   const allExperiences = experiences && experiences.length > 0 ? experiences : EXPERIENCES;
 
-  const [selectedExperienceId, setSelectedExperienceId] = useState<string>(
-    initialExperienceId || allExperiences[0]?.id || 'evening-desert-safari'
-  );
+  const initialExpId = initialExperienceId || allExperiences[0]?.id || 'evening-desert-safari';
+  const initialExp =
+    allExperiences.find((e) => e.id === initialExpId) || allExperiences[0] || EXPERIENCES[0];
+
+  const [selectedExperienceId, setSelectedExperienceId] = useState<string>(initialExpId);
   const [safariDate, setSafariDate] = useState<string>(
     initialDate || new Date(Date.now() + 86400000).toISOString().split('T')[0]
   );
   const [adults, setAdults] = useState<number>(initialAdults);
   const [children, setChildren] = useState<number>(initialChildren);
-  const [timeSlot, setTimeSlot] = useState<string>(
-    initialTimeSlot || '03:30 PM (Golden Sunset)'
-  );
+  const [timeSlot, setTimeSlot] = useState<string>(() => {
+    const initQuad =
+      initialExp.id === 'quad-bike-atv' ||
+      initialExp.id === 'quad-bike-atv-rental' ||
+      initialExp.title.toLowerCase().includes('quad');
+    const initBuggy =
+      initialExp.id === 'can-am-buggy-safari' ||
+      initialExp.id === 'can-am-dune-buggy' ||
+      initialExp.title.toLowerCase().includes('buggy');
+    const validSlots = getAvailableTimeSlotsForExperience(initialExp, initQuad, initBuggy);
+    if (initialTimeSlot && validSlots.includes(initialTimeSlot)) {
+      return initialTimeSlot;
+    }
+    return validSlots[0] || '03:00 PM (Afternoon / Golden Sunset)';
+  });
   const [transferType, setTransferType] = useState<'shared' | 'private_4x4' | 'meeting_point'>('shared');
 
   // Adrenaline / Off-Road Vehicle Configuration
@@ -178,6 +276,22 @@ export const BookingModal: React.FC<BookingModalProps> = ({
     currentExperience.id.includes('burj-khalifa') ||
     currentExperience.id.includes('skydive') ||
     currentExperience.id.includes('miracle-garden');
+
+  const isAbuDhabiTour = checkIsAbuDhabiTour(currentExperience);
+  const isDubaiCityTour = checkIsDubaiCityTour(currentExperience);
+  const isCityMorningTour = isAbuDhabiTour || isDubaiCityTour;
+
+  const availableTimeSlots = React.useMemo(
+    () => getAvailableTimeSlotsForExperience(currentExperience, isQuadTour, isBuggyTour),
+    [currentExperience, isQuadTour, isBuggyTour]
+  );
+
+  // Ensure timeSlot always belongs to the active experience's valid slots (e.g. Morning-only for Abu Dhabi & Dubai City Tours)
+  useEffect(() => {
+    if (availableTimeSlots.length > 0 && !availableTimeSlots.includes(timeSlot)) {
+      setTimeSlot(availableTimeSlots[0]);
+    }
+  }, [availableTimeSlots, timeSlot]);
 
   // Enforce meeting point vs private transfer for quad & buggy, and cap add-on durations on shared safari
   useEffect(() => {
@@ -316,6 +430,10 @@ export const BookingModal: React.FC<BookingModalProps> = ({
           transferType:
             transferType === 'meeting_point'
               ? 'Direct to Desert Meeting Point (Lahbab Base Camp)'
+              : isCityMorningTour
+              ? transferType === 'private_4x4'
+                ? 'Private Tour (Exclusive Vehicle Pickup)'
+                : 'Sharing Tour (AC Coach Home/Hotel Pickup)'
               : transferType === 'private_4x4'
               ? 'Private 4x4 Luxury Transfer'
               : 'Shared 4x4 Home/Hotel Pickup',
@@ -415,6 +533,10 @@ export const BookingModal: React.FC<BookingModalProps> = ({
     const transferText =
       transferType === 'meeting_point'
         ? `• Transfer: Direct to Desert Meeting Point (Lahbab Base Camp)\n`
+        : isCityMorningTour
+        ? transferType === 'private_4x4'
+          ? `• Tour Option: Private Tour (Exclusive Vehicle +AED ${privateVehicleCost} for ${totalPax} pax)\n• Doorstep Pickup: ${pickupAddressType === 'home' ? 'Home Residence' : 'Hotel'}: ${hotelOrHomeAddress || 'Pending Address'} ${roomOrVillaNumber ? `(${roomOrVillaNumber})` : ''}\n`
+          : `• Tour Option: Sharing Tour (AC Coach Pickup Included)\n• Doorstep Pickup: ${pickupAddressType === 'home' ? 'Home Residence' : 'Hotel'}: ${hotelOrHomeAddress || 'Pending Address'} ${roomOrVillaNumber ? `(${roomOrVillaNumber})` : ''}\n`
         : transferType === 'private_4x4'
         ? `• Transfer: Private 4x4 Luxury Transfer (+AED ${privateVehicleCost} for ${totalPax} pax)\n• Doorstep Pickup: ${pickupAddressType === 'home' ? 'Home Residence' : 'Hotel'}: ${hotelOrHomeAddress || 'Pending Address'} ${roomOrVillaNumber ? `(${roomOrVillaNumber})` : ''}\n`
         : `• Transfer: Shared 4x4 Home/Hotel Pickup (Included)\n• Doorstep Pickup: ${pickupAddressType === 'home' ? 'Home Residence' : 'Hotel'}: ${hotelOrHomeAddress || 'Pending Address'} ${roomOrVillaNumber ? `(${roomOrVillaNumber})` : ''}\n`;
@@ -429,16 +551,22 @@ export const BookingModal: React.FC<BookingModalProps> = ({
     <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4 animate-in fade-in duration-200">
       <div role="dialog" aria-modal="true" aria-labelledby="booking-modal-title" className="bg-[#FAF6F0] rounded-t-2xl sm:rounded-3xl border border-amber-200/80 shadow-2xl max-w-2xl w-full max-h-[94dvh] sm:max-h-[90dvh] flex flex-col overflow-hidden text-stone-900 relative">
         {/* Modal Top Header */}
-        <div className="bg-gradient-to-r from-[#D97706] via-[#EA580C] to-[#C2410C] text-white px-4 sm:px-6 py-3.5 sm:py-4 flex items-center justify-between gap-2 shrink-0">
+        <div className="bg-gradient-to-r from-[#B45309] via-[#C2410C] to-[#9A3412] text-white px-4 sm:px-6 py-3.5 sm:py-4 flex items-center justify-between gap-2 shrink-0">
           <div className="flex items-center gap-2 min-w-0">
             <MaterialIcon name="explore" className="text-[24px] shrink-0" />
             <div className="min-w-0">
-              <h3 id="booking-modal-title" className="font-serif font-bold text-base sm:text-lg leading-tight truncate">
-                {step === 'confirmation' ? 'Booking Confirmed!' : 'Book Desert Expedition'}
-              </h3>
-              <span className="text-[10px] sm:text-[11px] text-amber-200 uppercase tracking-wider sm:tracking-widest font-semibold flex items-center gap-1 truncate">
+              <h2 id="booking-modal-title" className="font-serif font-bold text-base sm:text-lg leading-tight truncate">
+                {step === 'confirmation'
+                  ? 'Booking Confirmed!'
+                  : isCityMorningTour
+                  ? 'Book Morning City Tour'
+                  : 'Book Desert Expedition'}
+              </h2>
+              <span className="text-[10px] sm:text-[11px] text-amber-100 uppercase tracking-wider sm:tracking-widest font-semibold flex items-center gap-1 truncate">
                 {isQuadTour || isBuggyTour ? (
                   <span>Rate per Whole Vehicle • Meeting Point or Private 4x4</span>
+                ) : isCityMorningTour ? (
+                  <span>Morning Departure Only • Private or Sharing • Doorstep Pickup</span>
                 ) : (
                   <span>Free Home &amp; Hotel Doorstep Pickup • Direct Operator</span>
                 )}
@@ -463,16 +591,20 @@ export const BookingModal: React.FC<BookingModalProps> = ({
               <img
                 src={currentExperience.image}
                 alt={currentExperience.title}
+                width={160}
+                height={120}
+                decoding="async"
                 className="w-full sm:w-28 h-28 sm:h-24 object-cover rounded-lg shrink-0"
               />
               <div className="flex-1 min-w-0">
-                <label className="text-[10px] text-[#C2410C] font-bold uppercase tracking-wider block">
+                <label htmlFor="booking-experience-select" className="text-[10px] text-[#C2410C] font-bold uppercase tracking-wider block">
                   Select Experience
                 </label>
                 <select
+                  id="booking-experience-select"
                   value={selectedExperienceId}
                   onChange={(e) => setSelectedExperienceId(e.target.value)}
-                  className="w-full max-w-full min-w-0 text-sm sm:text-base font-bold text-stone-900 bg-transparent border-b border-amber-200 py-1.5 outline-none cursor-pointer focus:border-[#EA580C]"
+                  className="w-full max-w-full min-w-0 text-sm sm:text-base font-bold text-stone-900 bg-transparent border-b border-amber-200 py-1.5 outline-none cursor-pointer focus:border-[#C2410C]"
                 >
                   {allExperiences.map((exp) => (
                     <option key={exp.id} value={exp.id}>
@@ -480,7 +612,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                     </option>
                   ))}
                 </select>
-                <p className="text-xs text-stone-500 mt-1 line-clamp-2">
+                <p className="text-xs text-stone-600 mt-1 line-clamp-2">
                   {currentExperience.description}
                 </p>
               </div>
@@ -491,26 +623,26 @@ export const BookingModal: React.FC<BookingModalProps> = ({
               <div className="bg-amber-50/90 p-4 rounded-xl border border-amber-200 space-y-3.5">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-extrabold text-amber-950 uppercase tracking-wider flex items-center gap-1.5">
-<MaterialIcon name="two_wheeler" className="text-[18px] text-[#EA580C]" />
+                    <MaterialIcon name="two_wheeler" className="text-[18px] text-[#C2410C]" />
                     Quad Bike Vehicle Options
                   </span>
-                  <span className="text-xs text-[#EA580C] font-bold">
+                  <span className="text-xs text-[#C2410C] font-bold">
                     AED {vehicleUnitPrice} / Quad Bike
                   </span>
                 </div>
 
                 {/* 1. Duration (30m vs 60m) */}
                 <div>
-                  <label className="text-[11px] font-bold text-stone-700 block mb-1">
+                  <span className="text-[11px] font-bold text-stone-700 block mb-1">
                     Duration:
-                  </label>
+                  </span>
                   <div className="grid grid-cols-2 gap-2">
                     <button
                       type="button"
                       onClick={() => setDuration('30m')}
                       className={`py-2 px-3 rounded-lg text-xs font-bold transition-all cursor-pointer border flex items-center justify-center gap-1.5 ${
                         duration === '30m'
-                          ? 'bg-[#EA580C] text-white border-[#EA580C] shadow-sm'
+                          ? 'bg-[#C2410C] text-white border-[#C2410C] shadow-sm'
                           : 'bg-white text-stone-700 border-stone-200 hover:bg-stone-50'
                       }`}
                     >
@@ -522,7 +654,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                       onClick={() => setDuration('60m')}
                       className={`py-2 px-3 rounded-lg text-xs font-bold transition-all cursor-pointer border flex items-center justify-center gap-1.5 ${
                         duration === '60m'
-                          ? 'bg-[#EA580C] text-white border-[#EA580C] shadow-sm'
+                          ? 'bg-[#C2410C] text-white border-[#C2410C] shadow-sm'
                           : 'bg-white text-stone-700 border-stone-200 hover:bg-stone-50'
                       }`}
                     >
@@ -534,9 +666,9 @@ export const BookingModal: React.FC<BookingModalProps> = ({
 
                 {/* 2. Rider Mode: Single (1) vs Double (2) */}
                 <div>
-                  <label className="text-[11px] font-bold text-stone-700 block mb-1">
+                  <span className="text-[11px] font-bold text-stone-700 block mb-1">
                     Riders per Quad Bike:
-                  </label>
+                  </span>
                   <div className="grid grid-cols-2 gap-2">
                     <button
                       type="button"
@@ -565,9 +697,9 @@ export const BookingModal: React.FC<BookingModalProps> = ({
 
                 {/* 3. Terrain: Inside the Circle vs Open Desert */}
                 <div>
-                  <label className="text-[11px] font-bold text-stone-700 block mb-1">
+                  <span className="text-[11px] font-bold text-stone-700 block mb-1">
                     Track Location / Terrain:
-                  </label>
+                  </span>
                   <div className="grid grid-cols-2 gap-2">
                     <button
                       type="button"
@@ -596,9 +728,9 @@ export const BookingModal: React.FC<BookingModalProps> = ({
 
                 {/* 4. Engine Capacity */}
                 <div>
-                  <label className="text-[11px] font-bold text-stone-700 block mb-1">
+                  <span className="text-[11px] font-bold text-stone-700 block mb-1">
                     Quad Bike Engine Capacity:
-                  </label>
+                  </span>
                   <div className="grid grid-cols-2 gap-2">
                     {(['220cc', '350cc'] as const).map((cc) => (
                       <button
@@ -607,7 +739,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                         onClick={() => setQuadEngine(cc)}
                         className={`py-2 px-2 text-xs rounded-lg font-bold transition-all cursor-pointer border ${
                           quadEngine === cc
-                            ? 'bg-[#EA580C] text-white border-[#EA580C] shadow-xs'
+                            ? 'bg-[#C2410C] text-white border-[#C2410C] shadow-xs'
                             : 'bg-white text-stone-700 border-stone-200 hover:bg-amber-50'
                         }`}
                       >
@@ -623,6 +755,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                   <div className="flex items-center border border-amber-300 rounded-lg overflow-hidden bg-white">
                     <button
                       type="button"
+                      aria-label="Decrease quad bikes"
                       onClick={() => setQuadQuantity((prev) => Math.max(1, prev - 1))}
                       className="px-3 py-1 hover:bg-amber-100 text-stone-800 font-bold cursor-pointer"
                     >
@@ -631,6 +764,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                     <span className="px-4 py-1 font-bold text-xs">{quadQuantity} Bike(s)</span>
                     <button
                       type="button"
+                      aria-label="Increase quad bikes"
                       onClick={() => setQuadQuantity((prev) => prev + 1)}
                       className="px-3 py-1 hover:bg-amber-100 text-stone-800 font-bold cursor-pointer"
                     >
@@ -646,26 +780,26 @@ export const BookingModal: React.FC<BookingModalProps> = ({
               <div className="bg-amber-50/90 p-4 rounded-xl border border-amber-200 space-y-3.5">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-extrabold text-amber-950 uppercase tracking-wider flex items-center gap-1.5">
-                    <MaterialIcon name="speed" className="text-[18px] text-[#EA580C]" />
+                    <MaterialIcon name="speed" className="text-[18px] text-[#C2410C]" />
                     Buggy Vehicle Options
                   </span>
-                  <span className="text-xs text-[#EA580C] font-bold">
+                  <span className="text-xs text-[#C2410C] font-bold">
                     AED {vehicleUnitPrice} / Buggy
                   </span>
                 </div>
 
                 {/* 1. Duration (30m vs 60m) */}
                 <div>
-                  <label className="text-[11px] font-bold text-stone-700 block mb-1">
+                  <span className="text-[11px] font-bold text-stone-700 block mb-1">
                     Duration:
-                  </label>
+                  </span>
                   <div className="grid grid-cols-2 gap-2">
                     <button
                       type="button"
                       onClick={() => setDuration('30m')}
                       className={`py-2 px-3 rounded-lg text-xs font-bold transition-all cursor-pointer border flex items-center justify-center gap-1.5 ${
                         duration === '30m'
-                          ? 'bg-[#EA580C] text-white border-[#EA580C] shadow-sm'
+                          ? 'bg-[#C2410C] text-white border-[#C2410C] shadow-sm'
                           : 'bg-white text-stone-700 border-stone-200 hover:bg-stone-50'
                       }`}
                     >
@@ -677,7 +811,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                       onClick={() => setDuration('60m')}
                       className={`py-2 px-3 rounded-lg text-xs font-bold transition-all cursor-pointer border flex items-center justify-center gap-1.5 ${
                         duration === '60m'
-                          ? 'bg-[#EA580C] text-white border-[#EA580C] shadow-sm'
+                          ? 'bg-[#C2410C] text-white border-[#C2410C] shadow-sm'
                           : 'bg-white text-stone-700 border-stone-200 hover:bg-stone-50'
                       }`}
                     >
@@ -689,9 +823,9 @@ export const BookingModal: React.FC<BookingModalProps> = ({
 
                 {/* 2. Buggy Model: Polaris RZR vs Can-Am Maverick */}
                 <div>
-                  <label className="text-[11px] font-bold text-stone-700 block mb-1">
+                  <span className="text-[11px] font-bold text-stone-700 block mb-1">
                     Buggy Model:
-                  </label>
+                  </span>
                   <div className="grid grid-cols-2 gap-2">
                     <button
                       type="button"
@@ -720,9 +854,9 @@ export const BookingModal: React.FC<BookingModalProps> = ({
 
                 {/* 3. Seater Configuration: 2-Seater vs 4-Seater */}
                 <div>
-                  <label className="text-[11px] font-bold text-stone-700 block mb-1">
+                  <span className="text-[11px] font-bold text-stone-700 block mb-1">
                     Seating Configuration:
-                  </label>
+                  </span>
                   <div className="grid grid-cols-2 gap-2">
                     {(['2-seater', '4-seater'] as const).map((seat) => (
                       <button
@@ -731,7 +865,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                         onClick={() => setBuggySeater(seat)}
                         className={`py-2 px-2 text-xs rounded-lg font-bold transition-all cursor-pointer border ${
                           buggySeater === seat
-                            ? 'bg-[#EA580C] text-white border-[#EA580C] shadow-xs'
+                            ? 'bg-[#C2410C] text-white border-[#C2410C] shadow-xs'
                             : 'bg-white text-stone-700 border-stone-200 hover:bg-amber-50'
                         }`}
                       >
@@ -747,6 +881,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                   <div className="flex items-center border border-amber-300 rounded-lg overflow-hidden bg-white">
                     <button
                       type="button"
+                      aria-label="Decrease buggies"
                       onClick={() => setBuggyQuantity((prev) => Math.max(1, prev - 1))}
                       className="px-3 py-1 hover:bg-amber-100 text-stone-800 font-bold cursor-pointer"
                     >
@@ -755,6 +890,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                     <span className="px-4 py-1 font-bold text-xs">{buggyQuantity} Buggy</span>
                     <button
                       type="button"
+                      aria-label="Increase buggies"
                       onClick={() => setBuggyQuantity((prev) => prev + 1)}
                       className="px-3 py-1 hover:bg-amber-100 text-stone-800 font-bold cursor-pointer"
                     >
@@ -768,8 +904,9 @@ export const BookingModal: React.FC<BookingModalProps> = ({
             {/* Date & Time Slot */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
               <div className="bg-white p-3 rounded-xl border border-stone-200 min-w-0">
-                <label className="text-xs font-bold text-stone-700 block mb-1">Expedition Date</label>
+                <label htmlFor="booking-safari-date" className="text-xs font-bold text-stone-700 block mb-1">Expedition Date</label>
                 <input
+                  id="booking-safari-date"
                   type="date"
                   value={safariDate}
                   min={new Date().toISOString().split('T')[0]}
@@ -779,65 +916,33 @@ export const BookingModal: React.FC<BookingModalProps> = ({
               </div>
 
               <div className="bg-white p-3 rounded-xl border border-stone-200 min-w-0">
-                <label className="text-xs font-bold text-stone-700 block mb-1">Time Slot</label>
+                <div className="flex items-center justify-between gap-2 mb-1">
+                  <label htmlFor="booking-time-slot" className="text-xs font-bold text-stone-700 block">
+                    Time Slot
+                  </label>
+                  {isCityMorningTour && (
+                    <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-sky-50 text-[#0369A1] border border-sky-200">
+                      Morning Only
+                    </span>
+                  )}
+                </div>
                 <select
-                  value={timeSlot}
+                  id="booking-time-slot"
+                  value={availableTimeSlots.includes(timeSlot) ? timeSlot : availableTimeSlots[0]}
                   onChange={(e) => setTimeSlot(e.target.value)}
                   className="w-full max-w-full min-w-0 text-xs sm:text-sm font-semibold text-stone-900 outline-none bg-transparent cursor-pointer"
                 >
-                  {isQuadTour || isBuggyTour ? (
-                    <>
-                      <option value="07:30 AM (Sunrise Desert Run)">07:30 AM (Sunrise Desert Run)</option>
-                      <option value="09:00 AM (Cool Morning)">09:00 AM (Cool Morning)</option>
-                      <option value="10:30 AM (Mid-Morning Track)">10:30 AM (Mid-Morning Track)</option>
-                      <option value="03:30 PM (Afternoon Dunes)">03:30 PM (Afternoon Dunes)</option>
-                      <option value="04:30 PM (Golden Sunset Slot)">04:30 PM (Golden Sunset Slot)</option>
-                      <option value="05:30 PM (Twilight &amp; Stargazing)">05:30 PM (Twilight &amp; Stargazing)</option>
-                    </>
-                  ) : currentExperience.id === 'burj-khalifa-124-125' ? (
-                    <>
-                      <option value="10:00 AM (Morning Panorama)">10:00 AM (Morning Panorama)</option>
-                      <option value="02:00 PM (Afternoon Clear View)">02:00 PM (Afternoon Clear View)</option>
-                      <option value="04:30 PM (Prime Sunset - High Demand)">04:30 PM (Prime Sunset - High Demand)</option>
-                      <option value="06:30 PM (Evening Skyline & City Lights)">06:30 PM (Evening Skyline & City Lights)</option>
-                      <option value="08:30 PM (Night Panorama)">08:30 PM (Night Panorama)</option>
-                    </>
-                  ) : currentExperience.id === 'burj-khalifa-fountain-lake-ride' ? (
-                    <>
-                      <option value="06:00 PM (Sunset Fountain Show)">06:00 PM (Sunset Fountain Show)</option>
-                      <option value="07:00 PM (Evening Fountain Display)">07:00 PM (Evening Fountain Display)</option>
-                      <option value="08:00 PM (Prime Gala Fountain Show)">08:00 PM (Prime Gala Fountain Show)</option>
-                      <option value="09:00 PM (Night Lake Abra Cruise)">09:00 PM (Night Lake Abra Cruise)</option>
-                      <option value="10:00 PM (Late Night Water Dance)">10:00 PM (Late Night Water Dance)</option>
-                    </>
-                  ) : currentExperience.id === 'skydive-dubai-tandem-palm' ? (
-                    <>
-                      <option value="07:30 AM (Sunrise Early Jump DZ)">07:30 AM (Sunrise Early Jump DZ)</option>
-                      <option value="09:00 AM (Morning Clear Skies)">09:00 AM (Morning Clear Skies)</option>
-                      <option value="10:30 AM (Mid-Morning Tandem)">10:30 AM (Mid-Morning Tandem)</option>
-                      <option value="12:00 PM (Noon Sky Dive Session)">12:00 PM (Noon Sky Dive Session)</option>
-                    </>
-                  ) : currentExperience.id === 'miracle-garden-global-village-combo' ? (
-                    <>
-                      <option value="02:30 PM (Recommended Dual Itinerary)">02:30 PM (Recommended Dual Itinerary)</option>
-                      <option value="03:00 PM (Afternoon Departure)">03:00 PM (Afternoon Departure)</option>
-                      <option value="03:30 PM (Evening-Focused Tour)">03:30 PM (Evening-Focused Tour)</option>
-                    </>
-                  ) : (
-                    <>
-                      <option value="03:00 PM (Afternoon / Golden Sunset)">
-                        03:00 PM (Afternoon / Golden Sunset)
-                      </option>
-                      <option value="05:00 AM (Crisp Sunrise Run)">
-                        05:00 AM (Crisp Sunrise Run)
-                      </option>
-                      <option value="08:30 AM (Morning City / Safari Excursion)">
-                        08:30 AM (Morning City / Safari Excursion)
-                      </option>
-                      <option value="VIP Custom Convoy Timing">VIP Custom Convoy Timing</option>
-                    </>
-                  )}
+                  {availableTimeSlots.map((slot) => (
+                    <option key={slot} value={slot}>
+                      {slot}
+                    </option>
+                  ))}
                 </select>
+                {isCityMorningTour && (
+                  <p className="text-[11px] text-stone-600 mt-1">
+                    Morning departure only — no afternoon or evening slots available.
+                  </p>
+                )}
               </div>
             </div>
 
@@ -877,7 +982,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
               <div className="bg-white p-3.5 sm:p-4 rounded-xl border border-stone-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4">
                 <div className="min-w-0">
                   <span className="text-xs font-bold text-stone-800 block">Party Size</span>
-                  <span className="text-xs text-stone-500">
+                  <span className="text-xs text-stone-600">
                     {currentExperience.id === 'miracle-garden-global-village-combo'
                       ? 'Private vehicle included. Tickets priced per guest.'
                       : currentExperience.id === 'burj-khalifa-124-125' || currentExperience.id === 'burj-khalifa-fountain-lake-ride' || currentExperience.id === 'skydive-dubai-tandem-palm'
@@ -949,7 +1054,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                     <span className="font-bold text-purple-900 block">
                       AED {calculatePrivateVehiclePrice(adults + children)}
                     </span>
-                    <span className="text-[10px] text-stone-500">
+                    <span className="text-[10px] text-stone-600">
                       AED 500 for 1-2 pax{adults + children > 2 ? ` (+AED ${(adults + children - 2) * 50} for ${adults + children - 2} extra pax)` : ''}
                     </span>
                   </div>
@@ -985,14 +1090,14 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                     onClick={() => setTransferType('meeting_point')}
                     className={`p-3 rounded-lg border text-left flex items-start gap-2 cursor-pointer transition-colors ${
                       transferType === 'meeting_point'
-                        ? 'border-[#EA580C] bg-orange-50/40 text-stone-900'
+                        ? 'border-[#C2410C] bg-orange-50/40 text-stone-900'
                         : 'border-stone-200 hover:border-stone-300 text-stone-600'
                     }`}
                   >
-                    <MaterialIcon name="location_on" className="text-[18px] text-[#EA580C]" />
+                    <MaterialIcon name="location_on" className="text-[18px] text-[#C2410C]" />
                     <div>
                       <span className="text-xs font-bold block">Direct to Desert Meeting Point</span>
-                      <span className="text-[11px] text-stone-500">
+                      <span className="text-[11px] text-stone-600">
                         Self-Drive / Taxi to Camp (Free / Included)
                       </span>
                     </div>
@@ -1003,18 +1108,84 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                     onClick={() => setTransferType('private_4x4')}
                     className={`p-3 rounded-lg border text-left flex items-start gap-2 cursor-pointer transition-colors ${
                       transferType === 'private_4x4'
-                        ? 'border-[#EA580C] bg-orange-50/40 text-stone-900'
+                        ? 'border-[#C2410C] bg-orange-50/40 text-stone-900'
                         : 'border-stone-200 hover:border-stone-300 text-stone-600'
                     }`}
                   >
-                    <MaterialIcon name="workspace_premium" className="text-[18px] text-[#EA580C]" />
+                    <MaterialIcon name="workspace_premium" className="text-[18px] text-[#C2410C]" />
                     <div className="flex-1">
                       <div className="flex items-center justify-between">
                         <span className="text-xs font-bold block">Private 4x4 Luxury Transfer</span>
-                        <span className="text-xs font-bold text-[#EA580C]">+AED {privateVehicleCost}</span>
+                        <span className="text-xs font-bold text-[#C2410C]">+AED {privateVehicleCost}</span>
                       </div>
-                      <span className="text-[11px] text-stone-500 block">
+                      <span className="text-[11px] text-stone-600 block">
                         AED 500 for 1-2 pax{totalPax > 2 ? ` (+AED ${(totalPax - 2) * 50} for ${totalPax - 2} extra pax)` : ''} &bull; {totalPax} pax
+                      </span>
+                    </div>
+                  </button>
+                </div>
+              </div>
+            ) : isCityMorningTour ? (
+              /* City Sightseeing Tour Type: Sharing vs Private */
+              <div className="bg-white p-4 rounded-xl border border-stone-200 space-y-2.5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span id="city-tour-type-label" className="text-xs font-bold text-stone-800 block">
+                    Tour Option: Private or Sharing
+                  </span>
+                  <span className="text-[11px] text-emerald-700 font-bold flex items-center gap-1">
+                    <MaterialIcon name="check_circle" className="text-[14px]" />
+                    Morning Hotel / Home Pickup Included
+                  </span>
+                </div>
+                <div
+                  role="radiogroup"
+                  aria-labelledby="city-tour-type-label"
+                  className="grid grid-cols-1 sm:grid-cols-2 gap-2"
+                >
+                  <button
+                    type="button"
+                    role="radio"
+                    aria-checked={transferType === 'shared'}
+                    onClick={() => setTransferType('shared')}
+                    className={`p-3 rounded-lg border text-left flex items-start gap-2 cursor-pointer transition-colors ${
+                      transferType === 'shared'
+                        ? 'border-[#C2410C] bg-orange-50/40 text-stone-900'
+                        : 'border-stone-200 hover:border-stone-300 text-stone-600'
+                    }`}
+                  >
+                    <MaterialIcon name="directions_bus" className="text-[18px] text-[#C2410C]" />
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-center justify-between gap-1">
+                        <span className="text-xs font-bold block">Sharing Tour</span>
+                        <span className="text-xs font-bold text-emerald-700">
+                          AED {currentExperience.priceAED}/adult
+                        </span>
+                      </div>
+                      <span className="text-[11px] text-stone-600 block">
+                        Shared luxury AC coach/minibus with guide
+                      </span>
+                    </div>
+                  </button>
+
+                  <button
+                    type="button"
+                    role="radio"
+                    aria-checked={transferType === 'private_4x4'}
+                    onClick={() => setTransferType('private_4x4')}
+                    className={`p-3 rounded-lg border text-left flex items-start gap-2 cursor-pointer transition-colors ${
+                      transferType === 'private_4x4'
+                        ? 'border-[#C2410C] bg-orange-50/40 text-stone-900'
+                        : 'border-stone-200 hover:border-stone-300 text-stone-600'
+                    }`}
+                  >
+                    <MaterialIcon name="workspace_premium" className="text-[18px] text-[#C2410C]" />
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-center justify-between gap-1">
+                        <span className="text-xs font-bold block">Private Tour</span>
+                        <span className="text-xs font-bold text-[#C2410C]">+AED {privateVehicleCost}</span>
+                      </div>
+                      <span className="text-[11px] text-stone-600 block">
+                        Exclusive vehicle for your group ({totalPax} pax)
                       </span>
                     </div>
                   </button>
@@ -1038,14 +1209,14 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                     onClick={() => setTransferType('shared')}
                     className={`p-3 rounded-lg border text-left flex items-start gap-2 cursor-pointer transition-colors ${
                       transferType === 'shared'
-                        ? 'border-[#EA580C] bg-orange-50/40 text-stone-900'
+                        ? 'border-[#C2410C] bg-orange-50/40 text-stone-900'
                         : 'border-stone-200 hover:border-stone-300 text-stone-600'
                     }`}
                   >
-                    <MaterialIcon name="directions_car" className="text-[18px] text-[#EA580C]" />
+                    <MaterialIcon name="directions_car" className="text-[18px] text-[#C2410C]" />
                     <div>
                       <span className="text-xs font-bold block">Shared 4x4 Home/Hotel Pickup</span>
-                      <span className="text-[11px] text-stone-500">
+                      <span className="text-[11px] text-stone-600">
                         Included in package (Door-to-door)
                       </span>
                     </div>
@@ -1056,17 +1227,17 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                     onClick={() => setTransferType('private_4x4')}
                     className={`p-3 rounded-lg border text-left flex items-start gap-2 cursor-pointer transition-colors ${
                       transferType === 'private_4x4'
-                        ? 'border-[#EA580C] bg-orange-50/40 text-stone-900'
+                        ? 'border-[#C2410C] bg-orange-50/40 text-stone-900'
                         : 'border-stone-200 hover:border-stone-300 text-stone-600'
                     }`}
                   >
-                    <MaterialIcon name="workspace_premium" className="text-[18px] text-[#EA580C]" />
+                    <MaterialIcon name="workspace_premium" className="text-[18px] text-[#C2410C]" />
                     <div className="flex-1">
                       <div className="flex items-center justify-between">
                         <span className="text-xs font-bold block">Private 4x4 Exclusive Car</span>
-                        <span className="text-xs font-bold text-[#EA580C]">+AED {privateVehicleCost}</span>
+                        <span className="text-xs font-bold text-[#C2410C]">+AED {privateVehicleCost}</span>
                       </div>
-                      <span className="text-[11px] text-stone-500 block">
+                      <span className="text-[11px] text-stone-600 block">
                         AED 500 for 1-2 pax{totalPax > 2 ? ` (+AED ${(totalPax - 2) * 50} for ${totalPax - 2} extra pax)` : ''} &bull; {totalPax} pax
                       </span>
                     </div>
@@ -1096,13 +1267,13 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                           type="checkbox"
                           checked={addOnQuad}
                           onChange={(e) => setAddOnQuad(e.target.checked)}
-                          className="accent-[#EA580C] w-4 h-4 rounded cursor-pointer"
+                          className="accent-[#C2410C] w-4 h-4 rounded cursor-pointer"
                         />
                         <span className="text-xs font-bold text-stone-900">
                           Add 250 CC Quad Bike ATV
                         </span>
                       </label>
-                      <span className="text-xs font-bold text-[#EA580C]">
+                      <span className="text-xs font-bold text-[#C2410C]">
                         +{addOnQuadTerrain === 'inside_circle' ? 'AED 120' : addOnQuadDuration === '30m' ? 'AED 150' : 'AED 250'} / person
                       </span>
                     </div>
@@ -1148,7 +1319,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                                 onClick={() => setAddOnQuadDuration('30m')}
                                 className={`min-h-[38px] px-3 py-1 text-[11px] rounded-lg font-bold border cursor-pointer ${
                                   addOnQuadDuration === '30m'
-                                    ? 'bg-[#EA580C] text-white border-[#EA580C]'
+                                    ? 'bg-[#C2410C] text-white border-[#C2410C]'
                                     : 'bg-white text-stone-700 border-stone-200'
                                 }`}
                               >
@@ -1161,14 +1332,14 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                                   onClick={() => setAddOnQuadDuration('60m')}
                                   className={`min-h-[38px] px-3 py-1 text-[11px] rounded-lg font-bold border cursor-pointer ${
                                     addOnQuadDuration === '60m'
-                                      ? 'bg-[#EA580C] text-white border-[#EA580C]'
+                                      ? 'bg-[#C2410C] text-white border-[#C2410C]'
                                       : 'bg-white text-stone-700 border-stone-200'
                                   }`}
                                 >
                                   1 Hour (AED 250)
                                 </button>
                               ) : (
-                                <span className="text-[10px] text-stone-500 italic">
+                                <span className="text-[10px] text-stone-600 italic">
                                   (1-Hour quad only available on Private Safari transfer)
                                 </span>
                               )}
@@ -1187,13 +1358,13 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                           type="checkbox"
                           checked={addOnBuggy}
                           onChange={(e) => setAddOnBuggy(e.target.checked)}
-                          className="accent-[#EA580C] w-4 h-4 rounded cursor-pointer"
+                          className="accent-[#C2410C] w-4 h-4 rounded cursor-pointer"
                         />
                         <span className="text-xs font-bold text-stone-900">
                           Add Can-Am 2-Seater Dune Buggy
                         </span>
                       </label>
-                      <span className="text-xs font-bold text-[#EA580C]">
+                      <span className="text-xs font-bold text-[#C2410C]">
                         +{addOnBuggyDuration === '30m' ? 'AED 1,000' : 'AED 1,500'} / buggy
                       </span>
                     </div>
@@ -1207,7 +1378,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                             onClick={() => setAddOnBuggyDuration('30m')}
                             className={`min-h-[38px] px-3 py-1 text-[11px] rounded-lg font-bold border cursor-pointer ${
                               addOnBuggyDuration === '30m'
-                                ? 'bg-[#EA580C] text-white border-[#EA580C]'
+                                ? 'bg-[#C2410C] text-white border-[#C2410C]'
                                 : 'bg-white text-stone-700 border-stone-200'
                             }`}
                           >
@@ -1220,14 +1391,14 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                               onClick={() => setAddOnBuggyDuration('60m')}
                               className={`min-h-[38px] px-3 py-1 text-[11px] rounded-lg font-bold border cursor-pointer ${
                                 addOnBuggyDuration === '60m'
-                                  ? 'bg-[#EA580C] text-white border-[#EA580C]'
+                                  ? 'bg-[#C2410C] text-white border-[#C2410C]'
                                   : 'bg-white text-stone-700 border-stone-200'
                               }`}
                             >
                               1 Hour (AED 1,500)
                             </button>
                           ) : (
-                            <span className="text-[10px] text-stone-500 italic">
+                            <span className="text-[10px] text-stone-600 italic">
                               (1-Hour buggy session only available on Private Safari)
                             </span>
                           )}
@@ -1242,13 +1413,13 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                         type="checkbox"
                         checked={addOnFalcon}
                         onChange={(e) => setAddOnFalcon(e.target.checked)}
-                        className="accent-[#EA580C] w-4 h-4 rounded cursor-pointer shrink-0"
+                        className="accent-[#C2410C] w-4 h-4 rounded cursor-pointer shrink-0"
                       />
                       <span className="text-xs font-semibold text-stone-800">
                         VIP Hunting Falcon Photo Shoot
                       </span>
                     </div>
-                    <span className="text-xs font-bold text-[#EA580C] shrink-0">+AED 50 / person</span>
+                    <span className="text-xs font-bold text-[#C2410C] shrink-0">+AED 50 / person</span>
                   </label>
 
                   <label className="flex items-center justify-between gap-2 p-2 rounded-lg hover:bg-stone-50 cursor-pointer">
@@ -1257,13 +1428,13 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                         type="checkbox"
                         checked={addOnVipTable}
                         onChange={(e) => setAddOnVipTable(e.target.checked)}
-                        className="accent-[#EA580C] w-4 h-4 rounded cursor-pointer shrink-0"
+                        className="accent-[#C2410C] w-4 h-4 rounded cursor-pointer shrink-0"
                       />
                       <span className="text-xs font-semibold text-stone-800">
                         Reserved VIP Majlis Table &amp; Table-Side BBQ Service
                       </span>
                     </div>
-                    <span className="text-xs font-bold text-[#EA580C] shrink-0">+AED 200 / table</span>
+                    <span className="text-xs font-bold text-[#C2410C] shrink-0">+AED 200 / table</span>
                   </label>
                 </div>
               </div>
@@ -1272,12 +1443,12 @@ export const BookingModal: React.FC<BookingModalProps> = ({
             {/* Total Price Bar & Next Button */}
             <div className="pt-3 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 border-t border-amber-200 pb-safe">
               <div>
-                <span className="text-xs text-stone-500 uppercase tracking-wider block font-bold">
+                <span className="text-xs text-stone-600 uppercase tracking-wider block font-bold">
                   Estimated Total {isQuadTour ? `(${quadQuantity} Quad Bike${quadQuantity > 1 ? 's' : ''})` : isBuggyTour ? `(${buggyQuantity} Buggy Unit${buggyQuantity > 1 ? 's' : ''})` : ''}
                 </span>
-                <span className="text-2xl font-bold font-serif text-[#EA580C]">
+                <span className="text-2xl font-bold font-serif text-[#C2410C]">
                   {currency} {convertedTotal.toLocaleString()}{' '}
-                  <span className="text-xs text-stone-500 font-sans font-normal">
+                  <span className="text-xs text-stone-600 font-sans font-normal">
                     (AED {totalAED})
                   </span>
                 </span>
@@ -1291,8 +1462,8 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                 disabled={currentSlotStatus === 'blocked'}
                 className={`w-full sm:w-auto min-h-[48px] px-6 py-3 rounded-xl font-bold text-xs uppercase tracking-wider shadow-lg transition-all active:scale-98 ${
                   currentSlotStatus === 'blocked'
-                    ? 'bg-stone-300 text-stone-500 cursor-not-allowed shadow-none'
-                    : 'bg-gradient-to-r from-[#EA580C] to-[#D97706] hover:from-[#C2410C] hover:to-[#EA580C] text-white shadow-orange-500/20 cursor-pointer'
+                    ? 'bg-stone-300 text-stone-600 cursor-not-allowed shadow-none'
+                    : 'bg-gradient-to-r from-[#C2410C] to-[#B45309] hover:from-[#9A3412] hover:to-[#C2410C] text-white shadow-orange-500/20 cursor-pointer'
                 }`}
               >
                 {currentSlotStatus === 'blocked' ? 'Timing Blackout / Sold Out' : 'Continue to Contact Details →'}
@@ -1317,6 +1488,10 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                   {' • '}
                   {transferType === 'meeting_point'
                     ? 'Direct Meeting Point'
+                    : isCityMorningTour
+                    ? transferType === 'private_4x4'
+                      ? `Private Tour (+AED ${privateVehicleCost})`
+                      : 'Sharing Tour'
                     : transferType === 'private_4x4'
                     ? `Private 4x4 Transfer (+AED ${privateVehicleCost})`
                     : 'Shared Transfer'}
@@ -1327,7 +1502,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
               <button
                 type="button"
                 onClick={() => setStep('customize')}
-                className="text-xs text-[#EA580C] font-bold underline cursor-pointer shrink-0 min-h-[36px] px-1"
+                className="text-xs text-[#C2410C] font-bold underline cursor-pointer shrink-0 min-h-[36px] px-1"
               >
                 Edit
               </button>
@@ -1337,7 +1512,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
             {transferType === 'meeting_point' && (
               <div className="p-3.5 bg-blue-50 rounded-xl border border-blue-200 space-y-1 text-xs text-blue-950">
                 <div className="flex items-center gap-1.5 font-bold text-blue-900">
-                  <MaterialIcon name="location_on" className="text-[18px] text-[#0284C7]" />
+                  <MaterialIcon name="location_on" className="text-[18px] text-[#0369A1]" />
                   <span>Direct Desert Meeting Point Location:</span>
                 </div>
                 <p className="text-stone-700 leading-relaxed">
@@ -1348,62 +1523,65 @@ export const BookingModal: React.FC<BookingModalProps> = ({
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="text-xs font-bold text-stone-700 block mb-1">
-                  Full Name <span className="text-red-500">*</span>
+                <label htmlFor="booking-guest-name" className="text-xs font-bold text-stone-700 block mb-1">
+                  Full Name <span className="text-red-600">*</span>
                 </label>
                 <input
+                  id="booking-guest-name"
                   type="text"
                   required
                   placeholder="e.g. John Doe"
                   value={guestName}
                   onChange={(e) => setGuestName(e.target.value)}
-                  className="w-full text-sm p-2.5 rounded-lg border border-stone-200 bg-white focus:border-[#EA580C] outline-none"
+                  className="w-full text-sm p-2.5 rounded-lg border border-stone-200 bg-white focus:border-[#C2410C] outline-none"
                 />
               </div>
 
               <div>
-                <label className="text-xs font-bold text-stone-700 block mb-1">
-                  WhatsApp Mobile Number <span className="text-red-500">*</span>
+                <label htmlFor="booking-guest-phone" className="text-xs font-bold text-stone-700 block mb-1">
+                  WhatsApp Mobile Number <span className="text-red-600">*</span>
                 </label>
                 <input
+                  id="booking-guest-phone"
                   type="tel"
                   required
                   placeholder="e.g. +971 50 123 4567"
                   value={guestPhone}
                   onChange={(e) => setGuestPhone(e.target.value)}
-                  className="w-full text-sm p-2.5 rounded-lg border border-stone-200 bg-white focus:border-[#EA580C] outline-none"
+                  className="w-full text-sm p-2.5 rounded-lg border border-stone-200 bg-white focus:border-[#C2410C] outline-none"
                 />
               </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="text-xs font-bold text-stone-700 block mb-1">
-                  Email Address <span className="text-red-500">*</span>
+                <label htmlFor="booking-guest-email" className="text-xs font-bold text-stone-700 block mb-1">
+                  Email Address <span className="text-red-600">*</span>
                 </label>
                 <input
+                  id="booking-guest-email"
                   type="email"
                   required
                   placeholder="e.g. traveler@example.com"
                   value={guestEmail}
                   onChange={(e) => setGuestEmail(e.target.value)}
-                  className="w-full text-sm p-2.5 rounded-lg border border-stone-200 bg-white focus:border-[#EA580C] outline-none"
+                  className="w-full text-sm p-2.5 rounded-lg border border-stone-200 bg-white focus:border-[#C2410C] outline-none"
                 />
               </div>
 
               {/* Pickup Type: Hotel or Home (Only required if chauffeur transfer is selected) */}
               {transferType !== 'meeting_point' ? (
                 <div>
-                  <label className="text-xs font-bold text-stone-700 block mb-1">
-                    Pickup Location Type <span className="text-red-500">*</span>
-                  </label>
+                  <span className="text-xs font-bold text-stone-700 block mb-1">
+                    Pickup Location Type <span className="text-red-600">*</span>
+                  </span>
                   <div className="grid grid-cols-2 gap-2">
                     <button
                       type="button"
                       onClick={() => setPickupAddressType('hotel')}
                       className={`py-2 px-2 text-xs rounded-lg font-bold flex items-center justify-center gap-1 cursor-pointer border ${
                         pickupAddressType === 'hotel'
-                          ? 'bg-[#EA580C] text-white border-[#EA580C]'
+                          ? 'bg-[#C2410C] text-white border-[#C2410C]'
                           : 'bg-white text-stone-700 border-stone-200'
                       }`}
                     >
@@ -1415,7 +1593,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                       onClick={() => setPickupAddressType('home')}
                       className={`py-2 px-2 text-xs rounded-lg font-bold flex items-center justify-center gap-1 cursor-pointer border ${
                         pickupAddressType === 'home'
-                          ? 'bg-[#EA580C] text-white border-[#EA580C]'
+                          ? 'bg-[#C2410C] text-white border-[#C2410C]'
                           : 'bg-white text-stone-700 border-stone-200'
                       }`}
                     >
@@ -1426,9 +1604,9 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                 </div>
               ) : (
                 <div>
-                  <label className="text-xs font-bold text-stone-700 block mb-1">
+                  <span className="text-xs font-bold text-stone-700 block mb-1">
                     Preferred Contact Language
-                  </label>
+                  </span>
                   <div className="p-2.5 rounded-lg border border-stone-200 bg-stone-50 text-xs font-semibold text-stone-700">
                     English / Arabic / Russian / French / Hindi
                   </div>
@@ -1440,13 +1618,14 @@ export const BookingModal: React.FC<BookingModalProps> = ({
             {transferType !== 'meeting_point' && (
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div className="sm:col-span-2">
-                  <label className="text-xs font-bold text-stone-700 block mb-1">
+                  <label htmlFor="booking-pickup-address" className="text-xs font-bold text-stone-700 block mb-1">
                     {pickupAddressType === 'hotel'
                       ? 'Hotel / Resort Name in Dubai or Sharjah'
                       : 'Home / Villa / Residence Address in Dubai or Sharjah'}{' '}
-                    <span className="text-red-500">*</span>
+                    <span className="text-red-600">*</span>
                   </label>
                   <input
+                    id="booking-pickup-address"
                     type="text"
                     required
                     placeholder={
@@ -1456,45 +1635,47 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                     }
                     value={hotelOrHomeAddress}
                     onChange={(e) => setHotelOrHomeAddress(e.target.value)}
-                    className="w-full text-sm p-2.5 rounded-lg border border-stone-200 bg-white focus:border-[#EA580C] outline-none"
+                    className="w-full text-sm p-2.5 rounded-lg border border-stone-200 bg-white focus:border-[#C2410C] outline-none"
                   />
-                  <span className="text-[11px] text-stone-500 mt-1 block">
+                  <span className="text-[11px] text-stone-600 mt-1 block">
                     ✓ Doorstep pickup &amp; drop directly from your home address or hotel lobby.
                   </span>
                 </div>
 
                 <div>
-                  <label className="text-xs font-bold text-stone-700 block mb-1">
+                  <label htmlFor="booking-room-number" className="text-xs font-bold text-stone-700 block mb-1">
                     {pickupAddressType === 'hotel' ? 'Room / Suite #' : 'Villa / Flat #'} (Optional)
                   </label>
                   <input
+                    id="booking-room-number"
                     type="text"
                     placeholder={pickupAddressType === 'hotel' ? 'e.g. Rm 1402' : 'e.g. Villa 12B'}
                     value={roomOrVillaNumber}
                     onChange={(e) => setRoomOrVillaNumber(e.target.value)}
-                    className="w-full text-sm p-2.5 rounded-lg border border-stone-200 bg-white focus:border-[#EA580C] outline-none"
+                    className="w-full text-sm p-2.5 rounded-lg border border-stone-200 bg-white focus:border-[#C2410C] outline-none"
                   />
                 </div>
               </div>
             )}
 
             <div>
-              <label className="text-xs font-bold text-stone-700 block mb-1">
+              <label htmlFor="booking-special-requests" className="text-xs font-bold text-stone-700 block mb-1">
                 Special Requests or Notes (Optional)
               </label>
               <input
+                id="booking-special-requests"
                 type="text"
                 placeholder="e.g. GoPro chest harness request, vegetarian meal, birthday group surprise"
                 value={specialRequests}
                 onChange={(e) => setSpecialRequests(e.target.value)}
-                className="w-full text-sm p-2.5 rounded-lg border border-stone-200 bg-white focus:border-[#EA580C] outline-none"
+                className="w-full text-sm p-2.5 rounded-lg border border-stone-200 bg-white focus:border-[#C2410C] outline-none"
               />
             </div>
 
             {/* Payment Policy Notice: Advance Only for Excursion Tickets vs 100% Pay on Arrival for Safaris, City Tours, Cruises, Buggies */}
             {isExcursionTicket ? (
               <div className="p-3 bg-amber-50 rounded-xl border border-amber-300 flex items-start gap-2.5">
-                <MaterialIcon name="confirmation_number" className="text-amber-600 text-[20px] shrink-0 mt-0.5" />
+                <MaterialIcon name="confirmation_number" className="text-amber-700 text-[20px] shrink-0 mt-0.5" />
                 <div className="text-xs text-amber-950">
                   <span className="font-bold block">Advance Payment Required for Excursion Tickets</span>
                   <span>
@@ -1504,7 +1685,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
               </div>
             ) : (
               <div className="p-3 bg-emerald-50 rounded-xl border border-emerald-200 flex items-start gap-2.5">
-                <MaterialIcon name="verified_user" className="text-emerald-600 text-[20px] shrink-0 mt-0.5" />
+                <MaterialIcon name="verified_user" className="text-emerald-700 text-[20px] shrink-0 mt-0.5" />
                 <div className="text-xs text-emerald-950">
                   <span className="font-bold block">100% Pay on Arrival (Zero Advance Deposit)</span>
                   <span>
@@ -1519,13 +1700,13 @@ export const BookingModal: React.FC<BookingModalProps> = ({
               <button
                 type="button"
                 onClick={() => setStep('customize')}
-                className="min-h-[44px] px-4 py-2.5 text-xs font-bold text-stone-600 hover:text-stone-900 cursor-pointer text-center"
+                className="min-h-[44px] px-4 py-2.5 text-xs font-bold text-stone-700 hover:text-stone-900 cursor-pointer text-center"
               >
                 ← Back
               </button>
               <button
                 type="submit"
-                className="w-full sm:w-auto min-h-[48px] px-6 py-3 rounded-xl bg-gradient-to-r from-[#EA580C] via-[#F97316] to-[#D97706] hover:brightness-105 text-white font-bold text-xs uppercase tracking-wider shadow-lg shadow-orange-500/25 cursor-pointer transition-all active:scale-98 flex items-center justify-center gap-1.5"
+                className="w-full sm:w-auto min-h-[48px] px-6 py-3 rounded-xl bg-gradient-to-r from-[#C2410C] to-[#B45309] hover:from-[#9A3412] hover:to-[#C2410C] text-white font-bold text-xs uppercase tracking-wider shadow-lg shadow-orange-500/25 cursor-pointer transition-all active:scale-98 flex items-center justify-center gap-1.5"
               >
                 <MaterialIcon name="check_circle" className="text-[18px]" />
                 <span>Confirm &amp; Generate Voucher</span>
@@ -1537,7 +1718,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
         {/* STEP 3: CONFIRMATION & VOUCHER */}
         {step === 'confirmation' && (
           <div className="p-4 sm:p-6 space-y-4 sm:space-y-5 text-center flex-1 overflow-y-auto pb-safe">
-            <div className="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto shadow-inner">
+            <div className="w-16 h-16 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto shadow-inner">
               <MaterialIcon name="verified" className="text-[36px]" />
             </div>
 
@@ -1545,9 +1726,9 @@ export const BookingModal: React.FC<BookingModalProps> = ({
               <span className="px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-mono font-bold">
                 Booking Reference: {bookingRef}
               </span>
-              <h4 className="text-xl sm:text-2xl font-serif font-bold text-stone-900 mt-2">
-                Your Safari is Reserved!
-              </h4>
+              <h3 className="text-xl sm:text-2xl font-serif font-bold text-stone-900 mt-2">
+                {isCityMorningTour ? 'Your City Tour is Reserved!' : 'Your Safari is Reserved!'}
+              </h3>
               <p className="text-xs text-stone-600 max-w-md mx-auto mt-1">
                 A confirmation has been logged. Our operations captain will reach out via WhatsApp with your booking details and driver/meeting information.
               </p>
@@ -1556,29 +1737,29 @@ export const BookingModal: React.FC<BookingModalProps> = ({
             {/* Voucher Details Card */}
             <div className="bg-white p-4 rounded-xl border border-amber-200 text-left text-xs space-y-2.5 font-medium">
               <div className="flex flex-col sm:flex-row sm:justify-between gap-0.5 sm:gap-3 border-b border-stone-100 pb-2">
-                <span className="text-stone-500 shrink-0">Experience:</span>
+                <span className="text-stone-600 shrink-0">Experience:</span>
                 <span className="font-bold text-stone-900 sm:text-right">{currentExperience.title}</span>
               </div>
               {isQuadTour && (
                 <div className="flex flex-col sm:flex-row sm:justify-between gap-0.5 sm:gap-3 border-b border-stone-100 pb-2">
-                  <span className="text-stone-500 shrink-0">Machine &amp; Duration:</span>
-                  <span className="font-bold text-[#EA580C] sm:text-right">
+                  <span className="text-stone-600 shrink-0">Machine &amp; Duration:</span>
+                  <span className="font-bold text-[#C2410C] sm:text-right">
                     {quadQuantity}x {quadEngine === '220cc' ? '250 CC' : '350 CC'} Quad Bike ({quadRider === 'single' ? 'Single' : 'Double'}, {quadTerrain === 'inside_circle' ? 'Circle Track' : 'Open Dunes'}) • {duration === '30m' ? '30 Mins' : '1 Hour'}
                   </span>
                 </div>
               )}
               {isBuggyTour && (
                 <div className="flex flex-col sm:flex-row sm:justify-between gap-0.5 sm:gap-3 border-b border-stone-100 pb-2">
-                  <span className="text-stone-500 shrink-0">Buggy Model &amp; Seater:</span>
-                  <span className="font-bold text-[#EA580C] sm:text-right">
+                  <span className="text-stone-600 shrink-0">Buggy Model &amp; Seater:</span>
+                  <span className="font-bold text-[#C2410C] sm:text-right">
                     {buggyQuantity}x {buggyModel === 'canam' ? 'Can-Am Maverick' : 'Polaris RZR'} ({buggySeater}) • {duration === '30m' ? '30 Mins' : '1 Hour'}
                   </span>
                 </div>
               )}
               {isDesertSafariTour && (addOnQuad || addOnBuggy || addOnFalcon || addOnVipTable) && (
                 <div className="flex flex-col sm:flex-row sm:justify-between gap-0.5 sm:gap-3 border-b border-stone-100 pb-2">
-                  <span className="text-stone-500 shrink-0">Add-Ons Selected:</span>
-                  <span className="font-bold text-[#EA580C] sm:text-right">
+                  <span className="text-stone-600 shrink-0">Add-Ons Selected:</span>
+                  <span className="font-bold text-[#C2410C] sm:text-right">
                     {addOnQuad && `250 CC Quad (${addOnQuadTerrain === 'inside_circle' ? 'Circle' : 'Open Dunes'} ${addOnQuadDuration}) `}
                     {addOnBuggy && `Can-Am Buggy (${addOnBuggyDuration}) `}
                     {addOnFalcon && `Falcon Photo `}
@@ -1587,30 +1768,34 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                 </div>
               )}
               <div className="flex flex-col sm:flex-row sm:justify-between gap-0.5 sm:gap-3 border-b border-stone-100 pb-2">
-                <span className="text-stone-500 shrink-0">Date &amp; Time:</span>
+                <span className="text-stone-600 shrink-0">Date &amp; Time:</span>
                 <span className="font-bold text-stone-900 sm:text-right">
                   {safariDate} • {timeSlot}
                 </span>
               </div>
               <div className="flex flex-col sm:flex-row sm:justify-between gap-0.5 sm:gap-3 border-b border-stone-100 pb-2">
-                <span className="text-stone-500 shrink-0">Transportation / Pickup:</span>
+                <span className="text-stone-600 shrink-0">Transportation / Pickup:</span>
                 <span className="font-bold text-stone-900 sm:text-right break-words">
                   {transferType === 'meeting_point'
                     ? 'Direct to Desert Camp (Lahbab Red Dunes GPS Pin)'
+                    : isCityMorningTour
+                    ? transferType === 'private_4x4'
+                      ? `Private Tour (Exclusive Vehicle): ${hotelOrHomeAddress || 'Pending Address'}`
+                      : `Sharing Tour (AC Coach Pickup): ${hotelOrHomeAddress || 'Pending Address'}`
                     : transferType === 'private_4x4'
                     ? `Private 4x4 Luxury Pickup: ${hotelOrHomeAddress || 'Pending Address'}`
                     : `Shared 4x4 Pickup: ${hotelOrHomeAddress || 'Pending Address'}`}
                 </span>
               </div>
               <div className="flex flex-col sm:flex-row sm:justify-between gap-0.5 sm:gap-3 border-b border-stone-100 pb-2">
-                <span className="text-stone-500 shrink-0">Guest Name:</span>
+                <span className="text-stone-600 shrink-0">Guest Name:</span>
                 <span className="font-bold text-stone-900 sm:text-right">{guestName || 'VIP Traveler'}</span>
               </div>
               <div className="flex flex-col sm:flex-row sm:justify-between gap-0.5 sm:gap-3 pt-1 text-sm font-bold">
                 <span className="text-stone-900">
                   {isExcursionTicket ? 'Total Amount (Advance Payment Required):' : 'Total Due on Pickup / Arrival:'}
                 </span>
-                <span className="text-[#EA580C]">
+                <span className="text-[#C2410C]">
                   {currency} {convertedTotal.toLocaleString()} (AED {totalAED})
                 </span>
               </div>
@@ -1621,7 +1806,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
               <div className="p-3.5 rounded-xl border text-left text-xs space-y-1.5 transition-all bg-stone-50 border-stone-200">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <MaterialIcon name="mail" className="text-[18px] text-[#EA580C]" />
+                    <MaterialIcon name="mail" className="text-[18px] text-[#C2410C]" />
                     <span className="font-bold text-stone-900">Email Confirmation &amp; PDF Voucher</span>
                   </div>
                   {emailSendingStatus === 'sending' && (
@@ -1662,7 +1847,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                   <button
                     type="button"
                     onClick={() => sendBookingConfirmationEmail(bookingRef)}
-                    className="mt-1 text-[11px] font-bold text-[#EA580C] hover:underline cursor-pointer flex items-center gap-1"
+                    className="mt-1 text-[11px] font-bold text-[#C2410C] hover:underline cursor-pointer flex items-center gap-1"
                   >
                     <MaterialIcon name="refresh" className="text-[14px]" />
                     <span>Resend Confirmation Email</span>
@@ -1688,7 +1873,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
               <button
                 type="button"
                 onClick={handleSendToWhatsApp}
-                className="w-full min-h-[48px] py-3.5 px-4 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold text-xs uppercase tracking-wider shadow-lg shadow-emerald-500/20 flex items-center justify-center gap-2 cursor-pointer transition-all active:scale-98"
+                className="w-full min-h-[48px] py-3.5 px-4 rounded-xl bg-[#15803D] hover:bg-[#166534] text-white font-bold text-xs uppercase tracking-wider shadow-lg shadow-emerald-500/20 flex items-center justify-center gap-2 cursor-pointer transition-all active:scale-98"
               >
                 <WhatsAppLogo className="w-5 h-5" />
                 <span>Send Booking to WhatsApp Concierge</span>

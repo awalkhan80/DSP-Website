@@ -14,8 +14,11 @@ export const PhoenixLogo: React.FC<PhoenixLogoProps> = ({
       <img
         src="/assets/aistudio/Phoenix_Logo_4c3d52f8.svg"
         alt="The Phoenix Travel & Tours Dubai"
+        width={402}
+        height={136}
         className={`object-contain block bg-transparent mix-blend-screen ${className}`}
         loading="eager"
+        decoding="async"
       />
     </div>
   );

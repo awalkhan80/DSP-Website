@@ -178,35 +178,43 @@ export const TravelGuidesSection: React.FC<TravelGuidesSectionProps> = ({ guideP
               className="bg-white rounded-2xl overflow-hidden border border-amber-100 shadow-[0_4px_20px_rgba(0,0,0,0.04)] flex flex-col justify-between hover:shadow-lg transition-all group min-w-0"
             >
               <div>
-                <div
-                  className="relative h-48 w-full overflow-hidden cursor-pointer"
+                <button
+                  type="button"
+                  aria-label={`Read guide: ${guide.title}`}
+                  className="relative block h-48 w-full overflow-hidden cursor-pointer text-left"
                   onClick={() => setSelectedArticle(guide)}
                 >
                   <img
                     src={guide.image}
                     alt={guide.altText}
+                    width={600}
+                    height={400}
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                     loading="lazy"
+                    decoding="async"
                   />
                   <div className="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/95 text-stone-900 text-[10px] font-bold uppercase tracking-wider shadow-xs">
                     {guide.category}
                   </div>
-                  <div className="absolute bottom-3 right-3 px-2.5 py-0.5 rounded-full bg-black/60 text-white text-[10px] font-medium backdrop-blur-xs">
+                  <div className="absolute bottom-3 right-3 px-2.5 py-0.5 rounded-full bg-black/70 text-white text-[10px] font-medium backdrop-blur-xs">
                     {guide.readTime}
                   </div>
-                </div>
+                </button>
 
                 <div className="p-4 sm:p-6 space-y-3 min-w-0">
-                  <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-stone-500">
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-stone-600">
                     <span>{guide.publishedDate}</span>
                     <span>•</span>
                     <span className="truncate">{guide.author}</span>
                   </div>
-                  <h3
-                    className="text-lg font-serif font-bold text-stone-900 group-hover:text-[#EA580C] transition-colors cursor-pointer leading-snug"
-                    onClick={() => setSelectedArticle(guide)}
-                  >
-                    {guide.title}
+                  <h3 className="text-lg font-serif font-bold text-stone-900 group-hover:text-[#C2410C] transition-colors leading-snug">
+                    <button
+                      type="button"
+                      onClick={() => setSelectedArticle(guide)}
+                      className="text-left cursor-pointer hover:text-[#C2410C] focus:outline-none focus:underline"
+                    >
+                      {guide.title}
+                    </button>
                   </h3>
                   <p className="text-xs text-stone-600 leading-relaxed line-clamp-3">
                     {guide.excerpt}
@@ -218,7 +226,7 @@ export const TravelGuidesSection: React.FC<TravelGuidesSectionProps> = ({ guideP
                 <button
                   type="button"
                   onClick={() => setSelectedArticle(guide)}
-                  className="min-h-[44px] text-xs font-bold text-[#EA580C] hover:text-[#C2410C] flex items-center gap-1 cursor-pointer transition-colors"
+                  className="min-h-[44px] text-xs font-bold text-[#C2410C] hover:text-[#9A3412] flex items-center gap-1 cursor-pointer transition-colors"
                 >
                   <span>Read Full Guide</span>
                   <MaterialIcon name="arrow_forward" className="text-[16px]" />
@@ -232,19 +240,27 @@ export const TravelGuidesSection: React.FC<TravelGuidesSectionProps> = ({ guideP
       {/* Article Modal Reader */}
       {selectedArticle && (
         <div className="fixed inset-0 z-50 bg-black/65 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4 animate-in fade-in duration-200">
-          <div className="bg-[#FAF6F0] rounded-t-2xl sm:rounded-3xl border border-amber-200 shadow-2xl max-w-3xl w-full max-h-[92dvh] flex flex-col overflow-hidden text-stone-900 relative">
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="guide-modal-title"
+            className="bg-[#FAF6F0] rounded-t-2xl sm:rounded-3xl border border-amber-200 shadow-2xl max-w-3xl w-full max-h-[92dvh] flex flex-col overflow-hidden text-stone-900 relative"
+          >
             <div className="relative h-48 sm:h-72 w-full overflow-hidden shrink-0">
               <img
                 src={selectedArticle.image}
                 alt={selectedArticle.altText}
+                width={800}
+                height={450}
+                decoding="async"
                 className="w-full h-full object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent"></div>
               <button
                 type="button"
                 onClick={() => setSelectedArticle(null)}
-                className="absolute top-3 right-3 sm:top-4 sm:right-4 w-10 h-10 rounded-full bg-black/50 hover:bg-black/75 text-white flex items-center justify-center backdrop-blur-md transition-colors cursor-pointer"
-                aria-label="Close"
+                className="absolute top-3 right-3 sm:top-4 sm:right-4 w-10 h-10 rounded-full bg-black/60 hover:bg-black/80 text-white flex items-center justify-center backdrop-blur-md transition-colors cursor-pointer"
+                aria-label="Close guide"
               >
                 <MaterialIcon name="close" className="text-[20px]" />
               </button>
@@ -252,19 +268,19 @@ export const TravelGuidesSection: React.FC<TravelGuidesSectionProps> = ({ guideP
                 <span className="text-[11px] sm:text-xs font-bold text-amber-300 uppercase tracking-wider block">
                   {selectedArticle.category} • {selectedArticle.readTime}
                 </span>
-                <h3 className="text-lg sm:text-3xl font-serif font-bold drop-shadow leading-tight">
+                <h2 id="guide-modal-title" className="text-lg sm:text-3xl font-serif font-bold drop-shadow leading-tight">
                   {selectedArticle.title}
-                </h3>
+                </h2>
               </div>
             </div>
 
             <div className="flex-1 overflow-y-auto p-4 sm:p-8 space-y-4 sm:space-y-5 text-stone-800">
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-stone-500 pb-3 border-b border-stone-200">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-stone-600 pb-3 border-b border-stone-200">
                 <span className="font-semibold text-stone-800">{selectedArticle.author}</span>
                 <span>•</span>
                 <span>{selectedArticle.publishedDate}</span>
                 <span>•</span>
-                <span className="text-emerald-700 font-bold bg-emerald-50 px-2 py-0.5 rounded">
+                <span className="text-emerald-800 font-bold bg-emerald-50 px-2 py-0.5 rounded">
                   DTCM Verified Guide
                 </span>
               </div>
@@ -276,9 +292,9 @@ export const TravelGuidesSection: React.FC<TravelGuidesSectionProps> = ({ guideP
               <div className="space-y-4 pt-2">
                 {selectedArticle.content.subheadings.map((section, idx) => (
                   <div key={idx} className="space-y-1.5">
-                    <h4 className="font-serif font-bold text-base sm:text-lg text-stone-900">
+                    <h3 className="font-serif font-bold text-base sm:text-lg text-stone-900">
                       {section.heading}
-                    </h4>
+                    </h3>
                     <p className="text-xs sm:text-sm text-stone-600 leading-relaxed">
                       {section.text}
                     </p>
@@ -293,7 +309,7 @@ export const TravelGuidesSection: React.FC<TravelGuidesSectionProps> = ({ guideP
             </div>
 
             <div className="p-4 sm:p-6 bg-white border-t border-amber-200 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 shrink-0 pb-safe">
-              <span className="text-xs text-stone-500 text-center sm:text-left">
+              <span className="text-xs text-stone-600 text-center sm:text-left">
                 Need personal booking recommendations?
               </span>
               <div className="flex items-center gap-2">
@@ -308,7 +324,7 @@ export const TravelGuidesSection: React.FC<TravelGuidesSectionProps> = ({ guideP
                   href="https://wa.me/971561505270"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex-1 sm:flex-initial min-h-[44px] px-4 py-2 rounded-lg bg-[#EA580C] hover:bg-[#C2410C] text-white text-xs font-bold uppercase tracking-wider transition-colors flex items-center justify-center text-center"
+                  className="flex-1 sm:flex-initial min-h-[44px] px-4 py-2 rounded-lg bg-[#C2410C] hover:bg-[#9A3412] text-white text-xs font-bold uppercase tracking-wider transition-colors flex items-center justify-center text-center"
                 >
                   Ask Safari Concierge
                 </a>

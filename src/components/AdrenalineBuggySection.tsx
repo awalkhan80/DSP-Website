@@ -105,10 +105,10 @@ export const AdrenalineBuggySection: React.FC<AdrenalineBuggySectionProps> = ({
                   Rate per Quad Bike Vehicle
                 </span>
                 <div className="text-right">
-                  <span className="text-2xl text-[#EA580C] font-bold font-serif">
+                  <span className="text-2xl text-[#C2410C] font-bold font-serif">
                     {formatPrice(atvPrice)}
                   </span>
-                  <span className="text-xs text-stone-500 font-normal font-sans ml-1">
+                  <span className="text-xs text-stone-600 font-normal font-sans ml-1">
                     / {selectedAtvDuration === '30m' ? '30 Mins' : '1 Hour'} ({selectedAtvRider === 'single' ? 'Single' : 'Double'})
                   </span>
                 </div>
@@ -127,10 +127,10 @@ export const AdrenalineBuggySection: React.FC<AdrenalineBuggySectionProps> = ({
               <div className="p-3 bg-[#FAF6F0] rounded-xl border border-amber-200/80 space-y-1.5">
                 <div className="flex items-center justify-between">
                   <span className="text-xs text-stone-700 font-bold flex items-center gap-1">
-                    <MaterialIcon name="timer" className="text-[16px] text-[#EA580C]" />
+                    <MaterialIcon name="timer" className="text-[16px] text-[#C2410C]" />
                     Select Duration:
                   </span>
-                  <span className="text-[11px] text-[#EA580C] font-semibold">
+                  <span className="text-[11px] text-[#C2410C] font-semibold">
                     {selectedAtvDuration === '30m' ? 'Standard 30 Minutes' : 'Full 1 Hour (60 Mins)'}
                   </span>
                 </div>
@@ -140,7 +140,7 @@ export const AdrenalineBuggySection: React.FC<AdrenalineBuggySectionProps> = ({
                     onClick={() => setSelectedAtvDuration('30m')}
                     className={`min-h-[44px] py-2 px-3 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
                       selectedAtvDuration === '30m'
-                        ? 'bg-[#EA580C] text-white shadow-sm'
+                        ? 'bg-[#C2410C] text-white shadow-sm'
                         : 'bg-white text-stone-700 border border-stone-200 hover:bg-stone-50'
                     }`}
                   >
@@ -152,7 +152,7 @@ export const AdrenalineBuggySection: React.FC<AdrenalineBuggySectionProps> = ({
                     onClick={() => setSelectedAtvDuration('60m')}
                     className={`min-h-[44px] py-2 px-3 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
                       selectedAtvDuration === '60m'
-                        ? 'bg-[#EA580C] text-white shadow-sm'
+                        ? 'bg-[#C2410C] text-white shadow-sm'
                         : 'bg-white text-stone-700 border border-stone-200 hover:bg-stone-50'
                     }`}
                   >
@@ -165,7 +165,7 @@ export const AdrenalineBuggySection: React.FC<AdrenalineBuggySectionProps> = ({
               {/* 2. RIDER TYPE: SINGLE vs DOUBLE */}
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 pt-1">
                 <span className="text-xs text-stone-600 font-bold flex items-center gap-1">
-<MaterialIcon name="person" className="text-[15px] text-[#EA580C]" />
+<MaterialIcon name="person" className="text-[15px] text-[#C2410C]" />
                   Riders on Bike:
                 </span>
                 <div className="grid grid-cols-2 gap-1.5">
@@ -197,7 +197,7 @@ export const AdrenalineBuggySection: React.FC<AdrenalineBuggySectionProps> = ({
               {/* 3. TERRAIN: INSIDE CIRCLE vs OPEN DESERT */}
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 pt-1">
                 <span className="text-xs text-stone-600 font-bold flex items-center gap-1">
-<MaterialIcon name="terrain" className="text-[15px] text-[#EA580C]" />
+<MaterialIcon name="terrain" className="text-[15px] text-[#C2410C]" />
                   Track Location:
                 </span>
                 <div className="grid grid-cols-2 gap-1.5">
@@ -228,7 +228,7 @@ export const AdrenalineBuggySection: React.FC<AdrenalineBuggySectionProps> = ({
 
               {/* 4. ENGINE CAPACITY: 220CC vs 350CC */}
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-1 pb-1">
-                <span className="text-xs text-stone-500 font-semibold">Engine Tier:</span>
+                <span className="text-xs text-stone-600 font-semibold">Engine Tier:</span>
                 <div className="grid grid-cols-2 sm:flex sm:items-center gap-1.5">
                   {(['220cc', '350cc'] as const).map((cc) => (
                     <button
@@ -237,7 +237,7 @@ export const AdrenalineBuggySection: React.FC<AdrenalineBuggySectionProps> = ({
                       onClick={() => setSelectedAtvCc(cc)}
                       className={`min-h-[40px] px-3 py-1.5 text-xs rounded-lg font-bold transition-all cursor-pointer text-center ${
                         selectedAtvCc === cc
-                          ? 'bg-[#EA580C] text-white shadow-xs'
+                          ? 'bg-[#C2410C] text-white shadow-xs'
                           : 'bg-stone-100 text-stone-700 hover:bg-stone-200'
                       }`}
                     >
@@ -249,11 +249,13 @@ export const AdrenalineBuggySection: React.FC<AdrenalineBuggySectionProps> = ({
 
               {/* 5. TIME SLOT SELECTION */}
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-1">
-                <span className="text-xs text-stone-500 font-semibold">Time Slot:</span>
+                <label htmlFor="atv-time-slot" className="text-xs text-stone-600 font-semibold">Time Slot:</label>
                 <select
+                  id="atv-time-slot"
+                  aria-label="Quad bike time slot"
                   value={selectedAtvSlot}
                   onChange={(e) => setSelectedAtvSlot(e.target.value)}
-                  className="w-full sm:w-auto max-w-full min-w-0 min-h-[40px] bg-stone-50 border border-stone-200 text-xs font-semibold text-stone-800 rounded-lg px-2.5 py-1.5 focus:outline-none focus:ring-1 focus:ring-[#EA580C] cursor-pointer"
+                  className="w-full sm:w-auto max-w-full min-w-0 min-h-[40px] bg-stone-50 border border-stone-200 text-xs font-semibold text-stone-800 rounded-lg px-2.5 py-1.5 focus:outline-none focus:ring-1 focus:ring-[#C2410C] cursor-pointer"
                 >
                   <option value="07:30 AM (Sunrise Desert Run)">07:30 AM (Sunrise Desert Run)</option>
                   <option value="09:00 AM (Cool Morning)">09:00 AM (Cool Morning)</option>
@@ -267,13 +269,13 @@ export const AdrenalineBuggySection: React.FC<AdrenalineBuggySectionProps> = ({
               {/* Specs & Inclusions */}
               <div className="grid grid-cols-1 min-[380px]:grid-cols-2 gap-2 pt-1">
                 <div className="p-2 bg-[#FAF6F0] rounded-xl border border-stone-200/70 flex items-center gap-2 min-w-0">
-                  <MaterialIcon name="two_wheeler" className="text-[#EA580C] text-[18px] shrink-0" />
+                  <MaterialIcon name="two_wheeler" className="text-[#C2410C] text-[18px] shrink-0" />
                   <span className="text-xs text-stone-800 font-semibold truncate">
                     {selectedAtvCc} ({selectedAtvRider === 'single' ? '1 Rider' : '2 Riders'})
                   </span>
                 </div>
                 <div className="p-2 bg-[#FAF6F0] rounded-xl border border-stone-200/70 flex items-center gap-2 min-w-0">
-                  <MaterialIcon name="location_on" className="text-[#EA580C] text-[18px] shrink-0" />
+                  <MaterialIcon name="location_on" className="text-[#C2410C] text-[18px] shrink-0" />
                   <span className="text-xs text-stone-800 font-semibold truncate">
                     Camp Meeting / Private 4x4
                   </span>
@@ -283,17 +285,20 @@ export const AdrenalineBuggySection: React.FC<AdrenalineBuggySectionProps> = ({
 
             {/* Visual Strip & Action Buttons */}
             <div className="mt-6 relative h-48 w-full rounded-xl overflow-hidden shadow-inner group">
-              <div
-                className="w-full h-full bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
-                style={{
-                  backgroundImage: `url('${atvTour?.image || 'https://lh3.googleusercontent.com/aida-public/AB6AXuD3cf4jPrAC-DN5Da2vJ3_AGbHbR6Yx83Fa8N81kJ0Fe0oD87a2N_uLVWQbZW2Io8MdPi1Es_1bU7roSmN9lCjyb1fdk2uGtp0bKsod3-IPm9wxDqwXqvCZrgiEsYThx1JacNiHRBxVqp-EGOmKVV_iunEJuG04GQ9ta38QwMXXZBq_-KSto8HJDqypGth8xvt_T1PEBAqCFfEc9mE_AXABwf3Xc1lWLQKokQycJqqd6cGJtc6buc96jg'}')`,
-                }}
-              ></div>
+              <img
+                src={atvTour?.image || 'https://lh3.googleusercontent.com/aida-public/AB6AXuD3cf4jPrAC-DN5Da2vJ3_AGbHbR6Yx83Fa8N81kJ0Fe0oD87a2N_uLVWQbZW2Io8MdPi1Es_1bU7roSmN9lCjyb1fdk2uGtp0bKsod3-IPm9wxDqwXqvCZrgiEsYThx1JacNiHRBxVqp-EGOmKVV_iunEJuG04GQ9ta38QwMXXZBq_-KSto8HJDqypGth8xvt_T1PEBAqCFfEc9mE_AXABwf3Xc1lWLQKokQycJqqd6cGJtc6buc96jg'}
+                alt={atvTour?.altText || 'Quad bike ATV adventure in Dubai red sand dunes'}
+                width={600}
+                height={384}
+                loading="lazy"
+                decoding="async"
+                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+              />
               <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent flex flex-wrap sm:flex-nowrap items-end content-end p-3 sm:p-4 gap-2">
                 <button
                   type="button"
                   onClick={() => onViewItinerary(atvTour?.id || 'quad-bike-atv')}
-                  className="min-h-[44px] py-2.5 px-3 rounded-lg bg-white/90 hover:bg-white text-stone-900 text-center text-xs uppercase tracking-wider font-bold shadow-md transition-all cursor-pointer"
+                  className="min-h-[44px] py-2.5 px-3 rounded-lg bg-white/95 hover:bg-white text-stone-900 text-center text-xs uppercase tracking-wider font-bold shadow-md transition-all cursor-pointer"
                 >
                   Itinerary
                 </button>
@@ -309,7 +314,7 @@ export const AdrenalineBuggySection: React.FC<AdrenalineBuggySectionProps> = ({
                       quadEngine: selectedAtvCc,
                     })
                   }
-                  className="flex-1 min-h-[44px] py-2.5 px-3 rounded-lg bg-gradient-to-r from-[#EA580C] to-[#D97706] hover:from-[#C2410C] hover:to-[#EA580C] text-white text-center text-xs uppercase tracking-wider font-bold shadow-md transition-all cursor-pointer"
+                  className="flex-1 min-h-[44px] py-2.5 px-3 rounded-lg bg-gradient-to-r from-[#C2410C] to-[#B45309] hover:from-[#9A3412] hover:to-[#C2410C] text-white text-center text-xs uppercase tracking-wider font-bold shadow-md transition-all cursor-pointer"
                 >
                   Book Quad ({selectedAtvDuration === '30m' ? '30 Min' : '1 Hr'} • AED {atvPrice})
                 </button>
@@ -325,10 +330,10 @@ export const AdrenalineBuggySection: React.FC<AdrenalineBuggySectionProps> = ({
                   Rate per Buggy Vehicle
                 </span>
                 <div className="text-right">
-                  <span className="text-2xl text-[#EA580C] font-bold font-serif">
+                  <span className="text-2xl text-[#C2410C] font-bold font-serif">
                     {formatPrice(buggyPrice)}
                   </span>
-                  <span className="text-xs text-stone-500 font-normal font-sans ml-1">
+                  <span className="text-xs text-stone-600 font-normal font-sans ml-1">
                     / {selectedBuggyDuration === '30m' ? '30 Mins' : '1 Hour'} ({selectedBuggyModel === 'canam' ? 'Can-Am' : 'Polaris'} {selectedBuggySeater})
                   </span>
                 </div>
@@ -347,10 +352,10 @@ export const AdrenalineBuggySection: React.FC<AdrenalineBuggySectionProps> = ({
               <div className="p-3 bg-[#FAF6F0] rounded-xl border border-amber-200/80 space-y-1.5">
                 <div className="flex items-center justify-between">
                   <span className="text-xs text-stone-700 font-bold flex items-center gap-1">
-                    <MaterialIcon name="timer" className="text-[16px] text-[#EA580C]" />
+                    <MaterialIcon name="timer" className="text-[16px] text-[#C2410C]" />
                     Select Duration:
                   </span>
-                  <span className="text-[11px] text-[#EA580C] font-semibold">
+                  <span className="text-[11px] text-[#C2410C] font-semibold">
                     {selectedBuggyDuration === '30m' ? '30-Minute Sprint' : 'Full 1-Hour Expedition'}
                   </span>
                 </div>
@@ -360,7 +365,7 @@ export const AdrenalineBuggySection: React.FC<AdrenalineBuggySectionProps> = ({
                     onClick={() => setSelectedBuggyDuration('30m')}
                     className={`min-h-[44px] py-2 px-3 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
                       selectedBuggyDuration === '30m'
-                        ? 'bg-[#EA580C] text-white shadow-sm'
+                        ? 'bg-[#C2410C] text-white shadow-sm'
                         : 'bg-white text-stone-700 border border-stone-200 hover:bg-stone-50'
                     }`}
                   >
@@ -372,7 +377,7 @@ export const AdrenalineBuggySection: React.FC<AdrenalineBuggySectionProps> = ({
                     onClick={() => setSelectedBuggyDuration('60m')}
                     className={`min-h-[44px] py-2 px-3 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
                       selectedBuggyDuration === '60m'
-                        ? 'bg-[#EA580C] text-white shadow-sm'
+                        ? 'bg-[#C2410C] text-white shadow-sm'
                         : 'bg-white text-stone-700 border border-stone-200 hover:bg-stone-50'
                     }`}
                   >
@@ -385,7 +390,7 @@ export const AdrenalineBuggySection: React.FC<AdrenalineBuggySectionProps> = ({
               {/* 2. MODEL SELECTOR: POLARIS RZR vs CAN-AM MAVERICK */}
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 pt-1">
                 <span className="text-xs text-stone-600 font-bold flex items-center gap-1">
-<MaterialIcon name="directions_car" className="text-[15px] text-[#EA580C]" />
+<MaterialIcon name="directions_car" className="text-[15px] text-[#C2410C]" />
                   Buggy Model:
                 </span>
                 <div className="grid grid-cols-2 gap-1.5">
@@ -416,7 +421,7 @@ export const AdrenalineBuggySection: React.FC<AdrenalineBuggySectionProps> = ({
 
               {/* 3. SEATER CONFIGURATION: 2-SEATER vs 4-SEATER */}
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-1 pb-1">
-                <span className="text-xs text-stone-500 font-semibold">Seater Capacity:</span>
+                <span className="text-xs text-stone-600 font-semibold">Seater Capacity:</span>
                 <div className="grid grid-cols-2 sm:flex sm:items-center gap-1.5">
                   {(['2-seater', '4-seater'] as const).map((seat) => (
                     <button
@@ -425,7 +430,7 @@ export const AdrenalineBuggySection: React.FC<AdrenalineBuggySectionProps> = ({
                       onClick={() => setSelectedBuggySeater(seat)}
                       className={`min-h-[40px] px-3.5 py-1.5 text-xs rounded-lg font-bold transition-all cursor-pointer text-center ${
                         selectedBuggySeater === seat
-                          ? 'bg-[#EA580C] text-white shadow-xs'
+                          ? 'bg-[#C2410C] text-white shadow-xs'
                           : 'bg-stone-100 text-stone-700 hover:bg-stone-200'
                       }`}
                     >
@@ -437,11 +442,13 @@ export const AdrenalineBuggySection: React.FC<AdrenalineBuggySectionProps> = ({
 
               {/* 4. TIME SLOT SELECTION */}
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-1">
-                <span className="text-xs text-stone-500 font-semibold">Time Slot:</span>
+                <label htmlFor="buggy-time-slot" className="text-xs text-stone-600 font-semibold">Time Slot:</label>
                 <select
+                  id="buggy-time-slot"
+                  aria-label="Dune buggy time slot"
                   value={selectedBuggySlot}
                   onChange={(e) => setSelectedBuggySlot(e.target.value)}
-                  className="w-full sm:w-auto max-w-full min-w-0 min-h-[40px] bg-stone-50 border border-stone-200 text-xs font-semibold text-stone-800 rounded-lg px-2.5 py-1.5 focus:outline-none focus:ring-1 focus:ring-[#EA580C] cursor-pointer"
+                  className="w-full sm:w-auto max-w-full min-w-0 min-h-[40px] bg-stone-50 border border-stone-200 text-xs font-semibold text-stone-800 rounded-lg px-2.5 py-1.5 focus:outline-none focus:ring-1 focus:ring-[#C2410C] cursor-pointer"
                 >
                   <option value="08:00 AM (Morning Desert Cruise)">08:00 AM (Morning Desert Cruise)</option>
                   <option value="10:00 AM (Mid-Day Adrenaline)">10:00 AM (Mid-Day Adrenaline)</option>
@@ -454,13 +461,13 @@ export const AdrenalineBuggySection: React.FC<AdrenalineBuggySectionProps> = ({
               {/* Specs & Inclusions */}
               <div className="grid grid-cols-1 min-[380px]:grid-cols-2 gap-2 pt-1">
                 <div className="p-2 bg-[#FAF6F0] rounded-xl border border-stone-200/70 flex items-center gap-2 min-w-0">
-                  <MaterialIcon name="speed" className="text-[#EA580C] text-[18px] shrink-0" />
+                  <MaterialIcon name="speed" className="text-[#C2410C] text-[18px] shrink-0" />
                   <span className="text-xs text-stone-800 font-semibold truncate">
                     {selectedBuggyModel === 'canam' ? 'Can-Am Maverick X3' : 'Polaris RZR'} ({selectedBuggySeater})
                   </span>
                 </div>
                 <div className="p-2 bg-[#FAF6F0] rounded-xl border border-stone-200/70 flex items-center gap-2 min-w-0">
-                  <MaterialIcon name="location_on" className="text-[#EA580C] text-[18px] shrink-0" />
+                  <MaterialIcon name="location_on" className="text-[#C2410C] text-[18px] shrink-0" />
                   <span className="text-xs text-stone-800 font-semibold truncate">
                     Camp Meeting / Private 4x4
                   </span>
@@ -470,17 +477,20 @@ export const AdrenalineBuggySection: React.FC<AdrenalineBuggySectionProps> = ({
 
             {/* Visual Strip & Action Buttons */}
             <div className="mt-6 relative h-48 w-full rounded-xl overflow-hidden shadow-inner group">
-              <div
-                className="w-full h-full bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
-                style={{
-                  backgroundImage: `url('${buggyTour?.image || 'https://lh3.googleusercontent.com/aida-public/AB6AXuBmUuhU2zvZss3m2z-biFjAJWSc-FFBbo1m6ZnN3dfwWCVNQG6SnfV_9_rKM4lG_4ZxVczonwj4fFA8ROhBmd3wkntbAFTYyWk5iVKcvLmfug4xiWYsSITDwsR4KLWVGBghcaRz5lIZ-3lZl4hKk4yEG5pD_1nxWvvUe2jR7HOnv1ZMSUb2WelPbcAkCKqeglh2mmFr64taMzfh-Z42tEhCHT2lzyKMiOgMV3-AEgDrmDbgWeGZEJmFPw'}')`,
-                }}
-              ></div>
+              <img
+                src={buggyTour?.image || 'https://lh3.googleusercontent.com/aida-public/AB6AXuBmUuhU2zvZss3m2z-biFjAJWSc-FFBbo1m6ZnN3dfwWCVNQG6SnfV_9_rKM4lG_4ZxVczonwj4fFA8ROhBmd3wkntbAFTYyWk5iVKcvLmfug4xiWYsSITDwsR4KLWVGBghcaRz5lIZ-3lZl4hKk4yEG5pD_1nxWvvUe2jR7HOnv1ZMSUb2WelPbcAkCKqeglh2mmFr64taMzfh-Z42tEhCHT2lzyKMiOgMV3-AEgDrmDbgWeGZEJmFPw'}
+                alt={buggyTour?.altText || 'Can-Am Maverick X3 Turbo dune buggy in Dubai desert dunes'}
+                width={600}
+                height={384}
+                loading="lazy"
+                decoding="async"
+                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+              />
               <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent flex flex-wrap sm:flex-nowrap items-end content-end p-3 sm:p-4 gap-2">
                 <button
                   type="button"
                   onClick={() => onViewItinerary(buggyTour?.id || 'can-am-buggy-safari')}
-                  className="min-h-[44px] py-2.5 px-3 rounded-lg bg-white/90 hover:bg-white text-stone-900 text-center text-xs uppercase tracking-wider font-bold shadow-md transition-all cursor-pointer"
+                  className="min-h-[44px] py-2.5 px-3 rounded-lg bg-white/95 hover:bg-white text-stone-900 text-center text-xs uppercase tracking-wider font-bold shadow-md transition-all cursor-pointer"
                 >
                   Itinerary
                 </button>
@@ -495,7 +505,7 @@ export const AdrenalineBuggySection: React.FC<AdrenalineBuggySectionProps> = ({
                       buggySeater: selectedBuggySeater,
                     })
                   }
-                  className="flex-1 min-h-[44px] py-2.5 px-3 rounded-lg bg-gradient-to-r from-[#EA580C] via-[#F97316] to-[#D97706] text-white text-center text-xs uppercase tracking-wider font-bold hover:brightness-110 shadow-md transition-all cursor-pointer"
+                  className="flex-1 min-h-[44px] py-2.5 px-3 rounded-lg bg-gradient-to-r from-[#C2410C] to-[#B45309] hover:from-[#9A3412] hover:to-[#C2410C] text-white text-center text-xs uppercase tracking-wider font-bold shadow-md transition-all cursor-pointer"
                 >
                   Book Buggy ({selectedBuggyDuration === '30m' ? '30 Min' : '1 Hr'} • AED {buggyPrice})
                 </button>

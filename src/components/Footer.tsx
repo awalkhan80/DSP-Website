@@ -64,7 +64,7 @@ export const Footer: React.FC<FooterProps> = ({
                 <PhoenixLogo className="h-10 w-auto" />
               </a>
             </div>
-            <p className="text-xs text-stone-400 leading-relaxed">
+            <p className="text-xs text-stone-300 leading-relaxed">
               The Phoenix Travel &amp; Tours Dubai redefines luxury Arabian dune expeditions. From
               bespoke VIP camp dining to high-octane Can-Am buggies and private convoys in Business
               Bay.
@@ -84,9 +84,9 @@ export const Footer: React.FC<FooterProps> = ({
           </div>
 
           {/* Column 2: Experiences (Crawlable Canonical Internal Links) */}
-          <div className="space-y-4">
-            <h3 className="text-lg text-white font-bold font-serif">Experiences</h3>
-            <ul className="space-y-2 text-xs text-stone-400">
+          <nav aria-label="Footer experiences" className="space-y-4">
+            <h2 className="text-lg text-white font-bold font-serif">Experiences</h2>
+            <ul className="space-y-2 text-xs text-stone-300">
               {toursList.length > 0 ? (
                 toursList.map((tour) => {
                   const href = TOUR_CANONICAL_HREFS[tour.id] || '/evening-desert-safari';
@@ -202,12 +202,12 @@ export const Footer: React.FC<FooterProps> = ({
                 </a>
               </li>
             </ul>
-          </div>
+          </nav>
 
           {/* Column 3: Direct Contact */}
           <div className="space-y-4">
-            <h3 className="text-lg text-white font-bold font-serif">Direct Contact</h3>
-            <div className="space-y-2.5 text-xs text-stone-400">
+            <h2 className="text-lg text-white font-bold font-serif">Direct Contact</h2>
+            <div className="space-y-2.5 text-xs text-stone-300">
               <div className="flex items-start gap-2">
                 <MaterialIcon name="location_on" className="text-[#38BDF8] shrink-0 text-[18px]" />
                 <span>{address}</span>
@@ -236,35 +236,38 @@ export const Footer: React.FC<FooterProps> = ({
 
           {/* Column 4: Follow & Verification */}
           <div className="space-y-4">
-            <h3 className="text-lg text-white font-bold font-serif">Follow &amp; Verification</h3>
-            <p className="text-xs text-stone-400">
+            <h2 className="text-lg text-white font-bold font-serif">Follow &amp; Verification</h2>
+            <p className="text-xs text-stone-300">
               Connect with our VIP guest concierges across verified social channels and travel communities:
             </p>
             <div className="flex items-center gap-3">
               <a
-                className="w-10 h-10 rounded-full bg-white/5 border border-white/10 shadow-xs flex items-center justify-center text-stone-200 hover:bg-[#0084FF] hover:text-white transition-colors"
+                className="w-10 h-10 rounded-full bg-white/5 border border-white/10 shadow-xs flex items-center justify-center text-stone-200 hover:bg-[#0066CC] hover:text-white transition-colors"
                 href="https://instagram.com"
                 target="_blank"
                 rel="noopener noreferrer"
                 title="Instagram"
+                aria-label="Follow The Phoenix on Instagram"
               >
                 <MaterialIcon name="photo_camera" className="text-[20px]" />
               </a>
               <a
-                className="w-10 h-10 rounded-full bg-white/5 border border-white/10 shadow-xs flex items-center justify-center text-stone-200 hover:bg-[#0084FF] hover:text-white transition-colors"
+                className="w-10 h-10 rounded-full bg-white/5 border border-white/10 shadow-xs flex items-center justify-center text-stone-200 hover:bg-[#0066CC] hover:text-white transition-colors"
                 href="https://tripadvisor.com"
                 target="_blank"
                 rel="noopener noreferrer"
                 title="TripAdvisor"
+                aria-label="View The Phoenix reviews on TripAdvisor"
               >
                 <MaterialIcon name="public" className="text-[20px]" />
               </a>
               <a
-                className="w-10 h-10 rounded-full bg-white/5 border border-white/10 shadow-xs flex items-center justify-center text-stone-200 hover:bg-[#0084FF] hover:text-white transition-colors"
+                className="w-10 h-10 rounded-full bg-white/5 border border-white/10 shadow-xs flex items-center justify-center text-stone-200 hover:bg-[#0066CC] hover:text-white transition-colors"
                 href="https://google.com"
                 target="_blank"
                 rel="noopener noreferrer"
                 title="Google Reviews"
+                aria-label="View The Phoenix Google Reviews"
               >
                 <MaterialIcon name="reviews" className="text-[20px]" />
               </a>
@@ -273,7 +276,7 @@ export const Footer: React.FC<FooterProps> = ({
         </div>
 
         {/* Legal & Copyright */}
-        <div className="pt-6 border-t border-white/10 flex flex-col md:flex-row items-center justify-between text-xs text-stone-400 gap-3 text-center md:text-left">
+        <div className="pt-6 border-t border-white/10 flex flex-col md:flex-row items-center justify-between text-xs text-stone-300 gap-3 text-center md:text-left">
           <p>© 2026 The Phoenix Travel &amp; Tours Dubai. All rights reserved. DAMAC XL Tower, Business Bay.</p>
           <div className="flex flex-wrap items-center justify-center md:justify-end gap-x-4 gap-y-2">
             <button

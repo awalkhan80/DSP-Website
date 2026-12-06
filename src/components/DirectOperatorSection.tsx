@@ -38,9 +38,9 @@ export const DirectOperatorSection: React.FC<DirectOperatorSectionProps> = ({
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
                 <div className="flex items-start gap-2.5">
-                  <MaterialIcon name="price_check" className="text-[#EA580C] text-[24px]" />
+                  <MaterialIcon name="price_check" className="text-[#C2410C] text-[24px]" />
                   <div>
-                    <h4 className="text-sm text-stone-900 font-bold">Best Rate Guarantee</h4>
+                    <h3 className="text-sm text-stone-900 font-bold">Best Rate Guarantee</h3>
                     <p className="text-xs text-stone-600 mt-0.5">
                       Direct local pricing with zero hidden convenience fees.
                     </p>
@@ -48,9 +48,9 @@ export const DirectOperatorSection: React.FC<DirectOperatorSectionProps> = ({
                 </div>
 
                 <div className="flex items-start gap-2.5">
-                  <MaterialIcon name="published_with_changes" className="text-[#059669] text-[24px]" />
+                  <MaterialIcon name="published_with_changes" className="text-[#047857] text-[24px]" />
                   <div>
-                    <h4 className="text-sm text-stone-900 font-bold">Free Date Modification</h4>
+                    <h3 className="text-sm text-stone-900 font-bold">Free Date Modification</h3>
                     <p className="text-xs text-stone-600 mt-0.5">
                       Easily reschedule your safari up to 12 hours prior.
                     </p>
@@ -58,9 +58,9 @@ export const DirectOperatorSection: React.FC<DirectOperatorSectionProps> = ({
                 </div>
 
                 <div className="flex items-start gap-2.5">
-                  <MaterialIcon name="headset_mic" className="text-[#0284C7] text-[24px]" />
+                  <MaterialIcon name="headset_mic" className="text-[#0369A1] text-[24px]" />
                   <div>
-                    <h4 className="text-sm text-stone-900 font-bold">24/7 Dedicated Concierge</h4>
+                    <h3 className="text-sm text-stone-900 font-bold">24/7 Dedicated Concierge</h3>
                     <p className="text-xs text-stone-600 mt-0.5">
                       Immediate WhatsApp response for hotel pickup coordination.
                     </p>
@@ -68,9 +68,9 @@ export const DirectOperatorSection: React.FC<DirectOperatorSectionProps> = ({
                 </div>
 
                 <div className="flex items-start gap-2.5">
-                  <MaterialIcon name="verified" className="text-[#EA580C] text-[24px]" />
+                  <MaterialIcon name="verified" className="text-[#C2410C] text-[24px]" />
                   <div>
-                    <h4 className="text-sm text-stone-900 font-bold">Government Approved</h4>
+                    <h3 className="text-sm text-stone-900 font-bold">Government Approved</h3>
                     <p className="text-xs text-stone-600 mt-0.5">
                       Fully licensed by Dubai Economy and Tourism (DET).
                     </p>
@@ -92,14 +92,14 @@ export const DirectOperatorSection: React.FC<DirectOperatorSectionProps> = ({
 
               <div className="space-y-2.5 text-xs text-stone-700">
                 <address className="not-italic flex items-start gap-2">
-                  <MaterialIcon name="apartment" className="text-[#EA580C] shrink-0 text-[20px]" />
+                  <MaterialIcon name="apartment" className="text-[#C2410C] shrink-0 text-[20px]" />
                   <div className="min-w-0 leading-snug">
                     <span>{address}</span>
                     <a
                       href="https://www.google.com/maps/search/?api=1&query=DAMAC+XL+Tower+Business+Bay+Dubai"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 ml-2 text-[#0284C7] font-bold hover:underline"
+                      className="inline-flex items-center gap-1 ml-2 text-[#0369A1] font-bold hover:underline"
                     >
                       <span>Directions</span>
                       <MaterialIcon name="open_in_new" className="text-[13px]" />
@@ -107,20 +107,20 @@ export const DirectOperatorSection: React.FC<DirectOperatorSectionProps> = ({
                   </div>
                 </address>
                 <div className="flex items-start gap-2">
-                  <MaterialIcon name="landscape" className="text-[#EA580C] shrink-0 text-[20px]" />
+                  <MaterialIcon name="landscape" className="text-[#C2410C] shrink-0 text-[20px]" />
                   <span className="leading-snug">
                     Desert Base: <strong>Lahbab Red Dunes Camp</strong> (45 mins from Downtown Dubai)
                   </span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <MaterialIcon name="schedule" className="text-emerald-600 shrink-0 text-[20px]" />
+                  <MaterialIcon name="schedule" className="text-emerald-700 shrink-0 text-[20px]" />
                   <span className="text-stone-900 font-bold">Open 24 Hours • 7 Days a Week</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <MaterialIcon name="call" className="text-[#EA580C] shrink-0 text-[20px]" />
+                  <MaterialIcon name="call" className="text-[#C2410C] shrink-0 text-[20px]" />
                   <a
                     href={`tel:${cleanPhone}`}
-                    className="text-[#EA580C] font-extrabold text-sm hover:underline"
+                    className="text-[#C2410C] font-extrabold text-sm hover:underline"
                   >
                     Direct Line: {phone}
                   </a>
@@ -129,7 +129,7 @@ export const DirectOperatorSection: React.FC<DirectOperatorSectionProps> = ({
 
               <div className="pt-2 flex flex-col sm:flex-row gap-3">
                 <a
-                  className="flex-1 min-h-[44px] py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#EA580C] to-[#D97706] text-white text-xs uppercase tracking-wider font-bold text-center flex items-center justify-center gap-2 hover:brightness-105 shadow-md shadow-orange-500/20 transition-all"
+                  className="flex-1 min-h-[44px] py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#C2410C] to-[#B45309] hover:from-[#9A3412] hover:to-[#C2410C] text-white text-xs uppercase tracking-wider font-bold text-center flex items-center justify-center gap-2 shadow-md shadow-orange-500/20 transition-all"
                   href={`tel:${cleanPhone}`}
                 >
                   <MaterialIcon name="call" className="text-[18px]" />
@@ -138,7 +138,7 @@ export const DirectOperatorSection: React.FC<DirectOperatorSectionProps> = ({
                 <button
                   type="button"
                   onClick={onOpenWhatsApp}
-                  className="flex-1 min-h-[44px] py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs uppercase tracking-wider font-bold text-center flex items-center justify-center gap-2 transition-all shadow-md shadow-emerald-600/20 cursor-pointer"
+                  className="flex-1 min-h-[44px] py-2.5 px-4 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs uppercase tracking-wider font-bold text-center flex items-center justify-center gap-2 transition-all shadow-md shadow-emerald-600/20 cursor-pointer"
                 >
                   <MaterialIcon name="chat" className="text-[18px]" />
                   <span>WhatsApp Now</span>
@@ -150,7 +150,7 @@ export const DirectOperatorSection: React.FC<DirectOperatorSectionProps> = ({
           {/* Local SEO Service Area Coverage Strip */}
           <div className="mt-6 pt-5 border-t border-amber-200/70 flex flex-col md:flex-row md:items-center justify-between gap-3 relative z-10">
             <div className="flex items-center gap-2 shrink-0">
-              <MaterialIcon name="directions_car" className="text-[#EA580C] text-[18px]" />
+              <MaterialIcon name="directions_car" className="text-[#C2410C] text-[18px]" />
               <span className="text-xs font-bold text-stone-900 uppercase tracking-wider">
                 Free 4x4 Pickup Zones in Dubai:
               </span>

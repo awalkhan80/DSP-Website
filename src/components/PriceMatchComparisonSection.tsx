@@ -72,7 +72,7 @@ export const PriceMatchComparisonSection: React.FC<PriceMatchComparisonSectionPr
             <button
               type="button"
               onClick={() => onBookExperience('evening-desert-safari')}
-              className="w-full sm:w-auto min-h-[44px] px-6 py-3 rounded-xl bg-gradient-to-r from-[#EA580C] to-[#D97706] hover:from-[#C2410C] hover:to-[#EA580C] text-white text-xs sm:text-sm font-bold uppercase tracking-wider shadow-lg shadow-orange-500/20 transition-all cursor-pointer text-center"
+              className="w-full sm:w-auto min-h-[44px] px-6 py-3 rounded-xl bg-gradient-to-r from-[#C2410C] to-[#B45309] hover:from-[#9A3412] hover:to-[#C2410C] text-white text-xs sm:text-sm font-bold uppercase tracking-wider shadow-lg shadow-orange-500/20 transition-all cursor-pointer text-center"
             >
               Lock Direct Rate
             </button>
@@ -81,7 +81,7 @@ export const PriceMatchComparisonSection: React.FC<PriceMatchComparisonSectionPr
               onClick={onOpenWhatsApp}
               className="w-full sm:w-auto min-h-[44px] px-5 py-3 rounded-xl bg-white hover:bg-stone-50 text-stone-800 border border-stone-200 text-xs sm:text-sm font-bold transition-colors cursor-pointer flex items-center justify-center gap-2"
             >
-              <MaterialIcon name="chat" className="text-[18px] text-emerald-600" />
+              <MaterialIcon name="chat" className="text-[18px] text-emerald-700" />
               <span>Request Group Quote</span>
             </button>
           </div>
@@ -91,7 +91,7 @@ export const PriceMatchComparisonSection: React.FC<PriceMatchComparisonSectionPr
           <div className="grid grid-cols-12 bg-[#1C1917] text-white px-4 sm:px-6 py-3.5 sm:py-4 text-[11px] font-bold uppercase tracking-wider">
             <div className="col-span-12 md:col-span-5">Expedition Package</div>
             <div className="hidden md:block md:col-span-2 text-center text-amber-300">Phoenix Direct</div>
-            <div className="hidden md:block md:col-span-2 text-center text-stone-400">Reseller Portals</div>
+            <div className="hidden md:block md:col-span-2 text-center text-stone-300">Reseller Portals</div>
             <div className="hidden md:block md:col-span-3 text-right">Instant Action</div>
           </div>
 
@@ -105,28 +105,28 @@ export const PriceMatchComparisonSection: React.FC<PriceMatchComparisonSectionPr
                 >
                   <div className="col-span-12 md:col-span-5 min-w-0">
                     <h3 className="text-sm sm:text-base font-bold text-stone-900">{row.tour}</h3>
-                    <p className="text-xs text-stone-500 mt-0.5">{row.benefit}</p>
+                    <p className="text-xs text-stone-600 mt-0.5">{row.benefit}</p>
                   </div>
 
                   <div className="col-span-6 md:col-span-2 md:text-center">
-                    <span className="text-[10px] uppercase font-bold text-stone-400 block md:hidden">
+                    <span className="text-[10px] uppercase font-bold text-stone-600 block md:hidden">
                       Phoenix Direct
                     </span>
                     <div className="inline-flex flex-col items-start md:items-center">
-                      <span className="text-lg font-extrabold text-[#EA580C]">
+                      <span className="text-lg font-extrabold text-[#C2410C]">
                         {formatPrice(row.directAED)}
                       </span>
-                      <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">
+                      <span className="text-[10px] font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">
                         Save {savings}%
                       </span>
                     </div>
                   </div>
 
                   <div className="col-span-6 md:col-span-2 md:text-center">
-                    <span className="text-[10px] uppercase font-bold text-stone-400 block md:hidden">
+                    <span className="text-[10px] uppercase font-bold text-stone-600 block md:hidden">
                       Reseller Portals
                     </span>
-                    <span className="text-sm font-semibold text-stone-400 line-through">
+                    <span className="text-sm font-semibold text-stone-600 line-through">
                       {formatPrice(row.otaAED)}
                     </span>
                   </div>
@@ -135,7 +135,7 @@ export const PriceMatchComparisonSection: React.FC<PriceMatchComparisonSectionPr
                     <button
                       type="button"
                       onClick={() => onBookExperience(row.experienceId)}
-                      className="w-full md:w-auto min-h-[44px] px-4 py-2.5 rounded-xl bg-amber-50 hover:bg-[#EA580C] text-[#8D4B00] hover:text-white border border-amber-200 hover:border-[#EA580C] text-xs font-bold transition-all cursor-pointer"
+                      className="w-full md:w-auto min-h-[44px] px-4 py-2.5 rounded-xl bg-amber-50 hover:bg-[#C2410C] text-[#8D4B00] hover:text-white border border-amber-200 hover:border-[#C2410C] text-xs font-bold transition-all cursor-pointer"
                     >
                       Book Direct • Pay on Arrival
                     </button>

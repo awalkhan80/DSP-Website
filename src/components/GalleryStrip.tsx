@@ -24,8 +24,11 @@ export const GalleryStrip: React.FC<GalleryStripProps> = ({ photos: photosProp }
               <img
                 src={photo.url}
                 alt={photo.title}
+                width={300}
+                height={200}
                 className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                 loading="lazy"
+                decoding="async"
               />
               <div className="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors"></div>
             </div>
@@ -36,7 +39,7 @@ export const GalleryStrip: React.FC<GalleryStripProps> = ({ photos: photosProp }
         <div className="shrink-0 flex items-center justify-center md:pl-4">
           <div className="flex flex-col items-center select-none text-stone-800">
             <span className="text-2xl sm:text-3xl font-serif italic text-[#0B1E33] tracking-wide flex items-center gap-1.5" style={{ fontFamily: "'Playfair Display', Georgia, cursive" }}>
-              Travel More <MaterialIcon name="flight" className="text-[20px] text-[#0284C7] not-italic rotate-45" />
+              Travel More <MaterialIcon name="flight" className="text-[20px] text-[#0369A1] not-italic rotate-45" />
             </span>
           </div>
         </div>

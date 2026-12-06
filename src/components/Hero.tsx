@@ -99,12 +99,17 @@ export const Hero: React.FC<HeroProps> = ({
   return (
     <section id="home" className="relative w-full pt-20 sm:pt-32 lg:pt-36 pb-0 overflow-hidden bg-[#071727]">
       {/* Cinematic Panoramic Background with Gradient Overlays */}
-      <div
-        className="absolute inset-0 w-full h-full bg-cover bg-center transition-all duration-700"
-        style={{
-          backgroundImage: `url('${bgImageUrl}')`,
-        }}
-      >
+      <div className="absolute inset-0 w-full h-full overflow-hidden">
+        <img
+          src={bgImageUrl}
+          alt=""
+          aria-hidden="true"
+          width={1800}
+          height={1000}
+          fetchPriority="high"
+          decoding="async"
+          className="w-full h-full object-cover transition-all duration-700"
+        />
         <div className={`absolute inset-0 bg-gradient-to-t ${verticalScrim} transition-all duration-500`}></div>
         <div className={`absolute inset-0 bg-gradient-to-r ${horizontalScrim} transition-all duration-500`}></div>
       </div>
@@ -144,7 +149,7 @@ export const Hero: React.FC<HeroProps> = ({
               const el = document.getElementById('destinations');
               if (el) el.scrollIntoView({ behavior: 'smooth' });
             }}
-            className="w-full sm:w-auto min-h-[48px] px-7 py-3.5 rounded-full bg-[#0084FF] hover:bg-[#0070db] text-white text-xs sm:text-sm font-bold shadow-xl shadow-sky-500/30 hover:shadow-sky-500/50 hover:scale-102 active:scale-98 transition-all cursor-pointer flex items-center justify-center gap-2.5"
+            className="w-full sm:w-auto min-h-[48px] px-7 py-3.5 rounded-full bg-[#0066CC] hover:bg-[#0052A3] text-white text-xs sm:text-sm font-bold shadow-xl shadow-sky-500/30 hover:shadow-sky-500/50 hover:scale-102 active:scale-98 transition-all cursor-pointer flex items-center justify-center gap-2.5"
           >
             <MaterialIcon name="flight" className="text-[18px]" />
             <span>Explore Tours</span>
@@ -163,12 +168,14 @@ export const Hero: React.FC<HeroProps> = ({
 
         {/* Quick Interactive Search / Rate Check Bar */}
         <div className="mt-8 sm:mt-12 w-full bg-white/95 backdrop-blur-2xl rounded-2xl border border-stone-200/80 shadow-2xl p-4 sm:p-6 text-stone-900">
-          <div className="flex items-center gap-2 overflow-x-auto pb-2 mb-3 scrollbar-none">
+          <div role="tablist" aria-label="Tour categories" className="flex items-center gap-2 overflow-x-auto pb-2 mb-3 scrollbar-none">
             <button
+              role="tab"
+              aria-selected={activeTab === 'desert-safaris'}
               onClick={() => handleTabChange('desert-safaris')}
               className={`px-4 min-h-[38px] py-1.5 rounded-full text-xs transition-all whitespace-nowrap shrink-0 cursor-pointer ${
                 activeTab === 'desert-safaris'
-                  ? 'bg-[#0084FF] text-white font-bold shadow-sm'
+                  ? 'bg-[#0066CC] text-white font-bold shadow-sm'
                   : 'bg-stone-100 text-stone-700 hover:bg-stone-200'
               }`}
               type="button"
@@ -176,10 +183,12 @@ export const Hero: React.FC<HeroProps> = ({
               Desert Safaris
             </button>
             <button
+              role="tab"
+              aria-selected={activeTab === 'city-tours'}
               onClick={() => handleTabChange('city-tours')}
               className={`px-4 min-h-[38px] py-1.5 rounded-full text-xs transition-all whitespace-nowrap shrink-0 cursor-pointer ${
                 activeTab === 'city-tours'
-                  ? 'bg-[#0084FF] text-white font-bold shadow-sm'
+                  ? 'bg-[#0066CC] text-white font-bold shadow-sm'
                   : 'bg-stone-100 text-stone-700 hover:bg-stone-200'
               }`}
               type="button"
@@ -187,10 +196,12 @@ export const Hero: React.FC<HeroProps> = ({
               City Tours
             </button>
             <button
+              role="tab"
+              aria-selected={activeTab === 'buggies'}
               onClick={() => handleTabChange('buggies')}
               className={`px-4 min-h-[38px] py-1.5 rounded-full text-xs transition-all whitespace-nowrap shrink-0 cursor-pointer ${
                 activeTab === 'buggies'
-                  ? 'bg-[#0084FF] text-white font-bold shadow-sm'
+                  ? 'bg-[#0066CC] text-white font-bold shadow-sm'
                   : 'bg-stone-100 text-stone-700 hover:bg-stone-200'
               }`}
               type="button"
@@ -198,10 +209,12 @@ export const Hero: React.FC<HeroProps> = ({
               Can-Am Buggies &amp; ATVs
             </button>
             <button
+              role="tab"
+              aria-selected={activeTab === 'private-convoys'}
               onClick={() => handleTabChange('private-convoys')}
               className={`px-4 min-h-[38px] py-1.5 rounded-full text-xs transition-all whitespace-nowrap shrink-0 cursor-pointer ${
                 activeTab === 'private-convoys'
-                  ? 'bg-[#0084FF] text-white font-bold shadow-sm'
+                  ? 'bg-[#0066CC] text-white font-bold shadow-sm'
                   : 'bg-stone-100 text-stone-700 hover:bg-stone-200'
               }`}
               type="button"
@@ -212,7 +225,7 @@ export const Hero: React.FC<HeroProps> = ({
 
           <form onSubmit={handleSubmit} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
             <div className="flex flex-col min-w-0">
-              <label htmlFor="experience" className="text-[11px] font-bold text-stone-500 uppercase mb-1">
+              <label htmlFor="experience" className="text-[11px] font-bold text-stone-600 uppercase mb-1">
                 Select Tour
               </label>
               <div className="relative min-w-0">
@@ -220,7 +233,7 @@ export const Hero: React.FC<HeroProps> = ({
                   id="experience"
                   value={selectedExperienceId}
                   onChange={(e) => setSelectedExperienceId(e.target.value)}
-                  className="w-full min-w-0 max-w-full bg-stone-50 border border-stone-200 rounded-xl pl-3.5 pr-9 py-3 min-h-[46px] text-xs sm:text-sm font-semibold text-stone-900 focus:outline-none focus:ring-2 focus:ring-[#0084FF] appearance-none cursor-pointer truncate"
+                  className="w-full min-w-0 max-w-full bg-stone-50 border border-stone-200 rounded-xl pl-3.5 pr-9 py-3 min-h-[46px] text-xs sm:text-sm font-semibold text-stone-900 focus:outline-none focus:ring-2 focus:ring-[#0066CC] appearance-none cursor-pointer truncate"
                 >
                   {filteredExperiences.map((exp) => (
                     <option key={exp.id} value={exp.id}>
@@ -231,12 +244,12 @@ export const Hero: React.FC<HeroProps> = ({
                     <option value="evening-desert-safari">Evening Desert Safari (AED 120)</option>
                   )}
                 </select>
-                <MaterialIcon name="expand_more" className="absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 pointer-events-none text-[20px]" />
+                <MaterialIcon name="expand_more" className="absolute right-3 top-1/2 -translate-y-1/2 text-stone-600 pointer-events-none text-[20px]" />
               </div>
             </div>
 
             <div className="flex flex-col min-w-0">
-              <label htmlFor="safari-date" className="text-[11px] font-bold text-stone-500 uppercase mb-1">
+              <label htmlFor="safari-date" className="text-[11px] font-bold text-stone-600 uppercase mb-1">
                 Date
               </label>
               <input
@@ -245,13 +258,13 @@ export const Hero: React.FC<HeroProps> = ({
                 value={safariDate}
                 min={new Date().toISOString().split('T')[0]}
                 onChange={(e) => setSafariDate(e.target.value)}
-                className="w-full min-w-0 max-w-full bg-stone-50 border border-stone-200 rounded-xl px-3.5 py-3 min-h-[46px] text-xs sm:text-sm font-semibold text-stone-900 focus:outline-none focus:ring-2 focus:ring-[#0084FF] cursor-pointer appearance-none"
+                className="w-full min-w-0 max-w-full bg-stone-50 border border-stone-200 rounded-xl px-3.5 py-3 min-h-[46px] text-xs sm:text-sm font-semibold text-stone-900 focus:outline-none focus:ring-2 focus:ring-[#0066CC] cursor-pointer appearance-none"
               />
             </div>
 
             <div className="flex flex-col min-w-0">
-              <label className="text-[11px] font-bold text-stone-500 uppercase mb-1">Guests</label>
-              <div className="flex items-center justify-between bg-stone-50 border border-stone-200 rounded-xl px-3 py-1.5 min-h-[46px] gap-2">
+              <span id="hero-guests-label" className="text-[11px] font-bold text-stone-600 uppercase mb-1">Guests</span>
+              <div role="group" aria-labelledby="hero-guests-label" className="flex items-center justify-between bg-stone-50 border border-stone-200 rounded-xl px-3 py-1.5 min-h-[46px] gap-2">
                 <span className="text-xs sm:text-sm font-semibold text-stone-900 truncate">
                   {adults} {adults === 1 ? 'Adult' : 'Adults'}
                   {children > 0 && `, ${children} ${children === 1 ? 'Child' : 'Children'}`}
@@ -261,7 +274,7 @@ export const Hero: React.FC<HeroProps> = ({
                     type="button"
                     onClick={handleMinus}
                     aria-label="Decrease adults"
-                    className="w-11 h-11 rounded-lg bg-stone-200 hover:bg-stone-300 text-stone-800 flex items-center justify-center font-bold text-base transition-colors cursor-pointer"
+                    className="w-11 h-11 rounded-lg bg-stone-200 hover:bg-stone-300 text-stone-900 flex items-center justify-center font-bold text-base transition-colors cursor-pointer"
                   >
                     -
                   </button>
@@ -269,7 +282,7 @@ export const Hero: React.FC<HeroProps> = ({
                     type="button"
                     onClick={handlePlus}
                     aria-label="Increase adults"
-                    className="w-11 h-11 rounded-lg bg-[#0084FF] hover:bg-[#0070db] text-white flex items-center justify-center font-bold text-base transition-colors cursor-pointer"
+                    className="w-11 h-11 rounded-lg bg-[#0066CC] hover:bg-[#0052A3] text-white flex items-center justify-center font-bold text-base transition-colors cursor-pointer"
                   >
                     +
                   </button>
@@ -280,7 +293,7 @@ export const Hero: React.FC<HeroProps> = ({
             <div className="flex flex-col justify-end min-w-0">
               <button
                 type="submit"
-                className="w-full min-h-[48px] py-3.5 px-6 rounded-xl bg-[#0084FF] hover:bg-[#0070db] text-white text-xs sm:text-sm uppercase tracking-wider font-extrabold shadow-lg shadow-sky-500/25 hover:shadow-sky-500/40 active:scale-[0.99] transition-all flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full min-h-[48px] py-3.5 px-6 rounded-xl bg-[#0066CC] hover:bg-[#0052A3] text-white text-xs sm:text-sm uppercase tracking-wider font-extrabold shadow-lg shadow-sky-500/25 hover:shadow-sky-500/40 active:scale-[0.99] transition-all flex items-center justify-center gap-2 cursor-pointer"
               >
                 <span>Check Live Rates</span>
                 <MaterialIcon name="arrow_forward" className="text-[18px]" />
@@ -301,7 +314,7 @@ export const Hero: React.FC<HeroProps> = ({
               </div>
               <div className="flex flex-col min-w-0">
                 <span className="text-xs font-bold leading-tight">Safe &amp; Secure</span>
-                <span className="text-[11px] text-stone-400 truncate">100% Pay on Arrival</span>
+                <span className="text-[11px] text-stone-300 truncate">100% Pay on Arrival</span>
               </div>
             </div>
 
@@ -312,7 +325,7 @@ export const Hero: React.FC<HeroProps> = ({
               </div>
               <div className="flex flex-col min-w-0">
                 <span className="text-xs font-bold leading-tight">24/7 Support</span>
-                <span className="text-[11px] text-stone-400 truncate">Live VIP Chauffeur</span>
+                <span className="text-[11px] text-stone-300 truncate">Live VIP Chauffeur</span>
               </div>
             </div>
 
@@ -323,7 +336,7 @@ export const Hero: React.FC<HeroProps> = ({
               </div>
               <div className="flex flex-col min-w-0">
                 <span className="text-xs font-bold leading-tight">Expertly Curated</span>
-                <span className="text-[11px] text-stone-400 truncate">Red Lahbab Sand Dunes</span>
+                <span className="text-[11px] text-stone-300 truncate">Red Lahbab Sand Dunes</span>
               </div>
             </div>
 
@@ -334,7 +347,7 @@ export const Hero: React.FC<HeroProps> = ({
               </div>
               <div className="flex flex-col min-w-0">
                 <span className="text-xs font-bold leading-tight">Best Price</span>
-                <span className="text-[11px] text-stone-400 truncate">Zero Middleman Markup</span>
+                <span className="text-[11px] text-stone-300 truncate">Zero Middleman Markup</span>
               </div>
             </div>
 
@@ -345,7 +358,7 @@ export const Hero: React.FC<HeroProps> = ({
               </div>
               <div className="flex flex-col min-w-0">
                 <span className="text-xs font-bold leading-tight">Happy Travelers</span>
-                <span className="text-[11px] text-stone-400 truncate">4.9 / 5.0 Star Rating</span>
+                <span className="text-[11px] text-stone-300 truncate">4.9 / 5.0 Star Rating</span>
               </div>
             </div>
           </div>
