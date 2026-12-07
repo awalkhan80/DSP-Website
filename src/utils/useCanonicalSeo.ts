@@ -144,35 +144,111 @@ export const ALIAS_TO_CANONICAL_PATH: Record<string, string> = {
   '/contact': '/',
   '/contact-us': '/',
   '/morning-desert-safari': '/evening-desert-safari',
+  '/morning-safari': '/evening-desert-safari',
+  '/dubai-morning-safari': '/evening-desert-safari',
   '/desert-safaris': '/evening-desert-safari',
+  '/desert-safari-dubai': '/evening-desert-safari',
+  '/dubai-evening-safari': '/evening-desert-safari',
+  '/evening-safari-dubai': '/evening-desert-safari',
+  '/red-dune-desert-safari': '/evening-desert-safari',
   '/safari': '/evening-desert-safari',
   '/can-am-buggy-safari': '/dune-buggy-dubai',
   '/can-am-dune-buggy': '/dune-buggy-dubai',
   '/polaris-rzr-safari': '/dune-buggy-dubai',
   '/adrenaline-buggies': '/dune-buggy-dubai',
   '/quad-and-buggy-rentals': '/dune-buggy-dubai',
+  '/dune-buggy': '/dune-buggy-dubai',
   '/buggy': '/dune-buggy-dubai',
   '/quad-bike-atv': '/quad-biking-dubai',
   '/quad-bike-atv-rental': '/quad-biking-dubai',
+  '/quad-bike-dubai': '/quad-biking-dubai',
   '/quad': '/quad-biking-dubai',
+  '/vip-desert-safari': '/private-vip-safari',
+  '/private-desert-safari': '/private-vip-safari',
   '/dubai-half-day-city-tour': '/abu-dhabi-city-tour-ferrari-world',
   '/abu-dhabi-tour-from-dubai': '/abu-dhabi-city-tour-ferrari-world',
+  '/abu-dhabi-city-tour': '/abu-dhabi-city-tour-ferrari-world',
   '/city-tours': '/abu-dhabi-city-tour-ferrari-world',
   '/dubai-city-tour': '/abu-dhabi-city-tour-ferrari-world',
   '/marina-luxury-dhow-cruise': '/alexandra-dhow-cruise-dubai-marina',
+  '/dubai-marina-dhow-cruise': '/alexandra-dhow-cruise-dubai-marina',
   '/dhow-cruise-dubai': '/alexandra-dhow-cruise-dubai-marina',
+  '/dhow-cruise': '/alexandra-dhow-cruise-dubai-marina',
   '/burj-khalifa-124-125': '/burj-khalifa-tickets',
   '/burj-khalifa-fountain-lake-ride': '/burj-khalifa-tickets',
+  '/burj-khalifa': '/burj-khalifa-tickets',
   '/skydive-dubai-tandem-palm': '/skydive-dubai-palm',
+  '/skydive-dubai': '/skydive-dubai-palm',
   '/aya-universe-dubai': '/aya-universe-dubai-experience',
+  '/aya-universe': '/aya-universe-dubai-experience',
+  '/miracle-garden': '/miracle-garden-global-village-combo',
+  '/global-village': '/miracle-garden-global-village-combo',
   '/faqs': '/faq',
   '/travel-guides': '/faq',
   '/guides': '/faq',
+  '/blog': '/faq',
+  '/blogs': '/faq',
+  '/articles': '/faq',
+  '/blog/desert-safari-dubai-adventure': '/evening-desert-safari',
+  '/blog/desert-safari-location-dubai': '/evening-desert-safari',
+  '/tourdetail/standard-desert-safari-(bus-pickup)': '/evening-desert-safari',
+  '/nye-cruise': '/nye-burj-khalifa-fireworks-dinner-cruise',
+  '/new-years-eve-cruise': '/nye-burj-khalifa-fireworks-dinner-cruise',
+  '/new-year-eve-cruise': '/nye-burj-khalifa-fireworks-dinner-cruise',
+  '/new-years-eve-dhow-cruise': '/nye-burj-khalifa-fireworks-dinner-cruise',
 };
+
+export function resolveLegacyAliasPath(normalizedPath: string): string {
+  if (ALIAS_TO_CANONICAL_PATH[normalizedPath]) {
+    return ALIAS_TO_CANONICAL_PATH[normalizedPath];
+  }
+  if (
+    normalizedPath.startsWith('/tourdetail/') ||
+    normalizedPath.startsWith('/tour/') ||
+    normalizedPath.startsWith('/tours/') ||
+    normalizedPath.startsWith('/package/')
+  ) {
+    if (normalizedPath.includes('buggy')) return '/dune-buggy-dubai';
+    if (normalizedPath.includes('quad') || normalizedPath.includes('atv')) return '/quad-biking-dubai';
+    if (normalizedPath.includes('vip') || normalizedPath.includes('private')) return '/private-vip-safari';
+    if (normalizedPath.includes('abu-dhabi') || normalizedPath.includes('mosque') || normalizedPath.includes('ferrari')) {
+      return '/abu-dhabi-city-tour-ferrari-world';
+    }
+    if (normalizedPath.includes('nye') || normalizedPath.includes('new-year')) {
+      return '/nye-burj-khalifa-fireworks-dinner-cruise';
+    }
+    if (normalizedPath.includes('dhow') || normalizedPath.includes('cruise') || normalizedPath.includes('marina')) {
+      return '/alexandra-dhow-cruise-dubai-marina';
+    }
+    if (normalizedPath.includes('burj') || normalizedPath.includes('khalifa') || normalizedPath.includes('fountain')) {
+      return '/burj-khalifa-tickets';
+    }
+    if (normalizedPath.includes('skydive')) return '/skydive-dubai-palm';
+    if (normalizedPath.includes('aya')) return '/aya-universe-dubai-experience';
+    if (normalizedPath.includes('miracle') || normalizedPath.includes('global-village')) {
+      return '/miracle-garden-global-village-combo';
+    }
+    if (normalizedPath.includes('safari') || normalizedPath.includes('desert') || normalizedPath.includes('lahbab')) {
+      return '/evening-desert-safari';
+    }
+    return '/';
+  }
+  if (normalizedPath.startsWith('/blog/')) {
+    if (normalizedPath.includes('buggy')) return '/dune-buggy-dubai';
+    if (normalizedPath.includes('quad') || normalizedPath.includes('atv')) return '/quad-biking-dubai';
+    if (normalizedPath.includes('vip')) return '/private-vip-safari';
+    if (normalizedPath.includes('abu-dhabi')) return '/abu-dhabi-city-tour-ferrari-world';
+    if (normalizedPath.includes('safari') || normalizedPath.includes('desert') || normalizedPath.includes('lahbab')) {
+      return '/evening-desert-safari';
+    }
+    return '/faq';
+  }
+  return normalizedPath;
+}
 
 export function getRouteSeoForPath(pathname: string): RouteMetadata | null {
   const normalized = pathname === '/' ? '/' : `/${pathname.replace(/^\/+|\/+$/g, '').toLowerCase()}`;
-  const canonicalTarget = ALIAS_TO_CANONICAL_PATH[normalized] || normalized;
+  const canonicalTarget = resolveLegacyAliasPath(normalized);
   return CANONICAL_ROUTES[canonicalTarget] || null;
 }
 

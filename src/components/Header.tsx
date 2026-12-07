@@ -177,6 +177,10 @@ export const Header: React.FC<HeaderProps> = ({
                   key={item.id}
                   onClick={() => {
                     if (item.id === 'home') {
+                      if (window.location.pathname !== '/') {
+                        window.history.pushState({}, '', '/');
+                        window.dispatchEvent(new PopStateEvent('popstate'));
+                      }
                       window.scrollTo({ top: 0, behavior: 'smooth' });
                     } else {
                       onNavigate(item.id);
@@ -296,6 +300,10 @@ export const Header: React.FC<HeaderProps> = ({
                 type="button"
                 onClick={() => {
                   if (item.id === 'home') {
+                    if (window.location.pathname !== '/') {
+                      window.history.pushState({}, '', '/');
+                      window.dispatchEvent(new PopStateEvent('popstate'));
+                    }
                     window.scrollTo({ top: 0, behavior: 'smooth' });
                   } else {
                     onNavigate(item.id);

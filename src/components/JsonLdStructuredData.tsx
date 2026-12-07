@@ -2,8 +2,10 @@ import React, { useEffect } from 'react';
 import { EXPERIENCES, REVIEWS } from '../data/safaris';
 import { FAQ_DATA } from './FAQSection';
 import { TRAVEL_GUIDES } from './TravelGuidesSection';
+import { getRouteSeoForPath } from '../utils/useCanonicalSeo';
 
 const TOUR_CANONICAL_PATHS: Record<string, string> = {
+  'nye-burj-khalifa-fireworks-dinner-cruise': '/nye-burj-khalifa-fireworks-dinner-cruise',
   'evening-desert-safari': '/evening-desert-safari',
   'morning-desert-safari': '/evening-desert-safari',
   'private-vip-safari': '/private-vip-safari',
@@ -18,9 +20,17 @@ const TOUR_CANONICAL_PATHS: Record<string, string> = {
   'miracle-garden-global-village-combo': '/miracle-garden-global-village-combo',
 };
 
-export const JsonLdStructuredData: React.FC = () => {
+interface JsonLdStructuredDataProps {
+  currentPath?: string;
+}
+
+export const JsonLdStructuredData: React.FC<JsonLdStructuredDataProps> = ({ currentPath }) => {
   useEffect(() => {
     const baseUrl = 'https://desertsafaridxbpro.com';
+    const rawPath = currentPath || window.location.pathname || '/';
+    const routeSeo = getRouteSeoForPath(rawPath);
+    const canonicalPath = routeSeo?.canonicalPath || '/';
+    const canonicalUrl = `${baseUrl}${canonicalPath === '/' ? '/' : canonicalPath}`;
 
     // 1. Organization & LocalBusiness (TravelAgency) Schema
     const localBusinessSchema = {
@@ -145,14 +155,15 @@ export const JsonLdStructuredData: React.FC = () => {
       ],
     };
 
-    // 2. WebPage + SpeakableSpecification Schema (AEO Voice & AI Overview Target)
+    // 2. Dynamic Route-Specific WebPage Schema
     const webPageSchema = {
       '@context': 'https://schema.org',
       '@type': 'WebPage',
-      '@id': `${baseUrl}/#webpage`,
-      url: `${baseUrl}/`,
-      name: 'Dubai Desert Safari, Buggy & Quad Tours | The Phoenix',
+      '@id': `${canonicalUrl}#webpage`,
+      url: canonicalUrl,
+      name: routeSeo?.h1 || 'Dubai Desert Safari, Buggy & Quad Tours | The Phoenix',
       description:
+        routeSeo?.description ||
         'Book Dubai desert safaris from AED 120. Lahbab red dune bashing, Can-Am buggies, quad biking, 5-star BBQ camp & free hotel pickup. Pay on arrival.',
       inLanguage: 'en',
       isPartOf: { '@id': `${baseUrl}/#organization` },
@@ -226,7 +237,7 @@ export const JsonLdStructuredData: React.FC = () => {
           description: guide.excerpt,
           image: guide.image,
           datePublished: '2026-12-01',
-          dateModified: '2026-12-04',
+          dateModified: '2026-12-06',
           author: {
             '@type': 'Person',
             name: guide.author.split('•')[0].trim(),
@@ -239,42 +250,34 @@ export const JsonLdStructuredData: React.FC = () => {
       })),
     };
 
-    // 6. BreadcrumbList Schema (Clean Non-Hash URLs)
+    // 6. Route-Accurate BreadcrumbList Schema
     const breadcrumbSchema = {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
-      itemListElement: [
-        {
-          '@type': 'ListItem',
-          position: 1,
-          name: 'Home',
-          item: `${baseUrl}/`,
-        },
-        {
-          '@type': 'ListItem',
-          position: 2,
-          name: 'Evening Desert Safari Dubai',
-          item: `${baseUrl}/evening-desert-safari`,
-        },
-        {
-          '@type': 'ListItem',
-          position: 3,
-          name: 'Dune Buggy & Quad Bikes Dubai',
-          item: `${baseUrl}/dune-buggy-dubai`,
-        },
-        {
-          '@type': 'ListItem',
-          position: 4,
-          name: 'UAE City Sightseeing & Attractions',
-          item: `${baseUrl}/abu-dhabi-city-tour-ferrari-world`,
-        },
-        {
-          '@type': 'ListItem',
-          position: 5,
-          name: 'Dubai Desert Safari FAQs',
-          item: `${baseUrl}/faq`,
-        },
-      ],
+      itemListElement:
+        canonicalPath === '/'
+          ? [
+              {
+                '@type': 'ListItem',
+                position: 1,
+                name: 'Home',
+                item: `${baseUrl}/`,
+              },
+            ]
+          : [
+              {
+                '@type': 'ListItem',
+                position: 1,
+                name: 'Home',
+                item: `${baseUrl}/`,
+              },
+              {
+                '@type': 'ListItem',
+                position: 2,
+                name: routeSeo?.h1 || canonicalPath,
+                item: canonicalUrl,
+              },
+            ],
     };
 
     // Inject into document head
@@ -295,11 +298,7 @@ export const JsonLdStructuredData: React.FC = () => {
       travelGuideArticlesSchema,
       breadcrumbSchema,
     ]);
-
-    return () => {
-      // Clean up on unmount if needed
-    };
-  }, []);
+  }, [currentPath]);
 
   return null;
 };

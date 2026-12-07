@@ -28,6 +28,7 @@ import { Footer } from './components/Footer';
 import { persistCmsStateToServer } from './components/admin/mediaUploadHelper';
 import { getStoredAdminSession, clearAdminSession, AdminSession } from './utils/adminAuth';
 import { getRouteSeoForPath, useCanonicalSeo } from './utils/useCanonicalSeo';
+import { CanonicalRouteView } from './components/CanonicalRouteView';
 import { MaterialIcon } from './components/icons/MaterialIcon';
 
 const JsonLdStructuredData = lazy(() =>
@@ -235,11 +236,29 @@ export default function App() {
     showToast('Thank you for your 5-star review! It has been posted to our verified wall.');
   };
 
+  const navigateToRoute = (path: string) => {
+    const cleanTarget = path.startsWith('/') ? path : `/${path}`;
+    if (window.location.pathname !== cleanTarget) {
+      window.history.pushState({}, '', cleanTarget);
+      window.dispatchEvent(new PopStateEvent('popstate'));
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   const scrollToSection = (sectionId: string) => {
     setActiveSection(sectionId);
     const element = document.getElementById(sectionId);
     if (element) {
       element.scrollIntoView({ behavior: 'smooth' });
+      return;
+    }
+    if (window.location.pathname !== '/') {
+      window.history.pushState({}, '', '/');
+      window.dispatchEvent(new PopStateEvent('popstate'));
+      setTimeout(() => {
+        const homeEl = document.getElementById(sectionId);
+        if (homeEl) homeEl.scrollIntoView({ behavior: 'smooth' });
+      }, 60);
     }
   };
 
@@ -405,33 +424,12 @@ export default function App() {
 
   // Clean URL Deep-Link Routing for Sitemap & SEO Paths
   useEffect(() => {
-    const routeTargetMap: Record<string, string> = {
-      'evening-desert-safari': 'desert-safaris',
-      'morning-desert-safari': 'desert-safaris',
-      'private-vip-safari': 'desert-safaris',
-      'dune-buggy-dubai': 'quad-and-buggy-rentals',
-      'quad-biking-dubai': 'quad-and-buggy-rentals',
-      'abu-dhabi-city-tour-ferrari-world': 'city-tours',
-      'miracle-garden-global-village-combo': 'city-tours',
-      'alexandra-dhow-cruise-dubai-marina': 'city-tours',
-      'burj-khalifa-tickets': 'city-tours',
-      'skydive-dubai-palm': 'city-tours',
-      'aya-universe-dubai-experience': 'city-tours',
-      faq: 'faqs',
-    };
-
     const syncFromPathname = () => {
       const nextPath = window.location.pathname || '/';
       setCurrentPath(nextPath);
       const slug = nextPath.replace(/^\/+|\/+$/g, '').toLowerCase();
       setActiveSection(slug || 'home');
-      const targetDomId = routeTargetMap[slug];
-      if (targetDomId) {
-        requestAnimationFrame(() => {
-          const el = document.getElementById(targetDomId);
-          if (el) el.scrollIntoView({ behavior: 'smooth' });
-        });
-      }
+      window.scrollTo({ top: 0, behavior: 'auto' });
     };
 
     syncFromPathname();
@@ -534,118 +532,140 @@ export default function App() {
 
       {/* Main Experience Layout */}
       <main id="main-content" tabIndex={-1} className="flex-1 flex flex-col min-w-0 outline-none">
-        {/* Section 1: Hero with 5-Column Trust Pillars Bar & Quick Rate Checker */}
-        <Hero
-          onCheckLiveRates={handleCheckLiveRates}
-          onOpenConcierge={() => setWhatsAppOpen(true)}
-          heroTitle={resolvedHeroTitle}
-          heroSubtitle={resolvedHeroSubtitle}
-          heroImage={resolvedHeroImage}
-          scrimStrength={cmsConfig.pageMedia?.heroScrimStrength || 'medium'}
-          experiences={experiences}
-          phone={cmsConfig.directPhone}
-          announcementText={cmsConfig.announcementTicker}
-        />
+        {isSubRoute && routeSeo ? (
+          <CanonicalRouteView
+            routeKey={activeRouteKey}
+            routeSeo={routeSeo}
+            currency={currency}
+            experiences={experiences}
+            offRoadPricing={offRoadPricing}
+            reviewsList={reviewsList}
+            cmsConfig={cmsConfig}
+            resolvedHeroImage={resolvedHeroImage}
+            resolvedHeroTitle={resolvedHeroTitle}
+            resolvedHeroSubtitle={resolvedHeroSubtitle}
+            onBookExperience={handleOpenBooking}
+            onViewItinerary={handleViewItinerary}
+            onOpenWhatsApp={() => setWhatsAppOpen(true)}
+            onOpenWriteReview={() => setReviewModalOpen(true)}
+            onNavigateRoute={navigateToRoute}
+          />
+        ) : (
+          <>
+            {/* Section 1: Hero with 5-Column Trust Pillars Bar & Quick Rate Checker */}
+            <Hero
+              onCheckLiveRates={handleCheckLiveRates}
+              onOpenConcierge={() => setWhatsAppOpen(true)}
+              heroTitle={resolvedHeroTitle}
+              heroSubtitle={resolvedHeroSubtitle}
+              heroImage={resolvedHeroImage}
+              scrimStrength={cmsConfig.pageMedia?.heroScrimStrength || 'medium'}
+              experiences={experiences}
+              phone={cmsConfig.directPhone}
+              announcementText={cmsConfig.announcementTicker}
+            />
 
-        {/* New Year's Eve 2027 Burj Khalifa Fireworks Dinner Cruise Featured Banner (Placed at the Top) */}
-        <NewYearsEveSection
-          currency={currency}
-          onBookExperience={(id) => handleOpenBooking(id)}
-          onViewItinerary={handleViewItinerary}
-          experiences={experiences}
-        />
+            {/* New Year's Eve 2027 Burj Khalifa Fireworks Dinner Cruise Featured Banner (Placed at the Top) */}
+            <NewYearsEveSection
+              currency={currency}
+              onBookExperience={(id) => handleOpenBooking(id)}
+              onViewItinerary={handleViewItinerary}
+              experiences={experiences}
+            />
 
-        {/* Section 2: Top Destinations (5 Cards from reference design) */}
-        <TopDestinationsSection
-          currency={currency}
-          onBookExperience={(id) => handleOpenBooking(id)}
-          onViewItinerary={handleViewItinerary}
-          experiences={experiences}
-          destinationsConfig={cmsConfig.pageMedia?.destinations}
-        />
+            {/* Section 2: Top Destinations (5 Cards from reference design) */}
+            <TopDestinationsSection
+              currency={currency}
+              onBookExperience={(id) => handleOpenBooking(id)}
+              onViewItinerary={handleViewItinerary}
+              experiences={experiences}
+              destinationsConfig={cmsConfig.pageMedia?.destinations}
+            />
 
-        {/* Section 3: More Than Just a Trip, It's a Lifetime Experience (About from reference design) */}
-        <AboutExperienceSection
-          onLearnMore={() => scrollToSection('about-experience')}
-          onOpenBooking={() => handleOpenBooking()}
-          aboutImage={cmsConfig.pageMedia?.aboutImage}
-          aboutAlt={cmsConfig.pageMedia?.aboutAlt}
-        />
+            {/* Section 3: More Than Just a Trip, It's a Lifetime Experience (About from reference design) */}
+            <AboutExperienceSection
+              onLearnMore={() => scrollToSection('about-experience')}
+              onOpenBooking={() => handleOpenBooking()}
+              aboutImage={cmsConfig.pageMedia?.aboutImage}
+              aboutAlt={cmsConfig.pageMedia?.aboutAlt}
+            />
 
-        {/* Section 4: Travel Services We Offer (Deep Navy Grid from reference design) */}
-        <TravelServicesSection
-          onSelectService={() => handleOpenBooking()}
-          onOpenBooking={() => handleOpenBooking()}
-          onOpenWhatsApp={() => setWhatsAppOpen(true)}
-        />
+            {/* Section 4: Travel Services We Offer (Deep Navy Grid from reference design) */}
+            <TravelServicesSection
+              onSelectService={() => handleOpenBooking()}
+              onOpenBooking={() => handleOpenBooking()}
+              onOpenWhatsApp={() => setWhatsAppOpen(true)}
+            />
 
-        {/* Section 5: Signature Desert Safaris & Camp Expeditions */}
-        <SignatureExpeditions
-          currency={currency}
-          onBookExperience={(id) => handleOpenBooking(id)}
-          onViewItinerary={handleViewItinerary}
-          experiences={experiences}
-        />
+            {/* Section 5: Signature Desert Safaris & Camp Expeditions */}
+            <SignatureExpeditions
+              currency={currency}
+              onBookExperience={(id) => handleOpenBooking(id)}
+              onViewItinerary={handleViewItinerary}
+              experiences={experiences}
+            />
 
-        {/* Buggy & Quad Bikes */}
-        <AdrenalineBuggySection
-          currency={currency}
-          onBookExperience={(id, params) => handleOpenBooking(id, params)}
-          onViewItinerary={handleViewItinerary}
-          experiences={experiences}
-          offRoadPricing={offRoadPricing}
-        />
+            {/* Buggy & Quad Bikes */}
+            <AdrenalineBuggySection
+              currency={currency}
+              onBookExperience={(id, params) => handleOpenBooking(id, params)}
+              onViewItinerary={handleViewItinerary}
+              experiences={experiences}
+              offRoadPricing={offRoadPricing}
+            />
 
-        {/* City Tours */}
-        <CityToursSection
-          currency={currency}
-          onViewItinerary={handleViewItinerary}
-          onBookExperience={(id) => handleOpenBooking(id)}
-          experiences={experiences}
-        />
+            {/* City Tours */}
+            <CityToursSection
+              currency={currency}
+              onViewItinerary={handleViewItinerary}
+              onBookExperience={(id) => handleOpenBooking(id)}
+              experiences={experiences}
+            />
 
-        {/* Price Match & Wholesale Assurance */}
-        <PriceMatchComparisonSection
-          currency={currency}
-          onBookExperience={(id) => handleOpenBooking(id)}
-          onOpenWhatsApp={() => setWhatsAppOpen(true)}
-        />
+            {/* Price Match & Wholesale Assurance */}
+            <PriceMatchComparisonSection
+              currency={currency}
+              onBookExperience={(id) => handleOpenBooking(id)}
+              onOpenWhatsApp={() => setWhatsAppOpen(true)}
+            />
 
-        {/* Section 6: What Our Travelers Say (Testimonials from reference design) */}
-        <TestimonialsSection
-          onOpenWriteReview={() => setReviewModalOpen(true)}
-          onSeeMoreReviews={() => scrollToSection('reviews')}
-          avatarOverrides={cmsConfig.pageMedia?.testimonialAvatars}
-        />
+            {/* Section 6: What Our Travelers Say (Testimonials from reference design) */}
+            <TestimonialsSection
+              onOpenWriteReview={() => setReviewModalOpen(true)}
+              onSeeMoreReviews={() => scrollToSection('reviews')}
+              avatarOverrides={cmsConfig.pageMedia?.testimonialAvatars}
+            />
 
-        {/* Verified Google Reviews & Filterable Guest Wall */}
-        <ReviewsSection
-          reviews={reviewsList}
-          onOpenWriteReview={() => setReviewModalOpen(true)}
-        />
+            {/* Verified Google Reviews & Filterable Guest Wall */}
+            <ReviewsSection
+              reviews={reviewsList}
+              onOpenWriteReview={() => setReviewModalOpen(true)}
+            />
 
-        {/* Section 7: Let's Plan Your Dream Trip Today (Call to Action Banner from reference design) */}
-        <PlanTripCtaBanner
-          onPlanTrip={() => handleOpenBooking()}
-          onOpenWhatsApp={() => setWhatsAppOpen(true)}
-          ctaBannerImage={cmsConfig.pageMedia?.ctaBannerImage}
-        />
+            {/* Section 7: Let's Plan Your Dream Trip Today (Call to Action Banner from reference design) */}
+            <PlanTripCtaBanner
+              onPlanTrip={() => handleOpenBooking()}
+              onOpenWhatsApp={() => setWhatsAppOpen(true)}
+              ctaBannerImage={cmsConfig.pageMedia?.ctaBannerImage}
+            />
 
-        {/* Section 8: Bottom Gallery Strip with 'Travel More ✈️' */}
-        <GalleryStrip photos={cmsConfig.pageMedia?.galleryPhotos} />
+            {/* Section 8: Bottom Gallery Strip with 'Travel More ✈️' */}
+            <GalleryStrip photos={cmsConfig.pageMedia?.galleryPhotos} />
 
-        {/* Safari Guides & FAQs */}
-        <TravelGuidesSection guidePhotos={cmsConfig.pageMedia?.travelGuides} />
-        <FAQSection />
+            {/* Safari Guides & FAQs */}
+            <TravelGuidesSection guidePhotos={cmsConfig.pageMedia?.travelGuides} />
+            <FAQSection />
 
-        <DirectOperatorSection
-          onOpenWhatsApp={() => setWhatsAppOpen(true)}
-          cmsConfig={cmsConfig}
-        />
+            <DirectOperatorSection
+              onOpenWhatsApp={() => setWhatsAppOpen(true)}
+              cmsConfig={cmsConfig}
+            />
+          </>
+        )}
       </main>
 
       <Suspense fallback={null}>
-        <JsonLdStructuredData />
+        <JsonLdStructuredData currentPath={currentPath} />
       </Suspense>
 
       {/* Luxury Footer */}

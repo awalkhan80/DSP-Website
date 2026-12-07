@@ -15,6 +15,7 @@ interface FooterProps {
 }
 
 const TOUR_CANONICAL_HREFS: Record<string, string> = {
+  'nye-burj-khalifa-fireworks-dinner-cruise': '/nye-burj-khalifa-fireworks-dinner-cruise',
   'evening-desert-safari': '/evening-desert-safari',
   'morning-desert-safari': '/evening-desert-safari',
   'private-vip-safari': '/private-vip-safari',
@@ -28,6 +29,21 @@ const TOUR_CANONICAL_HREFS: Record<string, string> = {
   'skydive-dubai-tandem-palm': '/skydive-dubai-palm',
   'miracle-garden-global-village-combo': '/miracle-garden-global-village-combo',
 };
+
+const ALL_SITEMAP_DIRECTORY_LINKS = [
+  { href: '/nye-burj-khalifa-fireworks-dinner-cruise', label: 'NYE 2027 Burj Khalifa Cruise' },
+  { href: '/evening-desert-safari', label: 'Evening Desert Safari' },
+  { href: '/dune-buggy-dubai', label: 'Can-Am Dune Buggy Dubai' },
+  { href: '/quad-biking-dubai', label: 'Quad Biking Dubai' },
+  { href: '/private-vip-safari', label: 'Private VIP Safari' },
+  { href: '/abu-dhabi-city-tour-ferrari-world', label: 'Abu Dhabi Grand Mosque Tour' },
+  { href: '/miracle-garden-global-village-combo', label: 'Miracle Garden & Global Village' },
+  { href: '/alexandra-dhow-cruise-dubai-marina', label: 'Dubai Marina Dhow Cruise' },
+  { href: '/burj-khalifa-tickets', label: 'Burj Khalifa & Fountain Tickets' },
+  { href: '/skydive-dubai-palm', label: 'Skydive Dubai Palm Jumeirah' },
+  { href: '/aya-universe-dubai-experience', label: 'AYA Universe Dubai' },
+  { href: '/faq', label: 'FAQs & Safari Travel Guides' },
+];
 
 export const Footer: React.FC<FooterProps> = ({
   onSelectExperience,
@@ -274,6 +290,28 @@ export const Footer: React.FC<FooterProps> = ({
             </div>
           </div>
         </div>
+
+        {/* Complete Sitemap Crawl Directory */}
+        <nav aria-label="All Dubai tours and guides" className="py-5 border-t border-white/10 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-stone-300">
+          <span className="text-[11px] font-bold uppercase tracking-wider text-amber-300 mr-1">
+            Popular Routes:
+          </span>
+          {ALL_SITEMAP_DIRECTORY_LINKS.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              onClick={(e) => {
+                e.preventDefault();
+                window.history.pushState({}, '', link.href);
+                window.dispatchEvent(new PopStateEvent('popstate'));
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+              className="hover:text-[#38BDF8] transition-colors"
+            >
+              {link.label}
+            </a>
+          ))}
+        </nav>
 
         {/* Legal & Copyright */}
         <div className="pt-6 border-t border-white/10 flex flex-col md:flex-row items-center justify-between text-xs text-stone-300 gap-3 text-center md:text-left">
