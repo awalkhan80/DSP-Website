@@ -1,7 +1,7 @@
 {
   "cmsConfig": {
-    "heroTitle": "Explore Dubai With The Phoenix Tours",
-    "heroSubtitle": "Discover breathtaking red dunes, unforgettable Bedouin camp experiences, and expertly crafted luxury tours across Dubai and beyond.",
+    "heroTitle": "The dunes by day. Dinner under the stars.",
+    "heroSubtitle": "Evening desert safari from AED 120 — Lahbab red dune bashing, sandboarding, camel ride and BBQ dinner at the camp. Pay on arrival.",
     "heroImage": "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=1800&auto=format&fit=crop&q=85",
     "announcementTicker": "Direct Tour Operator • Free Home & Hotel Pickup Across Dubai | Instant Confirmation",
     "showAnnouncement": true,
@@ -139,8 +139,8 @@
           "path": "/",
           "label": "Homepage (/)",
           "heroImage": "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=1800&auto=format&fit=crop&q=85",
-          "heroTitle": "Explore Dubai With The Phoenix Tours",
-          "heroSubtitle": "Discover breathtaking red dunes, unforgettable Bedouin camp experiences, and expertly crafted luxury tours across Dubai and beyond."
+          "heroTitle": "The dunes by day. Dinner under the stars.",
+          "heroSubtitle": "Evening desert safari from AED 120 — Lahbab red dune bashing, sandboarding, camel ride and BBQ dinner at the camp. Pay on arrival."
         },
         "/evening-desert-safari": {
           "path": "/evening-desert-safari",

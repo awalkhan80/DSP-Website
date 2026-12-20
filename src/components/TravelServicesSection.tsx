@@ -52,7 +52,7 @@ export const TravelServicesSection: React.FC<TravelServicesSectionProps> = ({
   ];
 
   return (
-    <section id="services" className="w-full py-12 sm:py-20 bg-[#0B1E33] text-white relative overflow-hidden scroll-mt-20">
+    <section id="services" className="w-full py-12 sm:py-20 bg-[#14110C] text-white relative overflow-hidden scroll-mt-20">
       {/* Background radial glow */}
       <div className="absolute top-0 right-1/4 w-96 h-96 bg-[#0284C7]/15 rounded-full blur-3xl pointer-events-none"></div>
       <div className="absolute bottom-0 left-1/4 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
@@ -61,13 +61,13 @@ export const TravelServicesSection: React.FC<TravelServicesSectionProps> = ({
         {/* Header Row */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-12 gap-4">
           <div className="min-w-0">
-            <span className="text-xs font-bold text-[#38BDF8] uppercase tracking-widest block mb-1">
+            <span className="text-xs font-bold text-[#C9A24B] uppercase tracking-widest block mb-1">
               — OUR SERVICES
             </span>
             <h2 className="text-2xl sm:text-4xl font-serif font-bold text-white tracking-tight">
               Travel Services We Offer
             </h2>
-            <p className="text-sm text-stone-300 mt-1 max-w-xl">
+            <p className="text-sm text-[#CFC4B2] mt-1 max-w-xl">
               From planning to arrival, we take care of everything for your Arabian journey.
             </p>
           </div>
@@ -98,15 +98,15 @@ export const TravelServicesSection: React.FC<TravelServicesSectionProps> = ({
                     onOpenBooking?.();
                   }
                 }}
-                className="absolute inset-0 z-10 cursor-pointer rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#38BDF8]"
+                className="absolute inset-0 z-10 cursor-pointer rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#C9A24B]"
               />
-              <div className="w-12 h-12 rounded-xl bg-white/10 group-hover:bg-[#0369A1] text-white flex items-center justify-center mb-3 sm:mb-4 transition-colors pointer-events-none">
+              <div className="w-12 h-12 rounded-xl bg-white/10 group-hover:bg-[#6E5626] text-white flex items-center justify-center mb-3 sm:mb-4 transition-colors pointer-events-none">
                 <MaterialIcon name={svc.icon} className="text-[26px]" />
               </div>
-              <h3 className="text-sm font-bold text-white mb-1.5 leading-snug group-hover:text-[#38BDF8] transition-colors pointer-events-none">
+              <h3 className="text-sm font-bold text-white mb-1.5 leading-snug group-hover:text-[#C9A24B] transition-colors pointer-events-none">
                 {svc.title}
               </h3>
-              <p className="text-[11px] text-stone-300 leading-relaxed pointer-events-none">
+              <p className="text-[11px] text-[#CFC4B2] leading-relaxed pointer-events-none">
                 {svc.subtitle}
               </p>
             </article>

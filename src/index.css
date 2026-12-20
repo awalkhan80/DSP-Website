@@ -1,17 +1,66 @@
 @import "tailwindcss";
 
+/* The Phoenix — dark premium night-camp theme.
+   Warm charcoal ramp, gold used sparingly: wordmark, primary button,
+   prices, single rules. No gradients/glows/glass as decoration. */
+@theme {
+  --color-night-950: #100e0a;
+  --color-night-900: #14110c;
+  --color-night-850: #171410;
+  --color-night-800: #1b1712;
+  --color-night-750: #211b14;
+  --color-night-700: #2a231a;
+  --color-line: #2e2820;
+  --color-line-strong: #3a3122;
+  --color-cream: #ede6da;
+  --color-cream-2: #cfc4b2;
+  --color-cream-3: #b8ab98;
+  --color-gold: #c9a24b;
+  --color-gold-deep: #8a6d2f;
+}
+
 @layer base {
   html, body {
     margin: 0;
     padding: 0;
     overflow-x: clip;
     font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-    background-color: #FAF6F0;
-    color: #1C1917;
+    background-color: #14110c;
+    color: #ede6da;
+    color-scheme: dark;
   }
 
   h1, h2, h3, .font-serif, .font-display-hero, .font-headline-xl, .font-headline-lg, .font-headline-md, .font-headline-sm {
     font-family: 'Playfair Display', Georgia, Cambria, 'Times New Roman', Times, serif;
+  }
+
+  ::selection { background: #8a6d2f; color: #fff8ec; }
+
+  button, a, [role="button"], summary {
+    -webkit-tap-highlight-color: transparent;
+  }
+  button:active, [role="button"]:active {
+    transform: scale(0.97);
+  }
+  button, a, input, select, textarea, summary {
+    transition-property: background-color, border-color, color, opacity, transform;
+    transition-duration: 160ms;
+    transition-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  @media (hover: none) {
+    button:hover, a:hover { transform: none; }
+  }
+  :focus-visible {
+    outline: 2px solid #c9a24b;
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
   }
 }
 
@@ -26,19 +75,21 @@
 .pb-safe {
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
+.pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+}
 
-/* Custom scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #FAF6F0;
+  background: #14110c;
 }
 ::-webkit-scrollbar-thumb {
-  background: #E7DED0;
+  background: #3a3122;
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #D97706;
+  background: #8a6d2f;
 }

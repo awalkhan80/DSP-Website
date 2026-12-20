@@ -419,7 +419,7 @@ export const CanonicalRouteView: React.FC<CanonicalRouteViewProps> = ({
     return (
       <>
         {/* Dedicated FAQ & Guides Hero */}
-        <section className="relative w-full pt-24 sm:pt-32 lg:pt-36 pb-12 sm:pb-16 bg-[#071727] text-white overflow-hidden">
+        <section className="relative w-full pt-24 sm:pt-32 lg:pt-36 pb-12 sm:pb-16 bg-[#100E0A] text-white overflow-hidden">
           <div className="absolute inset-0">
             <img
               src={resolvedHeroImage}
@@ -431,11 +431,11 @@ export const CanonicalRouteView: React.FC<CanonicalRouteViewProps> = ({
               decoding="async"
               className="w-full h-full object-cover opacity-35"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#071727] via-[#071727]/85 to-[#071727]/70" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#100E0A] via-[#100E0A]/85 to-[#100E0A]/70" />
           </div>
           <div className="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-16 space-y-5">
-            <nav aria-label="Breadcrumb" className="text-xs text-stone-300 flex items-center gap-2">
-              <a href="/" onClick={(e) => handleLinkClick(e, '/')} className="hover:text-[#38BDF8] underline-offset-4 hover:underline">
+            <nav aria-label="Breadcrumb" className="text-xs text-[#CFC4B2] flex items-center gap-2">
+              <a href="/" onClick={(e) => handleLinkClick(e, '/')} className="hover:text-[#C9A24B] underline-offset-4 hover:underline">
                 Home
               </a>
               <span aria-hidden="true">/</span>
@@ -449,14 +449,14 @@ export const CanonicalRouteView: React.FC<CanonicalRouteViewProps> = ({
               <h1 className="text-3xl sm:text-5xl font-serif font-bold text-white leading-tight">
                 {resolvedHeroTitle}
               </h1>
-              <p className="text-sm sm:text-lg text-stone-200 leading-relaxed">{resolvedHeroSubtitle}</p>
+              <p className="text-sm sm:text-lg text-[#E3DACB] leading-relaxed">{resolvedHeroSubtitle}</p>
             </div>
 
             <div className="flex flex-wrap gap-3 pt-2">
               <button
                 type="button"
                 onClick={() => onBookExperience('evening-desert-safari')}
-                className="min-h-[44px] px-6 py-3 rounded-xl bg-gradient-to-r from-[#C2410C] to-[#B45309] hover:from-[#9A3412] hover:to-[#C2410C] text-white text-xs sm:text-sm font-bold uppercase tracking-wider shadow-lg cursor-pointer"
+                className="min-h-[44px] px-6 py-3 rounded-xl bg-gradient-to-r from-[#8A6D2F] to-[#8A6D2F] hover:from-[#6E5626] hover:to-[#8A6D2F] text-white text-xs sm:text-sm font-bold uppercase tracking-wider shadow-lg cursor-pointer"
               >
                 Book Safari • Pay on Arrival
               </button>
@@ -486,9 +486,9 @@ export const CanonicalRouteView: React.FC<CanonicalRouteViewProps> = ({
         />
 
         {/* Crawlable Tour Directory */}
-        <section className="w-full py-12 bg-white border-t border-amber-200/60">
+        <section className="w-full py-12 bg-[#1B1712] border-t border-[#3A3122]/60">
           <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-16">
-            <h2 className="text-2xl sm:text-3xl font-serif font-bold text-stone-900 mb-6">
+            <h2 className="text-2xl sm:text-3xl font-serif font-bold text-[#EDE6DA] mb-6">
               Explore All Verified Dubai Tour Packages
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -497,12 +497,12 @@ export const CanonicalRouteView: React.FC<CanonicalRouteViewProps> = ({
                   key={path}
                   href={path}
                   onClick={(e) => handleLinkClick(e, path)}
-                  className="p-4 rounded-xl border border-stone-200 hover:border-[#C2410C] bg-[#FAF6F0] hover:bg-white transition-all group block"
+                  className="p-4 rounded-xl border border-[#2E2820] hover:border-[#C9A24B] bg-[#14110C] hover:bg-[#211B14] transition-all group block"
                 >
-                  <h3 className="text-sm font-serif font-bold text-stone-900 group-hover:text-[#C2410C] leading-snug">
+                  <h3 className="text-sm font-serif font-bold text-[#EDE6DA] group-hover:text-[#C9A24B] leading-snug">
                     {meta.h1}
                   </h3>
-                  <p className="text-xs text-stone-600 mt-1.5 line-clamp-2">{meta.description}</p>
+                  <p className="text-xs text-[#B8AB98] mt-1.5 line-clamp-2">{meta.description}</p>
                 </a>
               ))}
             </div>
@@ -539,27 +539,27 @@ export const CanonicalRouteView: React.FC<CanonicalRouteViewProps> = ({
   return (
     <>
       {/* Bespoke Sub-Route Hero Banner */}
-      <section className="relative w-full pt-24 sm:pt-32 lg:pt-36 pb-12 sm:pb-16 bg-[#071727] text-white overflow-hidden">
+      <section className="relative w-full pt-24 sm:pt-32 lg:pt-36 pb-12 sm:pb-16 bg-[#100E0A] text-white overflow-hidden">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-16">
-          <nav aria-label="Breadcrumb" className="text-xs text-stone-300 flex flex-wrap items-center gap-2 mb-6">
-            <a href="/" onClick={(e) => handleLinkClick(e, '/')} className="hover:text-[#38BDF8] hover:underline underline-offset-4">
+          <nav aria-label="Breadcrumb" className="text-xs text-[#CFC4B2] flex flex-wrap items-center gap-2 mb-6">
+            <a href="/" onClick={(e) => handleLinkClick(e, '/')} className="hover:text-[#C9A24B] hover:underline underline-offset-4">
               Home
             </a>
             <span aria-hidden="true">/</span>
-            <span className="text-stone-300">{spec.categoryLabel}</span>
+            <span className="text-[#CFC4B2]">{spec.categoryLabel}</span>
             <span aria-hidden="true">/</span>
             <span className="text-amber-300 font-semibold">{routeSeo.h1}</span>
           </nav>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-7 space-y-5">
-              <span className="inline-block text-[11px] uppercase tracking-widest text-[#38BDF8] font-bold">
+              <span className="inline-block text-[11px] uppercase tracking-widest text-[#C9A24B] font-bold">
                 {spec.categoryLabel} • Direct Business Bay Operator
               </span>
               <h1 className="text-3xl sm:text-5xl font-serif font-bold text-white leading-tight">
                 {resolvedHeroTitle}
               </h1>
-              <p className="text-sm sm:text-base text-stone-200 leading-relaxed max-w-2xl">
+              <p className="text-sm sm:text-base text-[#E3DACB] leading-relaxed max-w-2xl">
                 {resolvedHeroSubtitle}
               </p>
 
@@ -567,7 +567,7 @@ export const CanonicalRouteView: React.FC<CanonicalRouteViewProps> = ({
               <dl className="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-2">
                 {spec.practicalSpecs.map((item) => (
                   <div key={item.label} className="bg-white/5 border border-white/10 rounded-xl p-3">
-                    <dt className="text-[10px] uppercase tracking-wider text-stone-300 font-semibold">{item.label}</dt>
+                    <dt className="text-[10px] uppercase tracking-wider text-[#CFC4B2] font-semibold">{item.label}</dt>
                     <dd className="text-xs sm:text-sm font-bold text-amber-300 mt-0.5">{item.value}</dd>
                   </div>
                 ))}
@@ -577,7 +577,7 @@ export const CanonicalRouteView: React.FC<CanonicalRouteViewProps> = ({
                 <button
                   type="button"
                   onClick={() => onBookExperience(spec.primaryBookingId)}
-                  className="min-h-[48px] px-6 py-3 rounded-xl bg-gradient-to-r from-[#EA580C] to-[#D97706] hover:from-[#C2410C] hover:to-[#B45309] text-white text-xs sm:text-sm font-bold uppercase tracking-wider shadow-lg cursor-pointer"
+                  className="min-h-[48px] px-6 py-3 rounded-xl bg-gradient-to-r from-[#8A6D2F] to-[#8A6D2F] hover:from-[#8A6D2F] hover:to-[#8A6D2F] text-white text-xs sm:text-sm font-bold uppercase tracking-wider shadow-lg cursor-pointer"
                 >
                   Book Now • Pay on Arrival
                 </button>
@@ -593,7 +593,7 @@ export const CanonicalRouteView: React.FC<CanonicalRouteViewProps> = ({
             </div>
 
             <div className="lg:col-span-5">
-              <div className="relative rounded-2xl overflow-hidden border border-white/15 shadow-2xl aspect-[4/3] bg-stone-900">
+              <div className="relative rounded-2xl overflow-hidden border border-white/15 shadow-2xl aspect-[4/3] bg-[#100E0A]">
                 <img
                   src={heroPhoto}
                   alt={heroAlt}
@@ -604,14 +604,14 @@ export const CanonicalRouteView: React.FC<CanonicalRouteViewProps> = ({
                   className="w-full h-full object-cover"
                 />
                 {primaryExperience && (
-                  <div className="absolute bottom-3 left-3 right-3 bg-[#071727]/90 backdrop-blur-md border border-white/15 rounded-xl p-3 flex items-center justify-between gap-3">
+                  <div className="absolute bottom-3 left-3 right-3 bg-[#100E0A]/90 backdrop-blur-md border border-white/15 rounded-xl p-3 flex items-center justify-between gap-3">
                     <div>
                       <span className="text-[10px] uppercase tracking-wider text-amber-300 font-bold block">
                         Direct Operator Rate
                       </span>
                       <span className="text-lg font-serif font-bold text-white">
                         {formatPrice(primaryExperience.priceAED)}{' '}
-                        <span className="text-xs font-normal text-stone-300">{primaryExperience.priceUnit}</span>
+                        <span className="text-xs font-normal text-[#CFC4B2]">{primaryExperience.priceUnit}</span>
                       </span>
                     </div>
                     <span className="text-xs font-bold text-emerald-300">
@@ -626,14 +626,14 @@ export const CanonicalRouteView: React.FC<CanonicalRouteViewProps> = ({
       </section>
 
       {/* Route Editorial Overview & Package Comparison */}
-      <section className="w-full py-12 sm:py-16 bg-[#FAF6F0]">
+      <section className="w-full py-12 sm:py-16 bg-[#14110C]">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-16 space-y-10">
           <div className="max-w-4xl space-y-4">
-            <h2 className="text-2xl sm:text-4xl font-serif font-bold text-stone-900">
+            <h2 className="text-2xl sm:text-4xl font-serif font-bold text-[#EDE6DA]">
               {spec.editorialHeading}
             </h2>
             {spec.editorialParagraphs.map((para, i) => (
-              <p key={i} className="text-sm sm:text-base text-stone-700 leading-relaxed">
+              <p key={i} className="text-sm sm:text-base text-[#CFC4B2] leading-relaxed">
                 {para}
               </p>
             ))}
@@ -642,17 +642,17 @@ export const CanonicalRouteView: React.FC<CanonicalRouteViewProps> = ({
           {/* Matching Packages Grid */}
           {matchingExperiences.length > 0 && (
             <div className="space-y-4">
-              <h2 className="text-xl sm:text-2xl font-serif font-bold text-stone-900">
+              <h2 className="text-xl sm:text-2xl font-serif font-bold text-[#EDE6DA]">
                 Available Packages &amp; Direct Rates
               </h2>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {matchingExperiences.map((exp) => (
                   <article
                     key={exp.id}
-                    className="bg-white rounded-2xl border border-amber-200/80 overflow-hidden shadow-sm flex flex-col justify-between"
+                    className="bg-[#1B1712] rounded-2xl border border-[#3A3122]/80 overflow-hidden shadow-sm flex flex-col justify-between"
                   >
                     <div>
-                      <div className="relative h-52 overflow-hidden bg-stone-100">
+                      <div className="relative h-52 overflow-hidden bg-[#211B14]">
                         <img
                           src={exp.image}
                           alt={exp.altText || exp.title}
@@ -664,41 +664,41 @@ export const CanonicalRouteView: React.FC<CanonicalRouteViewProps> = ({
                         />
                       </div>
                       <div className="p-5 space-y-3">
-                        <div className="flex items-center justify-between gap-2 text-xs text-stone-600">
-                          <span className="font-bold text-[#C2410C] uppercase tracking-wider">{exp.categoryLabel}</span>
+                        <div className="flex items-center justify-between gap-2 text-xs text-[#B8AB98]">
+                          <span className="font-bold text-[#C9A24B] uppercase tracking-wider">{exp.categoryLabel}</span>
                           <span className="font-semibold">{exp.duration}</span>
                         </div>
-                        <h3 className="text-xl font-serif font-bold text-stone-900 leading-snug">{exp.title}</h3>
-                        <p className="text-xs sm:text-sm text-stone-600 leading-relaxed">{exp.description}</p>
-                        <ul className="grid grid-cols-1 gap-1.5 pt-2 text-xs text-stone-700">
+                        <h3 className="text-xl font-serif font-bold text-[#EDE6DA] leading-snug">{exp.title}</h3>
+                        <p className="text-xs sm:text-sm text-[#B8AB98] leading-relaxed">{exp.description}</p>
+                        <ul className="grid grid-cols-1 gap-1.5 pt-2 text-xs text-[#CFC4B2]">
                           {exp.highlights.map((hl, idx) => (
                             <li key={idx} className="flex items-center gap-2">
-                              <MaterialIcon name="check_circle" className="text-emerald-700 text-[16px] shrink-0" />
+                              <MaterialIcon name="check_circle" className="text-emerald-400 text-[16px] shrink-0" />
                               <span>{hl}</span>
                             </li>
                           ))}
                         </ul>
                       </div>
                     </div>
-                    <div className="p-5 pt-3 border-t border-stone-100 flex items-center justify-between gap-3">
+                    <div className="p-5 pt-3 border-t border-[#2E2820] flex items-center justify-between gap-3">
                       <div>
-                        <span className="text-[10px] uppercase tracking-wider text-stone-500 block font-semibold">
+                        <span className="text-[10px] uppercase tracking-wider text-[#A79A86] block font-semibold">
                           {exp.priceUnit}
                         </span>
-                        <span className="text-xl font-serif font-bold text-stone-900">{formatPrice(exp.priceAED)}</span>
+                        <span className="text-xl font-serif font-bold text-[#EDE6DA]">{formatPrice(exp.priceAED)}</span>
                       </div>
                       <div className="flex items-center gap-2">
                         <button
                           type="button"
                           onClick={() => onViewItinerary(exp.id)}
-                          className="min-h-[40px] px-3 py-2 rounded-lg border border-stone-300 text-xs font-bold text-stone-700 hover:bg-stone-50 cursor-pointer"
+                          className="min-h-[40px] px-3 py-2 rounded-lg border border-[#3A3122] text-xs font-bold text-[#CFC4B2] hover:bg-[#1B1712] cursor-pointer"
                         >
                           Itinerary
                         </button>
                         <button
                           type="button"
                           onClick={() => onBookExperience(exp.id)}
-                          className="min-h-[40px] px-4 py-2 rounded-lg bg-[#C2410C] hover:bg-[#9A3412] text-white text-xs font-bold cursor-pointer"
+                          className="min-h-[40px] px-4 py-2 rounded-lg bg-[#8A6D2F] hover:bg-[#6E5626] text-white text-xs font-bold cursor-pointer"
                         >
                           Book Now
                         </button>
@@ -712,8 +712,8 @@ export const CanonicalRouteView: React.FC<CanonicalRouteViewProps> = ({
 
           {/* Live Dune Buggy Pricing Matrix for /dune-buggy-dubai */}
           {routeKey === '/dune-buggy-dubai' && (
-            <div className="bg-white rounded-2xl border border-amber-200 p-6 space-y-4">
-              <h2 className="text-xl sm:text-2xl font-serif font-bold text-stone-900">
+            <div className="bg-[#1B1712] rounded-2xl border border-[#3A3122] p-6 space-y-4">
+              <h2 className="text-xl sm:text-2xl font-serif font-bold text-[#EDE6DA]">
                 Live Can-Am Maverick X3 &amp; Polaris RZR 1000cc Fleet Rates
               </h2>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -747,10 +747,10 @@ export const CanonicalRouteView: React.FC<CanonicalRouteViewProps> = ({
                     p60: offRoadPricing.buggyCanAm.fourSeater60m,
                   },
                 ].map((row) => (
-                  <div key={row.label} className="p-4 rounded-xl bg-[#FAF6F0] border border-amber-200/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div key={row.label} className="p-4 rounded-xl bg-[#14110C] border border-[#3A3122]/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div>
-                      <h3 className="text-base font-serif font-bold text-stone-900">{row.label}</h3>
-                      <p className="text-xs text-stone-600 mt-1">
+                      <h3 className="text-base font-serif font-bold text-[#EDE6DA]">{row.label}</h3>
+                      <p className="text-xs text-[#B8AB98] mt-1">
                         30 Min: <strong>{formatPrice(row.p30)}</strong> • 60 Min: <strong>{formatPrice(row.p60)}</strong>
                       </p>
                     </div>
@@ -763,7 +763,7 @@ export const CanonicalRouteView: React.FC<CanonicalRouteViewProps> = ({
                           duration: '30m',
                         })
                       }
-                      className="min-h-[40px] px-4 py-2 rounded-lg bg-[#C2410C] hover:bg-[#9A3412] text-white text-xs font-bold cursor-pointer shrink-0"
+                      className="min-h-[40px] px-4 py-2 rounded-lg bg-[#8A6D2F] hover:bg-[#6E5626] text-white text-xs font-bold cursor-pointer shrink-0"
                     >
                       Reserve Buggy
                     </button>
@@ -775,8 +775,8 @@ export const CanonicalRouteView: React.FC<CanonicalRouteViewProps> = ({
 
           {/* Live Quad Bike Pricing Matrix for /quad-biking-dubai */}
           {routeKey === '/quad-biking-dubai' && (
-            <div className="bg-white rounded-2xl border border-amber-200 p-6 space-y-4">
-              <h2 className="text-xl sm:text-2xl font-serif font-bold text-stone-900">
+            <div className="bg-[#1B1712] rounded-2xl border border-[#3A3122] p-6 space-y-4">
+              <h2 className="text-xl sm:text-2xl font-serif font-bold text-[#EDE6DA]">
                 Live Yamaha Raptor Quad Bike (ATV) Rates
               </h2>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -814,10 +814,10 @@ export const CanonicalRouteView: React.FC<CanonicalRouteViewProps> = ({
                     p60: offRoadPricing.quad350cc.doubleOpen60m,
                   },
                 ].map((row) => (
-                  <div key={row.label} className="p-4 rounded-xl bg-[#FAF6F0] border border-amber-200/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div key={row.label} className="p-4 rounded-xl bg-[#14110C] border border-[#3A3122]/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div>
-                      <h3 className="text-base font-serif font-bold text-stone-900">{row.label}</h3>
-                      <p className="text-xs text-stone-600 mt-1">
+                      <h3 className="text-base font-serif font-bold text-[#EDE6DA]">{row.label}</h3>
+                      <p className="text-xs text-[#B8AB98] mt-1">
                         30 Min: <strong>{formatPrice(row.p30)}</strong> • 60 Min: <strong>{formatPrice(row.p60)}</strong>
                       </p>
                     </div>
@@ -831,7 +831,7 @@ export const CanonicalRouteView: React.FC<CanonicalRouteViewProps> = ({
                           duration: '30m',
                         })
                       }
-                      className="min-h-[40px] px-4 py-2 rounded-lg bg-[#C2410C] hover:bg-[#9A3412] text-white text-xs font-bold cursor-pointer shrink-0"
+                      className="min-h-[40px] px-4 py-2 rounded-lg bg-[#8A6D2F] hover:bg-[#6E5626] text-white text-xs font-bold cursor-pointer shrink-0"
                     >
                       Book Quad
                     </button>
@@ -843,15 +843,15 @@ export const CanonicalRouteView: React.FC<CanonicalRouteViewProps> = ({
 
           {/* Deck Pricing Breakdown for NYE 2027 Deira Creek Dhow Cruise */}
           {routeKey === '/nye-burj-khalifa-fireworks-dinner-cruise' && (
-            <div className="bg-[#0B1E33] text-white rounded-2xl border border-amber-400/40 p-6 sm:p-8 space-y-4">
+            <div className="bg-[#14110C] text-white rounded-2xl border border-amber-400/40 p-6 sm:p-8 space-y-4">
               <h2 className="text-xl sm:text-2xl font-serif font-bold text-white">
                 Deira Creek Dhow Deck Tiers — Dec 31, 2026 / Jan 1, 2027
               </h2>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                 <div className="p-5 rounded-xl bg-white/5 border border-white/15 space-y-2">
                   <h3 className="text-lg font-serif font-bold text-amber-300">Lower Deck Indoor Air-Conditioned</h3>
-                  <p className="text-2xl font-bold text-white">{formatPrice(900)} <span className="text-xs font-normal text-stone-300">(AED 900 / Guest)</span></p>
-                  <p className="text-xs text-stone-300">Reserved table inside the glass-window lower dining saloon with full 5-star gala buffet &amp; Tanoura show access.</p>
+                  <p className="text-2xl font-bold text-white">{formatPrice(900)} <span className="text-xs font-normal text-[#CFC4B2]">(AED 900 / Guest)</span></p>
+                  <p className="text-xs text-[#CFC4B2]">Reserved table inside the glass-window lower dining saloon with full 5-star gala buffet &amp; Tanoura show access.</p>
                 </div>
                 <div className="p-5 rounded-xl bg-amber-500/10 border border-amber-400/50 space-y-2">
                   <h3 className="text-lg font-serif font-bold text-amber-200">Upper Deck Panoramic Open-Air</h3>
@@ -863,19 +863,19 @@ export const CanonicalRouteView: React.FC<CanonicalRouteViewProps> = ({
           )}
 
           {/* Visible Step-by-Step Timeline Itinerary */}
-          <div className="bg-white rounded-2xl border border-amber-200/80 p-6 sm:p-8 space-y-5">
-            <h2 className="text-2xl font-serif font-bold text-stone-900">
+          <div className="bg-[#1B1712] rounded-2xl border border-[#3A3122]/80 p-6 sm:p-8 space-y-5">
+            <h2 className="text-2xl font-serif font-bold text-[#EDE6DA]">
               Complete Step-by-Step Tour Itinerary
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
               {itinerarySteps.map((step, idx) => (
-                <div key={idx} className="flex items-start gap-4 p-4 rounded-xl bg-[#FAF6F0] border border-amber-100">
-                  <span className="px-2.5 py-1 rounded-md bg-[#0B1E33] text-amber-300 text-xs font-bold shrink-0">
+                <div key={idx} className="flex items-start gap-4 p-4 rounded-xl bg-[#14110C] border border-[#3A3122]">
+                  <span className="px-2.5 py-1 rounded-md bg-[#14110C] text-amber-300 text-xs font-bold shrink-0">
                     {step.time}
                   </span>
                   <div>
-                    <h3 className="text-sm sm:text-base font-bold text-stone-900">{step.title}</h3>
-                    <p className="text-xs sm:text-sm text-stone-600 mt-1 leading-relaxed">{step.description}</p>
+                    <h3 className="text-sm sm:text-base font-bold text-[#EDE6DA]">{step.title}</h3>
+                    <p className="text-xs sm:text-sm text-[#B8AB98] mt-1 leading-relaxed">{step.description}</p>
                   </div>
                 </div>
               ))}
@@ -885,30 +885,30 @@ export const CanonicalRouteView: React.FC<CanonicalRouteViewProps> = ({
       </section>
 
       {/* Route-Specific FAQs */}
-      <section className="w-full py-12 bg-white border-t border-amber-200/60">
+      <section className="w-full py-12 bg-[#1B1712] border-t border-[#3A3122]/60">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-16 space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
             <div>
-              <h2 className="text-2xl sm:text-3xl font-serif font-bold text-stone-900">
+              <h2 className="text-2xl sm:text-3xl font-serif font-bold text-[#EDE6DA]">
                 Frequently Asked Questions
               </h2>
-              <p className="text-sm text-stone-600 mt-1">
+              <p className="text-sm text-[#B8AB98] mt-1">
                 Verified answers for {routeSeo.h1}.
               </p>
             </div>
             <a
               href="/faq"
               onClick={(e) => handleLinkClick(e, '/faq')}
-              className="text-xs font-bold text-[#C2410C] hover:underline"
+              className="text-xs font-bold text-[#C9A24B] hover:underline"
             >
               View Full Dubai Safari FAQ Hub &rarr;
             </a>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {routeFaqs.slice(0, 6).map((faq, idx) => (
-              <article key={idx} className="p-5 rounded-xl bg-[#FAF6F0] border border-amber-200/70 space-y-2">
-                <h3 className="text-sm sm:text-base font-serif font-bold text-stone-900">{faq.question}</h3>
-                <p className="text-xs sm:text-sm text-stone-700 leading-relaxed">{faq.answer}</p>
+              <article key={idx} className="p-5 rounded-xl bg-[#14110C] border border-[#3A3122]/70 space-y-2">
+                <h3 className="text-sm sm:text-base font-serif font-bold text-[#EDE6DA]">{faq.question}</h3>
+                <p className="text-xs sm:text-sm text-[#CFC4B2] leading-relaxed">{faq.answer}</p>
               </article>
             ))}
           </div>
@@ -916,31 +916,31 @@ export const CanonicalRouteView: React.FC<CanonicalRouteViewProps> = ({
       </section>
 
       {/* Verified Guest Reviews */}
-      <section className="w-full py-12 bg-[#FAF6F0] border-t border-amber-200/60">
+      <section className="w-full py-12 bg-[#14110C] border-t border-[#3A3122]/60">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-16 space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <h2 className="text-2xl sm:text-3xl font-serif font-bold text-stone-900">
-                Verified Traveler Reviews (4.9 / 5.0)
+              <h2 className="text-2xl sm:text-3xl font-serif font-bold text-[#EDE6DA]">
+                Traveler reviews
               </h2>
-              <p className="text-xs sm:text-sm text-stone-600 mt-1">
+              <p className="text-xs sm:text-sm text-[#B8AB98] mt-1">
                 Feedback from guests booked directly via The Phoenix Business Bay dispatch.
               </p>
             </div>
             <button
               type="button"
               onClick={onOpenWriteReview}
-              className="min-h-[40px] px-4 py-2 rounded-lg border border-stone-300 bg-white hover:bg-stone-50 text-xs font-bold text-stone-800 cursor-pointer self-start sm:self-auto"
+              className="min-h-[40px] px-4 py-2 rounded-lg border border-[#3A3122] bg-[#1B1712] hover:bg-[#1B1712] text-xs font-bold text-[#E3DACB] cursor-pointer self-start sm:self-auto"
             >
               Write a Guest Review
             </button>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {reviewsList.slice(0, 3).map((rev) => (
-              <blockquote key={rev.id} className="p-5 rounded-xl bg-white border border-amber-100 shadow-xs space-y-3">
-                <p className="text-xs sm:text-sm text-stone-700 leading-relaxed">{rev.content}</p>
-                <footer className="text-xs text-stone-600 font-semibold">
-                  <strong className="text-stone-900">{rev.author}</strong> • {rev.location} ({rev.experienceType})
+              <blockquote key={rev.id} className="p-5 rounded-xl bg-[#1B1712] border border-[#3A3122] shadow-xs space-y-3">
+                <p className="text-xs sm:text-sm text-[#CFC4B2] leading-relaxed">{rev.content}</p>
+                <footer className="text-xs text-[#B8AB98] font-semibold">
+                  <strong className="text-[#EDE6DA]">{rev.author}</strong> • {rev.location} ({rev.experienceType})
                 </footer>
               </blockquote>
             ))}
@@ -949,9 +949,9 @@ export const CanonicalRouteView: React.FC<CanonicalRouteViewProps> = ({
       </section>
 
       {/* Internal Related Routes Cluster */}
-      <section className="w-full py-10 bg-white border-t border-amber-200/60">
+      <section className="w-full py-10 bg-[#1B1712] border-t border-[#3A3122]/60">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-16">
-          <h2 className="text-xl sm:text-2xl font-serif font-bold text-stone-900 mb-5">
+          <h2 className="text-xl sm:text-2xl font-serif font-bold text-[#EDE6DA] mb-5">
             Related Dubai Tours &amp; Experiences
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -963,12 +963,12 @@ export const CanonicalRouteView: React.FC<CanonicalRouteViewProps> = ({
                   key={relPath}
                   href={relPath}
                   onClick={(e) => handleLinkClick(e, relPath)}
-                  className="p-4 rounded-xl bg-[#FAF6F0] border border-stone-200 hover:border-[#C2410C] transition-colors group block"
+                  className="p-4 rounded-xl bg-[#14110C] border border-[#2E2820] hover:border-[#C9A24B] transition-colors group block"
                 >
-                  <h3 className="text-sm font-serif font-bold text-stone-900 group-hover:text-[#C2410C]">
+                  <h3 className="text-sm font-serif font-bold text-[#EDE6DA] group-hover:text-[#C9A24B]">
                     {meta.h1}
                   </h3>
-                  <p className="text-xs text-stone-600 mt-1 line-clamp-2">{meta.description}</p>
+                  <p className="text-xs text-[#B8AB98] mt-1 line-clamp-2">{meta.description}</p>
                 </a>
               );
             })}

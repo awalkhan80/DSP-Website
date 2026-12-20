@@ -95,14 +95,14 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({ isOpen, onClos
         aria-labelledby="admin-login-heading"
       >
         {/* Top Gold Accent Bar */}
-        <div className="h-1.5 w-full bg-gradient-to-r from-amber-600 via-amber-400 to-amber-600 shrink-0"></div>
+        <div className="h-1.5 w-full bg-gradient-to-r from-amber-600 via-amber-400 to-[#6E5626] shrink-0"></div>
 
         {/* Close Button */}
         <button
           onClick={onClose}
           type="button"
           aria-label="Close Admin Login"
-          className="absolute top-3.5 right-3.5 text-stone-400 hover:text-white w-10 h-10 flex items-center justify-center rounded-lg hover:bg-stone-800 transition-colors cursor-pointer z-10"
+          className="absolute top-3.5 right-3.5 text-[#968A76] hover:text-white w-10 h-10 flex items-center justify-center rounded-lg hover:bg-[#211B14] transition-colors cursor-pointer z-10"
         >
           <MaterialIcon name="close" className="text-[20px]" />
         </button>
@@ -110,13 +110,13 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({ isOpen, onClos
         <div className="p-5 sm:p-8 overflow-y-auto flex-1">
           {/* Header Brand */}
           <div className="flex flex-col items-center text-center mb-6">
-            <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-500/20 to-stone-900 border border-amber-500/40 flex items-center justify-center mb-3 shadow-inner">
+            <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-500/20 to-[#100E0A] border border-amber-500/40 flex items-center justify-center mb-3 shadow-inner">
               <MaterialIcon name="admin_panel_settings" className="text-[30px] text-amber-400" />
             </div>
             <h2 id="admin-login-heading" className="text-xl font-bold font-serif text-white tracking-wide">
               Operator Admin Portal
             </h2>
-            <p className="text-xs text-stone-400 mt-1">
+            <p className="text-xs text-[#968A76] mt-1">
               The Phoenix Desert Safari Dubai • Direct Fleet CMS
             </p>
             <div className="mt-2 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-[10px] text-amber-300 font-medium">
@@ -151,11 +151,11 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({ isOpen, onClos
           {/* Login Form */}
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="block text-xs font-semibold text-stone-300 mb-1.5">
+              <label className="block text-xs font-semibold text-[#CFC4B2] mb-1.5">
                 Admin Username / Email
               </label>
               <div className="relative">
-                <MaterialIcon name="mail" className="absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400 text-[18px]" />
+                <MaterialIcon name="mail" className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#968A76] text-[18px]" />
                 <input
                   type="email"
                   value={username}
@@ -165,20 +165,20 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({ isOpen, onClos
                   autoComplete="username"
                   required
                   disabled={lockoutSeconds > 0 || isLoading}
-                  className="w-full pl-10 pr-3 py-2.5 bg-stone-900/90 border border-stone-700 rounded-xl text-sm text-white placeholder:text-stone-500 focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="w-full pl-10 pr-3 py-2.5 bg-stone-900/90 border border-[#3A3122] rounded-xl text-sm text-white placeholder:text-[#A79A86] focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                 />
               </div>
             </div>
 
             <div>
               <div className="flex items-center justify-between mb-1.5">
-                <label className="text-xs font-semibold text-stone-300">
+                <label className="text-xs font-semibold text-[#CFC4B2]">
                   Password
                 </label>
-                <span className="text-[10px] text-stone-400">Case-sensitive</span>
+                <span className="text-[10px] text-[#968A76]">Case-sensitive</span>
               </div>
               <div className="relative">
-                <MaterialIcon name="lock" className="absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400 text-[18px]" />
+                <MaterialIcon name="lock" className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#968A76] text-[18px]" />
                 <input
                   type={showPassword ? 'text' : 'password'}
                   value={password}
@@ -188,13 +188,13 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({ isOpen, onClos
                   autoComplete="current-password"
                   required
                   disabled={lockoutSeconds > 0 || isLoading}
-                  className="w-full pl-10 pr-10 py-2.5 bg-stone-900/90 border border-stone-700 rounded-xl text-sm text-white placeholder:text-stone-500 focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400 transition-colors disabled:opacity-50 disabled:cursor-not-allowed font-mono"
+                  className="w-full pl-10 pr-10 py-2.5 bg-stone-900/90 border border-[#3A3122] rounded-xl text-sm text-white placeholder:text-[#A79A86] focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400 transition-colors disabled:opacity-50 disabled:cursor-not-allowed font-mono"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
                   aria-label={showPassword ? 'Hide password' : 'Show password'}
-                  className="absolute right-1.5 top-1/2 -translate-y-1/2 w-9 h-9 flex items-center justify-center text-stone-400 hover:text-white transition-colors cursor-pointer"
+                  className="absolute right-1.5 top-1/2 -translate-y-1/2 w-9 h-9 flex items-center justify-center text-[#968A76] hover:text-white transition-colors cursor-pointer"
                 >
                   <MaterialIcon name={showPassword ? 'visibility_off' : 'visibility'} className="text-[18px]" />
                 </button>
@@ -202,12 +202,12 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({ isOpen, onClos
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
-              <label className="flex items-center gap-2 cursor-pointer text-xs text-stone-300 min-h-[36px]">
+              <label className="flex items-center gap-2 cursor-pointer text-xs text-[#CFC4B2] min-h-[36px]">
                 <input
                   type="checkbox"
                   checked={rememberMe}
                   onChange={(e) => setRememberMe(e.target.checked)}
-                  className="rounded border-stone-700 bg-stone-900 text-amber-500 focus:ring-amber-400 focus:ring-offset-stone-900"
+                  className="rounded border-[#3A3122] bg-[#100E0A] text-amber-500 focus:ring-amber-400 focus:ring-offset-stone-900"
                 />
                 <span>Remember session on this device</span>
               </label>
@@ -226,7 +226,7 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({ isOpen, onClos
             <button
               type="submit"
               disabled={lockoutSeconds > 0 || isLoading}
-              className="w-full mt-2 py-3 px-4 min-h-[48px] rounded-xl bg-gradient-to-r from-amber-600 via-amber-500 to-amber-600 hover:from-amber-500 hover:to-amber-500 text-stone-950 font-bold text-sm shadow-lg shadow-amber-900/30 transition-all cursor-pointer hover:scale-[1.01] active:scale-[0.99] disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+              className="w-full mt-2 py-3 px-4 min-h-[48px] rounded-xl bg-gradient-to-r from-amber-600 via-[#8A6D2F] to-[#6E5626] hover:from-[#8A6D2F] hover:to-amber-500 text-[#EDE6DA] font-bold text-sm shadow-lg shadow-amber-900/30 transition-all cursor-pointer hover:scale-[1.01] active:scale-[0.99] disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
             >
               {isLoading ? (
                 <>
@@ -243,8 +243,8 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({ isOpen, onClos
           </form>
 
           {/* Quick Helper Credentials Note */}
-          <div className="mt-5 p-3 rounded-xl bg-stone-900/60 border border-stone-800 text-[11px] text-stone-400 flex flex-col gap-1">
-            <div className="flex items-center justify-between text-stone-300 font-medium">
+          <div className="mt-5 p-3 rounded-xl bg-stone-900/60 border border-[#2E2820] text-[11px] text-[#968A76] flex flex-col gap-1">
+            <div className="flex items-center justify-between text-[#CFC4B2] font-medium">
               <span className="flex items-center gap-1">
 <MaterialIcon name="key" className="text-[14px] text-amber-400" />
                 Authorized Operator Credentials:
@@ -256,7 +256,7 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({ isOpen, onClos
                 Click to Insert
               </button>
             </div>
-            <div className="font-mono text-stone-300 text-[10px] mt-0.5 space-y-0.5 bg-stone-950/60 p-2 rounded">
+            <div className="font-mono text-[#CFC4B2] text-[10px] mt-0.5 space-y-0.5 bg-stone-950/60 p-2 rounded">
               <div>Username: <span className="text-amber-300 font-semibold">{ADMIN_CREDENTIALS.email}</span></div>
               <div>Password: <span className="text-amber-300 font-semibold">{ADMIN_CREDENTIALS.password}</span></div>
             </div>
@@ -267,7 +267,7 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({ isOpen, onClos
             <button
               type="button"
               onClick={onClose}
-              className="text-xs text-stone-400 hover:text-stone-200 transition-colors inline-flex items-center gap-1 cursor-pointer"
+              className="text-xs text-[#968A76] hover:text-stone-200 transition-colors inline-flex items-center gap-1 cursor-pointer"
             >
               <MaterialIcon name="arrow_back" className="text-[14px]" />
               <span>Return to Dubai Safari Storefront</span>
@@ -276,12 +276,12 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({ isOpen, onClos
         </div>
 
         {/* Footer Security Badges */}
-        <div className="bg-[#12100F] px-5 sm:px-6 py-2.5 border-t border-stone-800 flex flex-wrap items-center justify-between gap-2 text-[10px] text-stone-400 shrink-0 pb-safe">
+        <div className="bg-[#12100F] px-5 sm:px-6 py-2.5 border-t border-[#2E2820] flex flex-wrap items-center justify-between gap-2 text-[10px] text-[#968A76] shrink-0 pb-safe">
           <span className="flex items-center gap-1">
 <MaterialIcon name="shield" className="text-[12px] text-emerald-400" />
             Brute-Force Rate Limiting Active
           </span>
-          <span className="text-stone-400 font-mono">DTCM-LIC-#094881</span>
+          <span className="text-[#968A76] font-mono">DTCM-LIC-#094881</span>
         </div>
       </div>
     </div>

@@ -173,23 +173,23 @@ export const ChatbotManagerTab: React.FC<ChatbotManagerTabProps> = ({
 
   return (
     <div className="space-y-6">
-      <div className="bg-white p-4 sm:p-6 rounded-2xl border border-[#E9E1DF] shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="bg-[#1B1712] p-4 sm:p-6 rounded-2xl border border-[#2E2820] shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="min-w-0">
-          <h3 className="font-serif font-bold text-lg sm:text-xl text-[#1E1B1A]">
+          <h3 className="font-serif font-bold text-lg sm:text-xl text-[#EDE6DA]">
             AI Concierge &amp; Conversations Manager
           </h3>
-          <p className="text-xs text-[#554336] mt-1">
+          <p className="text-xs text-[#B8AB98] mt-1">
             Configure Phoenix AI Concierge behavior, inspect visitor transcripts, and monitor live quote logs.
           </p>
         </div>
-        <div className="flex items-center gap-1.5 bg-[#F5ECEA] p-1 rounded-xl overflow-x-auto max-w-full scrollbar-none shrink-0">
+        <div className="flex items-center gap-1.5 bg-[#1B1712] p-1 rounded-xl overflow-x-auto max-w-full scrollbar-none shrink-0">
           {(['settings', 'conversations', 'logs'] as const).map((tab) => (
             <button
               key={tab}
               type="button"
               onClick={() => setSubTab(tab)}
               className={`px-3.5 py-2 min-h-[38px] rounded-lg text-xs font-bold capitalize transition-colors cursor-pointer shrink-0 ${
-                subTab === tab ? 'bg-[#8D4B00] text-white' : 'text-stone-700 hover:text-stone-900'
+                subTab === tab ? 'bg-[#8A6D2F] text-white' : 'text-[#CFC4B2] hover:text-[#EDE6DA]'
               }`}
             >
               {tab}
@@ -199,12 +199,12 @@ export const ChatbotManagerTab: React.FC<ChatbotManagerTabProps> = ({
       </div>
 
       {statusMsg && (
-        <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold">
+        <div className="p-3 rounded-xl bg-[#16211A] border border-[#2A3A2E] text-emerald-300 text-xs font-semibold">
           {statusMsg}
         </div>
       )}
       {errorMsg && (
-        <div className="p-3 rounded-xl bg-red-50 border border-red-200 text-red-800 text-xs font-semibold">
+        <div className="p-3 rounded-xl bg-[#2A1714] border border-[#40231E] text-red-300 text-xs font-semibold">
           {errorMsg}
         </div>
       )}
@@ -212,74 +212,74 @@ export const ChatbotManagerTab: React.FC<ChatbotManagerTabProps> = ({
       {subTab === 'settings' && (
         <form
           onSubmit={handleSaveSettings}
-          className="bg-white p-4 sm:p-6 rounded-2xl border border-[#E9E1DF] shadow-xs space-y-4"
+          className="bg-[#1B1712] p-4 sm:p-6 rounded-2xl border border-[#2E2820] shadow-xs space-y-4"
         >
-          <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-stone-100">
+          <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#2E2820]">
             <div className="flex items-center gap-3">
               <label className="flex items-center gap-2 cursor-pointer">
                 <input
                   type="checkbox"
                   checked={settings.enabled}
                   onChange={(e) => setSettings({ ...settings, enabled: e.target.checked })}
-                  className="rounded border-stone-300 text-[#8D4B00]"
+                  className="rounded border-[#3A3122] text-[#C9A24B]"
                 />
-                <span className="text-xs font-bold text-stone-900">
+                <span className="text-xs font-bold text-[#EDE6DA]">
                   Enable Storefront AI Concierge Widget
                 </span>
               </label>
             </div>
-            <div className="text-[11px] font-semibold text-stone-600">
-              Engine: <span className="text-[#8D4B00]">{activeModel || 'gemini-4-hydrogen'}</span> •{' '}
+            <div className="text-[11px] font-semibold text-[#B8AB98]">
+              Engine: <span className="text-[#C9A24B]">{activeModel || 'gemini-4-hydrogen'}</span> •{' '}
               {geminiConfigured ? 'Gemini Connected' : 'Knowledge Base Grounded Mode'}
             </div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="block text-[11px] font-bold uppercase text-stone-600 mb-1">
+              <label className="block text-[11px] font-bold uppercase text-[#B8AB98] mb-1">
                 Assistant Display Name
               </label>
               <input
                 type="text"
                 value={settings.botName}
                 onChange={(e) => setSettings({ ...settings, botName: e.target.value })}
-                className="w-full px-3 py-2 rounded-lg border border-stone-200 text-xs text-stone-900"
+                className="w-full px-3 py-2 rounded-lg border border-[#2E2820] text-xs text-[#EDE6DA]"
               />
             </div>
             <div>
-              <label className="block text-[11px] font-bold uppercase text-stone-600 mb-1">
+              <label className="block text-[11px] font-bold uppercase text-[#B8AB98] mb-1">
                 Response Tone
               </label>
               <input
                 type="text"
                 value={settings.tone}
                 onChange={(e) => setSettings({ ...settings, tone: e.target.value })}
-                className="w-full px-3 py-2 rounded-lg border border-stone-200 text-xs text-stone-900"
+                className="w-full px-3 py-2 rounded-lg border border-[#2E2820] text-xs text-[#EDE6DA]"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-[11px] font-bold uppercase text-stone-600 mb-1">
+            <label className="block text-[11px] font-bold uppercase text-[#B8AB98] mb-1">
               Welcome Message
             </label>
             <textarea
               rows={3}
               value={settings.welcomeMessage}
               onChange={(e) => setSettings({ ...settings, welcomeMessage: e.target.value })}
-              className="w-full px-3 py-2 rounded-lg border border-stone-200 text-xs text-stone-900"
+              className="w-full px-3 py-2 rounded-lg border border-[#2E2820] text-xs text-[#EDE6DA]"
             />
           </div>
 
           <div>
-            <label className="block text-[11px] font-bold uppercase text-stone-600 mb-1">
+            <label className="block text-[11px] font-bold uppercase text-[#B8AB98] mb-1">
               System Instructions
             </label>
             <textarea
               rows={5}
               value={settings.systemInstructions}
               onChange={(e) => setSettings({ ...settings, systemInstructions: e.target.value })}
-              className="w-full px-3 py-2 rounded-lg border border-stone-200 text-xs text-stone-900 font-mono"
+              className="w-full px-3 py-2 rounded-lg border border-[#2E2820] text-xs text-[#EDE6DA] font-mono"
             />
           </div>
 
@@ -287,7 +287,7 @@ export const ChatbotManagerTab: React.FC<ChatbotManagerTabProps> = ({
             <button
               type="submit"
               disabled={saving}
-              className="w-full sm:w-auto px-5 py-2.5 min-h-[44px] rounded-lg bg-[#8D4B00] hover:bg-[#B15F00] text-white text-xs font-bold uppercase tracking-wider cursor-pointer disabled:opacity-50"
+              className="w-full sm:w-auto px-5 py-2.5 min-h-[44px] rounded-lg bg-[#8A6D2F] hover:bg-[#8A6D2F] text-white text-xs font-bold uppercase tracking-wider cursor-pointer disabled:opacity-50"
             >
               {saving ? 'Saving...' : 'Save Chatbot Settings'}
             </button>
@@ -297,63 +297,63 @@ export const ChatbotManagerTab: React.FC<ChatbotManagerTabProps> = ({
 
       {subTab === 'conversations' && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div className="lg:col-span-5 bg-white p-5 rounded-2xl border border-[#E9E1DF] shadow-xs space-y-3">
+          <div className="lg:col-span-5 bg-[#1B1712] p-5 rounded-2xl border border-[#2E2820] shadow-xs space-y-3">
             <div className="flex items-center justify-between">
-              <h4 className="font-bold text-sm text-[#1E1B1A]">
+              <h4 className="font-bold text-sm text-[#EDE6DA]">
                 Conversations ({conversations.length})
               </h4>
               <button
                 type="button"
                 onClick={handleClearResolved}
-                className="text-[11px] font-bold text-[#8D4B00] hover:underline cursor-pointer"
+                className="text-[11px] font-bold text-[#C9A24B] hover:underline cursor-pointer"
               >
                 Clear Resolved
               </button>
             </div>
-            <div className="divide-y divide-stone-100 max-h-[460px] overflow-y-auto">
+            <div className="divide-y divide-[#2E2820] max-h-[460px] overflow-y-auto">
               {conversations.length === 0 ? (
-                <p className="text-xs text-stone-500 py-4">No conversations recorded yet.</p>
+                <p className="text-xs text-[#A79A86] py-4">No conversations recorded yet.</p>
               ) : (
                 conversations.map((conv) => (
                   <div
                     key={conv.id}
                     onClick={() => setSelectedConv(conv)}
                     className={`py-3 px-2 rounded-lg cursor-pointer transition-colors ${
-                      selectedConv?.id === conv.id ? 'bg-amber-50' : 'hover:bg-stone-50'
+                      selectedConv?.id === conv.id ? 'bg-[#241E16]' : 'hover:bg-[#1B1712]'
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-xs font-bold text-stone-900 truncate">
+                      <span className="text-xs font-bold text-[#EDE6DA] truncate">
                         {conv.customerDetails?.name || conv.id}
                       </span>
                       <span
                         className={`text-[10px] px-2 py-0.5 rounded-full font-bold ${
                           conv.status === 'resolved'
-                            ? 'bg-emerald-50 text-emerald-700'
-                            : 'bg-amber-100 text-[#8D4B00]'
+                            ? 'bg-[#16211A] text-emerald-400'
+                            : 'bg-[#2A2118] text-[#C9A24B]'
                         }`}
                       >
                         {conv.status || 'open'}
                       </span>
                     </div>
-                    <p className="text-[11px] text-stone-600 truncate mt-1">{conv.preview}</p>
+                    <p className="text-[11px] text-[#B8AB98] truncate mt-1">{conv.preview}</p>
                   </div>
                 ))
               )}
             </div>
           </div>
 
-          <div className="lg:col-span-7 bg-white p-4 sm:p-5 rounded-2xl border border-[#E9E1DF] shadow-xs min-w-0">
+          <div className="lg:col-span-7 bg-[#1B1712] p-4 sm:p-5 rounded-2xl border border-[#2E2820] shadow-xs min-w-0">
             {!selectedConv ? (
-              <p className="text-xs text-stone-500 py-8 text-center">
+              <p className="text-xs text-[#A79A86] py-8 text-center">
                 Select a conversation on the left to inspect its messages.
               </p>
             ) : (
               <div className="space-y-4">
-                <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-stone-100">
+                <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#2E2820]">
                   <div className="min-w-0">
-                    <h4 className="font-bold text-sm text-stone-900 truncate">{selectedConv.id}</h4>
-                    <span className="text-[11px] text-stone-500">
+                    <h4 className="font-bold text-sm text-[#EDE6DA] truncate">{selectedConv.id}</h4>
+                    <span className="text-[11px] text-[#A79A86]">
                       {selectedConv.messageCount || selectedConv.messages?.length || 0} messages
                     </span>
                   </div>
@@ -361,14 +361,14 @@ export const ChatbotManagerTab: React.FC<ChatbotManagerTabProps> = ({
                     <button
                       type="button"
                       onClick={() => handleToggleConvStatus(selectedConv.id, selectedConv.status)}
-                      className="px-3 py-2 min-h-[38px] rounded-lg bg-amber-50 hover:bg-amber-100 text-[#8D4B00] text-xs font-bold cursor-pointer"
+                      className="px-3 py-2 min-h-[38px] rounded-lg bg-[#241E16] hover:bg-[#2A2118] text-[#C9A24B] text-xs font-bold cursor-pointer"
                     >
                       Mark {selectedConv.status === 'resolved' ? 'Open' : 'Resolved'}
                     </button>
                     <button
                       type="button"
                       onClick={() => handleDeleteConv(selectedConv.id)}
-                      className="px-3 py-2 min-h-[38px] rounded-lg bg-red-50 hover:bg-red-100 text-red-700 text-xs font-bold cursor-pointer"
+                      className="px-3 py-2 min-h-[38px] rounded-lg bg-[#2A1714] hover:bg-[#331B16] text-red-300 text-xs font-bold cursor-pointer"
                     >
                       Delete
                     </button>
@@ -380,11 +380,11 @@ export const ChatbotManagerTab: React.FC<ChatbotManagerTabProps> = ({
                       key={m.id || idx}
                       className={`p-3 rounded-xl text-xs whitespace-pre-line break-words ${
                         m.sender === 'user'
-                          ? 'bg-stone-100 text-stone-900 ml-3 sm:ml-8'
-                          : 'bg-amber-50/70 text-stone-800 mr-3 sm:mr-8 border border-amber-100'
+                          ? 'bg-[#211B14] text-[#EDE6DA] ml-3 sm:ml-8'
+                          : 'bg-amber-50/70 text-[#E3DACB] mr-3 sm:mr-8 border border-[#3A3122]'
                       }`}
                     >
-                      <span className="font-bold block text-[10px] uppercase text-stone-500 mb-1">
+                      <span className="font-bold block text-[10px] uppercase text-[#A79A86] mb-1">
                         {m.sender === 'user' ? 'Visitor' : 'Concierge'}
                       </span>
                       {m.text}
@@ -398,33 +398,33 @@ export const ChatbotManagerTab: React.FC<ChatbotManagerTabProps> = ({
       )}
 
       {subTab === 'logs' && (
-        <div className="bg-white p-4 sm:p-6 rounded-2xl border border-[#E9E1DF] shadow-xs space-y-4">
+        <div className="bg-[#1B1712] p-4 sm:p-6 rounded-2xl border border-[#2E2820] shadow-xs space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h4 className="font-bold text-sm text-[#1E1B1A]">
+            <h4 className="font-bold text-sm text-[#EDE6DA]">
               Recent Interaction Logs ({logs.length})
             </h4>
             <button
               type="button"
               onClick={handleClearLogs}
-              className="px-3 py-2 min-h-[38px] rounded-lg bg-red-50 hover:bg-red-100 text-red-700 text-xs font-bold cursor-pointer"
+              className="px-3 py-2 min-h-[38px] rounded-lg bg-[#2A1714] hover:bg-[#331B16] text-red-300 text-xs font-bold cursor-pointer"
             >
               Clear Logs
             </button>
           </div>
           {logs.length === 0 ? (
-            <p className="text-xs text-stone-500 py-4">No activity logs yet.</p>
+            <p className="text-xs text-[#A79A86] py-4">No activity logs yet.</p>
           ) : (
-            <div className="divide-y divide-stone-100 max-h-[480px] overflow-y-auto">
+            <div className="divide-y divide-[#2E2820] max-h-[480px] overflow-y-auto">
               {logs.map((log) => (
                 <div key={log.id} className="py-3 space-y-1">
-                  <div className="flex items-center justify-between text-[11px] text-stone-500">
-                    <span className="font-bold text-[#8D4B00]">{log.category}</span>
+                  <div className="flex items-center justify-between text-[11px] text-[#A79A86]">
+                    <span className="font-bold text-[#C9A24B]">{log.category}</span>
                     <span>
                       {log.timeFormatted} • {log.model}
                     </span>
                   </div>
-                  <p className="text-xs font-semibold text-stone-900">Guest: {log.userMessage}</p>
-                  <p className="text-xs text-stone-600 line-clamp-3">Reply: {log.agentReply}</p>
+                  <p className="text-xs font-semibold text-[#EDE6DA]">Guest: {log.userMessage}</p>
+                  <p className="text-xs text-[#B8AB98] line-clamp-3">Reply: {log.agentReply}</p>
                 </div>
               ))}
             </div>

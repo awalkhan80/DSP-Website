@@ -28,7 +28,7 @@ export const NewYearsEveSection: React.FC<NewYearsEveSectionProps> = ({
   if (!nyeTour) return null;
 
   return (
-    <section id="nye-special" className="w-full py-12 sm:py-16 bg-gradient-to-b from-[#0B1E33] via-[#071727] to-[#0B1E33] text-white border-b border-amber-500/30 scroll-mt-24 relative overflow-hidden">
+    <section id="nye-special" className="w-full py-12 sm:py-16 bg-gradient-to-b from-[#14110C] via-[#100E0A] to-[#14110C] text-white border-b border-amber-500/30 scroll-mt-24 relative overflow-hidden">
       {/* Decorative Glow */}
       <div className="absolute top-0 right-1/4 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
 
@@ -42,7 +42,7 @@ export const NewYearsEveSection: React.FC<NewYearsEveSectionProps> = ({
           <h2 className="text-3xl sm:text-5xl font-serif font-bold tracking-tight text-white">
             {nyeTour.title}
           </h2>
-          <p className="text-sm sm:text-base text-stone-300 leading-relaxed">
+          <p className="text-sm sm:text-base text-[#CFC4B2] leading-relaxed">
             Ring in 2027 with front-row waterfront views of the world-famous Burj Khalifa midnight fireworks.
             Choose between Lower Deck and Upper Deck dining experiences.
           </p>
@@ -51,7 +51,7 @@ export const NewYearsEveSection: React.FC<NewYearsEveSectionProps> = ({
         {/* Featured Card */}
         <div className="bg-stone-900/90 rounded-3xl overflow-hidden border border-amber-500/30 shadow-2xl grid grid-cols-1 lg:grid-cols-12 gap-0 max-w-6xl mx-auto">
           {/* Left: Image / Slideshow */}
-          <div className="lg:col-span-6 relative min-h-[320px] lg:min-h-full bg-stone-950 overflow-hidden">
+          <div className="lg:col-span-6 relative min-h-[320px] lg:min-h-full bg-[#100E0A] overflow-hidden">
             <img
               src={nyeTour.image}
               alt={nyeTour.altText || nyeTour.title}
@@ -63,10 +63,10 @@ export const NewYearsEveSection: React.FC<NewYearsEveSectionProps> = ({
             />
             <div className="absolute inset-0 bg-gradient-to-t from-stone-950 via-transparent to-black/30"></div>
             <div className="absolute top-4 left-4 flex flex-wrap gap-2">
-              <span className="px-3.5 py-1.5 rounded-full bg-gradient-to-r from-[#B45309] to-purple-800 text-white text-xs font-extrabold uppercase tracking-wider shadow-lg">
+              <span className="px-3.5 py-1.5 rounded-full bg-gradient-to-r from-[#8A6D2F] to-purple-800 text-white text-xs font-extrabold uppercase tracking-wider shadow-lg">
                 {nyeTour.badge}
               </span>
-              <span className="px-3.5 py-1.5 rounded-full bg-white/95 backdrop-blur-md text-stone-900 text-xs font-bold shadow-md">
+              <span className="px-3.5 py-1.5 rounded-full bg-[#171410]/95 backdrop-blur-md text-[#EDE6DA] text-xs font-bold shadow-md">
                 {nyeTour.duration}
               </span>
             </div>
@@ -76,7 +76,7 @@ export const NewYearsEveSection: React.FC<NewYearsEveSectionProps> = ({
           <div className="lg:col-span-6 p-6 sm:p-10 flex flex-col justify-between space-y-6">
             <div className="space-y-4">
               <div className="flex items-center justify-between">
-                <span className="text-xs uppercase font-bold tracking-widest text-[#38BDF8]">
+                <span className="text-xs uppercase font-bold tracking-widest text-[#C9A24B]">
                   {nyeTour.categoryLabel}
                 </span>
                 <span className="text-xs font-semibold text-emerald-300 bg-emerald-950/80 px-3 py-1 rounded-full border border-emerald-700/60">
@@ -87,19 +87,19 @@ export const NewYearsEveSection: React.FC<NewYearsEveSectionProps> = ({
               <h3 className="text-xl sm:text-2xl font-serif font-bold text-white leading-snug">
                 {nyeTour.title}
               </h3>
-              <p className="text-xs sm:text-sm text-stone-300 leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#CFC4B2] leading-relaxed">
                 {nyeTour.description}
               </p>
 
               {/* Deck Pricing Options Box */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-                <div className="p-4 rounded-2xl bg-stone-800/80 border border-stone-700 flex flex-col justify-between">
+                <div className="p-4 rounded-2xl bg-stone-800/80 border border-[#3A3122] flex flex-col justify-between">
                   <div className="text-xs font-bold text-amber-300 uppercase tracking-wider">Lower Deck Seating</div>
                   <div className="my-2 flex items-baseline gap-1">
                     <span className="text-2xl font-bold font-serif text-white">{formatPrice(900)}</span>
-                    <span className="text-[11px] text-stone-300">(AED 900)</span>
+                    <span className="text-[11px] text-[#CFC4B2]">(AED 900)</span>
                   </div>
-                  <span className="text-[11px] text-stone-300">Cozy indoor air-conditioned deck with buffet access</span>
+                  <span className="text-[11px] text-[#CFC4B2]">Cozy indoor air-conditioned deck with buffet access</span>
                 </div>
 
                 <div className="p-4 rounded-2xl bg-gradient-to-br from-amber-950/60 to-stone-800/80 border border-amber-500/50 flex flex-col justify-between shadow-lg">
@@ -116,7 +116,7 @@ export const NewYearsEveSection: React.FC<NewYearsEveSectionProps> = ({
               </div>
 
               {/* Highlights */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-stone-300 pt-2">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-[#CFC4B2] pt-2">
                 {nyeTour.highlights.slice(0, 4).map((h, i) => (
                   <div key={i} className="flex items-center gap-2">
                     <MaterialIcon name="check_circle" className="text-amber-400 text-[16px] shrink-0" />
@@ -127,18 +127,18 @@ export const NewYearsEveSection: React.FC<NewYearsEveSectionProps> = ({
             </div>
 
             {/* Action Buttons */}
-            <div className="pt-4 border-t border-stone-800 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+            <div className="pt-4 border-t border-[#2E2820] flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
               <button
                 type="button"
                 onClick={() => onViewItinerary(nyeTour.id)}
-                className="flex-1 min-h-[46px] px-5 py-3 rounded-xl bg-stone-800 hover:bg-stone-700 text-white text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer text-center"
+                className="flex-1 min-h-[46px] px-5 py-3 rounded-xl bg-[#171410] hover:bg-stone-700 text-white text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer text-center"
               >
                 View Itinerary &amp; Gallery
               </button>
               <button
                 type="button"
                 onClick={() => onBookExperience(nyeTour.id)}
-                className="flex-1 min-h-[46px] px-6 py-3 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-stone-950 font-extrabold text-xs uppercase tracking-wider shadow-lg shadow-amber-500/30 transition-all cursor-pointer text-center flex items-center justify-center gap-2"
+                className="flex-1 min-h-[46px] px-6 py-3 rounded-xl bg-gradient-to-r from-[#8A6D2F] to-[#6E5626] hover:from-amber-600 hover:to-amber-700 text-[#EDE6DA] font-extrabold text-xs uppercase tracking-wider shadow-lg shadow-black/30 transition-all cursor-pointer text-center flex items-center justify-center gap-2"
               >
                 <span>Book NYE Cruise Now</span>
                 <MaterialIcon name="arrow_forward" className="text-[18px]" />

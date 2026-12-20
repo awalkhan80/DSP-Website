@@ -15,7 +15,7 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({ reviews, onOpenW
     : reviews.filter((r) => r.experienceType.toLowerCase().includes(filter.toLowerCase()));
 
   return (
-    <section id="reviews" className="w-full py-12 sm:py-16 bg-[#F5ECE1] scroll-mt-24">
+    <section id="reviews" className="w-full py-12 sm:py-16 bg-[#1B1712] scroll-mt-24">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-16">
         {/* Review Header Badge */}
         <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between mb-8 sm:mb-10 gap-4">
@@ -26,21 +26,21 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({ reviews, onOpenW
                   <MaterialIcon name="star" key={i} className="text-[20px] sm:text-[24px]" style={{ fontVariationSettings:"'FILL' 1" }} />
                 ))}
               </div>
-              <span className="text-base sm:text-xl text-stone-900 font-bold ml-1 font-serif">
-                4.9 / 5.0 Official Rating (2,450+ Reviews)
+              <span className="text-base sm:text-xl text-[#EDE6DA] font-bold ml-1 font-serif">
+                What guests say after the safari
               </span>
             </div>
-            <h2 className="text-2xl sm:text-4xl text-stone-900 font-semibold font-serif">
+            <h2 className="text-2xl sm:text-4xl text-[#EDE6DA] font-semibold font-serif">
               Verified Google Guest Experiences
             </h2>
-            <p className="text-sm text-stone-600 mt-1">
+            <p className="text-sm text-[#B8AB98] mt-1">
               Real testimonials from tourists and VIP clients exploring Dubai with The Phoenix.
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 w-full sm:w-auto">
             <a
-              className="min-h-[44px] px-4 py-2.5 rounded-full bg-white border border-stone-200 text-stone-800 hover:text-[#C2410C] flex items-center justify-center gap-2 text-xs font-semibold transition-colors shadow-sm"
+              className="min-h-[44px] px-4 py-2.5 rounded-full bg-[#1B1712] border border-[#2E2820] text-[#E3DACB] hover:text-[#C9A24B] flex items-center justify-center gap-2 text-xs font-semibold transition-colors shadow-sm"
               href="https://instagram.com"
               target="_blank"
               rel="noopener noreferrer"
@@ -51,7 +51,7 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({ reviews, onOpenW
             <button
               type="button"
               onClick={onOpenWriteReview}
-              className="min-h-[44px] px-4 py-2.5 rounded-full bg-gradient-to-r from-[#C2410C] to-[#B45309] hover:from-[#9A3412] hover:to-[#C2410C] text-white flex items-center justify-center gap-2 text-xs font-bold shadow-md shadow-orange-500/20 transition-all cursor-pointer"
+              className="min-h-[44px] px-4 py-2.5 rounded-full bg-gradient-to-r from-[#8A6D2F] to-[#8A6D2F] hover:from-[#6E5626] hover:to-[#8A6D2F] text-white flex items-center justify-center gap-2 text-xs font-bold shadow-md shadow-black/20 transition-all cursor-pointer"
             >
               <MaterialIcon name="reviews" className="text-[18px]" />
               <span>Write a Google Review</span>
@@ -61,7 +61,7 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({ reviews, onOpenW
 
         {/* Filter tags */}
         <div className="flex items-center gap-2 overflow-x-auto pb-4 mb-2 scrollbar-none">
-          <span className="text-xs text-stone-600 font-semibold uppercase tracking-wider mr-1 shrink-0">
+          <span className="text-xs text-[#B8AB98] font-semibold uppercase tracking-wider mr-1 shrink-0">
             Filter:
           </span>
           {[
@@ -76,8 +76,8 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({ reviews, onOpenW
               onClick={() => setFilter(tab.id)}
               className={`min-h-[40px] px-3.5 py-2 rounded-full text-xs font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                 filter === tab.id
-                  ? 'bg-stone-900 text-white font-bold'
-                  : 'bg-white/80 text-stone-700 hover:bg-white'
+                  ? 'bg-[#100E0A] text-white font-bold'
+                  : 'bg-[#171410]/80 text-[#CFC4B2] hover:bg-[#211B14]'
               }`}
             >
               {tab.label}
@@ -90,7 +90,7 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({ reviews, onOpenW
           {filteredReviews.map((rev) => (
             <div
               key={rev.id}
-              className="p-5 sm:p-6 rounded-2xl bg-white border border-amber-100 flex flex-col justify-between shadow-[0_4px_16px_rgba(0,0,0,0.04)] hover:shadow-md transition-shadow min-w-0"
+              className="p-5 sm:p-6 rounded-2xl bg-[#1B1712] border border-[#3A3122] flex flex-col justify-between shadow-[0_4px_16px_rgba(0,0,0,0.04)] hover:shadow-md transition-shadow min-w-0"
             >
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
@@ -99,24 +99,24 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({ reviews, onOpenW
                       <MaterialIcon name="star" key={i} className="text-[18px]" style={{ fontVariationSettings:"'FILL' 1" }} />
                     ))}
                   </div>
-                  <span className="text-[11px] text-emerald-800 font-bold bg-emerald-50 px-2 py-0.5 rounded">
+                  <span className="text-[11px] text-emerald-300 font-bold bg-[#16211A] px-2 py-0.5 rounded">
                     Verified Google Traveler
                   </span>
                 </div>
-                <p className="text-sm text-stone-700 italic leading-relaxed">{rev.content}</p>
+                <p className="text-sm text-[#CFC4B2] italic leading-relaxed">{rev.content}</p>
               </div>
 
-              <div className="pt-4 flex items-center gap-3 border-t border-stone-100 mt-4">
+              <div className="pt-4 flex items-center gap-3 border-t border-[#2E2820] mt-4">
                 <div
                   className={`w-10 h-10 rounded-full font-serif font-bold text-lg flex items-center justify-center shrink-0 ${rev.avatarBg}`}
                 >
                   {rev.avatarInitial}
                 </div>
                 <div className="min-w-0">
-                  <span className="text-xs text-stone-900 block font-bold truncate">
+                  <span className="text-xs text-[#EDE6DA] block font-bold truncate">
                     {rev.author}
                   </span>
-                  <span className="text-[11px] text-stone-600 truncate block">
+                  <span className="text-[11px] text-[#B8AB98] truncate block">
                     {rev.location} • {rev.experienceType}
                   </span>
                 </div>

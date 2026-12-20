@@ -135,31 +135,31 @@ export const ToursAvailabilityTab: React.FC<ToursAvailabilityTabProps> = ({ expe
 
   return (
     <div className="space-y-6">
-      <div className="bg-white p-4 sm:p-6 rounded-2xl border border-[#E9E1DF] shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="bg-[#1B1712] p-4 sm:p-6 rounded-2xl border border-[#2E2820] shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="min-w-0">
-          <h3 className="font-serif font-bold text-lg sm:text-xl text-[#1E1B1A]">
+          <h3 className="font-serif font-bold text-lg sm:text-xl text-[#EDE6DA]">
             Tours Availability &amp; Bulk Slot Engine
           </h3>
-          <p className="text-xs text-[#554336] mt-1">
+          <p className="text-xs text-[#B8AB98] mt-1">
             Control open, limited, and blocked dates across desert safaris, buggies, quads, and city tours.
           </p>
         </div>
         <button
           type="button"
           onClick={handleReset}
-          className="px-4 py-2.5 min-h-[40px] rounded-lg bg-[#F5ECEA] hover:bg-[#EFE6E4] text-[#8D4B00] text-xs font-bold cursor-pointer shrink-0 self-start sm:self-auto"
+          className="px-4 py-2.5 min-h-[40px] rounded-lg bg-[#1B1712] hover:bg-[#1B1712] text-[#C9A24B] text-xs font-bold cursor-pointer shrink-0 self-start sm:self-auto"
         >
           Reset to Open Season
         </button>
       </div>
 
       {statusMsg && (
-        <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold">
+        <div className="p-3 rounded-xl bg-[#16211A] border border-[#2A3A2E] text-emerald-300 text-xs font-semibold">
           {statusMsg}
         </div>
       )}
       {errorMsg && (
-        <div className="p-3 rounded-xl bg-red-50 border border-red-200 text-red-800 text-xs font-semibold">
+        <div className="p-3 rounded-xl bg-[#2A1714] border border-[#40231E] text-red-300 text-xs font-semibold">
           {errorMsg}
         </div>
       )}
@@ -167,29 +167,29 @@ export const ToursAvailabilityTab: React.FC<ToursAvailabilityTabProps> = ({ expe
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <form
           onSubmit={handleApplyBulk}
-          className="bg-white p-4 sm:p-6 rounded-2xl border border-[#E9E1DF] shadow-xs space-y-4 min-w-0"
+          className="bg-[#1B1712] p-4 sm:p-6 rounded-2xl border border-[#2E2820] shadow-xs space-y-4 min-w-0"
         >
-          <h4 className="font-bold text-sm text-[#1E1B1A]">Bulk Date Range Availability</h4>
+          <h4 className="font-bold text-sm text-[#EDE6DA]">Bulk Date Range Availability</h4>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div className="sm:col-span-2">
-              <label className="block text-[11px] font-bold uppercase text-stone-600 mb-1">
+              <label className="block text-[11px] font-bold uppercase text-[#B8AB98] mb-1">
                 Rule Label
               </label>
               <input
                 type="text"
                 value={scheduleName}
                 onChange={(e) => setScheduleName(e.target.value)}
-                className="w-full px-3 py-2 rounded-lg border border-stone-200 text-xs text-stone-900"
+                className="w-full px-3 py-2 rounded-lg border border-[#2E2820] text-xs text-[#EDE6DA]"
               />
             </div>
             <div className="sm:col-span-2">
-              <label className="block text-[11px] font-bold uppercase text-stone-600 mb-1">
+              <label className="block text-[11px] font-bold uppercase text-[#B8AB98] mb-1">
                 Tour Selection
               </label>
               <select
                 value={selectedTourId}
                 onChange={(e) => setSelectedTourId(e.target.value)}
-                className="w-full px-3 py-2 rounded-lg border border-stone-200 text-xs text-stone-900 bg-white"
+                className="w-full px-3 py-2 rounded-lg border border-[#2E2820] text-xs text-[#EDE6DA] bg-[#1B1712]"
               >
                 <option value="all">All Tours &amp; Experiences</option>
                 {experiences.map((exp) => (
@@ -200,35 +200,35 @@ export const ToursAvailabilityTab: React.FC<ToursAvailabilityTabProps> = ({ expe
               </select>
             </div>
             <div className="min-w-0">
-              <label className="block text-[11px] font-bold uppercase text-stone-600 mb-1">
+              <label className="block text-[11px] font-bold uppercase text-[#B8AB98] mb-1">
                 Date From
               </label>
               <input
                 type="date"
                 value={dateFrom}
                 onChange={(e) => setDateFrom(e.target.value)}
-                className="w-full min-w-0 max-w-full appearance-none px-3 py-2 rounded-lg border border-stone-200 text-xs text-stone-900 bg-white"
+                className="w-full min-w-0 max-w-full appearance-none px-3 py-2 rounded-lg border border-[#2E2820] text-xs text-[#EDE6DA] bg-[#1B1712]"
               />
             </div>
             <div className="min-w-0">
-              <label className="block text-[11px] font-bold uppercase text-stone-600 mb-1">
+              <label className="block text-[11px] font-bold uppercase text-[#B8AB98] mb-1">
                 Date To
               </label>
               <input
                 type="date"
                 value={dateTo}
                 onChange={(e) => setDateTo(e.target.value)}
-                className="w-full min-w-0 max-w-full appearance-none px-3 py-2 rounded-lg border border-stone-200 text-xs text-stone-900 bg-white"
+                className="w-full min-w-0 max-w-full appearance-none px-3 py-2 rounded-lg border border-[#2E2820] text-xs text-[#EDE6DA] bg-[#1B1712]"
               />
             </div>
             <div>
-              <label className="block text-[11px] font-bold uppercase text-stone-600 mb-1">
+              <label className="block text-[11px] font-bold uppercase text-[#B8AB98] mb-1">
                 Status
               </label>
               <select
                 value={bulkStatus}
                 onChange={(e) => setBulkStatus(e.target.value as any)}
-                className="w-full px-3 py-2 rounded-lg border border-stone-200 text-xs text-stone-900 bg-white"
+                className="w-full px-3 py-2 rounded-lg border border-[#2E2820] text-xs text-[#EDE6DA] bg-[#1B1712]"
               >
                 <option value="available">Available</option>
                 <option value="limited">Limited Seats</option>
@@ -236,7 +236,7 @@ export const ToursAvailabilityTab: React.FC<ToursAvailabilityTabProps> = ({ expe
               </select>
             </div>
             <div>
-              <label className="block text-[11px] font-bold uppercase text-stone-600 mb-1">
+              <label className="block text-[11px] font-bold uppercase text-[#B8AB98] mb-1">
                 Slot Capacity
               </label>
               <input
@@ -244,13 +244,13 @@ export const ToursAvailabilityTab: React.FC<ToursAvailabilityTabProps> = ({ expe
                 min={1}
                 value={capacity}
                 onChange={(e) => setCapacity(Number(e.target.value) || 60)}
-                className="w-full px-3 py-2 rounded-lg border border-stone-200 text-xs text-stone-900"
+                className="w-full px-3 py-2 rounded-lg border border-[#2E2820] text-xs text-[#EDE6DA]"
               />
             </div>
           </div>
           <button
             type="submit"
-            className="w-full sm:w-auto px-5 py-2.5 min-h-[44px] rounded-lg bg-[#8D4B00] hover:bg-[#B15F00] text-white text-xs font-bold uppercase tracking-wider cursor-pointer"
+            className="w-full sm:w-auto px-5 py-2.5 min-h-[44px] rounded-lg bg-[#8A6D2F] hover:bg-[#8A6D2F] text-white text-xs font-bold uppercase tracking-wider cursor-pointer"
           >
             Apply Bulk Schedule
           </button>
@@ -258,18 +258,18 @@ export const ToursAvailabilityTab: React.FC<ToursAvailabilityTabProps> = ({ expe
 
         <form
           onSubmit={handleSingleOverride}
-          className="bg-white p-4 sm:p-6 rounded-2xl border border-[#E9E1DF] shadow-xs space-y-4 min-w-0"
+          className="bg-[#1B1712] p-4 sm:p-6 rounded-2xl border border-[#2E2820] shadow-xs space-y-4 min-w-0"
         >
-          <h4 className="font-bold text-sm text-[#1E1B1A]">Single-Day Override</h4>
+          <h4 className="font-bold text-sm text-[#EDE6DA]">Single-Day Override</h4>
           <div className="space-y-3">
             <div>
-              <label className="block text-[11px] font-bold uppercase text-stone-600 mb-1">
+              <label className="block text-[11px] font-bold uppercase text-[#B8AB98] mb-1">
                 Tour
               </label>
               <select
                 value={overrideTourId}
                 onChange={(e) => setOverrideTourId(e.target.value)}
-                className="w-full px-3 py-2 rounded-lg border border-stone-200 text-xs text-stone-900 bg-white"
+                className="w-full px-3 py-2 rounded-lg border border-[#2E2820] text-xs text-[#EDE6DA] bg-[#1B1712]"
               >
                 <option value="all">All Tours</option>
                 {experiences.map((exp) => (
@@ -280,24 +280,24 @@ export const ToursAvailabilityTab: React.FC<ToursAvailabilityTabProps> = ({ expe
               </select>
             </div>
             <div className="min-w-0">
-              <label className="block text-[11px] font-bold uppercase text-stone-600 mb-1">
+              <label className="block text-[11px] font-bold uppercase text-[#B8AB98] mb-1">
                 Date
               </label>
               <input
                 type="date"
                 value={overrideDate}
                 onChange={(e) => setOverrideDate(e.target.value)}
-                className="w-full min-w-0 max-w-full appearance-none px-3 py-2 rounded-lg border border-stone-200 text-xs text-stone-900 bg-white"
+                className="w-full min-w-0 max-w-full appearance-none px-3 py-2 rounded-lg border border-[#2E2820] text-xs text-[#EDE6DA] bg-[#1B1712]"
               />
             </div>
             <div>
-              <label className="block text-[11px] font-bold uppercase text-stone-600 mb-1">
+              <label className="block text-[11px] font-bold uppercase text-[#B8AB98] mb-1">
                 Override Status
               </label>
               <select
                 value={overrideStatus}
                 onChange={(e) => setOverrideStatus(e.target.value as any)}
-                className="w-full px-3 py-2 rounded-lg border border-stone-200 text-xs text-stone-900 bg-white"
+                className="w-full px-3 py-2 rounded-lg border border-[#2E2820] text-xs text-[#EDE6DA] bg-[#1B1712]"
               >
                 <option value="available">Available</option>
                 <option value="limited">Limited</option>
@@ -307,7 +307,7 @@ export const ToursAvailabilityTab: React.FC<ToursAvailabilityTabProps> = ({ expe
           </div>
           <button
             type="submit"
-            className="w-full sm:w-auto px-5 py-2.5 min-h-[44px] rounded-lg bg-[#1E1B1A] hover:bg-stone-800 text-white text-xs font-bold uppercase tracking-wider cursor-pointer"
+            className="w-full sm:w-auto px-5 py-2.5 min-h-[44px] rounded-lg bg-[#100E0A] hover:bg-[#211B14] text-white text-xs font-bold uppercase tracking-wider cursor-pointer"
           >
             Save Date Override
           </button>
@@ -315,26 +315,26 @@ export const ToursAvailabilityTab: React.FC<ToursAvailabilityTabProps> = ({ expe
       </div>
 
       {/* Active Rules Summary */}
-      <div className="bg-white p-4 sm:p-6 rounded-2xl border border-[#E9E1DF] shadow-xs space-y-4">
-        <h4 className="font-bold text-sm text-[#1E1B1A]">
+      <div className="bg-[#1B1712] p-4 sm:p-6 rounded-2xl border border-[#2E2820] shadow-xs space-y-4">
+        <h4 className="font-bold text-sm text-[#EDE6DA]">
           Active Schedules ({schedules.length}) &amp; Overrides ({overrides.length})
         </h4>
         {loading ? (
-          <p className="text-xs text-stone-500">Loading availability rules...</p>
+          <p className="text-xs text-[#A79A86]">Loading availability rules...</p>
         ) : (
           <div className="space-y-2 text-xs">
             {schedules.map((s) => (
               <div
                 key={s.id}
-                className="p-3 rounded-xl bg-[#FAF6F0] border border-amber-200/70 flex flex-wrap items-center justify-between gap-2"
+                className="p-3 rounded-xl bg-[#14110C] border border-[#3A3122]/70 flex flex-wrap items-center justify-between gap-2"
               >
                 <div>
-                  <span className="font-bold text-stone-900">{s.name}</span>
-                  <span className="text-stone-500 ml-2">
+                  <span className="font-bold text-[#EDE6DA]">{s.name}</span>
+                  <span className="text-[#A79A86] ml-2">
                     ({s.dateFrom} to {s.dateTo})
                   </span>
                 </div>
-                <span className="px-2.5 py-0.5 rounded-full bg-white border border-stone-200 font-bold uppercase text-[10px]">
+                <span className="px-2.5 py-0.5 rounded-full bg-[#1B1712] border border-[#2E2820] font-bold uppercase text-[10px]">
                   {s.status} • Cap {s.capacity}
                 </span>
               </div>
@@ -342,12 +342,12 @@ export const ToursAvailabilityTab: React.FC<ToursAvailabilityTabProps> = ({ expe
             {overrides.map((ov, idx) => (
               <div
                 key={idx}
-                className="p-3 rounded-xl bg-stone-50 border border-stone-200 flex flex-wrap items-center justify-between gap-2"
+                className="p-3 rounded-xl bg-[#1B1712] border border-[#2E2820] flex flex-wrap items-center justify-between gap-2"
               >
-                <span className="font-semibold text-stone-900">
+                <span className="font-semibold text-[#EDE6DA]">
                   {ov.date} • {ov.tourId}
                 </span>
-                <span className="px-2.5 py-0.5 rounded-full bg-white border border-stone-200 font-bold uppercase text-[10px]">
+                <span className="px-2.5 py-0.5 rounded-full bg-[#1B1712] border border-[#2E2820] font-bold uppercase text-[10px]">
                   {ov.status}
                 </span>
               </div>

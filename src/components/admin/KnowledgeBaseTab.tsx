@@ -202,18 +202,18 @@ export const KnowledgeBaseTab: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      <div className="bg-white p-6 rounded-2xl border border-[#E9E1DF] shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="bg-[#1B1712] p-6 rounded-2xl border border-[#2E2820] shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h3 className="font-serif font-bold text-xl text-[#1E1B1A]">
+          <h3 className="font-serif font-bold text-xl text-[#EDE6DA]">
             AI Concierge Knowledge Base
           </h3>
-          <p className="text-xs text-[#554336] mt-1">
+          <p className="text-xs text-[#B8AB98] mt-1">
             Manage verified tour facts, policies, and FAQs used to ground Phoenix AI Concierge responses.
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <label className="px-3.5 py-2 rounded-lg bg-[#F5ECEA] hover:bg-[#EFE6E4] text-[#1E1B1A] text-xs font-bold cursor-pointer flex items-center gap-1.5">
-            <MaterialIcon name="upload_file" className="text-[16px] text-[#8D4B00]" />
+          <label className="px-3.5 py-2 rounded-lg bg-[#1B1712] hover:bg-[#1B1712] text-[#EDE6DA] text-xs font-bold cursor-pointer flex items-center gap-1.5">
+            <MaterialIcon name="upload_file" className="text-[16px] text-[#C9A24B]" />
             <span>Import JSON / MD</span>
             <input
               type="file"
@@ -225,7 +225,7 @@ export const KnowledgeBaseTab: React.FC = () => {
           <button
             type="button"
             onClick={handleExport}
-            className="px-3.5 py-2 rounded-lg bg-[#1E1B1A] hover:bg-stone-800 text-white text-xs font-bold cursor-pointer flex items-center gap-1.5"
+            className="px-3.5 py-2 rounded-lg bg-[#100E0A] hover:bg-[#211B14] text-white text-xs font-bold cursor-pointer flex items-center gap-1.5"
           >
             <MaterialIcon name="download" className="text-[16px]" />
             <span>Export JSON</span>
@@ -234,12 +234,12 @@ export const KnowledgeBaseTab: React.FC = () => {
       </div>
 
       {statusMessage && (
-        <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold">
+        <div className="p-3 rounded-xl bg-[#16211A] border border-[#2A3A2E] text-emerald-300 text-xs font-semibold">
           {statusMessage}
         </div>
       )}
       {errorMessage && (
-        <div className="p-3 rounded-xl bg-red-50 border border-red-200 text-red-800 text-xs font-semibold">
+        <div className="p-3 rounded-xl bg-[#2A1714] border border-[#40231E] text-red-300 text-xs font-semibold">
           {errorMessage}
         </div>
       )}
@@ -247,17 +247,17 @@ export const KnowledgeBaseTab: React.FC = () => {
       {/* Add / Edit Entry Form */}
       <form
         onSubmit={handleSaveEntry}
-        className="bg-white p-6 rounded-2xl border border-[#E9E1DF] shadow-xs space-y-4"
+        className="bg-[#1B1712] p-6 rounded-2xl border border-[#2E2820] shadow-xs space-y-4"
       >
         <div className="flex items-center justify-between">
-          <h4 className="font-bold text-sm text-[#1E1B1A]">
+          <h4 className="font-bold text-sm text-[#EDE6DA]">
             {editingId ? 'Edit Knowledge Base Entry' : 'Add Knowledge Base Entry'}
           </h4>
           {editingId && (
             <button
               type="button"
               onClick={resetForm}
-              className="text-xs text-stone-500 hover:text-stone-900 font-semibold cursor-pointer"
+              className="text-xs text-[#A79A86] hover:text-[#EDE6DA] font-semibold cursor-pointer"
             >
               Cancel Edit
             </button>
@@ -266,7 +266,7 @@ export const KnowledgeBaseTab: React.FC = () => {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div className="md:col-span-2">
-            <label className="block text-[11px] font-bold uppercase text-stone-600 mb-1">
+            <label className="block text-[11px] font-bold uppercase text-[#B8AB98] mb-1">
               Title
             </label>
             <input
@@ -275,17 +275,17 @@ export const KnowledgeBaseTab: React.FC = () => {
               onChange={(e) => setTitle(e.target.value)}
               placeholder="e.g. Winter Evening Desert Safari Dress Code"
               required
-              className="w-full px-3 py-2 rounded-lg border border-stone-200 text-xs text-stone-900 focus:outline-none focus:ring-2 focus:ring-[#8D4B00]"
+              className="w-full px-3 py-2 rounded-lg border border-[#2E2820] text-xs text-[#EDE6DA] focus:outline-none focus:ring-2 focus:ring-[#C9A24B]"
             />
           </div>
           <div>
-            <label className="block text-[11px] font-bold uppercase text-stone-600 mb-1">
+            <label className="block text-[11px] font-bold uppercase text-[#B8AB98] mb-1">
               Category
             </label>
             <select
               value={category}
               onChange={(e) => setCategory(e.target.value as KnowledgeBaseEntry['category'])}
-              className="w-full px-3 py-2 rounded-lg border border-stone-200 text-xs text-stone-900 bg-white focus:outline-none focus:ring-2 focus:ring-[#8D4B00]"
+              className="w-full px-3 py-2 rounded-lg border border-[#2E2820] text-xs text-[#EDE6DA] bg-[#1B1712] focus:outline-none focus:ring-2 focus:ring-[#C9A24B]"
             >
               <option value="tour">Tour Details</option>
               <option value="pricing">Pricing</option>
@@ -298,7 +298,7 @@ export const KnowledgeBaseTab: React.FC = () => {
         </div>
 
         <div>
-          <label className="block text-[11px] font-bold uppercase text-stone-600 mb-1">
+          <label className="block text-[11px] font-bold uppercase text-[#B8AB98] mb-1">
             Verified Content
           </label>
           <textarea
@@ -307,13 +307,13 @@ export const KnowledgeBaseTab: React.FC = () => {
             onChange={(e) => setContent(e.target.value)}
             placeholder="Write accurate, factual details for the AI concierge..."
             required
-            className="w-full px-3 py-2 rounded-lg border border-stone-200 text-xs text-stone-900 focus:outline-none focus:ring-2 focus:ring-[#8D4B00]"
+            className="w-full px-3 py-2 rounded-lg border border-[#2E2820] text-xs text-[#EDE6DA] focus:outline-none focus:ring-2 focus:ring-[#C9A24B]"
           />
         </div>
 
         <div className="flex flex-col sm:flex-row gap-4 items-end">
           <div className="flex-1 w-full">
-            <label className="block text-[11px] font-bold uppercase text-stone-600 mb-1">
+            <label className="block text-[11px] font-bold uppercase text-[#B8AB98] mb-1">
               Tags (comma-separated)
             </label>
             <input
@@ -321,13 +321,13 @@ export const KnowledgeBaseTab: React.FC = () => {
               value={tagsText}
               onChange={(e) => setTagsText(e.target.value)}
               placeholder="lahbab, pickup, clothing, winter"
-              className="w-full px-3 py-2 rounded-lg border border-stone-200 text-xs text-stone-900 focus:outline-none focus:ring-2 focus:ring-[#8D4B00]"
+              className="w-full px-3 py-2 rounded-lg border border-[#2E2820] text-xs text-[#EDE6DA] focus:outline-none focus:ring-2 focus:ring-[#C9A24B]"
             />
           </div>
           <button
             type="submit"
             disabled={saving}
-            className="px-5 py-2.5 rounded-lg bg-[#8D4B00] hover:bg-[#B15F00] text-white text-xs font-bold uppercase tracking-wider cursor-pointer disabled:opacity-50"
+            className="px-5 py-2.5 rounded-lg bg-[#8A6D2F] hover:bg-[#8A6D2F] text-white text-xs font-bold uppercase tracking-wider cursor-pointer disabled:opacity-50"
           >
             {saving ? 'Saving...' : editingId ? 'Update Entry' : 'Save Entry'}
           </button>
@@ -335,9 +335,9 @@ export const KnowledgeBaseTab: React.FC = () => {
       </form>
 
       {/* Entries List */}
-      <div className="bg-white p-6 rounded-2xl border border-[#E9E1DF] shadow-xs space-y-4">
+      <div className="bg-[#1B1712] p-6 rounded-2xl border border-[#2E2820] shadow-xs space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <h4 className="font-bold text-sm text-[#1E1B1A]">
+          <h4 className="font-bold text-sm text-[#EDE6DA]">
             Stored Knowledge Base Entries ({filteredEntries.length})
           </h4>
           <input
@@ -345,43 +345,43 @@ export const KnowledgeBaseTab: React.FC = () => {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Filter entries..."
-            className="px-3 py-1.5 rounded-lg border border-stone-200 text-xs text-stone-900 w-full sm:w-64 focus:outline-none focus:ring-2 focus:ring-[#8D4B00]"
+            className="px-3 py-1.5 rounded-lg border border-[#2E2820] text-xs text-[#EDE6DA] w-full sm:w-64 focus:outline-none focus:ring-2 focus:ring-[#C9A24B]"
           />
         </div>
 
         {loading ? (
-          <p className="text-xs text-stone-500">Loading knowledge base entries...</p>
+          <p className="text-xs text-[#A79A86]">Loading knowledge base entries...</p>
         ) : filteredEntries.length === 0 ? (
-          <p className="text-xs text-stone-500 py-4">
+          <p className="text-xs text-[#A79A86] py-4">
             No custom knowledge base entries yet. Add an entry above or import a JSON/Markdown file.
           </p>
         ) : (
-          <div className="divide-y divide-stone-100">
+          <div className="divide-y divide-[#2E2820]">
             {filteredEntries.map((entry) => (
               <div key={entry.id} className="py-4 flex flex-col sm:flex-row sm:items-start justify-between gap-3">
                 <div className="space-y-1">
                   <div className="flex items-center gap-2 flex-wrap">
-                    <span className="font-bold text-sm text-stone-900">{entry.title}</span>
-                    <span className="px-2 py-0.5 rounded-full bg-amber-50 text-[#8D4B00] text-[10px] font-bold uppercase border border-amber-200">
+                    <span className="font-bold text-sm text-[#EDE6DA]">{entry.title}</span>
+                    <span className="px-2 py-0.5 rounded-full bg-[#241E16] text-[#C9A24B] text-[10px] font-bold uppercase border border-[#3A3122]">
                       {entry.category}
                     </span>
                     <span
                       className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
                         entry.isActive !== false
-                          ? 'bg-emerald-50 text-emerald-700'
-                          : 'bg-stone-100 text-stone-500'
+                          ? 'bg-[#16211A] text-emerald-400'
+                          : 'bg-[#211B14] text-[#A79A86]'
                       }`}
                     >
                       {entry.isActive !== false ? 'Active' : 'Disabled'}
                     </span>
                   </div>
-                  <p className="text-xs text-stone-600 whitespace-pre-line">{entry.content}</p>
+                  <p className="text-xs text-[#B8AB98] whitespace-pre-line">{entry.content}</p>
                   {entry.tags && entry.tags.length > 0 && (
                     <div className="flex flex-wrap gap-1 pt-1">
                       {entry.tags.map((tag, idx) => (
                         <span
                           key={idx}
-                          className="text-[10px] px-2 py-0.5 rounded bg-stone-100 text-stone-600"
+                          className="text-[10px] px-2 py-0.5 rounded bg-[#211B14] text-[#B8AB98]"
                         >
                           #{tag}
                         </span>
@@ -400,21 +400,21 @@ export const KnowledgeBaseTab: React.FC = () => {
                       setContent(entry.content);
                       setTagsText((entry.tags || []).join(', '));
                     }}
-                    className="px-2.5 py-1.5 rounded-lg bg-stone-100 hover:bg-stone-200 text-xs font-semibold text-stone-800 cursor-pointer"
+                    className="px-2.5 py-1.5 rounded-lg bg-[#211B14] hover:bg-[#2A231A] text-xs font-semibold text-[#E3DACB] cursor-pointer"
                   >
                     Edit
                   </button>
                   <button
                     type="button"
                     onClick={() => handleToggle(entry.id)}
-                    className="px-2.5 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-xs font-semibold text-[#8D4B00] cursor-pointer"
+                    className="px-2.5 py-1.5 rounded-lg bg-[#241E16] hover:bg-[#2A2118] text-xs font-semibold text-[#C9A24B] cursor-pointer"
                   >
                     {entry.isActive !== false ? 'Disable' : 'Enable'}
                   </button>
                   <button
                     type="button"
                     onClick={() => handleDelete(entry.id)}
-                    className="px-2.5 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-xs font-semibold text-red-700 cursor-pointer"
+                    className="px-2.5 py-1.5 rounded-lg bg-[#2A1714] hover:bg-[#331B16] text-xs font-semibold text-red-300 cursor-pointer"
                   >
                     Delete
                   </button>

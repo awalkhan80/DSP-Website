@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { EXPERIENCES, REVIEWS } from '../data/safaris';
+import { EXPERIENCES } from '../data/safaris';
 import { FAQ_DATA } from './FAQSection';
 import { TRAVEL_GUIDES } from './TravelGuidesSection';
 import { getRouteSeoForPath } from '../utils/useCanonicalSeo';
@@ -113,27 +113,6 @@ export const JsonLdStructuredData: React.FC<JsonLdStructuredDataProps> = ({ curr
           closes: '23:59',
         },
       ],
-      aggregateRating: {
-        '@type': 'AggregateRating',
-        ratingValue: '4.9',
-        reviewCount: '2450',
-        bestRating: '5',
-        worstRating: '1',
-      },
-      review: REVIEWS.map((rev) => ({
-        '@type': 'Review',
-        author: {
-          '@type': 'Person',
-          name: rev.author,
-        },
-        reviewRating: {
-          '@type': 'Rating',
-          ratingValue: rev.rating.toString(),
-          bestRating: '5',
-          worstRating: '1',
-        },
-        reviewBody: rev.content.replace(/^"|"$/g, ''),
-      })),
       hasOfferCatalog: {
         '@type': 'OfferCatalog',
         name: 'Dubai Desert Safaris, Buggies & City Tours',
@@ -198,11 +177,6 @@ export const JsonLdStructuredData: React.FC<JsonLdStructuredDataProps> = ({ curr
               availability: 'https://schema.org/InStock',
               validFrom: '2026-01-01',
               url: tourUrl,
-            },
-            aggregateRating: {
-              '@type': 'AggregateRating',
-              ratingValue: '4.9',
-              reviewCount: '420',
             },
           },
         };

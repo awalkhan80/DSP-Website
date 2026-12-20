@@ -64,7 +64,7 @@ export const Header: React.FC<HeaderProps> = ({
     <header className="fixed top-0 w-full z-50 transition-all duration-300">
       {/* Top Announcement Ticker Bar */}
       {showAnnouncement && (
-        <div className="bg-[#071727] text-stone-300 text-[11px] font-semibold py-1.5 px-4 sm:px-8 lg:px-16 border-b border-sky-950/80 hidden md:block">
+        <div className="bg-[#100E0A] text-[#CFC4B2] text-[11px] font-semibold py-1.5 px-4 sm:px-8 lg:px-16 border-b border-sky-950/80 hidden md:block">
           <div className="max-w-[1440px] mx-auto flex items-center justify-between">
             <div className="flex items-center gap-2">
               <span className="inline-block w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
@@ -74,11 +74,11 @@ export const Header: React.FC<HeaderProps> = ({
               </span>
             </div>
             <div className="flex items-center gap-5">
-              <span className="flex items-center gap-1.5 text-stone-300">
-                <MaterialIcon name="verified" className="text-[15px] text-[#38BDF8]" />
+              <span className="flex items-center gap-1.5 text-[#CFC4B2]">
+                <MaterialIcon name="verified" className="text-[15px] text-[#C9A24B]" />
                 Official Luxury Operator
               </span>
-              <span className="flex items-center gap-1.5 text-stone-300">
+              <span className="flex items-center gap-1.5 text-[#CFC4B2]">
 <MaterialIcon name="schedule" className="text-[15px] text-amber-400" />
                 24/7 Concierge: {phone}
               </span>
@@ -87,7 +87,7 @@ export const Header: React.FC<HeaderProps> = ({
                 <button
                   type="button"
                   onClick={onOpenAdmin}
-                  className="flex items-center gap-1 text-stone-300 hover:text-white bg-white/10 hover:bg-white/20 px-2 py-0.5 rounded text-[10px] font-semibold transition-colors cursor-pointer"
+                  className="flex items-center gap-1 text-[#CFC4B2] hover:text-white bg-white/10 hover:bg-white/20 px-2 py-0.5 rounded text-[10px] font-semibold transition-colors cursor-pointer"
                   title="Direct Admin Portal"
                 >
                   <MaterialIcon name="lock" className="text-[12px] text-amber-300" />
@@ -100,7 +100,7 @@ export const Header: React.FC<HeaderProps> = ({
       )}
 
       {/* Main Navbar (Deep Navy matching reference design) */}
-      <div className="bg-[#0B1E33]/95 backdrop-blur-xl border-b border-sky-900/40 shadow-xl">
+      <div className="bg-[#14110C]/95 border-b border-[#3A3122]/40 shadow-xl">
         <div className="h-16 sm:h-20 max-w-[1440px] mx-auto px-3 sm:px-8 lg:px-12 xl:px-16 flex items-center justify-between gap-2">
           {/* Brand Logo */}
           <div className="flex items-center min-w-0 shrink-0">
@@ -138,17 +138,17 @@ export const Header: React.FC<HeaderProps> = ({
                       aria-expanded={destinationsOpen}
                       onClick={() => onNavigate('destinations')}
                       className={`flex items-center gap-1 text-xs xl:text-sm font-semibold transition-colors py-2 whitespace-nowrap cursor-pointer ${
-                        isActive ? 'text-[#38BDF8]' : 'text-stone-200 hover:text-white'
+                        isActive ? 'text-[#C9A24B]' : 'text-[#E3DACB] hover:text-white'
                       }`}
                     >
                       <span>{item.label}</span>
-                      <MaterialIcon name="keyboard_arrow_down" className="text-[16px] text-stone-300" />
+                      <MaterialIcon name="keyboard_arrow_down" className="text-[16px] text-[#CFC4B2]" />
                     </button>
 
                     {/* Dropdown Menu */}
                     {destinationsOpen && (
                       <div className="absolute left-0 top-full pt-1 w-64 z-50">
-                        <div className="bg-[#0B1E33] border border-sky-900/60 rounded-2xl shadow-2xl p-2 space-y-1">
+                        <div className="bg-[#14110C] border border-[#3A3122]/60 rounded-2xl shadow-2xl p-2 space-y-1">
                           {destinationDropdownItems.map((dest) => (
                             <button
                               key={dest.id}
@@ -159,10 +159,10 @@ export const Header: React.FC<HeaderProps> = ({
                               }}
                               className="w-full text-left px-3 py-2 rounded-xl hover:bg-white/10 transition-colors flex flex-col group cursor-pointer"
                             >
-                              <span className="text-xs font-bold text-white group-hover:text-[#38BDF8]">
+                              <span className="text-xs font-bold text-white group-hover:text-[#C9A24B]">
                                 {dest.label}
                               </span>
-                              <span className="text-[10px] text-stone-300">{dest.desc}</span>
+                              <span className="text-[10px] text-[#CFC4B2]">{dest.desc}</span>
                             </button>
                           ))}
                         </div>
@@ -187,12 +187,12 @@ export const Header: React.FC<HeaderProps> = ({
                     }
                   }}
                   className={`flex items-center gap-1 text-xs xl:text-sm font-semibold transition-colors whitespace-nowrap cursor-pointer ${
-                    isActive ? 'text-[#38BDF8] font-bold' : 'text-stone-200 hover:text-white'
+                    isActive ? 'text-[#C9A24B] font-bold' : 'text-[#E3DACB] hover:text-white'
                   }`}
                 >
                   <span>{item.label}</span>
                   {item.isDropdown && (
-                    <MaterialIcon name="keyboard_arrow_down" className="text-[16px] text-stone-300" />
+                    <MaterialIcon name="keyboard_arrow_down" className="text-[16px] text-[#CFC4B2]" />
                   )}
                 </button>
               );
@@ -213,10 +213,10 @@ export const Header: React.FC<HeaderProps> = ({
               >
                 <span>{currency === 'USD' ? '🇺🇸' : currency === 'AED' ? '🇦🇪' : currency === 'GBP' ? '🇬🇧' : currency === 'EUR' ? '🇪🇺' : '🌐'}</span>
                 <span>{currency}</span>
-                <MaterialIcon name="keyboard_arrow_down" className="text-[16px] text-stone-300" />
+                <MaterialIcon name="keyboard_arrow_down" className="text-[16px] text-[#CFC4B2]" />
               </button>
               {currencyDropdownOpen && (
-                <div className="absolute right-0 mt-2 w-28 bg-[#0B1E33] border border-sky-900/60 rounded-xl shadow-2xl py-1 z-50">
+                <div className="absolute right-0 mt-2 w-28 bg-[#14110C] border border-[#3A3122]/60 rounded-xl shadow-2xl py-1 z-50">
                   {(Object.keys(CURRENCY_RATES) as Currency[]).map((curr) => (
                     <button
                       key={curr}
@@ -225,11 +225,11 @@ export const Header: React.FC<HeaderProps> = ({
                         setCurrencyDropdownOpen(false);
                       }}
                       className={`w-full text-left px-3 py-2.5 text-xs flex items-center justify-between hover:bg-white/10 cursor-pointer ${
-                        currency === curr ? 'font-bold text-[#38BDF8] bg-white/5' : 'text-stone-200'
+                        currency === curr ? 'font-bold text-[#C9A24B] bg-white/5' : 'text-[#E3DACB]'
                       }`}
                     >
                       <span>{curr}</span>
-                      <span className="text-[10px] text-stone-300">{CURRENCY_RATES[curr].symbol}</span>
+                      <span className="text-[10px] text-[#CFC4B2]">{CURRENCY_RATES[curr].symbol}</span>
                     </button>
                   ))}
                 </div>
@@ -251,7 +251,7 @@ export const Header: React.FC<HeaderProps> = ({
             <button
               type="button"
               onClick={() => onOpenBooking()}
-              className="hidden sm:inline-flex items-center justify-center px-4 md:px-5 py-2.5 rounded-full bg-[#0066CC] hover:bg-[#0052A3] text-white text-xs md:text-sm font-bold shadow-lg shadow-sky-500/25 hover:shadow-sky-500/40 active:scale-98 transition-all cursor-pointer whitespace-nowrap"
+              className="hidden sm:inline-flex items-center justify-center px-4 md:px-5 py-2.5 rounded-full bg-[#8A6D2F] hover:bg-[#6E5626] text-white text-xs md:text-sm font-bold shadow-lg shadow-black/25 hover:shadow-black/40 active:scale-98 transition-all cursor-pointer whitespace-nowrap"
             >
               Plan Your Trip
             </button>
@@ -260,7 +260,7 @@ export const Header: React.FC<HeaderProps> = ({
             <button
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="lg:hidden min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl text-stone-200 hover:text-white hover:bg-white/10 focus:outline-none cursor-pointer"
+              className="lg:hidden min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl text-[#E3DACB] hover:text-white hover:bg-white/10 focus:outline-none cursor-pointer"
               aria-label="Toggle menu"
               aria-expanded={mobileMenuOpen}
             >
@@ -272,11 +272,11 @@ export const Header: React.FC<HeaderProps> = ({
 
       {/* Mobile Drawer Menu */}
       {mobileMenuOpen && (
-        <div className="lg:hidden bg-[#0B1E33] border-b border-sky-900/60 px-4 sm:px-6 py-4 shadow-2xl space-y-3 animate-in fade-in slide-in-from-top-4 duration-200 text-white max-h-[calc(100dvh-4rem)] overflow-y-auto">
+        <div className="lg:hidden bg-[#14110C] border-b border-[#3A3122]/60 px-4 sm:px-6 py-4 shadow-2xl space-y-3 animate-in fade-in slide-in-from-top-4 duration-200 text-white max-h-[calc(100dvh-4rem)] overflow-y-auto">
           <div className="flex items-center justify-between pb-3 border-b border-white/10 gap-2">
-            <span className="text-xs font-bold text-stone-300 uppercase tracking-wider">Navigation</span>
+            <span className="text-xs font-bold text-[#CFC4B2] uppercase tracking-wider">Navigation</span>
             <div className="flex items-center gap-2">
-              <label htmlFor="mobile-currency-select" className="text-xs text-stone-300">Currency:</label>
+              <label htmlFor="mobile-currency-select" className="text-xs text-[#CFC4B2]">Currency:</label>
               <select
                 id="mobile-currency-select"
                 aria-label="Select currency"
@@ -285,7 +285,7 @@ export const Header: React.FC<HeaderProps> = ({
                 className="text-xs font-bold bg-white/10 border border-white/20 rounded-lg px-2.5 py-1.5 text-white min-h-[36px]"
               >
                 {(Object.keys(CURRENCY_RATES) as Currency[]).map((curr) => (
-                  <option key={curr} value={curr} className="bg-[#0B1E33] text-white">
+                  <option key={curr} value={curr} className="bg-[#14110C] text-white">
                     {curr} ({CURRENCY_RATES[curr].symbol})
                   </option>
                 ))}
@@ -312,19 +312,19 @@ export const Header: React.FC<HeaderProps> = ({
                 }}
                 className={`flex items-center justify-between w-full text-left px-3 min-h-[44px] rounded-xl font-semibold text-sm transition-colors cursor-pointer ${
                   activeSection === item.id
-                    ? 'bg-white/10 text-[#38BDF8]'
-                    : 'text-stone-200 hover:text-[#38BDF8] hover:bg-white/5'
+                    ? 'bg-white/10 text-[#C9A24B]'
+                    : 'text-[#E3DACB] hover:text-[#C9A24B] hover:bg-white/5'
                 }`}
               >
                 <span>{item.label}</span>
-                <MaterialIcon name="chevron_right" className="text-[18px] text-stone-300" />
+                <MaterialIcon name="chevron_right" className="text-[18px] text-[#CFC4B2]" />
               </button>
             ))}
           </nav>
 
           {/* Quick Destinations Shortcut Grid */}
           <div className="pt-2 border-t border-white/10">
-            <span className="text-[10px] font-bold text-stone-300 uppercase tracking-wider block mb-2 px-1">
+            <span className="text-[10px] font-bold text-[#CFC4B2] uppercase tracking-wider block mb-2 px-1">
               Quick Book Popular Tours
             </span>
             <div className="grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-2 gap-1.5">
@@ -339,7 +339,7 @@ export const Header: React.FC<HeaderProps> = ({
                   className="text-left px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 transition-colors flex flex-col cursor-pointer"
                 >
                   <span className="text-xs font-bold text-white">{dest.label}</span>
-                  <span className="text-[10px] text-stone-300 truncate">{dest.desc}</span>
+                  <span className="text-[10px] text-[#CFC4B2] truncate">{dest.desc}</span>
                 </button>
               ))}
             </div>
@@ -352,7 +352,7 @@ export const Header: React.FC<HeaderProps> = ({
                 onOpenBooking();
                 setMobileMenuOpen(false);
               }}
-              className="w-full min-h-[48px] py-3 rounded-full bg-[#0066CC] hover:bg-[#0052A3] text-white font-bold text-sm text-center shadow-md transition-all cursor-pointer"
+              className="w-full min-h-[48px] py-3 rounded-full bg-[#8A6D2F] hover:bg-[#6E5626] text-white font-bold text-sm text-center shadow-md transition-all cursor-pointer"
             >
               Plan Your Trip Now
             </button>
@@ -374,7 +374,7 @@ export const Header: React.FC<HeaderProps> = ({
                   onOpenAdmin();
                   setMobileMenuOpen(false);
                 }}
-                className="flex items-center justify-center gap-1.5 min-h-[40px] py-2 rounded-full bg-white/10 hover:bg-white/15 text-stone-200 text-xs font-semibold transition-colors cursor-pointer"
+                className="flex items-center justify-center gap-1.5 min-h-[40px] py-2 rounded-full bg-white/10 hover:bg-white/15 text-[#E3DACB] text-xs font-semibold transition-colors cursor-pointer"
               >
                 <MaterialIcon name="lock" className="text-[16px] text-amber-300" />
                 <span>{isAdminLoggedIn ? 'Operator Dashboard' : 'Operator Admin Portal'}</span>
