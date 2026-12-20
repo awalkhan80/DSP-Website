@@ -26,9 +26,9 @@ export const CANONICAL_ROUTES: Record<string, RouteMetadata> = {
     title: 'Dubai Desert Safari, Buggy & Quad Tours | The Phoenix',
     description:
       'Book Dubai desert safaris from AED 120. Lahbab red dune bashing, Can-Am buggies, quad biking, 5-star BBQ camp & free hotel pickup. Pay on arrival.',
-    h1: 'Explore Dubai With The Phoenix Tours',
+    h1: 'The dunes by day. Dinner under the stars.',
     subtitle:
-      'Discover breathtaking red dunes, unforgettable Bedouin camp experiences, and expertly crafted luxury tours across Dubai and beyond.',
+      'Evening desert safari from AED 120 — Lahbab red dune bashing, sandboarding, camel ride and BBQ dinner at the camp. Pay on arrival.',
   },
   '/evening-desert-safari': {
     canonicalPath: '/evening-desert-safari',

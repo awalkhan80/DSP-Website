@@ -29,7 +29,7 @@ export const WhatsAppDrawer: React.FC<WhatsAppDrawerProps> = ({ isOpen, onClose,
       {/* Floating Action Button at Bottom Right */}
       <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 flex flex-col items-end gap-2">
         {!isOpen && (
-          <div className="hidden sm:flex items-center gap-2 bg-white/95 backdrop-blur-md px-3 py-1.5 rounded-full border border-amber-200 shadow-lg text-xs font-semibold text-stone-800 animate-bounce duration-1000">
+          <div className="hidden sm:flex items-center gap-2 bg-[#171410]/95 backdrop-blur-md px-3 py-1.5 rounded-full border border-[#3A3122] shadow-lg text-xs font-semibold text-[#E3DACB] animate-bounce duration-1000">
             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
             <span>24/7 VIP Concierge Online</span>
           </div>
@@ -42,7 +42,7 @@ export const WhatsAppDrawer: React.FC<WhatsAppDrawerProps> = ({ isOpen, onClose,
           aria-label="WhatsApp VIP Concierge"
         >
           <MaterialIcon name="chat" className="text-[24px] sm:text-[28px]" />
-          <span className="absolute -top-1 -right-1 w-4 h-4 bg-[#C2410C] text-white text-[10px] font-bold rounded-full flex items-center justify-center">
+          <span className="absolute -top-1 -right-1 w-4 h-4 bg-[#8A6D2F] text-white text-[10px] font-bold rounded-full flex items-center justify-center">
             1
           </span>
         </button>
@@ -54,7 +54,7 @@ export const WhatsAppDrawer: React.FC<WhatsAppDrawerProps> = ({ isOpen, onClose,
           role="dialog"
           aria-modal="true"
           aria-labelledby="whatsapp-drawer-title"
-          className="fixed bottom-20 left-3 right-3 sm:bottom-24 sm:left-auto sm:right-6 z-50 w-auto sm:w-96 bg-white rounded-2xl shadow-2xl border border-amber-200 overflow-hidden flex flex-col max-h-[75dvh] animate-in fade-in slide-in-from-bottom-5 duration-200"
+          className="fixed bottom-20 left-3 right-3 sm:bottom-24 sm:left-auto sm:right-6 z-50 w-auto sm:w-96 bg-[#1B1712] rounded-2xl shadow-2xl border border-[#3A3122] overflow-hidden flex flex-col max-h-[75dvh] animate-in fade-in slide-in-from-bottom-5 duration-200"
         >
           {/* Header */}
           <div className="bg-gradient-to-r from-emerald-700 to-teal-800 text-white p-3.5 sm:p-4 flex items-center justify-between gap-2 shrink-0">
@@ -84,22 +84,22 @@ export const WhatsAppDrawer: React.FC<WhatsAppDrawerProps> = ({ isOpen, onClose,
           </div>
 
           {/* Body */}
-          <div className="p-4 space-y-3 bg-[#FAF6F0] flex-1 overflow-y-auto">
+          <div className="p-4 space-y-3 bg-[#14110C] flex-1 overflow-y-auto">
             {/* Operator greeting bubble */}
-            <div className="bg-white p-3 rounded-2xl rounded-tl-xs border border-stone-200 text-xs text-stone-800 space-y-1 shadow-2xs">
-              <p className="font-semibold text-stone-900">
+            <div className="bg-[#1B1712] p-3 rounded-2xl rounded-tl-xs border border-[#2E2820] text-xs text-[#E3DACB] space-y-1 shadow-2xs">
+              <p className="font-semibold text-[#EDE6DA]">
                 Marhaba! Welcome to The Phoenix Desert Safari Dubai.
               </p>
-              <p className="text-stone-600">
+              <p className="text-[#B8AB98]">
                 I am your direct safari marshal and guest coordinator at our Business Bay office. How
                 may I assist your Arabian adventure today?
               </p>
-              <span className="text-[10px] text-stone-600 block text-right">Just now</span>
+              <span className="text-[10px] text-[#B8AB98] block text-right">Just now</span>
             </div>
 
             {/* Quick action buttons */}
             <div className="space-y-1.5 pt-1">
-              <span className="text-[10px] uppercase font-bold text-stone-600 block tracking-wider">
+              <span className="text-[10px] uppercase font-bold text-[#B8AB98] block tracking-wider">
                 Frequent Inquiries:
               </span>
               {quickQueries.map((query, idx) => (
@@ -107,17 +107,17 @@ export const WhatsAppDrawer: React.FC<WhatsAppDrawerProps> = ({ isOpen, onClose,
                   key={idx}
                   type="button"
                   onClick={() => handleSend(query)}
-                  className="w-full min-h-[44px] text-left text-xs bg-white hover:bg-amber-50 p-2.5 rounded-xl border border-stone-200 text-stone-800 transition-colors flex items-center justify-between gap-2 group cursor-pointer"
+                  className="w-full min-h-[44px] text-left text-xs bg-[#1B1712] hover:bg-[#241E16] p-2.5 rounded-xl border border-[#2E2820] text-[#E3DACB] transition-colors flex items-center justify-between gap-2 group cursor-pointer"
                 >
                   <span className="min-w-0 flex-1 leading-snug">{query}</span>
-                  <MaterialIcon name="arrow_forward" className="text-[16px] text-stone-600 group-hover:text-emerald-700 shrink-0" />
+                  <MaterialIcon name="arrow_forward" className="text-[16px] text-[#B8AB98] group-hover:text-emerald-700 shrink-0" />
                 </button>
               ))}
             </div>
 
             {/* Custom input */}
             <div className="pt-2">
-              <div className="flex items-center gap-1 bg-white border border-stone-200 rounded-xl p-1 shadow-2xs">
+              <div className="flex items-center gap-1 bg-[#1B1712] border border-[#2E2820] rounded-xl p-1 shadow-2xs">
                 <input
                   type="text"
                   aria-label="Type your WhatsApp inquiry"
@@ -129,7 +129,7 @@ export const WhatsAppDrawer: React.FC<WhatsAppDrawerProps> = ({ isOpen, onClose,
                       handleSend(customQuery);
                     }
                   }}
-                  className="w-full min-w-0 text-xs px-2 py-2 outline-none text-stone-800"
+                  className="w-full min-w-0 text-xs px-2 py-2 outline-none text-[#E3DACB]"
                 />
                 <button
                   type="button"
@@ -146,7 +146,7 @@ export const WhatsAppDrawer: React.FC<WhatsAppDrawerProps> = ({ isOpen, onClose,
             <div className="text-center pt-1">
               <a
                 href="tel:0561505270"
-                className="min-h-[36px] text-[11px] font-bold text-[#C2410C] hover:underline flex items-center justify-center gap-1"
+                className="min-h-[36px] text-[11px] font-bold text-[#C9A24B] hover:underline flex items-center justify-center gap-1"
               >
                 <MaterialIcon name="call" className="text-[14px]" />
                 <span>Prefer a quick phone call? 056 150 5270</span>

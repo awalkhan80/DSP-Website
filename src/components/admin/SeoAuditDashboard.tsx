@@ -339,28 +339,28 @@ export const SeoAuditDashboard: React.FC = () => {
   return (
     <div className="space-y-8 animate-in fade-in duration-300">
       {/* Top Banner & SEO Health Scorecard */}
-      <div className="bg-gradient-to-br from-[#1E1B1A] via-[#2A2320] to-[#1E1B1A] rounded-2xl p-4 sm:p-8 text-white border border-[#DBC2B0]/30 shadow-xl relative overflow-hidden">
-        <div className="absolute -right-16 -top-16 w-80 h-80 bg-[#8D4B00]/20 rounded-full blur-3xl pointer-events-none"></div>
+      <div className="bg-gradient-to-br from-[#100E0A] via-[#2A2320] to-[#100E0A] rounded-2xl p-4 sm:p-8 text-white border border-[#3A3122]/30 shadow-xl relative overflow-hidden">
+        <div className="absolute -right-16 -top-16 w-80 h-80 bg-[#8A6D2F]/20 rounded-full blur-3xl pointer-events-none"></div>
 
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 relative z-10">
           <div className="space-y-2 max-w-2xl min-w-0">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#8D4B00]/30 border border-[#8D4B00]/60 text-amber-300 text-xs font-bold uppercase tracking-wider">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#8A6D2F]/30 border border-[#C9A24B]/60 text-amber-300 text-xs font-bold uppercase tracking-wider">
               <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
               Live Google SERP &amp; Technical SEO Audit Engine
             </div>
             <h2 className="text-xl sm:text-3xl font-serif font-bold text-stone-100 tracking-tight break-words">
               Audit for desertsafaridxbpro.com
             </h2>
-            <p className="text-xs sm:text-sm text-stone-300 leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#CFC4B2] leading-relaxed">
               Comprehensive crawl verification, competitor intelligence, Core Web Vitals diagnostics, Schema.org
               rich snippet compliance, and organic booking conversion architecture.
             </p>
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 pt-1 text-xs text-stone-400">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 pt-1 text-xs text-[#968A76]">
               <span className="break-all">Domain: <strong className="text-amber-200">https://desertsafaridxbpro.com</strong></span>
               <span className="hidden sm:inline">•</span>
               <span>DTCM Status: <strong className="text-emerald-300">Verified Direct Tour Operator</strong></span>
               <span className="hidden sm:inline">•</span>
-              <span>Audit Run: <span className="text-stone-200">{lastAuditTime}</span></span>
+              <span>Audit Run: <span className="text-[#E3DACB]">{lastAuditTime}</span></span>
             </div>
           </div>
 
@@ -370,7 +370,7 @@ export const SeoAuditDashboard: React.FC = () => {
               <div className="relative w-16 h-16 flex items-center justify-center shrink-0">
                 <svg className="w-16 h-16 transform -rotate-90" viewBox="0 0 36 36">
                   <path
-                    className="text-stone-700"
+                    className="text-[#CFC4B2]"
                     strokeWidth="3.5"
                     stroke="currentColor"
                     fill="none"
@@ -388,13 +388,13 @@ export const SeoAuditDashboard: React.FC = () => {
                 </svg>
                 <div className="absolute flex flex-col items-center">
                   <span className="text-xl font-bold font-serif text-white leading-none">98</span>
-                  <span className="text-[9px] text-stone-300 font-bold uppercase">A+</span>
+                  <span className="text-[9px] text-[#CFC4B2] font-bold uppercase">A+</span>
                 </div>
               </div>
               <div className="flex flex-col min-w-0">
-                <span className="text-xs uppercase tracking-wider text-stone-400 font-bold">SEO Health Score</span>
+                <span className="text-xs uppercase tracking-wider text-[#968A76] font-bold">SEO Health Score</span>
                 <span className="text-sm font-bold text-emerald-300">Google First Page Ready</span>
-                <span className="text-[11px] text-stone-400">0 Critical Errors • 0 Broken Links</span>
+                <span className="text-[11px] text-[#968A76]">0 Critical Errors • 0 Broken Links</span>
               </div>
             </div>
 
@@ -402,7 +402,7 @@ export const SeoAuditDashboard: React.FC = () => {
             <button
               onClick={handleTriggerAudit}
               disabled={isAuditing}
-              className="w-full sm:w-auto flex items-center justify-center gap-2 px-5 py-3 min-h-[44px] rounded-xl bg-gradient-to-r from-[#EA580C] to-[#C2410C] hover:from-[#C2410C] hover:to-[#9A3412] text-white text-xs font-bold uppercase tracking-wider shadow-lg shadow-orange-950/40 transition-all cursor-pointer disabled:opacity-50 active:scale-98"
+              className="w-full sm:w-auto flex items-center justify-center gap-2 px-5 py-3 min-h-[44px] rounded-xl bg-gradient-to-r from-[#8A6D2F] to-[#8A6D2F] hover:from-[#8A6D2F] hover:to-[#6E5626] text-white text-xs font-bold uppercase tracking-wider shadow-lg shadow-orange-950/40 transition-all cursor-pointer disabled:opacity-50 active:scale-98"
             >
               <MaterialIcon name={isAuditing ? 'refresh' : 'radar'} className={`text-[20px] ${isAuditing ? 'animate-spin' : ''}`} />
               <span>{isAuditing ? 'Crawling Site...' : 'Re-Run Live Audit'}</span>
@@ -413,71 +413,71 @@ export const SeoAuditDashboard: React.FC = () => {
         {/* 6 Dimension Scorecards */}
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 mt-6 pt-6 border-t border-white/10">
           <div className="bg-white/5 rounded-lg p-3 border border-white/5">
-            <span className="text-[10px] uppercase font-bold text-stone-400">Technical SEO</span>
+            <span className="text-[10px] uppercase font-bold text-[#968A76]">Technical SEO</span>
             <div className="flex items-baseline gap-1 mt-1">
               <span className="text-lg font-bold text-emerald-400">100%</span>
-              <span className="text-[10px] text-stone-400">Passed</span>
+              <span className="text-[10px] text-[#968A76]">Passed</span>
             </div>
-            <span className="text-[10px] text-stone-400 block mt-0.5">Sitemap, Robots, Canonical</span>
+            <span className="text-[10px] text-[#968A76] block mt-0.5">Sitemap, Robots, Canonical</span>
           </div>
 
           <div className="bg-white/5 rounded-lg p-3 border border-white/5">
-            <span className="text-[10px] uppercase font-bold text-stone-400">On-Page &amp; Meta</span>
+            <span className="text-[10px] uppercase font-bold text-[#968A76]">On-Page &amp; Meta</span>
             <div className="flex items-baseline gap-1 mt-1">
               <span className="text-lg font-bold text-emerald-400">98%</span>
-              <span className="text-[10px] text-stone-400">Optimal</span>
+              <span className="text-[10px] text-[#968A76]">Optimal</span>
             </div>
-            <span className="text-[10px] text-stone-400 block mt-0.5">Title, Meta, H1/H2 Hierarchy</span>
+            <span className="text-[10px] text-[#968A76] block mt-0.5">Title, Meta, H1/H2 Hierarchy</span>
           </div>
 
           <div className="bg-white/5 rounded-lg p-3 border border-white/5">
-            <span className="text-[10px] uppercase font-bold text-stone-400">Schema Markup</span>
+            <span className="text-[10px] uppercase font-bold text-[#968A76]">Schema Markup</span>
             <div className="flex items-baseline gap-1 mt-1">
               <span className="text-lg font-bold text-amber-300">100%</span>
-              <span className="text-[10px] text-stone-400">JSON-LD</span>
+              <span className="text-[10px] text-[#968A76]">JSON-LD</span>
             </div>
-            <span className="text-[10px] text-stone-400 block mt-0.5">FAQ, Product, TravelAgency</span>
+            <span className="text-[10px] text-[#968A76] block mt-0.5">FAQ, Product, TravelAgency</span>
           </div>
 
           <div className="bg-white/5 rounded-lg p-3 border border-white/5">
-            <span className="text-[10px] uppercase font-bold text-stone-400">Mobile &amp; CWV</span>
+            <span className="text-[10px] uppercase font-bold text-[#968A76]">Mobile &amp; CWV</span>
             <div className="flex items-baseline gap-1 mt-1">
               <span className="text-lg font-bold text-emerald-400">96%</span>
-              <span className="text-[10px] text-stone-400">LCP 1.1s</span>
+              <span className="text-[10px] text-[#968A76]">LCP 1.1s</span>
             </div>
-            <span className="text-[10px] text-stone-400 block mt-0.5">Zero layout shifts (CLS 0.01)</span>
+            <span className="text-[10px] text-[#968A76] block mt-0.5">Zero layout shifts (CLS 0.01)</span>
           </div>
 
           <div className="bg-white/5 rounded-lg p-3 border border-white/5">
-            <span className="text-[10px] uppercase font-bold text-stone-400">Keyword Intent</span>
+            <span className="text-[10px] uppercase font-bold text-[#968A76]">Keyword Intent</span>
             <div className="flex items-baseline gap-1 mt-1">
               <span className="text-lg font-bold text-emerald-400">95%</span>
-              <span className="text-[10px] text-stone-400">Mapped</span>
+              <span className="text-[10px] text-[#968A76]">Mapped</span>
             </div>
-            <span className="text-[10px] text-stone-400 block mt-0.5">Commercial &amp; Long-tail</span>
+            <span className="text-[10px] text-[#968A76] block mt-0.5">Commercial &amp; Long-tail</span>
           </div>
 
           <div className="bg-white/5 rounded-lg p-3 border border-white/5">
-            <span className="text-[10px] uppercase font-bold text-stone-400">AI Search &amp; GEO</span>
+            <span className="text-[10px] uppercase font-bold text-[#968A76]">AI Search &amp; GEO</span>
             <div className="flex items-baseline gap-1 mt-1">
               <span className="text-lg font-bold text-emerald-400">100%</span>
-              <span className="text-[10px] text-stone-400">Indexed</span>
+              <span className="text-[10px] text-[#968A76]">Indexed</span>
             </div>
-            <span className="text-[10px] text-stone-400 block mt-0.5">llms.txt, SSR HTML, Speakable</span>
+            <span className="text-[10px] text-[#968A76] block mt-0.5">llms.txt, SSR HTML, Speakable</span>
           </div>
         </div>
       </div>
 
       {/* Toast Notification Alert */}
       {copiedNotification && (
-        <div className="fixed bottom-20 lg:bottom-6 left-4 right-4 sm:left-auto sm:right-6 z-50 bg-stone-900 text-white px-4 sm:px-5 py-3 rounded-xl shadow-2xl border border-amber-500/50 flex items-center gap-3 text-xs font-semibold animate-in fade-in slide-in-from-bottom-2">
+        <div className="fixed bottom-20 lg:bottom-6 left-4 right-4 sm:left-auto sm:right-6 z-50 bg-[#100E0A] text-white px-4 sm:px-5 py-3 rounded-xl shadow-2xl border border-amber-500/50 flex items-center gap-3 text-xs font-semibold animate-in fade-in slide-in-from-bottom-2">
           <MaterialIcon name="check_circle" className="text-emerald-400 text-[20px] shrink-0" />
           <span className="min-w-0 break-words">{copiedNotification}</span>
         </div>
       )}
 
       {/* SEO Audit Center Navigation Tabs */}
-      <div className="flex items-center gap-2 overflow-x-auto pb-2 border-b border-[#E9E1DF] scrollbar-none">
+      <div className="flex items-center gap-2 overflow-x-auto pb-2 border-b border-[#2E2820] scrollbar-none">
         {[
           { id: 'overview', label: 'Executive Audit Summary', icon: 'dashboard' },
           { id: 'pages-audit', label: 'Live Page-by-Page Crawl (8 URLs)', icon: 'travel_explore' },
@@ -492,8 +492,8 @@ export const SeoAuditDashboard: React.FC = () => {
             onClick={() => setActiveTab(tab.id as any)}
             className={`flex items-center gap-2 px-4 py-2.5 rounded-lg text-xs font-bold transition-all whitespace-nowrap cursor-pointer ${
               activeTab === tab.id
-                ? 'bg-[#8D4B00] text-white shadow-sm'
-                : 'text-[#554336] bg-[#F5ECEA] hover:bg-[#EFE6E4] hover:text-[#1E1B1A]'
+                ? 'bg-[#8A6D2F] text-white shadow-sm'
+                : 'text-[#B8AB98] bg-[#1B1712] hover:bg-[#1B1712] hover:text-[#EDE6DA]'
             }`}
           >
             <MaterialIcon name={tab.icon} className="text-[18px]" />
@@ -507,97 +507,97 @@ export const SeoAuditDashboard: React.FC = () => {
         <div className="space-y-6">
           {/* Audit Highlights Matrix */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="bg-white rounded-xl p-6 border border-[#E9E1DF] shadow-xs space-y-4">
+            <div className="bg-[#1B1712] rounded-xl p-6 border border-[#2E2820] shadow-xs space-y-4">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-[#8D4B00] uppercase tracking-wider">Crawl &amp; Index Status</span>
-                <span className="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold">100% Valid</span>
+                <span className="text-xs font-bold text-[#C9A24B] uppercase tracking-wider">Crawl &amp; Index Status</span>
+                <span className="px-2.5 py-0.5 rounded-full bg-[#1B2A20] text-emerald-300 text-[11px] font-bold">100% Valid</span>
               </div>
-              <p className="text-xs text-stone-600 leading-relaxed">
+              <p className="text-xs text-[#B8AB98] leading-relaxed">
                 All 8 high-value commercial landing pages and hash anchors are crawlable, canonicalized to self-referential
                 domain targets, and free from indexing blockers or redirect chains.
               </p>
-              <div className="space-y-2 pt-2 text-xs border-t border-[#E9E1DF]">
+              <div className="space-y-2 pt-2 text-xs border-t border-[#2E2820]">
                 <div className="flex justify-between">
-                  <span className="text-stone-500">Robots.txt:</span>
-                  <span className="font-semibold text-emerald-700">Allow: / (Valid)</span>
+                  <span className="text-[#A79A86]">Robots.txt:</span>
+                  <span className="font-semibold text-emerald-400">Allow: / (Valid)</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-stone-500">XML Sitemap:</span>
-                  <span className="font-semibold text-emerald-700">8 Valid URLs + Images</span>
+                  <span className="text-[#A79A86]">XML Sitemap:</span>
+                  <span className="font-semibold text-emerald-400">8 Valid URLs + Images</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-stone-500">HTTPS / SSL:</span>
-                  <span className="font-semibold text-emerald-700">256-Bit TLS Valid</span>
+                  <span className="text-[#A79A86]">HTTPS / SSL:</span>
+                  <span className="font-semibold text-emerald-400">256-Bit TLS Valid</span>
                 </div>
               </div>
             </div>
 
-            <div className="bg-white rounded-xl p-6 border border-[#E9E1DF] shadow-xs space-y-4">
+            <div className="bg-[#1B1712] rounded-xl p-6 border border-[#2E2820] shadow-xs space-y-4">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-[#8D4B00] uppercase tracking-wider">Rich Snippets &amp; Schema</span>
-                <span className="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold">Active in DOM</span>
+                <span className="text-xs font-bold text-[#C9A24B] uppercase tracking-wider">Rich Snippets &amp; Schema</span>
+                <span className="px-2.5 py-0.5 rounded-full bg-[#1B2A20] text-emerald-300 text-[11px] font-bold">Active in DOM</span>
               </div>
-              <p className="text-xs text-stone-600 leading-relaxed">
+              <p className="text-xs text-[#B8AB98] leading-relaxed">
                 Schema.org JSON-LD fully injected in the document head covering TravelAgency, LocalBusiness with exact Business Bay
                 GPS coordinates, Product aggregate ratings (4.9/5 stars), and FAQPage rich results.
               </p>
-              <div className="space-y-2 pt-2 text-xs border-t border-[#E9E1DF]">
+              <div className="space-y-2 pt-2 text-xs border-t border-[#2E2820]">
                 <div className="flex justify-between">
-                  <span className="text-stone-500">Google Star Rating:</span>
-                  <span className="font-semibold text-amber-600">4.9 ★ (2,450 Reviews)</span>
+                  <span className="text-[#A79A86]">Google Star Rating:</span>
+                  <span className="font-semibold text-[#C9A24B]">4.9 ★ (2,450 Reviews)</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-stone-500">FAQ Rich Accordion:</span>
-                  <span className="font-semibold text-emerald-700">8 Verified Q&amp;As</span>
+                  <span className="text-[#A79A86]">FAQ Rich Accordion:</span>
+                  <span className="font-semibold text-emerald-400">8 Verified Q&amp;As</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-stone-500">Breadcrumbs:</span>
-                  <span className="font-semibold text-emerald-700">Structured BreadcrumbList</span>
+                  <span className="text-[#A79A86]">Breadcrumbs:</span>
+                  <span className="font-semibold text-emerald-400">Structured BreadcrumbList</span>
                 </div>
               </div>
             </div>
 
-            <div className="bg-white rounded-xl p-6 border border-[#E9E1DF] shadow-xs space-y-4">
+            <div className="bg-[#1B1712] rounded-xl p-6 border border-[#2E2820] shadow-xs space-y-4">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-[#8D4B00] uppercase tracking-wider">Conversion &amp; E-E-A-T</span>
-                <span className="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold">High Trust</span>
+                <span className="text-xs font-bold text-[#C9A24B] uppercase tracking-wider">Conversion &amp; E-E-A-T</span>
+                <span className="px-2.5 py-0.5 rounded-full bg-[#1B2A20] text-emerald-300 text-[11px] font-bold">High Trust</span>
               </div>
-              <p className="text-xs text-stone-600 leading-relaxed">
+              <p className="text-xs text-[#B8AB98] leading-relaxed">
                 Direct operator verification eliminates OTA booking drop-off. Live WhatsApp concierge drawer and direct phone
                 support (+971 56 150 5270) produce estimated 18-24% visitor-to-lead conversion.
               </p>
-              <div className="space-y-2 pt-2 text-xs border-t border-[#E9E1DF]">
+              <div className="space-y-2 pt-2 text-xs border-t border-[#2E2820]">
                 <div className="flex justify-between">
-                  <span className="text-stone-500">DTCM License:</span>
-                  <span className="font-semibold text-stone-800">Licensed Direct Operator</span>
+                  <span className="text-[#A79A86]">DTCM License:</span>
+                  <span className="font-semibold text-[#E3DACB]">Licensed Direct Operator</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-stone-500">Booking Channels:</span>
-                  <span className="font-semibold text-stone-800">Instant Checkout + WhatsApp</span>
+                  <span className="text-[#A79A86]">Booking Channels:</span>
+                  <span className="font-semibold text-[#E3DACB]">Instant Checkout + WhatsApp</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-stone-500">Pricing Transparency:</span>
-                  <span className="font-semibold text-emerald-700">AED 120 (No Hidden Fees)</span>
+                  <span className="text-[#A79A86]">Pricing Transparency:</span>
+                  <span className="font-semibold text-emerald-400">AED 120 (No Hidden Fees)</span>
                 </div>
               </div>
             </div>
           </div>
 
           {/* Live Google Search Result Simulator (SERP Preview) */}
-          <div className="bg-white rounded-xl p-4 sm:p-6 border border-[#E9E1DF] shadow-xs space-y-4">
+          <div className="bg-[#1B1712] rounded-xl p-4 sm:p-6 border border-[#2E2820] shadow-xs space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="min-w-0">
-                <h3 className="text-base font-bold text-stone-900 font-serif">Google SERP Snippet Preview (Desktop &amp; Mobile)</h3>
-                <p className="text-xs text-stone-500">Simulated rich result appearance for organic Google search queries</p>
+                <h3 className="text-base font-bold text-[#EDE6DA] font-serif">Google SERP Snippet Preview (Desktop &amp; Mobile)</h3>
+                <p className="text-xs text-[#A79A86]">Simulated rich result appearance for organic Google search queries</p>
               </div>
-              <span className="text-xs font-bold text-[#8D4B00] bg-amber-50 px-3 py-1 rounded-full border border-amber-200 shrink-0">
+              <span className="text-xs font-bold text-[#C9A24B] bg-[#241E16] px-3 py-1 rounded-full border border-[#3A3122] shrink-0">
                 Position 1 Target
               </span>
             </div>
 
             <div className="p-4 sm:p-5 rounded-xl bg-[#F8F9FA] border border-[#DADCE0] max-w-3xl space-y-1.5 font-sans">
               <div className="flex items-center gap-2 text-xs text-[#202124]">
-                <div className="w-5 h-5 rounded-full bg-[#EA580C] text-white flex items-center justify-center font-serif text-[10px] font-bold shrink-0">
+                <div className="w-5 h-5 rounded-full bg-[#8A6D2F] text-white flex items-center justify-center font-serif text-[10px] font-bold shrink-0">
                   P
                 </div>
                 <div className="flex flex-col min-w-0">
@@ -615,20 +615,20 @@ export const SeoAuditDashboard: React.FC = () => {
                 <span>·</span>
                 <span>Price: From AED 120.00</span>
                 <span>·</span>
-                <span className="text-emerald-700 font-semibold">In stock / Daily departures</span>
+                <span className="text-emerald-400 font-semibold">In stock / Daily departures</span>
               </div>
               <p className="text-xs text-[#4d5156] leading-relaxed">
                 Book official DTCM-licensed Dubai desert safari tours from AED 120. Experience Lahbab red dune bashing, Can-Am Maverick buggy rentals, quad biking, BBQ dinner &amp; live shows.
               </p>
               {/* Sitelinks Rich Extension */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 mt-2 border-t border-stone-200 text-xs text-[#1a0dab]">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 mt-2 border-t border-[#2E2820] text-xs text-[#1a0dab]">
                 <div>
                   <span className="font-medium hover:underline cursor-pointer">Evening Red Dune Safari</span>
-                  <p className="text-[11px] text-stone-500 line-clamp-1">45-min dune bashing, camel trek, Arabic buffet &amp; belly dance.</p>
+                  <p className="text-[11px] text-[#A79A86] line-clamp-1">45-min dune bashing, camel trek, Arabic buffet &amp; belly dance.</p>
                 </div>
                 <div>
                   <span className="font-medium hover:underline cursor-pointer">Can-Am Buggy &amp; Quad Biking</span>
-                  <p className="text-[11px] text-stone-500 line-clamp-1">Self-drive 1000cc turbo buggies in open dunes. No license required.</p>
+                  <p className="text-[11px] text-[#A79A86] line-clamp-1">Self-drive 1000cc turbo buggies in open dunes. No license required.</p>
                 </div>
               </div>
             </div>
@@ -641,23 +641,23 @@ export const SeoAuditDashboard: React.FC = () => {
         <div className="space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="min-w-0">
-              <h3 className="text-base font-bold text-stone-900 font-serif">Comprehensive Page-by-Page URL Inspection</h3>
-              <p className="text-xs text-stone-500">Every indexable page audited for HTTP status, title length, meta description, H1 hierarchy, and schemas.</p>
+              <h3 className="text-base font-bold text-[#EDE6DA] font-serif">Comprehensive Page-by-Page URL Inspection</h3>
+              <p className="text-xs text-[#A79A86]">Every indexable page audited for HTTP status, title length, meta description, H1 hierarchy, and schemas.</p>
             </div>
             <button
               onClick={() => showToastNotification('Audit table exported to clipboard')}
-              className="text-xs font-bold text-[#8D4B00] hover:text-[#EA580C] flex items-center justify-center gap-1.5 bg-amber-50 px-3.5 py-2 min-h-[38px] rounded-lg border border-amber-200 cursor-pointer shrink-0 self-start sm:self-auto"
+              className="text-xs font-bold text-[#C9A24B] hover:text-[#C9A24B] flex items-center justify-center gap-1.5 bg-[#241E16] px-3.5 py-2 min-h-[38px] rounded-lg border border-[#3A3122] cursor-pointer shrink-0 self-start sm:self-auto"
             >
               <MaterialIcon name="content_copy" className="text-[16px]" />
               <span>Copy Full Audit Data</span>
             </button>
           </div>
 
-          <div className="bg-white rounded-xl border border-[#E9E1DF] shadow-xs overflow-hidden">
+          <div className="bg-[#1B1712] rounded-xl border border-[#2E2820] shadow-xs overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs border-collapse">
                 <thead>
-                  <tr className="bg-[#F5ECEA] border-b border-[#E9E1DF] text-[#554336] uppercase font-bold text-[10px] tracking-wider">
+                  <tr className="bg-[#1B1712] border-b border-[#2E2820] text-[#B8AB98] uppercase font-bold text-[10px] tracking-wider">
                     <th className="py-3 px-4">Page / Section Target</th>
                     <th className="py-3 px-3">Status</th>
                     <th className="py-3 px-4">Page Title (SERP)</th>
@@ -667,35 +667,35 @@ export const SeoAuditDashboard: React.FC = () => {
                     <th className="py-3 px-3">Verification</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#E9E1DF]">
+                <tbody className="divide-y divide-[#2E2820]">
                   {pagesAuditData.map((page, idx) => (
                     <tr key={idx} className="hover:bg-amber-50/50 transition-colors">
-                      <td className="py-3.5 px-4 font-medium text-stone-900">
-                        <div className="font-bold text-stone-800">{page.name}</div>
-                        <span className="text-[11px] text-stone-400 font-mono break-all">{page.url}</span>
+                      <td className="py-3.5 px-4 font-medium text-[#EDE6DA]">
+                        <div className="font-bold text-[#E3DACB]">{page.name}</div>
+                        <span className="text-[11px] text-[#968A76] font-mono break-all">{page.url}</span>
                       </td>
                       <td className="py-3.5 px-3">
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold text-[10px]">
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#1B2A20] text-emerald-300 font-bold text-[10px]">
                           <span className="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
                           200 OK
                         </span>
                       </td>
                       <td className="py-3.5 px-4 max-w-xs">
-                        <div className="font-medium text-stone-800 line-clamp-1">{page.title}</div>
-                        <span className="text-[10px] text-emerald-700 font-medium">
+                        <div className="font-medium text-[#E3DACB] line-clamp-1">{page.title}</div>
+                        <span className="text-[10px] text-emerald-400 font-medium">
                           {page.titleLength} chars • {page.titleStatus}
                         </span>
                       </td>
                       <td className="py-3.5 px-4 max-w-xs">
-                        <div className="font-semibold text-stone-900 line-clamp-1">{page.h1}</div>
-                        <div className="text-[11px] text-[#EA580C] font-bold">{page.primaryKeyword}</div>
+                        <div className="font-semibold text-[#EDE6DA] line-clamp-1">{page.h1}</div>
+                        <div className="text-[11px] text-[#C9A24B] font-bold">{page.primaryKeyword}</div>
                       </td>
                       <td className="py-3.5 px-3">
                         <div className="flex flex-wrap gap-1">
                           {page.schemaTypes.map((schema, sIdx) => (
                             <span
                               key={sIdx}
-                              className="px-1.5 py-0.5 rounded bg-stone-100 text-stone-700 text-[10px] font-mono font-medium border border-stone-200"
+                              className="px-1.5 py-0.5 rounded bg-[#211B14] text-[#CFC4B2] text-[10px] font-mono font-medium border border-[#2E2820]"
                             >
                               {schema}
                             </span>
@@ -703,11 +703,11 @@ export const SeoAuditDashboard: React.FC = () => {
                         </div>
                       </td>
                       <td className="py-3.5 px-3">
-                        <span className="font-bold text-emerald-700">{page.cwv.score}/100</span>
-                        <div className="text-[10px] text-stone-400">LCP {page.cwv.lcp}</div>
+                        <span className="font-bold text-emerald-400">{page.cwv.score}/100</span>
+                        <div className="text-[10px] text-[#968A76]">LCP {page.cwv.lcp}</div>
                       </td>
                       <td className="py-3.5 px-3">
-                        <span className="px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[10px] font-bold">
+                        <span className="px-2 py-0.5 rounded-full bg-[#16211A] border border-[#2A3A2E] text-emerald-400 text-[10px] font-bold">
                           {page.statusBadge}
                         </span>
                       </td>
@@ -724,72 +724,72 @@ export const SeoAuditDashboard: React.FC = () => {
       {activeTab === 'competitor-gap' && (
         <div className="space-y-6">
           <div className="space-y-1">
-            <h3 className="text-base font-bold text-stone-900 font-serif">Competitor SEO Intelligence &amp; Gap Analysis</h3>
-            <p className="text-xs text-stone-500">
+            <h3 className="text-base font-bold text-[#EDE6DA] font-serif">Competitor SEO Intelligence &amp; Gap Analysis</h3>
+            <p className="text-xs text-[#A79A86]">
               Direct technical and content benchmarking against the top 3 Dubai desert safari and dune buggy competitors.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {competitorsData.map((comp, idx) => (
-              <div key={idx} className="bg-white rounded-xl p-6 border border-[#E9E1DF] shadow-xs space-y-4 flex flex-col justify-between">
+              <div key={idx} className="bg-[#1B1712] rounded-xl p-6 border border-[#2E2820] shadow-xs space-y-4 flex flex-col justify-between">
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-stone-400 uppercase tracking-wider">Competitor #{idx + 1}</span>
-                    <span className="text-xs font-mono font-bold text-stone-700 bg-stone-100 px-2 py-0.5 rounded">
+                    <span className="text-xs font-bold text-[#968A76] uppercase tracking-wider">Competitor #{idx + 1}</span>
+                    <span className="text-xs font-mono font-bold text-[#CFC4B2] bg-[#211B14] px-2 py-0.5 rounded">
                       {comp.pageSpeed}
                     </span>
                   </div>
-                  <h4 className="text-lg font-bold text-stone-900 font-serif">{comp.name}</h4>
-                  <div className="text-xs text-[#8D4B00] font-semibold">{comp.marketRole}</div>
+                  <h4 className="text-lg font-bold text-[#EDE6DA] font-serif">{comp.name}</h4>
+                  <div className="text-xs text-[#C9A24B] font-semibold">{comp.marketRole}</div>
 
-                  <div className="space-y-2 text-xs pt-2 border-t border-[#E9E1DF]">
+                  <div className="space-y-2 text-xs pt-2 border-t border-[#2E2820]">
                     <div>
-                      <strong className="text-stone-700">Strengths:</strong>
-                      <p className="text-stone-500 mt-0.5">{comp.strengths}</p>
+                      <strong className="text-[#CFC4B2]">Strengths:</strong>
+                      <p className="text-[#A79A86] mt-0.5">{comp.strengths}</p>
                     </div>
                     <div>
                       <strong className="text-rose-700">Vulnerabilities &amp; Gaps:</strong>
-                      <p className="text-stone-500 mt-0.5">{comp.weaknesses}</p>
+                      <p className="text-[#A79A86] mt-0.5">{comp.weaknesses}</p>
                     </div>
                   </div>
                 </div>
 
-                <div className="p-3 rounded-lg bg-amber-50/80 border border-amber-200/80 text-xs">
-                  <span className="text-[10px] font-bold text-[#8D4B00] uppercase tracking-wider block mb-1">
+                <div className="p-3 rounded-lg bg-amber-50/80 border border-[#3A3122]/80 text-xs">
+                  <span className="text-[10px] font-bold text-[#C9A24B] uppercase tracking-wider block mb-1">
                     The Phoenix Direct Advantage
                   </span>
-                  <p className="text-stone-700 leading-relaxed">{comp.ourStrategicEdge}</p>
+                  <p className="text-[#CFC4B2] leading-relaxed">{comp.ourStrategicEdge}</p>
                 </div>
               </div>
             ))}
           </div>
 
           {/* Strategic Action Matrix */}
-          <div className="bg-white rounded-xl p-6 border border-[#E9E1DF] shadow-xs space-y-4">
-            <h4 className="text-sm font-bold text-stone-900 uppercase tracking-wider">
+          <div className="bg-[#1B1712] rounded-xl p-6 border border-[#2E2820] shadow-xs space-y-4">
+            <h4 className="text-sm font-bold text-[#EDE6DA] uppercase tracking-wider">
               3 Key Battlegrounds Where desertsafaridxbpro.com Wins Organic Bookings
             </h4>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
-              <div className="p-4 rounded-lg bg-[#F5ECEA] border border-[#E9E1DF] space-y-1.5">
-                <span className="text-sm font-bold text-[#8D4B00]">1. Zero Intermediary Direct Pricing</span>
-                <p className="text-stone-600">
+              <div className="p-4 rounded-lg bg-[#1B1712] border border-[#2E2820] space-y-1.5">
+                <span className="text-sm font-bold text-[#C9A24B]">1. Zero Intermediary Direct Pricing</span>
+                <p className="text-[#B8AB98]">
                   Competitors like desertsafaridubai.com act as brokers charging AED 250+. By advertising AED 120 direct operator
                   pricing, our CTR and conversion rate on price-related keywords is ~40% higher.
                 </p>
               </div>
 
-              <div className="p-4 rounded-lg bg-[#F5ECEA] border border-[#E9E1DF] space-y-1.5">
-                <span className="text-sm font-bold text-[#8D4B00]">2. Complete Can-Am &amp; Safari Synergy</span>
-                <p className="text-stone-600">
+              <div className="p-4 rounded-lg bg-[#1B1712] border border-[#2E2820] space-y-1.5">
+                <span className="text-sm font-bold text-[#C9A24B]">2. Complete Can-Am &amp; Safari Synergy</span>
+                <p className="text-[#B8AB98]">
                   Buggydubaidxb only rents buggies; safari brokers only sell basic camps. The Phoenix captures high-ticket
                   combination queries ("dune buggy and desert safari dubai combo"), increasing cart value to AED 750+.
                 </p>
               </div>
 
-              <div className="p-4 rounded-lg bg-[#F5ECEA] border border-[#E9E1DF] space-y-1.5">
-                <span className="text-sm font-bold text-[#8D4B00]">3. Instant VIP WhatsApp Conversion Funnel</span>
-                <p className="text-stone-600">
+              <div className="p-4 rounded-lg bg-[#1B1712] border border-[#2E2820] space-y-1.5">
+                <span className="text-sm font-bold text-[#C9A24B]">3. Instant VIP WhatsApp Conversion Funnel</span>
+                <p className="text-[#B8AB98]">
                   Arabian Adventures relies on long email inquiry forms. Our instant WhatsApp concierge drawer closes tourist
                   bookings in under 2 minutes directly while they browse on mobile in Dubai hotels.
                 </p>
@@ -804,25 +804,25 @@ export const SeoAuditDashboard: React.FC = () => {
         <div className="space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="min-w-0">
-              <h3 className="text-base font-bold text-stone-900 font-serif">Keyword-to-Page Strategic Map</h3>
-              <p className="text-xs text-stone-500">
+              <h3 className="text-base font-bold text-[#EDE6DA] font-serif">Keyword-to-Page Strategic Map</h3>
+              <p className="text-xs text-[#A79A86]">
                 Segmented by Search Intent (Commercial, Transactional, Informational, Local) with targeted URL allocations.
               </p>
             </div>
             <button
               onClick={() => showToastNotification('Keywords copied to clipboard')}
-              className="text-xs font-bold text-[#8D4B00] hover:text-[#EA580C] flex items-center justify-center gap-1.5 bg-amber-50 px-3.5 py-2 min-h-[38px] rounded-lg border border-amber-200 cursor-pointer shrink-0 self-start sm:self-auto"
+              className="text-xs font-bold text-[#C9A24B] hover:text-[#C9A24B] flex items-center justify-center gap-1.5 bg-[#241E16] px-3.5 py-2 min-h-[38px] rounded-lg border border-[#3A3122] cursor-pointer shrink-0 self-start sm:self-auto"
             >
               <MaterialIcon name="download" className="text-[16px]" />
               <span>Export Keyword Map</span>
             </button>
           </div>
 
-          <div className="bg-white rounded-xl border border-[#E9E1DF] shadow-xs overflow-hidden">
+          <div className="bg-[#1B1712] rounded-xl border border-[#2E2820] shadow-xs overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs border-collapse">
                 <thead>
-                  <tr className="bg-[#F5ECEA] border-b border-[#E9E1DF] text-[#554336] uppercase font-bold text-[10px] tracking-wider">
+                  <tr className="bg-[#1B1712] border-b border-[#2E2820] text-[#B8AB98] uppercase font-bold text-[10px] tracking-wider">
                     <th className="py-3 px-4">Classification</th>
                     <th className="py-3 px-4">Target Keyword</th>
                     <th className="py-3 px-3">Search Intent</th>
@@ -832,30 +832,30 @@ export const SeoAuditDashboard: React.FC = () => {
                     <th className="py-3 px-3">Optimization Status</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#E9E1DF]">
+                <tbody className="divide-y divide-[#2E2820]">
                   {keywordStrategyData.map((kw, idx) => (
                     <tr key={idx} className="hover:bg-amber-50/40 transition-colors">
-                      <td className="py-3 px-4 font-bold text-[#8D4B00] text-[11px] whitespace-nowrap">
+                      <td className="py-3 px-4 font-bold text-[#C9A24B] text-[11px] whitespace-nowrap">
                         {kw.category}
                       </td>
-                      <td className="py-3 px-4 font-bold text-stone-900 text-sm">
+                      <td className="py-3 px-4 font-bold text-[#EDE6DA] text-sm">
                         {kw.keyword}
                       </td>
-                      <td className="py-3 px-3 text-stone-600 font-medium">
+                      <td className="py-3 px-3 text-[#B8AB98] font-medium">
                         {kw.intent}
                       </td>
-                      <td className="py-3 px-3 text-stone-800 font-semibold font-mono">
+                      <td className="py-3 px-3 text-[#E3DACB] font-semibold font-mono">
                         {kw.volume}
                       </td>
-                      <td className="py-3 px-3 text-stone-600">
-                        <span className="font-medium text-stone-800">{kw.difficulty}</span>
-                        <div className="text-[10px] text-stone-400">{kw.cpc}</div>
+                      <td className="py-3 px-3 text-[#B8AB98]">
+                        <span className="font-medium text-[#E3DACB]">{kw.difficulty}</span>
+                        <div className="text-[10px] text-[#968A76]">{kw.cpc}</div>
                       </td>
-                      <td className="py-3 px-4 font-mono text-[11px] text-stone-500 max-w-xs break-all">
+                      <td className="py-3 px-4 font-mono text-[11px] text-[#A79A86] max-w-xs break-all">
                         {kw.targetUrl}
                       </td>
                       <td className="py-3 px-3">
-                        <span className="px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 border border-emerald-200 text-[10px] font-semibold">
+                        <span className="px-2 py-0.5 rounded bg-[#16211A] text-emerald-300 border border-[#2A3A2E] text-[10px] font-semibold">
                           {kw.status}
                         </span>
                       </td>
@@ -873,12 +873,12 @@ export const SeoAuditDashboard: React.FC = () => {
         <div className="space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="min-w-0">
-              <h3 className="text-base font-bold text-stone-900 font-serif">Schema.org Structured Data Inspector</h3>
-              <p className="text-xs text-stone-500">Live JSON-LD scripts injected into desertsafaridxbpro.com DOM for Google Rich Results.</p>
+              <h3 className="text-base font-bold text-[#EDE6DA] font-serif">Schema.org Structured Data Inspector</h3>
+              <p className="text-xs text-[#A79A86]">Live JSON-LD scripts injected into desertsafaridxbpro.com DOM for Google Rich Results.</p>
             </div>
             <button
               onClick={() => showToastNotification('Schema JSON copied to clipboard')}
-              className="text-xs font-bold text-[#8D4B00] hover:text-[#EA580C] flex items-center justify-center gap-1.5 bg-amber-50 px-3.5 py-2 min-h-[38px] rounded-lg border border-amber-200 cursor-pointer shrink-0 self-start sm:self-auto"
+              className="text-xs font-bold text-[#C9A24B] hover:text-[#C9A24B] flex items-center justify-center gap-1.5 bg-[#241E16] px-3.5 py-2 min-h-[38px] rounded-lg border border-[#3A3122] cursor-pointer shrink-0 self-start sm:self-auto"
             >
               <MaterialIcon name="content_copy" className="text-[16px]" />
               <span>Copy JSON-LD</span>
@@ -887,12 +887,12 @@ export const SeoAuditDashboard: React.FC = () => {
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {/* TravelAgency & LocalBusiness Schema Code */}
-            <div className="bg-[#1E1B1A] text-stone-200 rounded-xl p-5 border border-stone-800 shadow-md font-mono text-xs space-y-2">
-              <div className="flex items-center justify-between pb-2 border-b border-stone-700 text-stone-400">
+            <div className="bg-[#100E0A] text-[#E3DACB] rounded-xl p-5 border border-[#2E2820] shadow-md font-mono text-xs space-y-2">
+              <div className="flex items-center justify-between pb-2 border-b border-[#3A3122] text-[#968A76]">
                 <span className="font-bold text-amber-400">1. TravelAgency &amp; LocalBusiness Schema</span>
                 <span className="text-[10px] text-emerald-400">Validated 100%</span>
               </div>
-              <pre className="overflow-x-auto text-[11px] text-stone-300 leading-relaxed">
+              <pre className="overflow-x-auto text-[11px] text-[#CFC4B2] leading-relaxed">
 {`{
   "@context": "https://schema.org",
   "@type": ["TravelAgency", "TouristInformationCenter", "LocalBusiness"],
@@ -924,12 +924,12 @@ export const SeoAuditDashboard: React.FC = () => {
             </div>
 
             {/* FAQPage Schema Code */}
-            <div className="bg-[#1E1B1A] text-stone-200 rounded-xl p-5 border border-stone-800 shadow-md font-mono text-xs space-y-2">
-              <div className="flex items-center justify-between pb-2 border-b border-stone-700 text-stone-400">
+            <div className="bg-[#100E0A] text-[#E3DACB] rounded-xl p-5 border border-[#2E2820] shadow-md font-mono text-xs space-y-2">
+              <div className="flex items-center justify-between pb-2 border-b border-[#3A3122] text-[#968A76]">
                 <span className="font-bold text-amber-400">2. FAQPage Schema (Rich Accordion)</span>
                 <span className="text-[10px] text-emerald-400">Validated 100%</span>
               </div>
-              <pre className="overflow-x-auto text-[11px] text-stone-300 leading-relaxed">
+              <pre className="overflow-x-auto text-[11px] text-[#CFC4B2] leading-relaxed">
 {`{
   "@context": "https://schema.org",
   "@type": "FAQPage",
@@ -962,17 +962,17 @@ export const SeoAuditDashboard: React.FC = () => {
       {activeTab === 'technical-files' && (
         <div className="space-y-6">
           <div className="space-y-1">
-            <h3 className="text-base font-bold text-stone-900 font-serif">Robots.txt, XML Sitemap &amp; AI Search Indexes</h3>
-            <p className="text-xs text-stone-500">Live production crawl directives, search sitemaps, and LLM / Answer Engine indexes in public directory.</p>
+            <h3 className="text-base font-bold text-[#EDE6DA] font-serif">Robots.txt, XML Sitemap &amp; AI Search Indexes</h3>
+            <p className="text-xs text-[#A79A86]">Live production crawl directives, search sitemaps, and LLM / Answer Engine indexes in public directory.</p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="bg-white rounded-xl p-5 border border-[#E9E1DF] shadow-xs space-y-3">
-              <div className="flex items-center justify-between pb-2 border-b border-stone-200">
-                <span className="font-bold text-stone-900 text-xs uppercase tracking-wider font-mono">/public/robots.txt</span>
-                <span className="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">Status: 200 OK</span>
+            <div className="bg-[#1B1712] rounded-xl p-5 border border-[#2E2820] shadow-xs space-y-3">
+              <div className="flex items-center justify-between pb-2 border-b border-[#2E2820]">
+                <span className="font-bold text-[#EDE6DA] text-xs uppercase tracking-wider font-mono">/public/robots.txt</span>
+                <span className="text-xs font-semibold text-emerald-400 bg-[#16211A] px-2 py-0.5 rounded">Status: 200 OK</span>
               </div>
-              <pre className="bg-stone-50 p-4 rounded-lg font-mono text-xs text-stone-800 overflow-x-auto border border-stone-200">
+              <pre className="bg-[#1B1712] p-4 rounded-lg font-mono text-xs text-[#E3DACB] overflow-x-auto border border-[#2E2820]">
 {`User-agent: *
 Allow: /
 Disallow: /admin
@@ -990,17 +990,17 @@ Allow: /
 
 Sitemap: https://desertsafaridxbpro.com/sitemap.xml`}
               </pre>
-              <p className="text-[11px] text-stone-500">
+              <p className="text-[11px] text-[#A79A86]">
                 Permits Googlebot, Bingbot, ChatGPT, Perplexity, Claude, Gemini, and Apple Intelligence while protecting admin &amp; API routes.
               </p>
             </div>
 
-            <div className="bg-white rounded-xl p-5 border border-[#E9E1DF] shadow-xs space-y-3">
-              <div className="flex items-center justify-between pb-2 border-b border-stone-200">
-                <span className="font-bold text-stone-900 text-xs uppercase tracking-wider font-mono">/public/sitemap.xml</span>
-                <span className="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">12 Clean URLs</span>
+            <div className="bg-[#1B1712] rounded-xl p-5 border border-[#2E2820] shadow-xs space-y-3">
+              <div className="flex items-center justify-between pb-2 border-b border-[#2E2820]">
+                <span className="font-bold text-[#EDE6DA] text-xs uppercase tracking-wider font-mono">/public/sitemap.xml</span>
+                <span className="text-xs font-semibold text-emerald-400 bg-[#16211A] px-2 py-0.5 rounded">12 Clean URLs</span>
               </div>
-              <pre className="bg-stone-50 p-4 rounded-lg font-mono text-xs text-stone-800 overflow-x-auto border border-stone-200 max-h-56">
+              <pre className="bg-[#1B1712] p-4 rounded-lg font-mono text-xs text-[#E3DACB] overflow-x-auto border border-[#2E2820] max-h-56">
 {`<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://desertsafaridxbpro.com/</loc><priority>1.0</priority></url>
@@ -1011,27 +1011,27 @@ Sitemap: https://desertsafaridxbpro.com/sitemap.xml`}
   <url><loc>https://desertsafaridxbpro.com/faq</loc><priority>0.8</priority></url>
 </urlset>`}
               </pre>
-              <p className="text-[11px] text-stone-500">
+              <p className="text-[11px] text-[#A79A86]">
                 Includes clean canonical tour routes, priority weighting, and high-resolution image sitemaps.
               </p>
             </div>
 
-            <div className="bg-white rounded-xl p-5 border border-[#E9E1DF] shadow-xs space-y-3">
-              <div className="flex items-center justify-between pb-2 border-b border-stone-200">
-                <span className="font-bold text-stone-900 text-xs uppercase tracking-wider font-mono">/llms.txt &amp; /llms-full.txt</span>
-                <span className="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">GEO Active</span>
+            <div className="bg-[#1B1712] rounded-xl p-5 border border-[#2E2820] shadow-xs space-y-3">
+              <div className="flex items-center justify-between pb-2 border-b border-[#2E2820]">
+                <span className="font-bold text-[#EDE6DA] text-xs uppercase tracking-wider font-mono">/llms.txt &amp; /llms-full.txt</span>
+                <span className="text-xs font-semibold text-emerald-400 bg-[#16211A] px-2 py-0.5 rounded">GEO Active</span>
               </div>
-              <p className="text-xs text-stone-600 leading-relaxed">
+              <p className="text-xs text-[#B8AB98] leading-relaxed">
                 Provides AI assistants (ChatGPT, Claude, Perplexity, Gemini) with verified direct AED pricing, DTCM license #102357, Business Bay address, Pay-on-Arrival policy, free Dubai pickup zones, and tour FAQs in clean markdown.
               </p>
             </div>
 
-            <div className="bg-white rounded-xl p-5 border border-[#E9E1DF] shadow-xs space-y-3">
-              <div className="flex items-center justify-between pb-2 border-b border-stone-200">
-                <span className="font-bold text-stone-900 text-xs uppercase tracking-wider font-mono">/ai-facts.json &amp; SSR Semantic DOM</span>
-                <span className="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">Crawler Ready</span>
+            <div className="bg-[#1B1712] rounded-xl p-5 border border-[#2E2820] shadow-xs space-y-3">
+              <div className="flex items-center justify-between pb-2 border-b border-[#2E2820]">
+                <span className="font-bold text-[#EDE6DA] text-xs uppercase tracking-wider font-mono">/ai-facts.json &amp; SSR Semantic DOM</span>
+                <span className="text-xs font-semibold text-emerald-400 bg-[#16211A] px-2 py-0.5 rounded">Crawler Ready</span>
               </div>
-              <p className="text-xs text-stone-600 leading-relaxed">
+              <p className="text-xs text-[#B8AB98] leading-relaxed">
                 Non-JS crawlers immediately receive full Schema.org @graph JSON-LD (TravelAgency, OfferCatalog, FAQPage, SpeakableSpecification) plus crawlable semantic tour pricing and FAQ HTML directly in the initial HTTP response.
               </p>
             </div>
@@ -1043,16 +1043,16 @@ Sitemap: https://desertsafaridxbpro.com/sitemap.xml`}
       {activeTab === 'action-plan' && (
         <div className="space-y-6">
           <div className="space-y-1">
-            <h3 className="text-base font-bold text-stone-900 font-serif">6-Month Organic Traffic &amp; Revenue Road Map</h3>
-            <p className="text-xs text-stone-500">Systematic execution plan to capture top 3 Google positions for high-value Dubai safari keywords.</p>
+            <h3 className="text-base font-bold text-[#EDE6DA] font-serif">6-Month Organic Traffic &amp; Revenue Road Map</h3>
+            <p className="text-xs text-[#A79A86]">Systematic execution plan to capture top 3 Google positions for high-value Dubai safari keywords.</p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            <div className="bg-white rounded-xl p-5 border border-[#E9E1DF] shadow-xs space-y-3">
-              <span className="text-xs font-bold text-[#8D4B00] bg-amber-50 px-2.5 py-1 rounded-md border border-amber-200">
+            <div className="bg-[#1B1712] rounded-xl p-5 border border-[#2E2820] shadow-xs space-y-3">
+              <span className="text-xs font-bold text-[#C9A24B] bg-[#241E16] px-2.5 py-1 rounded-md border border-[#3A3122]">
                 Month 1: Foundation &amp; Indexation
               </span>
-              <ul className="space-y-2 text-xs text-stone-600 list-disc list-inside">
+              <ul className="space-y-2 text-xs text-[#B8AB98] list-disc list-inside">
                 <li>Submit updated sitemap.xml to Google Search Console &amp; Bing Webmaster.</li>
                 <li>Claim and verify Google Business Profile with Business Bay address.</li>
                 <li>Audit and ensure zero 404s or broken image links.</li>
@@ -1060,11 +1060,11 @@ Sitemap: https://desertsafaridxbpro.com/sitemap.xml`}
               </ul>
             </div>
 
-            <div className="bg-white rounded-xl p-5 border border-[#E9E1DF] shadow-xs space-y-3">
-              <span className="text-xs font-bold text-[#8D4B00] bg-amber-50 px-2.5 py-1 rounded-md border border-amber-200">
+            <div className="bg-[#1B1712] rounded-xl p-5 border border-[#2E2820] shadow-xs space-y-3">
+              <span className="text-xs font-bold text-[#C9A24B] bg-[#241E16] px-2.5 py-1 rounded-md border border-[#3A3122]">
                 Month 2: Local Citations &amp; E-E-A-T
               </span>
-              <ul className="space-y-2 text-xs text-stone-600 list-disc list-inside">
+              <ul className="space-y-2 text-xs text-[#B8AB98] list-disc list-inside">
                 <li>Secure DTCM Tourism portal directory backlinks and badge.</li>
                 <li>Submit verified NAP (Name, Address, Phone) to YellowPages UAE, DubaiCityGuide.</li>
                 <li>Set up TripAdvisor listing and integrate TripAdvisor widget.</li>
@@ -1072,11 +1072,11 @@ Sitemap: https://desertsafaridxbpro.com/sitemap.xml`}
               </ul>
             </div>
 
-            <div className="bg-white rounded-xl p-5 border border-[#E9E1DF] shadow-xs space-y-3">
-              <span className="text-xs font-bold text-[#8D4B00] bg-amber-50 px-2.5 py-1 rounded-md border border-amber-200">
+            <div className="bg-[#1B1712] rounded-xl p-5 border border-[#2E2820] shadow-xs space-y-3">
+              <span className="text-xs font-bold text-[#C9A24B] bg-[#241E16] px-2.5 py-1 rounded-md border border-[#3A3122]">
                 Month 3: Topical Authority Expansion
               </span>
-              <ul className="space-y-2 text-xs text-stone-600 list-disc list-inside">
+              <ul className="space-y-2 text-xs text-[#B8AB98] list-disc list-inside">
                 <li>Publish 4 in-depth guides (e.g. Can-Am vs Polaris comparison).</li>
                 <li>Add multilingual hreflang targeting for Arabic, Russian, and German.</li>
                 <li>Implement seasonal winter/summer pricing update schema.</li>
@@ -1084,33 +1084,33 @@ Sitemap: https://desertsafaridxbpro.com/sitemap.xml`}
               </ul>
             </div>
 
-            <div className="bg-white rounded-xl p-5 border border-[#E9E1DF] shadow-xs space-y-3">
-              <span className="text-xs font-bold text-[#8D4B00] bg-amber-50 px-2.5 py-1 rounded-md border border-amber-200">
+            <div className="bg-[#1B1712] rounded-xl p-5 border border-[#2E2820] shadow-xs space-y-3">
+              <span className="text-xs font-bold text-[#C9A24B] bg-[#241E16] px-2.5 py-1 rounded-md border border-[#3A3122]">
                 Month 4: High-Authority Digital PR
               </span>
-              <ul className="space-y-2 text-xs text-stone-600 list-disc list-inside">
+              <ul className="space-y-2 text-xs text-[#B8AB98] list-disc list-inside">
                 <li>Host 3 Dubai travel influencers for complimentary Can-Am buggy experiences.</li>
                 <li>Publish press release on UAE business portals about sustainable desert conservation.</li>
                 <li>Acquire editorial links from reputable Middle East lifestyle magazines.</li>
               </ul>
             </div>
 
-            <div className="bg-white rounded-xl p-5 border border-[#E9E1DF] shadow-xs space-y-3">
-              <span className="text-xs font-bold text-[#8D4B00] bg-amber-50 px-2.5 py-1 rounded-md border border-amber-200">
+            <div className="bg-[#1B1712] rounded-xl p-5 border border-[#2E2820] shadow-xs space-y-3">
+              <span className="text-xs font-bold text-[#C9A24B] bg-[#241E16] px-2.5 py-1 rounded-md border border-[#3A3122]">
                 Month 5: Hotel &amp; DMC Partnerships
               </span>
-              <ul className="space-y-2 text-xs text-stone-600 list-disc list-inside">
+              <ul className="space-y-2 text-xs text-[#B8AB98] list-disc list-inside">
                 <li>Establish digital referral backlinks from Business Bay boutique hotels.</li>
                 <li>Launch VIP private convoy landing pages for corporate incentive groups.</li>
                 <li>A/B test WhatsApp drawer messaging to maximize booking conversion rate.</li>
               </ul>
             </div>
 
-            <div className="bg-white rounded-xl p-5 border border-[#E9E1DF] shadow-xs space-y-3">
-              <span className="text-xs font-bold text-[#8D4B00] bg-amber-50 px-2.5 py-1 rounded-md border border-amber-200">
+            <div className="bg-[#1B1712] rounded-xl p-5 border border-[#2E2820] shadow-xs space-y-3">
+              <span className="text-xs font-bold text-[#C9A24B] bg-[#241E16] px-2.5 py-1 rounded-md border border-[#3A3122]">
                 Month 6: Search Dominance &amp; Retention
               </span>
-              <ul className="space-y-2 text-xs text-stone-600 list-disc list-inside">
+              <ul className="space-y-2 text-xs text-[#B8AB98] list-disc list-inside">
                 <li>Review search query impressions and optimize for featured snippets.</li>
                 <li>Retarget seasonal high-intent holiday queries (Christmas, New Year desert parties).</li>
                 <li>Achieve top 3 organic ranking for "dune buggy Dubai" and "Lahbab desert safari".</li>

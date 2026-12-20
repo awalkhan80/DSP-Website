@@ -47,18 +47,18 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({
   ];
 
   return (
-    <section id="testimonials" className="w-full py-12 sm:py-20 bg-[#F8FAFC] border-b border-stone-200/60 scroll-mt-20">
+    <section id="testimonials" className="w-full py-12 sm:py-20 bg-[#F8FAFC] border-b border-[#2E2820]/60 scroll-mt-20">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-16">
         {/* Header Row */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-10 gap-4">
           <div className="min-w-0">
-            <span className="text-xs font-bold text-[#0369A1] uppercase tracking-widest block mb-1">
+            <span className="text-xs font-bold text-[#C9A24B] uppercase tracking-widest block mb-1">
               TESTIMONIALS
             </span>
-            <h2 className="text-2xl sm:text-4xl font-serif font-bold text-[#0F172A] tracking-tight">
+            <h2 className="text-2xl sm:text-4xl font-serif font-bold text-[#EDE6DA] tracking-tight">
               What Our Travelers Say
             </h2>
-            <p className="text-sm text-stone-600 mt-1 max-w-xl">
+            <p className="text-sm text-[#B8AB98] mt-1 max-w-xl">
               Real feedback from guests who explored Dubai with our direct fleet and guides.
             </p>
           </div>
@@ -67,16 +67,16 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({
               <button
                 type="button"
                 onClick={onOpenWriteReview}
-                className="inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2 rounded-full border border-stone-300 hover:border-[#0369A1] bg-white text-xs font-bold text-stone-700 hover:text-[#0369A1] transition-all cursor-pointer shadow-xs"
+                className="inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2 rounded-full border border-[#3A3122] hover:border-[#C9A24B] bg-[#1B1712] text-xs font-bold text-[#CFC4B2] hover:text-[#C9A24B] transition-all cursor-pointer shadow-xs"
               >
-                <MaterialIcon name="rate_review" className="text-[16px] text-amber-600" />
+                <MaterialIcon name="rate_review" className="text-[16px] text-[#C9A24B]" />
                 <span>Write a Review</span>
               </button>
             )}
             <button
               type="button"
               onClick={onSeeMoreReviews}
-              className="inline-flex items-center gap-1.5 min-h-[44px] text-xs sm:text-sm font-bold text-[#0369A1] hover:text-[#075985] transition-colors cursor-pointer group"
+              className="inline-flex items-center gap-1.5 min-h-[44px] text-xs sm:text-sm font-bold text-[#C9A24B] hover:text-[#C9A24B] transition-colors cursor-pointer group"
             >
               <span>See More Reviews</span>
               <MaterialIcon name="arrow_forward" className="text-[18px] group-hover:translate-x-1 transition-transform" />
@@ -91,7 +91,7 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({
             return (
               <div
                 key={rev.id}
-                className="bg-white p-5 sm:p-7 rounded-2xl border border-stone-200/80 shadow-xs hover:shadow-lg transition-all flex flex-col justify-between min-w-0"
+                className="bg-[#1B1712] p-5 sm:p-7 rounded-2xl border border-[#2E2820]/80 shadow-xs hover:shadow-lg transition-all flex flex-col justify-between min-w-0"
               >
                 <div>
                   {/* 5 Gold Stars */}
@@ -102,25 +102,25 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({
                   </div>
 
                   {/* Quote */}
-                  <p className="text-xs sm:text-sm text-stone-700 leading-relaxed italic mb-6">
+                  <p className="text-xs sm:text-sm text-[#CFC4B2] leading-relaxed italic mb-6">
                     &ldquo;{rev.quote}&rdquo;
                   </p>
                 </div>
 
                 {/* Reviewer Info Row */}
-                <div className="flex items-center gap-3.5 pt-4 border-t border-stone-100">
+                <div className="flex items-center gap-3.5 pt-4 border-t border-[#2E2820]">
                   <img
                     src={avatarSrc}
                     alt={rev.author}
                     width={44}
                     height={44}
-                    className="w-11 h-11 rounded-full object-cover border-2 border-stone-100 shrink-0"
+                    className="w-11 h-11 rounded-full object-cover border-2 border-[#2E2820] shrink-0"
                     loading="lazy"
                     decoding="async"
                   />
                 <div>
-                  <div className="text-sm font-bold text-[#0F172A] leading-tight">{rev.author}</div>
-                  <div className="text-xs text-stone-600 flex items-center gap-1 mt-0.5">
+                  <div className="text-sm font-bold text-[#EDE6DA] leading-tight">{rev.author}</div>
+                  <div className="text-xs text-[#B8AB98] flex items-center gap-1 mt-0.5">
                     <span>{rev.flag}</span>
                     <span>{rev.country}</span>
                   </div>

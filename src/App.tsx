@@ -489,10 +489,10 @@ export default function App() {
 
   // Otherwise, render the customer-facing Storefront
   return (
-    <div className="bg-[#FAF6F0] text-[#1C1917] min-h-screen flex flex-col overflow-x-clip selection:bg-amber-100 selection:text-amber-900 font-sans relative">
+    <div className="bg-[#14110C] text-[#EDE6DA] min-h-screen flex flex-col overflow-x-clip selection:bg-amber-100 selection:text-amber-900 font-sans relative">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:bg-[#0B1E33] focus:text-white focus:px-4 focus:py-2 focus:rounded-lg focus:text-xs focus:font-bold focus:shadow-xl"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:bg-[#14110C] focus:text-white focus:px-4 focus:py-2 focus:rounded-lg focus:text-xs focus:font-bold focus:shadow-xl"
       >
         Skip to main content
       </a>
@@ -501,14 +501,14 @@ export default function App() {
         <div
           role="status"
           aria-live="polite"
-          className="fixed top-20 sm:top-24 left-4 right-4 sm:left-auto sm:right-8 sm:max-w-md z-50 bg-stone-900 text-white px-4 sm:px-5 py-3 rounded-xl shadow-2xl border border-amber-500/40 flex items-center gap-3 animate-in fade-in slide-from-top-4 duration-300"
+          className="fixed top-20 sm:top-24 left-4 right-4 sm:left-auto sm:right-8 sm:max-w-md z-50 bg-[#100E0A] text-white px-4 sm:px-5 py-3 rounded-xl shadow-2xl border border-amber-500/40 flex items-center gap-3 animate-in fade-in slide-from-top-4 duration-300"
         >
           <MaterialIcon name="verified" className="text-emerald-400 text-[22px] shrink-0" />
           <span className="text-xs font-semibold flex-1 min-w-0">{toastMessage}</span>
           <button
             onClick={() => setToastMessage(null)}
             aria-label="Dismiss notification"
-            className="text-stone-400 hover:text-white ml-1 min-w-[32px] min-h-[32px] flex items-center justify-center text-xs cursor-pointer shrink-0"
+            className="text-[#968A76] hover:text-white ml-1 min-w-[32px] min-h-[32px] flex items-center justify-center text-xs cursor-pointer shrink-0"
           >
             ✕
           </button>

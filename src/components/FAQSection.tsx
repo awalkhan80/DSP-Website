@@ -72,17 +72,17 @@ export const FAQSection: React.FC = () => {
   };
 
   return (
-    <section id="faqs" className="w-full py-12 sm:py-16 bg-[#FAF6F0] scroll-mt-24 border-t border-amber-200/60">
+    <section id="faqs" className="w-full py-12 sm:py-16 bg-[#14110C] scroll-mt-24 border-t border-[#3A3122]/60">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-16">
         {/* Section Header */}
         <div className="max-w-3xl mb-6 sm:mb-8 space-y-2">
-          <span className="text-[11px] uppercase tracking-widest text-[#C2410C] font-bold">
+          <span className="text-[11px] uppercase tracking-widest text-[#C9A24B] font-bold">
             Frequently Asked Questions • Dubai Tourism Guide
           </span>
-          <h2 className="text-2xl sm:text-4xl text-stone-900 font-semibold font-serif">
+          <h2 className="text-2xl sm:text-4xl text-[#EDE6DA] font-semibold font-serif">
             Dubai Desert Safari &amp; Dune Buggy FAQs
           </h2>
-          <p className="text-sm sm:text-base text-stone-600">
+          <p className="text-sm sm:text-base text-[#B8AB98]">
             Clear, honest answers to essential questions regarding safari timings, dune buggy safety,
             dress codes, pickup logistics, and payment options.
           </p>
@@ -93,39 +93,39 @@ export const FAQSection: React.FC = () => {
           id="faq-quick-answers"
           className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-7 max-w-5xl"
         >
-          <div className="bg-white border border-amber-200/80 rounded-xl p-3.5 shadow-2xs">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-[#C2410C] block">
+          <div className="bg-[#1B1712] border border-[#3A3122]/80 rounded-xl p-3.5 shadow-2xs">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-[#C9A24B] block">
               Starting Rate (2026)
             </span>
-            <p className="text-sm font-serif font-bold text-stone-900 mt-0.5">From AED 120 / Adult</p>
-            <p className="text-xs text-stone-600 mt-1">
+            <p className="text-sm font-serif font-bold text-[#EDE6DA] mt-0.5">From AED 120 / Adult</p>
+            <p className="text-xs text-[#B8AB98] mt-1">
               Includes 4x4 pickup, 45-min Red Lahbab dune bashing, camel trek &amp; BBQ dinner.
             </p>
           </div>
-          <div className="bg-white border border-amber-200/80 rounded-xl p-3.5 shadow-2xs">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-[#C2410C] block">
+          <div className="bg-[#1B1712] border border-[#3A3122]/80 rounded-xl p-3.5 shadow-2xs">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-[#C9A24B] block">
               Hotel &amp; Home Pickup
             </span>
-            <p className="text-sm font-serif font-bold text-stone-900 mt-0.5">Free Dubai-Wide 4x4</p>
-            <p className="text-xs text-stone-600 mt-1">
+            <p className="text-sm font-serif font-bold text-[#EDE6DA] mt-0.5">Free Dubai-Wide 4x4</p>
+            <p className="text-xs text-[#B8AB98] mt-1">
               Doorstep pickup across Downtown, Marina, Palm Jumeirah, Deira, JBR &amp; Business Bay.
             </p>
           </div>
-          <div className="bg-white border border-amber-200/80 rounded-xl p-3.5 shadow-2xs">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-[#C2410C] block">
+          <div className="bg-[#1B1712] border border-[#3A3122]/80 rounded-xl p-3.5 shadow-2xs">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-[#C9A24B] block">
               Buggy &amp; Quad License
             </span>
-            <p className="text-sm font-serif font-bold text-stone-900 mt-0.5">No License Needed</p>
-            <p className="text-xs text-stone-600 mt-1">
+            <p className="text-sm font-serif font-bold text-[#EDE6DA] mt-0.5">No License Needed</p>
+            <p className="text-xs text-[#B8AB98] mt-1">
               Self-drive 1000cc Can-Am buggies &amp; Raptor ATVs run on off-road tracks with marshals.
             </p>
           </div>
-          <div className="bg-white border border-amber-200/80 rounded-xl p-3.5 shadow-2xs">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-[#C2410C] block">
+          <div className="bg-[#1B1712] border border-[#3A3122]/80 rounded-xl p-3.5 shadow-2xs">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-[#C9A24B] block">
               Payment &amp; Flexibility
             </span>
-            <p className="text-sm font-serif font-bold text-stone-900 mt-0.5">100% Pay on Arrival</p>
-            <p className="text-xs text-stone-600 mt-1">
+            <p className="text-sm font-serif font-bold text-[#EDE6DA] mt-0.5">100% Pay on Arrival</p>
+            <p className="text-xs text-[#B8AB98] mt-1">
               Zero advance deposit online; free cancellation or rescheduling up to 12 hours prior.
             </p>
           </div>
@@ -146,8 +146,8 @@ export const FAQSection: React.FC = () => {
               onClick={() => setSelectedCategory(tab.id)}
               className={`min-h-[40px] px-4 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer whitespace-nowrap shrink-0 ${
                 selectedCategory === tab.id
-                  ? 'bg-stone-900 text-white shadow-xs'
-                  : 'bg-white border border-stone-200 text-stone-700 hover:border-amber-400'
+                  ? 'bg-[#100E0A] text-white shadow-xs'
+                  : 'bg-[#1B1712] border border-[#2E2820] text-[#CFC4B2] hover:border-amber-400'
               }`}
             >
               {tab.label}
@@ -162,7 +162,7 @@ export const FAQSection: React.FC = () => {
             return (
               <div
                 key={idx}
-                className="bg-white rounded-xl border border-amber-100 overflow-hidden shadow-xs hover:border-amber-300 transition-colors"
+                className="bg-[#1B1712] rounded-xl border border-[#3A3122] overflow-hidden shadow-xs hover:border-[#3A3122] transition-colors"
               >
                 <button
                   type="button"
@@ -170,13 +170,13 @@ export const FAQSection: React.FC = () => {
                   className="w-full text-left p-4 sm:p-5 flex items-center justify-between gap-3 sm:gap-4 cursor-pointer focus:outline-none min-h-[52px]"
                   aria-expanded={isOpen}
                 >
-                  <h3 className="text-sm sm:text-lg font-serif font-semibold text-stone-900 leading-snug">
+                  <h3 className="text-sm sm:text-lg font-serif font-semibold text-[#EDE6DA] leading-snug">
                     {faq.question}
                   </h3>
-                  <MaterialIcon name="expand_more" className={`text-[#C2410C] text-[24px] transition-transform duration-200 shrink-0 ${ isOpen ? 'rotate-180' : '' }`} />
+                  <MaterialIcon name="expand_more" className={`text-[#C9A24B] text-[24px] transition-transform duration-200 shrink-0 ${ isOpen ? 'rotate-180' : '' }`} />
                 </button>
                 {isOpen && (
-                  <div className="px-4 sm:px-5 pb-4 sm:pb-5 text-xs sm:text-sm text-stone-700 leading-relaxed border-t border-amber-50 pt-3">
+                  <div className="px-4 sm:px-5 pb-4 sm:pb-5 text-xs sm:text-sm text-[#CFC4B2] leading-relaxed border-t border-amber-50 pt-3">
                     <p>{faq.answer}</p>
                   </div>
                 )}
@@ -186,12 +186,12 @@ export const FAQSection: React.FC = () => {
         </div>
 
         {/* Additional Concierge Callout */}
-        <div className="mt-8 p-4 sm:p-5 rounded-2xl bg-amber-50/80 border border-amber-200 max-w-4xl flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
+        <div className="mt-8 p-4 sm:p-5 rounded-2xl bg-amber-50/80 border border-[#3A3122] max-w-4xl flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
           <div className="flex items-start sm:items-center gap-3 min-w-0">
-            <MaterialIcon name="contact_support" className="text-[#C2410C] text-[28px] shrink-0" />
+            <MaterialIcon name="contact_support" className="text-[#C9A24B] text-[28px] shrink-0" />
             <div className="min-w-0">
-              <h3 className="text-sm font-bold text-stone-900">Have a custom inquiry or large group?</h3>
-              <p className="text-xs text-stone-600">
+              <h3 className="text-sm font-bold text-[#EDE6DA]">Have a custom inquiry or large group?</h3>
+              <p className="text-xs text-[#B8AB98]">
                 Our local safari dispatch team in Business Bay is online 24/7 on WhatsApp.
               </p>
             </div>

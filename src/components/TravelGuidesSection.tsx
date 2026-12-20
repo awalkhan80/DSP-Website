@@ -147,24 +147,24 @@ export const TravelGuidesSection: React.FC<TravelGuidesSectionProps> = ({ guideP
   });
 
   return (
-    <section id="travel-guides" className="w-full py-12 sm:py-16 bg-[#F5ECE1] scroll-mt-24 border-t border-amber-200/60">
+    <section id="travel-guides" className="w-full py-12 sm:py-16 bg-[#1B1712] scroll-mt-24 border-t border-[#3A3122]/60">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-16">
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-10 gap-4">
           <div className="space-y-2 max-w-2xl min-w-0">
-            <span className="text-[11px] uppercase tracking-widest text-[#C2410C] font-bold">
+            <span className="text-[11px] uppercase tracking-widest text-[#C9A24B] font-bold">
               Dubai Desert Exploration Insights • Topical Authority
             </span>
-            <h2 className="text-2xl sm:text-4xl text-stone-900 font-semibold font-serif">
+            <h2 className="text-2xl sm:text-4xl text-[#EDE6DA] font-semibold font-serif">
               Desert Safari &amp; Buggy Guides
             </h2>
-            <p className="text-sm sm:text-base text-stone-600">
+            <p className="text-sm sm:text-base text-[#B8AB98]">
               Expert advice prepared by certified desert marshals and tour leaders to help you maximize
               your Dubai Arabian holiday.
             </p>
           </div>
           <div className="shrink-0 self-start md:self-auto">
-            <span className="inline-block text-xs text-stone-700 bg-white/80 border border-amber-200 px-4 py-1.5 rounded-full font-bold shadow-2xs">
+            <span className="inline-block text-xs text-[#CFC4B2] bg-[#171410]/80 border border-[#3A3122] px-4 py-1.5 rounded-full font-bold shadow-2xs">
               Updated for 2026 Season
             </span>
           </div>
@@ -175,7 +175,7 @@ export const TravelGuidesSection: React.FC<TravelGuidesSectionProps> = ({ guideP
           {resolvedGuides.map((guide) => (
             <article
               key={guide.id}
-              className="bg-white rounded-2xl overflow-hidden border border-amber-100 shadow-[0_4px_20px_rgba(0,0,0,0.04)] flex flex-col justify-between hover:shadow-lg transition-all group min-w-0"
+              className="bg-[#1B1712] rounded-2xl overflow-hidden border border-[#3A3122] shadow-[0_4px_20px_rgba(0,0,0,0.04)] flex flex-col justify-between hover:shadow-lg transition-all group min-w-0"
             >
               <div>
                 <button
@@ -193,7 +193,7 @@ export const TravelGuidesSection: React.FC<TravelGuidesSectionProps> = ({ guideP
                     loading="lazy"
                     decoding="async"
                   />
-                  <div className="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/95 text-stone-900 text-[10px] font-bold uppercase tracking-wider shadow-xs">
+                  <div className="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#171410]/95 text-[#EDE6DA] text-[10px] font-bold uppercase tracking-wider shadow-xs">
                     {guide.category}
                   </div>
                   <div className="absolute bottom-3 right-3 px-2.5 py-0.5 rounded-full bg-black/70 text-white text-[10px] font-medium backdrop-blur-xs">
@@ -202,31 +202,31 @@ export const TravelGuidesSection: React.FC<TravelGuidesSectionProps> = ({ guideP
                 </button>
 
                 <div className="p-4 sm:p-6 space-y-3 min-w-0">
-                  <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-stone-600">
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-[#B8AB98]">
                     <span>{guide.publishedDate}</span>
                     <span>•</span>
                     <span className="truncate">{guide.author}</span>
                   </div>
-                  <h3 className="text-lg font-serif font-bold text-stone-900 group-hover:text-[#C2410C] transition-colors leading-snug">
+                  <h3 className="text-lg font-serif font-bold text-[#EDE6DA] group-hover:text-[#C9A24B] transition-colors leading-snug">
                     <button
                       type="button"
                       onClick={() => setSelectedArticle(guide)}
-                      className="text-left cursor-pointer hover:text-[#C2410C] focus:outline-none focus:underline"
+                      className="text-left cursor-pointer hover:text-[#C9A24B] focus:outline-none focus:underline"
                     >
                       {guide.title}
                     </button>
                   </h3>
-                  <p className="text-xs text-stone-600 leading-relaxed line-clamp-3">
+                  <p className="text-xs text-[#B8AB98] leading-relaxed line-clamp-3">
                     {guide.excerpt}
                   </p>
                 </div>
               </div>
 
-              <div className="px-4 sm:px-6 pb-4 sm:pb-6 pt-2 border-t border-stone-100 flex items-center justify-between">
+              <div className="px-4 sm:px-6 pb-4 sm:pb-6 pt-2 border-t border-[#2E2820] flex items-center justify-between">
                 <button
                   type="button"
                   onClick={() => setSelectedArticle(guide)}
-                  className="min-h-[44px] text-xs font-bold text-[#C2410C] hover:text-[#9A3412] flex items-center gap-1 cursor-pointer transition-colors"
+                  className="min-h-[44px] text-xs font-bold text-[#C9A24B] hover:text-[#C9A24B] flex items-center gap-1 cursor-pointer transition-colors"
                 >
                   <span>Read Full Guide</span>
                   <MaterialIcon name="arrow_forward" className="text-[16px]" />
@@ -244,7 +244,7 @@ export const TravelGuidesSection: React.FC<TravelGuidesSectionProps> = ({ guideP
             role="dialog"
             aria-modal="true"
             aria-labelledby="guide-modal-title"
-            className="bg-[#FAF6F0] rounded-t-2xl sm:rounded-3xl border border-amber-200 shadow-2xl max-w-3xl w-full max-h-[92dvh] flex flex-col overflow-hidden text-stone-900 relative"
+            className="bg-[#14110C] rounded-t-2xl sm:rounded-3xl border border-[#3A3122] shadow-2xl max-w-3xl w-full max-h-[92dvh] flex flex-col overflow-hidden text-[#EDE6DA] relative"
           >
             <div className="relative h-48 sm:h-72 w-full overflow-hidden shrink-0">
               <img
@@ -274,49 +274,49 @@ export const TravelGuidesSection: React.FC<TravelGuidesSectionProps> = ({ guideP
               </div>
             </div>
 
-            <div className="flex-1 overflow-y-auto p-4 sm:p-8 space-y-4 sm:space-y-5 text-stone-800">
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-stone-600 pb-3 border-b border-stone-200">
-                <span className="font-semibold text-stone-800">{selectedArticle.author}</span>
+            <div className="flex-1 overflow-y-auto p-4 sm:p-8 space-y-4 sm:space-y-5 text-[#E3DACB]">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-[#B8AB98] pb-3 border-b border-[#2E2820]">
+                <span className="font-semibold text-[#E3DACB]">{selectedArticle.author}</span>
                 <span>•</span>
                 <span>{selectedArticle.publishedDate}</span>
                 <span>•</span>
-                <span className="text-emerald-800 font-bold bg-emerald-50 px-2 py-0.5 rounded">
+                <span className="text-emerald-300 font-bold bg-[#16211A] px-2 py-0.5 rounded">
                   DTCM Verified Guide
                 </span>
               </div>
 
-              <p className="text-sm sm:text-base leading-relaxed font-medium text-stone-700">
+              <p className="text-sm sm:text-base leading-relaxed font-medium text-[#CFC4B2]">
                 {selectedArticle.content.intro}
               </p>
 
               <div className="space-y-4 pt-2">
                 {selectedArticle.content.subheadings.map((section, idx) => (
                   <div key={idx} className="space-y-1.5">
-                    <h3 className="font-serif font-bold text-base sm:text-lg text-stone-900">
+                    <h3 className="font-serif font-bold text-base sm:text-lg text-[#EDE6DA]">
                       {section.heading}
                     </h3>
-                    <p className="text-xs sm:text-sm text-stone-600 leading-relaxed">
+                    <p className="text-xs sm:text-sm text-[#B8AB98] leading-relaxed">
                       {section.text}
                     </p>
                   </div>
                 ))}
               </div>
 
-              <div className="p-4 rounded-xl bg-amber-50 border border-amber-200 text-xs sm:text-sm text-stone-800">
+              <div className="p-4 rounded-xl bg-[#241E16] border border-[#3A3122] text-xs sm:text-sm text-[#E3DACB]">
                 <strong>Key Takeaway: </strong>
                 {selectedArticle.content.summary}
               </div>
             </div>
 
-            <div className="p-4 sm:p-6 bg-white border-t border-amber-200 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 shrink-0 pb-safe">
-              <span className="text-xs text-stone-600 text-center sm:text-left">
+            <div className="p-4 sm:p-6 bg-[#1B1712] border-t border-[#3A3122] flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 shrink-0 pb-safe">
+              <span className="text-xs text-[#B8AB98] text-center sm:text-left">
                 Need personal booking recommendations?
               </span>
               <div className="flex items-center gap-2">
                 <button
                   type="button"
                   onClick={() => setSelectedArticle(null)}
-                  className="flex-1 sm:flex-initial min-h-[44px] px-4 py-2 rounded-lg border border-stone-200 text-stone-700 text-xs font-bold hover:bg-stone-50 cursor-pointer"
+                  className="flex-1 sm:flex-initial min-h-[44px] px-4 py-2 rounded-lg border border-[#2E2820] text-[#CFC4B2] text-xs font-bold hover:bg-[#1B1712] cursor-pointer"
                 >
                   Close
                 </button>
@@ -324,7 +324,7 @@ export const TravelGuidesSection: React.FC<TravelGuidesSectionProps> = ({ guideP
                   href="https://wa.me/971561505270"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex-1 sm:flex-initial min-h-[44px] px-4 py-2 rounded-lg bg-[#C2410C] hover:bg-[#9A3412] text-white text-xs font-bold uppercase tracking-wider transition-colors flex items-center justify-center text-center"
+                  className="flex-1 sm:flex-initial min-h-[44px] px-4 py-2 rounded-lg bg-[#8A6D2F] hover:bg-[#6E5626] text-white text-xs font-bold uppercase tracking-wider transition-colors flex items-center justify-center text-center"
                 >
                   Ask Safari Concierge
                 </a>

@@ -125,17 +125,17 @@ export const PageMediaManagerTab: React.FC<PageMediaManagerTabProps> = ({
   return (
     <div className="space-y-6">
       {/* Sticky Summary & Action Header */}
-      <div className="bg-white rounded-xl border border-[#E9E1DF] p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div className="bg-[#1B1712] rounded-xl border border-[#2E2820] p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div className="space-y-1">
           <div className="flex items-center gap-2 flex-wrap">
-            <h2 className="font-serif font-bold text-xl text-[#1E1B1A]">
+            <h2 className="font-serif font-bold text-xl text-[#EDE6DA]">
               All-Pages Photo &amp; Visual Manager
             </h2>
-            <span className="px-2.5 py-0.5 rounded-full bg-[#F5ECEA] text-[#8D4B00] text-[11px] font-bold tabular-nums">
+            <span className="px-2.5 py-0.5 rounded-full bg-[#1B1712] text-[#C9A24B] text-[11px] font-bold tabular-nums">
               {totalManagedPhotos} Editable Slots
             </span>
           </div>
-          <p className="text-xs text-[#554336] max-w-2xl">
+          <p className="text-xs text-[#B8AB98] max-w-2xl">
             Upload local photos, paste HTTPS image URLs, or pick from curated Dubai 4K assets for every canonical route, homepage banner, destination card, gallery tile, and travel guide.
           </p>
         </div>
@@ -144,7 +144,7 @@ export const PageMediaManagerTab: React.FC<PageMediaManagerTabProps> = ({
           <button
             type="button"
             onClick={handleResetAllMedia}
-            className="px-3.5 py-2 rounded-lg bg-[#F5ECEA] hover:bg-[#EFE6E4] text-[#554336] hover:text-[#1E1B1A] text-xs font-bold transition-colors cursor-pointer flex items-center gap-1.5"
+            className="px-3.5 py-2 rounded-lg bg-[#1B1712] hover:bg-[#1B1712] text-[#B8AB98] hover:text-[#EDE6DA] text-xs font-bold transition-colors cursor-pointer flex items-center gap-1.5"
           >
             <MaterialIcon name="restart_alt" className="text-[16px]" />
             <span>Reset Defaults</span>
@@ -152,7 +152,7 @@ export const PageMediaManagerTab: React.FC<PageMediaManagerTabProps> = ({
           <button
             type="button"
             onClick={onSwitchToStorefront}
-            className="px-3.5 py-2 rounded-lg bg-white border border-[#E9E1DF] hover:bg-[#F5ECEA] text-[#1E1B1A] text-xs font-bold transition-colors cursor-pointer flex items-center gap-1.5"
+            className="px-3.5 py-2 rounded-lg bg-[#1B1712] border border-[#2E2820] hover:bg-[#1B1712] text-[#EDE6DA] text-xs font-bold transition-colors cursor-pointer flex items-center gap-1.5"
           >
             <MaterialIcon name="open_in_new" className="text-[16px]" />
             <span>Preview Site</span>
@@ -160,7 +160,7 @@ export const PageMediaManagerTab: React.FC<PageMediaManagerTabProps> = ({
           <button
             type="button"
             onClick={handlePublishAll}
-            className="px-4 py-2 rounded-lg bg-[#8D4B00] hover:bg-[#B15F00] text-white text-xs font-bold uppercase tracking-wider shadow-sm transition-all cursor-pointer flex items-center gap-1.5"
+            className="px-4 py-2 rounded-lg bg-[#8A6D2F] hover:bg-[#8A6D2F] text-white text-xs font-bold uppercase tracking-wider shadow-sm transition-all cursor-pointer flex items-center gap-1.5"
           >
             <MaterialIcon name="publish" className="text-[16px]" />
             <span>Publish All Page Photos</span>
@@ -185,8 +185,8 @@ export const PageMediaManagerTab: React.FC<PageMediaManagerTabProps> = ({
               onClick={() => setSectionFilter(tab.id as MediaFilterSection)}
               className={`px-3.5 py-2 rounded-lg text-xs font-bold whitespace-nowrap transition-colors cursor-pointer ${
                 sectionFilter === tab.id
-                  ? 'bg-[#8D4B00] text-white'
-                  : 'bg-white text-[#554336] border border-[#E9E1DF] hover:text-[#1E1B1A]'
+                  ? 'bg-[#8A6D2F] text-white'
+                  : 'bg-[#1B1712] text-[#B8AB98] border border-[#2E2820] hover:text-[#EDE6DA]'
               }`}
             >
               {tab.label}
@@ -195,13 +195,13 @@ export const PageMediaManagerTab: React.FC<PageMediaManagerTabProps> = ({
         </div>
 
         <div className="relative w-full md:w-64 shrink-0">
-          <MaterialIcon name="search" className="absolute left-3 top-1/2 -translate-y-1/2 text-[#554336] text-[16px]" />
+          <MaterialIcon name="search" className="absolute left-3 top-1/2 -translate-y-1/2 text-[#B8AB98] text-[16px]" />
           <input
             type="text"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             placeholder="Filter pages or sections..."
-            className="w-full pl-9 pr-3 py-2 rounded-lg bg-white border border-[#E9E1DF] text-xs text-[#1E1B1A] focus:outline-none focus:ring-2 focus:ring-[#8D4B00]"
+            className="w-full pl-9 pr-3 py-2 rounded-lg bg-[#1B1712] border border-[#2E2820] text-xs text-[#EDE6DA] focus:outline-none focus:ring-2 focus:ring-[#C9A24B]"
           />
         </div>
       </div>
@@ -209,18 +209,18 @@ export const PageMediaManagerTab: React.FC<PageMediaManagerTabProps> = ({
       {/* 1. ALL 12 CANONICAL SEO PAGE HERO BANNERS */}
       {(sectionFilter === 'all' || sectionFilter === 'routes') && (
         <section className="space-y-4">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-2 border-b border-[#E9E1DF]">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-2 border-b border-[#2E2820]">
             <div>
-              <h3 className="font-serif font-bold text-lg text-[#1E1B1A]">
+              <h3 className="font-serif font-bold text-lg text-[#EDE6DA]">
                 All Canonical Pages Hero Photos &amp; Contrast Scrim ({routeEntries.length})
               </h3>
-              <p className="text-xs text-[#554336]">
+              <p className="text-xs text-[#B8AB98]">
                 Each canonical URL route can display its own bespoke hero banner photo, headline, and subtitle.
               </p>
             </div>
             <div className="flex items-center gap-2 shrink-0">
-              <span className="text-xs font-bold text-[#554336]">Hero Overlay Scrim:</span>
-              <div className="inline-flex rounded-lg border border-[#E9E1DF] bg-white p-0.5">
+              <span className="text-xs font-bold text-[#B8AB98]">Hero Overlay Scrim:</span>
+              <div className="inline-flex rounded-lg border border-[#2E2820] bg-[#1B1712] p-0.5">
                 {(['light', 'medium', 'dark'] as const).map((level) => (
                   <button
                     key={level}
@@ -231,8 +231,8 @@ export const PageMediaManagerTab: React.FC<PageMediaManagerTabProps> = ({
                     }}
                     className={`px-2.5 py-1 rounded-md text-[11px] font-bold capitalize cursor-pointer ${
                       (draftMedia.heroScrimStrength || 'medium') === level
-                        ? 'bg-[#8D4B00] text-white'
-                        : 'text-[#554336] hover:text-[#1E1B1A]'
+                        ? 'bg-[#8A6D2F] text-white'
+                        : 'text-[#B8AB98] hover:text-[#EDE6DA]'
                     }`}
                   >
                     {level}
@@ -257,9 +257,9 @@ export const PageMediaManagerTab: React.FC<PageMediaManagerTabProps> = ({
                     onNotify={onNotify}
                     onChangeImage={(url) => updateRoutePage(routePath, { heroImage: url })}
                   />
-                  <div className="bg-white rounded-xl border border-[#E9E1DF] p-3 space-y-2">
+                  <div className="bg-[#1B1712] rounded-xl border border-[#2E2820] p-3 space-y-2">
                     <div>
-                      <label className="text-[10px] font-bold uppercase tracking-wider text-[#554336] block">
+                      <label className="text-[10px] font-bold uppercase tracking-wider text-[#B8AB98] block">
                         Page Hero Headline (H1 Override)
                       </label>
                       <input
@@ -267,11 +267,11 @@ export const PageMediaManagerTab: React.FC<PageMediaManagerTabProps> = ({
                         value={current?.heroTitle ?? ''}
                         onChange={(e) => updateRoutePage(routePath, { heroTitle: e.target.value })}
                         placeholder={meta.h1}
-                        className="w-full mt-1 px-2.5 py-1.5 rounded-lg bg-[#F5ECEA] text-xs font-semibold text-[#1E1B1A] border border-[#E9E1DF] focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#8D4B00]"
+                        className="w-full mt-1 px-2.5 py-1.5 rounded-lg bg-[#1B1712] text-xs font-semibold text-[#EDE6DA] border border-[#2E2820] focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#C9A24B]"
                       />
                     </div>
                     <div>
-                      <label className="text-[10px] font-bold uppercase tracking-wider text-[#554336] block">
+                      <label className="text-[10px] font-bold uppercase tracking-wider text-[#B8AB98] block">
                         Page Hero Subtitle Override
                       </label>
                       <input
@@ -279,7 +279,7 @@ export const PageMediaManagerTab: React.FC<PageMediaManagerTabProps> = ({
                         value={current?.heroSubtitle ?? ''}
                         onChange={(e) => updateRoutePage(routePath, { heroSubtitle: e.target.value })}
                         placeholder={meta.subtitle}
-                        className="w-full mt-1 px-2.5 py-1.5 rounded-lg bg-[#F5ECEA] text-xs text-[#1E1B1A] border border-[#E9E1DF] focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#8D4B00]"
+                        className="w-full mt-1 px-2.5 py-1.5 rounded-lg bg-[#1B1712] text-xs text-[#EDE6DA] border border-[#2E2820] focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#C9A24B]"
                       />
                     </div>
                   </div>
@@ -293,11 +293,11 @@ export const PageMediaManagerTab: React.FC<PageMediaManagerTabProps> = ({
       {/* 2. HOMEPAGE ABOUT & CTA BANNERS */}
       {(sectionFilter === 'all' || sectionFilter === 'homepage-sections') && (
         <section className="space-y-4">
-          <div className="pb-2 border-b border-[#E9E1DF]">
-            <h3 className="font-serif font-bold text-lg text-[#1E1B1A]">
+          <div className="pb-2 border-b border-[#2E2820]">
+            <h3 className="font-serif font-bold text-lg text-[#EDE6DA]">
               About Experience Portrait &amp; Plan-Trip CTA Banner
             </h3>
-            <p className="text-xs text-[#554336]">
+            <p className="text-xs text-[#B8AB98]">
               Full-bleed photography featured inside the Homepage storytelling and conversion banner sections.
             </p>
           </div>
@@ -330,11 +330,11 @@ export const PageMediaManagerTab: React.FC<PageMediaManagerTabProps> = ({
       {/* 3. TOP DESTINATIONS 5-CARD SECTION */}
       {(sectionFilter === 'all' || sectionFilter === 'destinations') && (
         <section className="space-y-4">
-          <div className="pb-2 border-b border-[#E9E1DF]">
-            <h3 className="font-serif font-bold text-lg text-[#1E1B1A]">
+          <div className="pb-2 border-b border-[#2E2820]">
+            <h3 className="font-serif font-bold text-lg text-[#EDE6DA]">
               Top Destinations 5-Card Grid Photos &amp; Captions
             </h3>
-            <p className="text-xs text-[#554336]">
+            <p className="text-xs text-[#B8AB98]">
               Edit every card image, title, location label, tagline, and display rate in the Top Destinations strip.
             </p>
           </div>
@@ -354,41 +354,41 @@ export const PageMediaManagerTab: React.FC<PageMediaManagerTabProps> = ({
                   onChangeImage={(url) => updateDestination(idx, { image: url })}
                   compact
                 />
-                <div className="bg-white rounded-xl border border-[#E9E1DF] p-3 grid grid-cols-2 gap-2">
+                <div className="bg-[#1B1712] rounded-xl border border-[#2E2820] p-3 grid grid-cols-2 gap-2">
                   <div>
-                    <label className="text-[10px] font-bold uppercase text-[#554336] block">Title</label>
+                    <label className="text-[10px] font-bold uppercase text-[#B8AB98] block">Title</label>
                     <input
                       type="text"
                       value={dest.title}
                       onChange={(e) => updateDestination(idx, { title: e.target.value })}
-                      className="w-full mt-1 px-2.5 py-1.5 rounded bg-[#F5ECEA] text-xs font-bold text-[#1E1B1A] border border-[#E9E1DF]"
+                      className="w-full mt-1 px-2.5 py-1.5 rounded bg-[#1B1712] text-xs font-bold text-[#EDE6DA] border border-[#2E2820]"
                     />
                   </div>
                   <div>
-                    <label className="text-[10px] font-bold uppercase text-[#554336] block">Location</label>
+                    <label className="text-[10px] font-bold uppercase text-[#B8AB98] block">Location</label>
                     <input
                       type="text"
                       value={dest.location}
                       onChange={(e) => updateDestination(idx, { location: e.target.value })}
-                      className="w-full mt-1 px-2.5 py-1.5 rounded bg-[#F5ECEA] text-xs text-[#1E1B1A] border border-[#E9E1DF]"
+                      className="w-full mt-1 px-2.5 py-1.5 rounded bg-[#1B1712] text-xs text-[#EDE6DA] border border-[#2E2820]"
                     />
                   </div>
                   <div>
-                    <label className="text-[10px] font-bold uppercase text-[#554336] block">Tagline</label>
+                    <label className="text-[10px] font-bold uppercase text-[#B8AB98] block">Tagline</label>
                     <input
                       type="text"
                       value={dest.tagline}
                       onChange={(e) => updateDestination(idx, { tagline: e.target.value })}
-                      className="w-full mt-1 px-2.5 py-1.5 rounded bg-[#F5ECEA] text-xs text-[#1E1B1A] border border-[#E9E1DF]"
+                      className="w-full mt-1 px-2.5 py-1.5 rounded bg-[#1B1712] text-xs text-[#EDE6DA] border border-[#2E2820]"
                     />
                   </div>
                   <div>
-                    <label className="text-[10px] font-bold uppercase text-[#554336] block">Badge AED</label>
+                    <label className="text-[10px] font-bold uppercase text-[#B8AB98] block">Badge AED</label>
                     <input
                       type="number"
                       value={dest.priceAED}
                       onChange={(e) => updateDestination(idx, { priceAED: Number(e.target.value) || 0 })}
-                      className="w-full mt-1 px-2.5 py-1.5 rounded bg-[#F5ECEA] text-xs font-bold text-[#1E1B1A] border border-[#E9E1DF] tabular-nums"
+                      className="w-full mt-1 px-2.5 py-1.5 rounded bg-[#1B1712] text-xs font-bold text-[#EDE6DA] border border-[#2E2820] tabular-nums"
                     />
                   </div>
                 </div>
@@ -401,11 +401,11 @@ export const PageMediaManagerTab: React.FC<PageMediaManagerTabProps> = ({
       {/* 4. GALLERY STRIP (6 PHOTOS) */}
       {(sectionFilter === 'all' || sectionFilter === 'gallery') && (
         <section className="space-y-4">
-          <div className="pb-2 border-b border-[#E9E1DF]">
-            <h3 className="font-serif font-bold text-lg text-[#1E1B1A]">
+          <div className="pb-2 border-b border-[#2E2820]">
+            <h3 className="font-serif font-bold text-lg text-[#EDE6DA]">
               Travel More Gallery Strip (6 Showcase Tiles)
             </h3>
-            <p className="text-xs text-[#554336]">
+            <p className="text-xs text-[#B8AB98]">
               Horizontal showcase strip rendered above the Travel Guides section.
             </p>
           </div>
@@ -433,11 +433,11 @@ export const PageMediaManagerTab: React.FC<PageMediaManagerTabProps> = ({
       {/* 5. TRAVEL GUIDES & TESTIMONIAL AVATARS */}
       {(sectionFilter === 'all' || sectionFilter === 'guides-reviews') && (
         <section className="space-y-4">
-          <div className="pb-2 border-b border-[#E9E1DF]">
-            <h3 className="font-serif font-bold text-lg text-[#1E1B1A]">
+          <div className="pb-2 border-b border-[#2E2820]">
+            <h3 className="font-serif font-bold text-lg text-[#EDE6DA]">
               Travel Guides Cover Photos &amp; Guest Testimonial Avatars
             </h3>
-            <p className="text-xs text-[#554336]">
+            <p className="text-xs text-[#B8AB98]">
               Replace editorial cover imagery for your 3 Desert Guides and guest profile portraits.
             </p>
           </div>
@@ -479,14 +479,14 @@ export const PageMediaManagerTab: React.FC<PageMediaManagerTabProps> = ({
       )}
 
       {/* Bottom Sticky Save Strip */}
-      <div className="bg-white rounded-xl border border-[#E9E1DF] p-4 flex flex-col sm:flex-row items-center justify-between gap-3">
-        <span className="text-xs text-[#554336]">
+      <div className="bg-[#1B1712] rounded-xl border border-[#2E2820] p-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <span className="text-xs text-[#B8AB98]">
           Click Publish to apply all edited page &amp; section images immediately across the storefront.
         </span>
         <button
           type="button"
           onClick={handlePublishAll}
-          className="w-full sm:w-auto px-5 py-2.5 rounded-lg bg-[#8D4B00] hover:bg-[#B15F00] text-white text-xs font-bold uppercase tracking-wider shadow-sm transition-all cursor-pointer flex items-center justify-center gap-1.5"
+          className="w-full sm:w-auto px-5 py-2.5 rounded-lg bg-[#8A6D2F] hover:bg-[#8A6D2F] text-white text-xs font-bold uppercase tracking-wider shadow-sm transition-all cursor-pointer flex items-center justify-center gap-1.5"
         >
           <MaterialIcon name="check_circle" className="text-[16px]" />
           <span>Save &amp; Publish All Page Photos</span>

@@ -127,7 +127,7 @@ export const EXPERIENCES: Experience[] = [
     title: 'Evening Desert Safari',
     subtitle: 'Full Evening Experience',
     badge: 'Best Seller',
-    badgeColor: 'from-[#EA580C] to-[#D97706]',
+    badgeColor: 'from-[#8A6D2F] to-[#8A6D2F]',
     duration: '7 Hours',
     priceAED: 120,
     priceUnit: 'From',
@@ -198,7 +198,7 @@ export const EXPERIENCES: Experience[] = [
     title: 'Private Desert Safari VIP',
     subtitle: 'Royal White Glove Treatment',
     badge: 'VIP Private',
-    badgeColor: 'from-purple-700 to-amber-600',
+    badgeColor: 'from-purple-700 to-[#6E5626]',
     duration: 'Bespoke',
     priceAED: 850,
     priceUnit: 'Car Price',
@@ -524,7 +524,7 @@ export const REVIEWS: Review[] = [
     date: '3 days ago',
     content: '"The dune bashing was utterly exhilarating! Our guide Tariq was super experienced and made us feel safe while giving us heart-stopping dune drops. The VIP camp dinner was fresh, and the fire show was the highlight for our children."',
     avatarInitial: 'M',
-    avatarBg: 'bg-amber-100 text-[#EA580C]',
+    avatarBg: 'bg-[#2A2118] text-[#C9A24B]',
     verified: true
   },
   {
@@ -536,7 +536,7 @@ export const REVIEWS: Review[] = [
     date: '1 week ago',
     content: '"Rented the Can-Am Buggy Maverick for an hour followed by the private camp dinner. Flawless white-glove communication from their Business Bay office on WhatsApp. Punctual hotel pickup in a brand new Land Cruiser."',
     avatarInitial: 'D',
-    avatarBg: 'bg-orange-100 text-[#EA580C]',
+    avatarBg: 'bg-orange-100 text-[#C9A24B]',
     verified: true
   },
   {
@@ -548,7 +548,7 @@ export const REVIEWS: Review[] = [
     date: '2 weeks ago',
     content: '"Did both the Dubai City tour and Morning Safari in one combo package. Everything ran like clockwork. Fair transparent pricing with zero surprise charges. Best experience in UAE!"',
     avatarInitial: 'C',
-    avatarBg: 'bg-amber-100 text-[#EA580C]',
+    avatarBg: 'bg-[#2A2118] text-[#C9A24B]',
     verified: true
   },
   {
@@ -560,7 +560,7 @@ export const REVIEWS: Review[] = [
     date: '3 weeks ago',
     content: '"Driving the Can-Am Maverick in the open red desert was one of the greatest thrills of our lives! The buggy was clean, powerful, and our escort lead car ensured we did not get stuck in deep sand. 10/10 recommend Phoenix!"',
     avatarInitial: 'S',
-    avatarBg: 'bg-orange-100 text-[#C2410C]',
+    avatarBg: 'bg-orange-100 text-[#C9A24B]',
     verified: true
   },
   {
@@ -572,7 +572,7 @@ export const REVIEWS: Review[] = [
     date: '1 month ago',
     content: '"We booked 3 private Land Cruisers for overseas business guests. Phoenix delivered exceptional white-glove service, immaculate cars, and private VIP table dining away from the crowd. Our top recommendation in Dubai."',
     avatarInitial: 'A',
-    avatarBg: 'bg-amber-100 text-[#D97706]',
+    avatarBg: 'bg-[#2A2118] text-[#C9A24B]',
     verified: true
   }
 ];

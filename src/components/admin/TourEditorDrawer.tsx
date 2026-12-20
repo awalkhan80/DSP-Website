@@ -26,9 +26,9 @@ const CATEGORY_LABEL_MAP: Record<Experience['category'], string> = {
 };
 
 const BADGE_COLOR_PRESETS = [
-  { label: 'Amber Flame', value: 'from-[#EA580C] to-[#D97706]' },
+  { label: 'Amber Flame', value: 'from-[#8A6D2F] to-[#8A6D2F]' },
   { label: 'Azure Sky', value: 'from-[#0284C7] to-[#0EA5E9]' },
-  { label: 'Royal Violet', value: 'from-purple-700 to-amber-600' },
+  { label: 'Royal Violet', value: 'from-purple-700 to-[#6E5626]' },
   { label: 'Emerald Gold', value: 'from-emerald-600 to-amber-500' },
 ];
 
@@ -57,7 +57,7 @@ export const TourEditorDrawer: React.FC<TourEditorDrawerProps> = ({
   const [category, setCategory] = useState<Experience['category']>('desert-safaris');
   const [categoryLabel, setCategoryLabel] = useState('Desert Safaris');
   const [badge, setBadge] = useState('');
-  const [badgeColor, setBadgeColor] = useState('from-[#EA580C] to-[#D97706]');
+  const [badgeColor, setBadgeColor] = useState('from-[#8A6D2F] to-[#8A6D2F]');
   const [description, setDescription] = useState('');
   const [featured, setFeatured] = useState(true);
 
@@ -85,7 +85,7 @@ export const TourEditorDrawer: React.FC<TourEditorDrawerProps> = ({
       setCategory(initialTour.category || 'desert-safaris');
       setCategoryLabel(initialTour.categoryLabel || CATEGORY_LABEL_MAP[initialTour.category]);
       setBadge(initialTour.badge || '');
-      setBadgeColor(initialTour.badgeColor || 'from-[#EA580C] to-[#D97706]');
+      setBadgeColor(initialTour.badgeColor || 'from-[#8A6D2F] to-[#8A6D2F]');
       setDescription(initialTour.description || '');
       setFeatured(initialTour.featured ?? true);
 
@@ -118,7 +118,7 @@ export const TourEditorDrawer: React.FC<TourEditorDrawerProps> = ({
       setCategory('desert-safaris');
       setCategoryLabel('Desert Safaris');
       setBadge('New Experience');
-      setBadgeColor('from-[#EA580C] to-[#D97706]');
+      setBadgeColor('from-[#8A6D2F] to-[#8A6D2F]');
       setDescription(
         'Experience Arabian desert heritage, sunset dune bashing, and authentic Bedouin 5-star camp hospitality in the Dubai Desert Conservation Reserve.'
       );
@@ -349,22 +349,22 @@ export const TourEditorDrawer: React.FC<TourEditorDrawerProps> = ({
       />
 
       {/* Wide Slide-Over Drawer */}
-      <div className="fixed inset-y-0 right-0 w-full sm:max-w-2xl bg-white border-l border-[#E9E1DF] shadow-2xl z-[100] flex flex-col justify-between animate-in slide-in-from-right duration-200">
+      <div className="fixed inset-y-0 right-0 w-full sm:max-w-2xl bg-[#1B1712] border-l border-[#2E2820] shadow-2xl z-[100] flex flex-col justify-between animate-in slide-in-from-right duration-200">
         {/* Top Drawer Header */}
-        <div className="px-5 sm:px-6 pt-4 pb-3 border-b border-[#E9E1DF] bg-[#FBF2F0] shrink-0">
+        <div className="px-5 sm:px-6 pt-4 pb-3 border-b border-[#2E2820] bg-[#171410] shrink-0">
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
-              <span className="text-[10px] font-bold text-[#8D4B00] uppercase tracking-wider block">
+              <span className="text-[10px] font-bold text-[#C9A24B] uppercase tracking-wider block">
                 {mode === 'edit' ? `Editing Tour ID: ${initialTour?.id}` : 'Create New Tour Package'}
               </span>
-              <h3 className="font-serif font-bold text-lg sm:text-xl text-[#1E1B1A] truncate">
+              <h3 className="font-serif font-bold text-lg sm:text-xl text-[#EDE6DA] truncate">
                 {title || (mode === 'edit' ? initialTour?.title : 'New Dubai Tour Experience')}
               </h3>
             </div>
             <button
               type="button"
               onClick={onClose}
-              className="p-2 rounded-full hover:bg-[#EFE6E4] text-[#554336] transition-colors cursor-pointer shrink-0"
+              className="p-2 rounded-full hover:bg-[#1B1712] text-[#B8AB98] transition-colors cursor-pointer shrink-0"
               aria-label="Close tour editor"
             >
               <MaterialIcon name="close" className="text-[20px]" />
@@ -385,8 +385,8 @@ export const TourEditorDrawer: React.FC<TourEditorDrawerProps> = ({
                 onClick={() => setActiveTab(tab.id as DrawerTab)}
                 className={`px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap flex items-center gap-1.5 transition-colors cursor-pointer ${
                   activeTab === tab.id
-                    ? 'bg-[#8D4B00] text-white'
-                    : 'bg-white text-[#554336] border border-[#E9E1DF] hover:text-[#1E1B1A]'
+                    ? 'bg-[#8A6D2F] text-white'
+                    : 'bg-[#1B1712] text-[#B8AB98] border border-[#2E2820] hover:text-[#EDE6DA]'
                 }`}
               >
                 <MaterialIcon name={tab.icon} className="text-[15px]" />
@@ -402,12 +402,12 @@ export const TourEditorDrawer: React.FC<TourEditorDrawerProps> = ({
           {activeTab === 'details' && (
             <div className="space-y-4">
               {mode === 'edit' && capacity && onAdjustCapacity && (
-                <div className="p-3.5 rounded-xl bg-[#FBF2F0] border border-[#E9E1DF] flex items-center justify-between gap-3">
+                <div className="p-3.5 rounded-xl bg-[#171410] border border-[#2E2820] flex items-center justify-between gap-3">
                   <div>
-                    <span className="text-[10px] font-bold text-[#8D4B00] uppercase tracking-wider block">
+                    <span className="text-[10px] font-bold text-[#C9A24B] uppercase tracking-wider block">
                       Daily Permitted Capacity
                     </span>
-                    <span className="text-xs font-semibold text-[#1E1B1A]">
+                    <span className="text-xs font-semibold text-[#EDE6DA]">
                       Adjust live camp / vehicle slot allocation
                     </span>
                   </div>
@@ -415,17 +415,17 @@ export const TourEditorDrawer: React.FC<TourEditorDrawerProps> = ({
                     <button
                       type="button"
                       onClick={() => onAdjustCapacity(-5)}
-                      className="w-8 h-8 rounded-lg bg-white border border-[#E9E1DF] font-bold text-[#1E1B1A] hover:bg-[#F5ECEA] cursor-pointer"
+                      className="w-8 h-8 rounded-lg bg-[#1B1712] border border-[#2E2820] font-bold text-[#EDE6DA] hover:bg-[#1B1712] cursor-pointer"
                     >
                       -
                     </button>
-                    <span className="font-serif font-bold text-sm text-[#8D4B00] min-w-[68px] text-center tabular-nums">
+                    <span className="font-serif font-bold text-sm text-[#C9A24B] min-w-[68px] text-center tabular-nums">
                       {capacity.booked} / {capacity.max}
                     </span>
                     <button
                       type="button"
                       onClick={() => onAdjustCapacity(5)}
-                      className="w-8 h-8 rounded-lg bg-white border border-[#E9E1DF] font-bold text-[#1E1B1A] hover:bg-[#F5ECEA] cursor-pointer"
+                      className="w-8 h-8 rounded-lg bg-[#1B1712] border border-[#2E2820] font-bold text-[#EDE6DA] hover:bg-[#1B1712] cursor-pointer"
                     >
                       +
                     </button>
@@ -435,33 +435,33 @@ export const TourEditorDrawer: React.FC<TourEditorDrawerProps> = ({
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="sm:col-span-2 flex flex-col gap-1.5">
-                  <label className="text-xs font-bold text-[#554336]">Tour Title *</label>
+                  <label className="text-xs font-bold text-[#B8AB98]">Tour Title *</label>
                   <input
                     type="text"
                     value={title}
                     onChange={(e) => setTitle(e.target.value)}
                     placeholder="e.g. Evening Desert Safari"
-                    className="w-full px-3.5 py-2.5 rounded-lg bg-[#F5ECEA] text-xs font-bold text-[#1E1B1A] border border-[#E9E1DF] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#8D4B00]"
+                    className="w-full px-3.5 py-2.5 rounded-lg bg-[#1B1712] text-xs font-bold text-[#EDE6DA] border border-[#2E2820] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#C9A24B]"
                   />
                 </div>
 
                 <div className="sm:col-span-2 flex flex-col gap-1.5">
-                  <label className="text-xs font-bold text-[#554336]">Subtitle / Eyebrow Tagline</label>
+                  <label className="text-xs font-bold text-[#B8AB98]">Subtitle / Eyebrow Tagline</label>
                   <input
                     type="text"
                     value={subtitle}
                     onChange={(e) => setSubtitle(e.target.value)}
                     placeholder="e.g. Full Evening Experience"
-                    className="w-full px-3.5 py-2.5 rounded-lg bg-[#F5ECEA] text-xs text-[#1E1B1A] border border-[#E9E1DF] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#8D4B00]"
+                    className="w-full px-3.5 py-2.5 rounded-lg bg-[#1B1712] text-xs text-[#EDE6DA] border border-[#2E2820] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#C9A24B]"
                   />
                 </div>
 
                 <div className="flex flex-col gap-1.5">
-                  <label className="text-xs font-bold text-[#554336]">Storefront Category</label>
+                  <label className="text-xs font-bold text-[#B8AB98]">Storefront Category</label>
                   <select
                     value={category}
                     onChange={(e) => handleCategoryChange(e.target.value as Experience['category'])}
-                    className="w-full px-3.5 py-2.5 rounded-lg bg-[#F5ECEA] text-xs font-bold text-[#1E1B1A] border border-[#E9E1DF] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#8D4B00]"
+                    className="w-full px-3.5 py-2.5 rounded-lg bg-[#1B1712] text-xs font-bold text-[#EDE6DA] border border-[#2E2820] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#C9A24B]"
                   >
                     <option value="desert-safaris">Desert Safaris</option>
                     <option value="buggies">Buggies &amp; Quad ATVs</option>
@@ -471,33 +471,33 @@ export const TourEditorDrawer: React.FC<TourEditorDrawerProps> = ({
                 </div>
 
                 <div className="flex flex-col gap-1.5">
-                  <label className="text-xs font-bold text-[#554336]">Category Display Label</label>
+                  <label className="text-xs font-bold text-[#B8AB98]">Category Display Label</label>
                   <input
                     type="text"
                     value={categoryLabel}
                     onChange={(e) => setCategoryLabel(e.target.value)}
                     placeholder="e.g. Desert Safaris"
-                    className="w-full px-3.5 py-2.5 rounded-lg bg-[#F5ECEA] text-xs text-[#1E1B1A] border border-[#E9E1DF] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#8D4B00]"
+                    className="w-full px-3.5 py-2.5 rounded-lg bg-[#1B1712] text-xs text-[#EDE6DA] border border-[#2E2820] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#C9A24B]"
                   />
                 </div>
 
                 <div className="flex flex-col gap-1.5">
-                  <label className="text-xs font-bold text-[#554336]">Promotional Badge Text</label>
+                  <label className="text-xs font-bold text-[#B8AB98]">Promotional Badge Text</label>
                   <input
                     type="text"
                     value={badge}
                     onChange={(e) => setBadge(e.target.value)}
                     placeholder="e.g. Best Seller, VIP Private"
-                    className="w-full px-3.5 py-2.5 rounded-lg bg-[#F5ECEA] text-xs text-[#1E1B1A] border border-[#E9E1DF] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#8D4B00]"
+                    className="w-full px-3.5 py-2.5 rounded-lg bg-[#1B1712] text-xs text-[#EDE6DA] border border-[#2E2820] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#C9A24B]"
                   />
                 </div>
 
                 <div className="flex flex-col gap-1.5">
-                  <label className="text-xs font-bold text-[#554336]">Badge Accent Style</label>
+                  <label className="text-xs font-bold text-[#B8AB98]">Badge Accent Style</label>
                   <select
                     value={badgeColor}
                     onChange={(e) => setBadgeColor(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-lg bg-[#F5ECEA] text-xs font-semibold text-[#1E1B1A] border border-[#E9E1DF] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#8D4B00]"
+                    className="w-full px-3.5 py-2.5 rounded-lg bg-[#1B1712] text-xs font-semibold text-[#EDE6DA] border border-[#2E2820] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#C9A24B]"
                   >
                     {BADGE_COLOR_PRESETS.map((p) => (
                       <option key={p.value} value={p.value}>
@@ -510,28 +510,28 @@ export const TourEditorDrawer: React.FC<TourEditorDrawerProps> = ({
 
               <div className="flex flex-col gap-1.5">
                 <div className="flex items-center justify-between text-xs">
-                  <label className="font-bold text-[#554336]">Full Tour Description</label>
-                  <span className="text-[10px] text-[#554336] tabular-nums">{description.length} chars</span>
+                  <label className="font-bold text-[#B8AB98]">Full Tour Description</label>
+                  <span className="text-[10px] text-[#B8AB98] tabular-nums">{description.length} chars</span>
                 </div>
                 <textarea
                   rows={5}
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
                   placeholder="Describe the complete experience, dune bashing, camp hospitality, and inclusions..."
-                  className="w-full px-3.5 py-2.5 rounded-lg bg-[#F5ECEA] text-xs text-[#1E1B1A] border border-[#E9E1DF] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#8D4B00] leading-relaxed"
+                  className="w-full px-3.5 py-2.5 rounded-lg bg-[#1B1712] text-xs text-[#EDE6DA] border border-[#2E2820] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#C9A24B] leading-relaxed"
                 />
               </div>
 
-              <label className="p-3.5 rounded-xl bg-[#FBF2F0] border border-[#E9E1DF] flex items-center justify-between cursor-pointer">
+              <label className="p-3.5 rounded-xl bg-[#171410] border border-[#2E2820] flex items-center justify-between cursor-pointer">
                 <div>
-                  <span className="text-xs font-bold text-[#1E1B1A] block">Feature on Storefront Spotlight</span>
-                  <span className="text-[11px] text-[#554336]">Prioritize this experience in featured filters &amp; widgets</span>
+                  <span className="text-xs font-bold text-[#EDE6DA] block">Feature on Storefront Spotlight</span>
+                  <span className="text-[11px] text-[#B8AB98]">Prioritize this experience in featured filters &amp; widgets</span>
                 </div>
                 <input
                   type="checkbox"
                   checked={featured}
                   onChange={(e) => setFeatured(e.target.checked)}
-                  className="h-4 w-4 accent-[#8D4B00] cursor-pointer"
+                  className="h-4 w-4 accent-[#C9A24B] cursor-pointer"
                 />
               </label>
             </div>
@@ -542,27 +542,27 @@ export const TourEditorDrawer: React.FC<TourEditorDrawerProps> = ({
             <div className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="flex flex-col gap-1.5">
-                  <label className="text-xs font-bold text-[#554336]">Base Rate (AED)</label>
+                  <label className="text-xs font-bold text-[#B8AB98]">Base Rate (AED)</label>
                   <div className="relative">
-                    <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#554336] font-bold text-xs">AED</span>
+                    <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#B8AB98] font-bold text-xs">AED</span>
                     <input
                       type="number"
                       min={0}
                       value={priceAED}
                       onChange={(e) => setPriceAED(Number(e.target.value) || 0)}
-                      className="w-full pl-14 pr-4 py-2.5 rounded-lg bg-[#F5ECEA] text-xs font-bold text-[#1E1B1A] border border-[#E9E1DF] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#8D4B00] tabular-nums"
+                      className="w-full pl-14 pr-4 py-2.5 rounded-lg bg-[#1B1712] text-xs font-bold text-[#EDE6DA] border border-[#2E2820] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#C9A24B] tabular-nums"
                     />
                   </div>
                 </div>
 
                 <div className="flex flex-col gap-1.5">
-                  <label className="text-xs font-bold text-[#554336]">Price Unit Label</label>
+                  <label className="text-xs font-bold text-[#B8AB98]">Price Unit Label</label>
                   <input
                     type="text"
                     value={priceUnit}
                     onChange={(e) => setPriceUnit(e.target.value)}
                     placeholder="e.g. From, / Person, Car Price"
-                    className="w-full px-3.5 py-2.5 rounded-lg bg-[#F5ECEA] text-xs font-bold text-[#1E1B1A] border border-[#E9E1DF] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#8D4B00]"
+                    className="w-full px-3.5 py-2.5 rounded-lg bg-[#1B1712] text-xs font-bold text-[#EDE6DA] border border-[#2E2820] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#C9A24B]"
                   />
                   <div className="flex flex-wrap gap-1 pt-0.5">
                     {PRICE_UNIT_PRESETS.map((unit) => (
@@ -572,8 +572,8 @@ export const TourEditorDrawer: React.FC<TourEditorDrawerProps> = ({
                         onClick={() => setPriceUnit(unit)}
                         className={`px-2 py-0.5 rounded text-[10px] font-bold cursor-pointer border ${
                           priceUnit === unit
-                            ? 'bg-[#8D4B00] text-white border-[#8D4B00]'
-                            : 'bg-white text-[#554336] border-[#E9E1DF] hover:bg-[#F5ECEA]'
+                            ? 'bg-[#8A6D2F] text-white border-[#C9A24B]'
+                            : 'bg-[#1B1712] text-[#B8AB98] border-[#2E2820] hover:bg-[#1B1712]'
                         }`}
                       >
                         {unit}
@@ -583,54 +583,54 @@ export const TourEditorDrawer: React.FC<TourEditorDrawerProps> = ({
                 </div>
 
                 <div className="flex flex-col gap-1.5">
-                  <label className="text-xs font-bold text-[#554336]">Duration</label>
+                  <label className="text-xs font-bold text-[#B8AB98]">Duration</label>
                   <input
                     type="text"
                     value={duration}
                     onChange={(e) => setDuration(e.target.value)}
                     placeholder="e.g. 7 Hours, 8h 30m, 30 Minutes"
-                    className="w-full px-3.5 py-2.5 rounded-lg bg-[#F5ECEA] text-xs font-semibold text-[#1E1B1A] border border-[#E9E1DF] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#8D4B00]"
+                    className="w-full px-3.5 py-2.5 rounded-lg bg-[#1B1712] text-xs font-semibold text-[#EDE6DA] border border-[#2E2820] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#C9A24B]"
                   />
                 </div>
 
                 <div className="flex flex-col gap-1.5">
-                  <label className="text-xs font-bold text-[#554336]">Vehicle / Vessel / Gate</label>
+                  <label className="text-xs font-bold text-[#B8AB98]">Vehicle / Vessel / Gate</label>
                   <input
                     type="text"
                     value={vehicleType}
                     onChange={(e) => setVehicleType(e.target.value)}
                     placeholder="e.g. Toyota Land Cruiser 4x4"
-                    className="w-full px-3.5 py-2.5 rounded-lg bg-[#F5ECEA] text-xs font-semibold text-[#1E1B1A] border border-[#E9E1DF] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#8D4B00]"
+                    className="w-full px-3.5 py-2.5 rounded-lg bg-[#1B1712] text-xs font-semibold text-[#EDE6DA] border border-[#2E2820] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#C9A24B]"
                   />
                 </div>
 
                 <div className="flex flex-col gap-1.5">
-                  <label className="text-xs font-bold text-[#554336]">Departure Window</label>
+                  <label className="text-xs font-bold text-[#B8AB98]">Departure Window</label>
                   <input
                     type="text"
                     value={departureTime}
                     onChange={(e) => setDepartureTime(e.target.value)}
                     placeholder="e.g. 02:30 PM - 03:15 PM"
-                    className="w-full px-3.5 py-2.5 rounded-lg bg-[#F5ECEA] text-xs text-[#1E1B1A] border border-[#E9E1DF] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#8D4B00]"
+                    className="w-full px-3.5 py-2.5 rounded-lg bg-[#1B1712] text-xs text-[#EDE6DA] border border-[#2E2820] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#C9A24B]"
                   />
                 </div>
 
                 <div className="flex flex-col gap-1.5">
-                  <label className="text-xs font-bold text-[#554336]">Return / Drop-Off Window</label>
+                  <label className="text-xs font-bold text-[#B8AB98]">Return / Drop-Off Window</label>
                   <input
                     type="text"
                     value={returnTime}
                     onChange={(e) => setReturnTime(e.target.value)}
                     placeholder="e.g. 09:30 PM"
-                    className="w-full px-3.5 py-2.5 rounded-lg bg-[#F5ECEA] text-xs text-[#1E1B1A] border border-[#E9E1DF] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#8D4B00]"
+                    className="w-full px-3.5 py-2.5 rounded-lg bg-[#1B1712] text-xs text-[#EDE6DA] border border-[#2E2820] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#C9A24B]"
                   />
                 </div>
               </div>
 
-              <label className="p-3.5 rounded-xl bg-[#FBF2F0] border border-[#E9E1DF] flex items-center justify-between cursor-pointer">
+              <label className="p-3.5 rounded-xl bg-[#171410] border border-[#2E2820] flex items-center justify-between cursor-pointer">
                 <div>
-                  <span className="text-xs font-bold text-[#1E1B1A] block">Complimentary Hotel &amp; Home Pickup</span>
-                  <span className="text-[11px] text-[#554336]">
+                  <span className="text-xs font-bold text-[#EDE6DA] block">Complimentary Hotel &amp; Home Pickup</span>
+                  <span className="text-[11px] text-[#B8AB98]">
                     When off, displays Direct Meeting Point / Private Transfer option
                   </span>
                 </div>
@@ -638,18 +638,18 @@ export const TourEditorDrawer: React.FC<TourEditorDrawerProps> = ({
                   type="checkbox"
                   checked={hotelPickup}
                   onChange={(e) => setHotelPickup(e.target.checked)}
-                  className="h-4 w-4 accent-[#8D4B00] cursor-pointer"
+                  className="h-4 w-4 accent-[#C9A24B] cursor-pointer"
                 />
               </label>
 
               <div className="flex flex-col gap-1.5">
-                <label className="text-xs font-bold text-[#554336]">Pickup / Meeting Point Instructions</label>
+                <label className="text-xs font-bold text-[#B8AB98]">Pickup / Meeting Point Instructions</label>
                 <input
                   type="text"
                   value={pickupNotes}
                   onChange={(e) => setPickupNotes(e.target.value)}
                   placeholder="e.g. Doorstep 4x4 Pickup across Dubai & Sharjah"
-                  className="w-full px-3.5 py-2.5 rounded-lg bg-[#F5ECEA] text-xs text-[#1E1B1A] border border-[#E9E1DF] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#8D4B00]"
+                  className="w-full px-3.5 py-2.5 rounded-lg bg-[#1B1712] text-xs text-[#EDE6DA] border border-[#2E2820] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#C9A24B]"
                 />
               </div>
             </div>
@@ -671,14 +671,14 @@ export const TourEditorDrawer: React.FC<TourEditorDrawerProps> = ({
               />
 
               {/* Multi-Photo Tour Gallery Manager */}
-              <div className="bg-[#FBF2F0] rounded-xl border border-[#E9E1DF] p-4 space-y-3">
+              <div className="bg-[#171410] rounded-xl border border-[#2E2820] p-4 space-y-3">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                   <div>
-                    <h4 className="text-xs font-bold text-[#1E1B1A] flex items-center gap-1.5">
-                      <MaterialIcon name="collections" className="text-[16px] text-[#8D4B00]" />
+                    <h4 className="text-xs font-bold text-[#EDE6DA] flex items-center gap-1.5">
+                      <MaterialIcon name="collections" className="text-[16px] text-[#C9A24B]" />
                       <span>Extra Tour Gallery Photos ({galleryImages.length})</span>
                     </h4>
-                    <p className="text-[11px] text-[#554336]">
+                    <p className="text-[11px] text-[#B8AB98]">
                       Additional photos appear as a clickable gallery inside the guest Itinerary viewer.
                     </p>
                   </div>
@@ -686,7 +686,7 @@ export const TourEditorDrawer: React.FC<TourEditorDrawerProps> = ({
                     type="button"
                     disabled={uploadingGallery}
                     onClick={() => galleryFileRef.current?.click()}
-                    className="px-3 py-1.5 rounded-lg bg-[#8D4B00] hover:bg-[#B15F00] text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer shrink-0 disabled:opacity-60"
+                    className="px-3 py-1.5 rounded-lg bg-[#8A6D2F] hover:bg-[#8A6D2F] text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer shrink-0 disabled:opacity-60"
                   >
                     <MaterialIcon name="add_photo_alternate" className="text-[15px]" />
                     <span>{uploadingGallery ? 'Uploading...' : 'Upload Photos'}</span>
@@ -706,35 +706,35 @@ export const TourEditorDrawer: React.FC<TourEditorDrawerProps> = ({
                       }
                     }}
                     placeholder="Paste gallery image URL and press Add..."
-                    className="flex-1 px-3 py-2 rounded-lg bg-white text-xs text-[#1E1B1A] border border-[#E9E1DF] focus:outline-none focus:ring-1 focus:ring-[#8D4B00]"
+                    className="flex-1 px-3 py-2 rounded-lg bg-[#1B1712] text-xs text-[#EDE6DA] border border-[#2E2820] focus:outline-none focus:ring-1 focus:ring-[#C9A24B]"
                   />
                   <button
                     type="button"
                     onClick={handleAddGalleryUrl}
-                    className="px-3 py-2 rounded-lg bg-white border border-[#E9E1DF] hover:bg-[#EFE6E4] text-xs font-bold text-[#1E1B1A] cursor-pointer"
+                    className="px-3 py-2 rounded-lg bg-[#1B1712] border border-[#2E2820] hover:bg-[#1B1712] text-xs font-bold text-[#EDE6DA] cursor-pointer"
                   >
                     Add URL
                   </button>
                 </div>
 
                 {galleryImages.length === 0 ? (
-                  <div className="p-4 rounded-lg bg-white border border-dashed border-[#E9E1DF] text-center text-xs text-[#554336]">
+                  <div className="p-4 rounded-lg bg-[#1B1712] border border-dashed border-[#2E2820] text-center text-xs text-[#B8AB98]">
                     No extra gallery photos yet. Upload photos or paste image URLs above.
                   </div>
                 ) : (
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     {galleryImages.map((gUrl, idx) => (
-                      <div key={`${gUrl}-${idx}`} className="bg-white rounded-lg border border-[#E9E1DF] p-2 space-y-2">
-                        <div className="relative h-28 rounded overflow-hidden bg-[#F5ECEA]">
+                      <div key={`${gUrl}-${idx}`} className="bg-[#1B1712] rounded-lg border border-[#2E2820] p-2 space-y-2">
+                        <div className="relative h-28 rounded overflow-hidden bg-[#1B1712]">
                           <img src={gUrl} alt={`Gallery ${idx + 1}`} className="w-full h-full object-cover" />
                         </div>
                         <div className="flex items-center justify-between gap-1">
-                          <span className="text-[10px] font-bold text-[#554336] tabular-nums">Photo #{idx + 1}</span>
+                          <span className="text-[10px] font-bold text-[#B8AB98] tabular-nums">Photo #{idx + 1}</span>
                           <div className="flex items-center gap-1">
                             <button
                               type="button"
                               onClick={() => setImage(gUrl)}
-                              className="px-2 py-0.5 rounded bg-[#F5ECEA] hover:bg-[#EFE6E4] text-[10px] font-bold text-[#8D4B00] cursor-pointer"
+                              className="px-2 py-0.5 rounded bg-[#1B1712] hover:bg-[#1B1712] text-[10px] font-bold text-[#C9A24B] cursor-pointer"
                               title="Set as Primary Cover"
                             >
                               Make Cover
@@ -743,7 +743,7 @@ export const TourEditorDrawer: React.FC<TourEditorDrawerProps> = ({
                               type="button"
                               disabled={idx === 0}
                               onClick={() => handleMoveGalleryImage(idx, 'up')}
-                              className="p-1 rounded hover:bg-[#F5ECEA] text-[#554336] disabled:opacity-30 cursor-pointer"
+                              className="p-1 rounded hover:bg-[#1B1712] text-[#B8AB98] disabled:opacity-30 cursor-pointer"
                               title="Move left"
                             >
                               <MaterialIcon name="arrow_back" className="text-[14px]" />
@@ -752,7 +752,7 @@ export const TourEditorDrawer: React.FC<TourEditorDrawerProps> = ({
                               type="button"
                               disabled={idx === galleryImages.length - 1}
                               onClick={() => handleMoveGalleryImage(idx, 'down')}
-                              className="p-1 rounded hover:bg-[#F5ECEA] text-[#554336] disabled:opacity-30 cursor-pointer"
+                              className="p-1 rounded hover:bg-[#1B1712] text-[#B8AB98] disabled:opacity-30 cursor-pointer"
                               title="Move right"
                             >
                               <MaterialIcon name="arrow_forward" className="text-[14px]" />
@@ -760,7 +760,7 @@ export const TourEditorDrawer: React.FC<TourEditorDrawerProps> = ({
                             <button
                               type="button"
                               onClick={() => setGalleryImages((prev) => prev.filter((_, i) => i !== idx))}
-                              className="p-1 rounded hover:bg-red-50 text-red-600 cursor-pointer"
+                              className="p-1 rounded hover:bg-[#2A1714] text-red-400 cursor-pointer"
                               title="Remove photo"
                             >
                               <MaterialIcon name="delete" className="text-[14px]" />
@@ -788,13 +788,13 @@ export const TourEditorDrawer: React.FC<TourEditorDrawerProps> = ({
           {activeTab === 'highlights-itinerary' && (
             <div className="space-y-5">
               {/* Key Inclusions / Highlights Builder */}
-              <div className="p-4 rounded-xl bg-[#FBF2F0] border border-[#E9E1DF] space-y-3">
+              <div className="p-4 rounded-xl bg-[#171410] border border-[#2E2820] space-y-3">
                 <div className="flex items-center justify-between">
                   <div>
-                    <h4 className="font-serif font-bold text-sm text-[#1E1B1A]">
+                    <h4 className="font-serif font-bold text-sm text-[#EDE6DA]">
                       Tour Highlights &amp; Inclusions ({highlights.length})
                     </h4>
-                    <p className="text-[11px] text-[#554336]">
+                    <p className="text-[11px] text-[#B8AB98]">
                       Bullet highlights shown on tour cards and itinerary modal.
                     </p>
                   </div>
@@ -812,12 +812,12 @@ export const TourEditorDrawer: React.FC<TourEditorDrawerProps> = ({
                       }
                     }}
                     placeholder="Add highlight (e.g. 45-min Red Dune Bashing)"
-                    className="flex-1 px-3 py-2 rounded-lg bg-white text-xs text-[#1E1B1A] border border-[#E9E1DF] focus:outline-none focus:ring-1 focus:ring-[#8D4B00]"
+                    className="flex-1 px-3 py-2 rounded-lg bg-[#1B1712] text-xs text-[#EDE6DA] border border-[#2E2820] focus:outline-none focus:ring-1 focus:ring-[#C9A24B]"
                   />
                   <button
                     type="button"
                     onClick={handleAddHighlight}
-                    className="px-3 py-2 rounded-lg bg-[#8D4B00] hover:bg-[#B15F00] text-white text-xs font-bold cursor-pointer shrink-0"
+                    className="px-3 py-2 rounded-lg bg-[#8A6D2F] hover:bg-[#8A6D2F] text-white text-xs font-bold cursor-pointer shrink-0"
                   >
                     + Add
                   </button>
@@ -825,21 +825,21 @@ export const TourEditorDrawer: React.FC<TourEditorDrawerProps> = ({
 
                 <div className="space-y-2">
                   {highlights.map((item, idx) => (
-                    <div key={idx} className="flex items-center gap-2 bg-white p-2 rounded-lg border border-[#E9E1DF]">
-                      <span className="text-[11px] font-bold text-[#8D4B00] w-5 text-center tabular-nums">
+                    <div key={idx} className="flex items-center gap-2 bg-[#1B1712] p-2 rounded-lg border border-[#2E2820]">
+                      <span className="text-[11px] font-bold text-[#C9A24B] w-5 text-center tabular-nums">
                         {idx + 1}
                       </span>
                       <input
                         type="text"
                         value={item}
                         onChange={(e) => handleUpdateHighlight(idx, e.target.value)}
-                        className="flex-1 px-2 py-1 rounded bg-[#F5ECEA] text-xs font-medium text-[#1E1B1A] border border-transparent focus:border-[#8D4B00] focus:bg-white focus:outline-none"
+                        className="flex-1 px-2 py-1 rounded bg-[#1B1712] text-xs font-medium text-[#EDE6DA] border border-transparent focus:border-[#C9A24B] focus:bg-white focus:outline-none"
                       />
                       <button
                         type="button"
                         disabled={idx === 0}
                         onClick={() => handleMoveHighlight(idx, 'up')}
-                        className="p-1 rounded hover:bg-[#F5ECEA] text-[#554336] disabled:opacity-30 cursor-pointer"
+                        className="p-1 rounded hover:bg-[#1B1712] text-[#B8AB98] disabled:opacity-30 cursor-pointer"
                         title="Move up"
                       >
                         <MaterialIcon name="arrow_upward" className="text-[14px]" />
@@ -848,7 +848,7 @@ export const TourEditorDrawer: React.FC<TourEditorDrawerProps> = ({
                         type="button"
                         disabled={idx === highlights.length - 1}
                         onClick={() => handleMoveHighlight(idx, 'down')}
-                        className="p-1 rounded hover:bg-[#F5ECEA] text-[#554336] disabled:opacity-30 cursor-pointer"
+                        className="p-1 rounded hover:bg-[#1B1712] text-[#B8AB98] disabled:opacity-30 cursor-pointer"
                         title="Move down"
                       >
                         <MaterialIcon name="arrow_downward" className="text-[14px]" />
@@ -856,7 +856,7 @@ export const TourEditorDrawer: React.FC<TourEditorDrawerProps> = ({
                       <button
                         type="button"
                         onClick={() => handleRemoveHighlight(idx)}
-                        className="p-1 rounded hover:bg-red-50 text-red-600 cursor-pointer"
+                        className="p-1 rounded hover:bg-[#2A1714] text-red-400 cursor-pointer"
                         title="Remove highlight"
                       >
                         <MaterialIcon name="delete" className="text-[14px]" />
@@ -867,22 +867,22 @@ export const TourEditorDrawer: React.FC<TourEditorDrawerProps> = ({
               </div>
 
               {/* Itinerary Timeline Builder */}
-              <div id="drawer-itinerary-section" className="p-4 rounded-xl bg-[#FBF2F0] border border-[#8D4B00]/30 space-y-3">
-                <div className="flex items-center justify-between border-b border-[#E9E1DF] pb-2.5">
+              <div id="drawer-itinerary-section" className="p-4 rounded-xl bg-[#171410] border border-[#C9A24B]/30 space-y-3">
+                <div className="flex items-center justify-between border-b border-[#2E2820] pb-2.5">
                   <div className="flex items-center gap-2">
-                    <MaterialIcon name="route" className="text-[#8D4B00] text-[20px]" />
+                    <MaterialIcon name="route" className="text-[#C9A24B] text-[20px]" />
                     <div>
-                      <span className="font-serif font-bold text-sm text-[#1E1B1A] block">
+                      <span className="font-serif font-bold text-sm text-[#EDE6DA] block">
                         Expedition Itinerary Timeline ({itinerary.length} Steps)
                       </span>
-                      <span className="text-[10px] text-[#554336]">Customer-visible step-by-step schedule</span>
+                      <span className="text-[10px] text-[#B8AB98]">Customer-visible step-by-step schedule</span>
                     </div>
                   </div>
 
                   <button
                     type="button"
                     onClick={handleAddStep}
-                    className="px-2.5 py-1.5 rounded-lg bg-[#8D4B00] hover:bg-[#B15F00] text-white text-xs font-bold flex items-center gap-1 cursor-pointer"
+                    className="px-2.5 py-1.5 rounded-lg bg-[#8A6D2F] hover:bg-[#8A6D2F] text-white text-xs font-bold flex items-center gap-1 cursor-pointer"
                   >
                     <MaterialIcon name="add" className="text-[14px]" />
                     <span>Add Step</span>
@@ -891,47 +891,47 @@ export const TourEditorDrawer: React.FC<TourEditorDrawerProps> = ({
 
                 {/* Preset Templates */}
                 <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
-                  <span className="text-[10px] text-[#554336] font-bold uppercase shrink-0">Presets:</span>
+                  <span className="text-[10px] text-[#B8AB98] font-bold uppercase shrink-0">Presets:</span>
                   <button
                     type="button"
                     onClick={() => handleLoadItineraryPreset('safari')}
-                    className="px-2 py-1 rounded bg-white border border-[#E9E1DF] hover:bg-[#F5ECEA] text-[10px] font-bold text-[#8D4B00] shrink-0 cursor-pointer"
+                    className="px-2 py-1 rounded bg-[#1B1712] border border-[#2E2820] hover:bg-[#1B1712] text-[10px] font-bold text-[#C9A24B] shrink-0 cursor-pointer"
                   >
                     Desert Safari
                   </button>
                   <button
                     type="button"
                     onClick={() => handleLoadItineraryPreset('offroad')}
-                    className="px-2 py-1 rounded bg-white border border-[#E9E1DF] hover:bg-[#F5ECEA] text-[10px] font-bold text-[#8D4B00] shrink-0 cursor-pointer"
+                    className="px-2 py-1 rounded bg-[#1B1712] border border-[#2E2820] hover:bg-[#1B1712] text-[10px] font-bold text-[#C9A24B] shrink-0 cursor-pointer"
                   >
                     Quad &amp; Buggy
                   </button>
                   <button
                     type="button"
                     onClick={() => handleLoadItineraryPreset('city')}
-                    className="px-2 py-1 rounded bg-white border border-[#E9E1DF] hover:bg-[#F5ECEA] text-[10px] font-bold text-[#8D4B00] shrink-0 cursor-pointer"
+                    className="px-2 py-1 rounded bg-[#1B1712] border border-[#2E2820] hover:bg-[#1B1712] text-[10px] font-bold text-[#C9A24B] shrink-0 cursor-pointer"
                   >
                     City Excursion
                   </button>
                   <button
                     type="button"
                     onClick={() => handleLoadItineraryPreset('clear')}
-                    className="px-2 py-1 rounded bg-white border border-red-200 hover:bg-red-50 text-[10px] font-bold text-red-600 shrink-0 cursor-pointer ml-auto"
+                    className="px-2 py-1 rounded bg-[#1B1712] border border-[#40231E] hover:bg-[#2A1714] text-[10px] font-bold text-red-400 shrink-0 cursor-pointer ml-auto"
                   >
                     Clear All
                   </button>
                 </div>
 
                 {itinerary.length === 0 ? (
-                  <div className="p-4 rounded-lg bg-white border border-dashed border-[#E9E1DF] text-center text-xs text-[#554336]">
+                  <div className="p-4 rounded-lg bg-[#1B1712] border border-dashed border-[#2E2820] text-center text-xs text-[#B8AB98]">
                     No itinerary steps added yet. Click <strong>+ Add Step</strong> or load a template preset above.
                   </div>
                 ) : (
                   <div className="space-y-3">
                     {itinerary.map((step, idx) => (
-                      <div key={idx} className="p-3 rounded-lg bg-white border border-[#E9E1DF] space-y-2">
-                        <div className="flex items-center justify-between gap-2 border-b border-stone-100 pb-1.5">
-                          <span className="text-[11px] font-bold text-[#8D4B00] tabular-nums">
+                      <div key={idx} className="p-3 rounded-lg bg-[#1B1712] border border-[#2E2820] space-y-2">
+                        <div className="flex items-center justify-between gap-2 border-b border-[#2E2820] pb-1.5">
+                          <span className="text-[11px] font-bold text-[#C9A24B] tabular-nums">
                             Step #{idx + 1}
                           </span>
                           <div className="flex items-center gap-1">
@@ -939,7 +939,7 @@ export const TourEditorDrawer: React.FC<TourEditorDrawerProps> = ({
                               type="button"
                               disabled={idx === 0}
                               onClick={() => handleMoveStep(idx, 'up')}
-                              className="p-1 rounded hover:bg-[#F5ECEA] text-[#554336] disabled:opacity-30 cursor-pointer"
+                              className="p-1 rounded hover:bg-[#1B1712] text-[#B8AB98] disabled:opacity-30 cursor-pointer"
                               title="Move Up"
                             >
                               <MaterialIcon name="arrow_upward" className="text-[15px]" />
@@ -948,7 +948,7 @@ export const TourEditorDrawer: React.FC<TourEditorDrawerProps> = ({
                               type="button"
                               disabled={idx === itinerary.length - 1}
                               onClick={() => handleMoveStep(idx, 'down')}
-                              className="p-1 rounded hover:bg-[#F5ECEA] text-[#554336] disabled:opacity-30 cursor-pointer"
+                              className="p-1 rounded hover:bg-[#1B1712] text-[#B8AB98] disabled:opacity-30 cursor-pointer"
                               title="Move Down"
                             >
                               <MaterialIcon name="arrow_downward" className="text-[15px]" />
@@ -956,7 +956,7 @@ export const TourEditorDrawer: React.FC<TourEditorDrawerProps> = ({
                             <button
                               type="button"
                               onClick={() => handleRemoveStep(idx)}
-                              className="p-1 rounded hover:bg-red-50 text-red-600 cursor-pointer ml-1"
+                              className="p-1 rounded hover:bg-[#2A1714] text-red-400 cursor-pointer ml-1"
                               title="Delete Step"
                             >
                               <MaterialIcon name="delete" className="text-[15px]" />
@@ -966,32 +966,32 @@ export const TourEditorDrawer: React.FC<TourEditorDrawerProps> = ({
 
                         <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                           <div>
-                            <label className="text-[10px] font-bold text-[#554336] block mb-0.5">Time Window</label>
+                            <label className="text-[10px] font-bold text-[#B8AB98] block mb-0.5">Time Window</label>
                             <input
                               type="text"
                               value={step.time}
                               onChange={(e) => handleUpdateStep(idx, 'time', e.target.value)}
-                              className="w-full px-2.5 py-1.5 rounded bg-[#F5ECEA] text-xs font-bold text-[#1E1B1A] border border-[#E9E1DF]"
+                              className="w-full px-2.5 py-1.5 rounded bg-[#1B1712] text-xs font-bold text-[#EDE6DA] border border-[#2E2820]"
                             />
                           </div>
                           <div className="sm:col-span-2">
-                            <label className="text-[10px] font-bold text-[#554336] block mb-0.5">Step Title</label>
+                            <label className="text-[10px] font-bold text-[#B8AB98] block mb-0.5">Step Title</label>
                             <input
                               type="text"
                               value={step.title}
                               onChange={(e) => handleUpdateStep(idx, 'title', e.target.value)}
-                              className="w-full px-2.5 py-1.5 rounded bg-[#F5ECEA] text-xs font-bold text-[#1E1B1A] border border-[#E9E1DF]"
+                              className="w-full px-2.5 py-1.5 rounded bg-[#1B1712] text-xs font-bold text-[#EDE6DA] border border-[#2E2820]"
                             />
                           </div>
                         </div>
 
                         <div>
-                          <label className="text-[10px] font-bold text-[#554336] block mb-0.5">Description</label>
+                          <label className="text-[10px] font-bold text-[#B8AB98] block mb-0.5">Description</label>
                           <textarea
                             rows={2}
                             value={step.description}
                             onChange={(e) => handleUpdateStep(idx, 'description', e.target.value)}
-                            className="w-full px-2.5 py-1.5 rounded bg-[#F5ECEA] text-xs text-[#1E1B1A] border border-[#E9E1DF] resize-none"
+                            className="w-full px-2.5 py-1.5 rounded bg-[#1B1712] text-xs text-[#EDE6DA] border border-[#2E2820] resize-none"
                           />
                         </div>
                       </div>
@@ -1004,18 +1004,18 @@ export const TourEditorDrawer: React.FC<TourEditorDrawerProps> = ({
         </div>
 
         {/* Sticky Footer */}
-        <div className="p-4 sm:p-5 bg-[#FBF2F0] border-t border-[#E9E1DF] flex items-center gap-3 shrink-0">
+        <div className="p-4 sm:p-5 bg-[#171410] border-t border-[#2E2820] flex items-center gap-3 shrink-0">
           <button
             type="button"
             onClick={onClose}
-            className="flex-1 py-2.5 rounded-lg bg-white border border-[#E9E1DF] hover:bg-[#EFE6E4] text-xs font-bold uppercase tracking-wider text-[#1E1B1A] transition-colors cursor-pointer"
+            className="flex-1 py-2.5 rounded-lg bg-[#1B1712] border border-[#2E2820] hover:bg-[#1B1712] text-xs font-bold uppercase tracking-wider text-[#EDE6DA] transition-colors cursor-pointer"
           >
             Cancel
           </button>
           <button
             type="button"
             onClick={handleSaveClick}
-            className="flex-1 py-2.5 rounded-lg bg-[#8D4B00] hover:bg-[#B15F00] text-white text-xs font-bold uppercase tracking-wider shadow-sm transition-all cursor-pointer flex items-center justify-center gap-1.5"
+            className="flex-1 py-2.5 rounded-lg bg-[#8A6D2F] hover:bg-[#8A6D2F] text-white text-xs font-bold uppercase tracking-wider shadow-sm transition-all cursor-pointer flex items-center justify-center gap-1.5"
           >
             <MaterialIcon name="save" className="text-[16px]" />
             <span>{mode === 'edit' ? 'Save Tour Changes' : 'Create Tour'}</span>

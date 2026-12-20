@@ -59,7 +59,7 @@ export const Footer: React.FC<FooterProps> = ({
 
   const toursList = experiences && experiences.length > 0 ? experiences.slice(0, 5) : [];
   return (
-    <footer className="w-full bg-[#071727] border-t border-sky-950 text-stone-300 pt-12 sm:pt-16 pb-20 sm:pb-8">
+    <footer className="w-full bg-[#100E0A] border-t border-sky-950 text-[#CFC4B2] pt-12 sm:pt-16 pb-20 sm:pb-8">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 sm:pb-12">
           {/* Column 1: Brand & Licenses */}
@@ -80,7 +80,7 @@ export const Footer: React.FC<FooterProps> = ({
                 <PhoenixLogo className="h-10 w-auto" />
               </a>
             </div>
-            <p className="text-xs text-stone-300 leading-relaxed">
+            <p className="text-xs text-[#CFC4B2] leading-relaxed">
               The Phoenix Travel &amp; Tours Dubai redefines luxury Arabian dune expeditions. From
               bespoke VIP camp dining to high-octane Can-Am buggies and private convoys in Business
               Bay.
@@ -88,13 +88,13 @@ export const Footer: React.FC<FooterProps> = ({
             <div className="flex flex-wrap items-center gap-2">
               <div className="px-3 py-1 rounded-full bg-white/5 border border-white/10 flex items-center gap-1.5 shadow-xs">
                 <MaterialIcon name="star" className="text-[#F59E0B] text-[16px]" style={{ fontVariationSettings:"'FILL' 1" }} />
-                <span className="text-[11px] text-stone-200 font-bold">
-                  4.9 / 5.0 Google Reviews (2,450+)
+                <span className="text-[11px] text-[#E3DACB] font-bold">
+                  Reviews on Google & TripAdvisor
                 </span>
               </div>
               <div className="px-3 py-1 rounded-full bg-white/5 border border-white/10 flex items-center gap-1.5 shadow-xs">
-                <MaterialIcon name="verified" className="text-[#38BDF8] text-[16px]" />
-                <span className="text-[11px] text-stone-200 font-bold">Direct Tour Operator</span>
+                <MaterialIcon name="verified" className="text-[#C9A24B] text-[16px]" />
+                <span className="text-[11px] text-[#E3DACB] font-bold">Direct Tour Operator</span>
               </div>
             </div>
           </div>
@@ -102,7 +102,7 @@ export const Footer: React.FC<FooterProps> = ({
           {/* Column 2: Experiences (Crawlable Canonical Internal Links) */}
           <nav aria-label="Footer experiences" className="space-y-4">
             <h2 className="text-lg text-white font-bold font-serif">Experiences</h2>
-            <ul className="space-y-2 text-xs text-stone-300">
+            <ul className="space-y-2 text-xs text-[#CFC4B2]">
               {toursList.length > 0 ? (
                 toursList.map((tour) => {
                   const href = TOUR_CANONICAL_HREFS[tour.id] || '/evening-desert-safari';
@@ -116,7 +116,7 @@ export const Footer: React.FC<FooterProps> = ({
                           window.dispatchEvent(new PopStateEvent('popstate'));
                           onSelectExperience(tour.id);
                         }}
-                        className="inline-block min-h-[36px] py-1 hover:text-[#38BDF8] transition-colors cursor-pointer text-left truncate max-w-full"
+                        className="inline-block min-h-[36px] py-1 hover:text-[#C9A24B] transition-colors cursor-pointer text-left truncate max-w-full"
                       >
                         {tour.title}
                       </a>
@@ -132,7 +132,7 @@ export const Footer: React.FC<FooterProps> = ({
                         e.preventDefault();
                         onSelectExperience('evening-desert-safari');
                       }}
-                      className="hover:text-[#38BDF8] transition-colors cursor-pointer text-left"
+                      className="hover:text-[#C9A24B] transition-colors cursor-pointer text-left"
                     >
                       Evening Red Dune Safari
                     </a>
@@ -144,7 +144,7 @@ export const Footer: React.FC<FooterProps> = ({
                         e.preventDefault();
                         onSelectExperience('can-am-buggy-safari');
                       }}
-                      className="hover:text-[#38BDF8] transition-colors cursor-pointer text-left"
+                      className="hover:text-[#C9A24B] transition-colors cursor-pointer text-left"
                     >
                       Can-Am Buggy &amp; Polaris RZR
                     </a>
@@ -156,7 +156,7 @@ export const Footer: React.FC<FooterProps> = ({
                         e.preventDefault();
                         onSelectExperience('quad-bike-atv');
                       }}
-                      className="hover:text-[#38BDF8] transition-colors cursor-pointer text-left"
+                      className="hover:text-[#C9A24B] transition-colors cursor-pointer text-left"
                     >
                       Quad Biking Dubai (220cc &amp; 350cc)
                     </a>
@@ -168,7 +168,7 @@ export const Footer: React.FC<FooterProps> = ({
                         e.preventDefault();
                         onSelectExperience('private-vip-safari');
                       }}
-                      className="hover:text-[#38BDF8] transition-colors cursor-pointer text-left"
+                      className="hover:text-[#C9A24B] transition-colors cursor-pointer text-left"
                     >
                       Private VIP Desert Convoy
                     </a>
@@ -184,7 +184,7 @@ export const Footer: React.FC<FooterProps> = ({
                     window.dispatchEvent(new PopStateEvent('popstate'));
                     onSelectExperience('abu-dhabi-tour-from-dubai');
                   }}
-                  className="inline-block min-h-[36px] py-1 hover:text-[#38BDF8] transition-colors cursor-pointer"
+                  className="inline-block min-h-[36px] py-1 hover:text-[#C9A24B] transition-colors cursor-pointer"
                 >
                   Abu Dhabi &amp; Grand Mosque Tour
                 </a>
@@ -198,7 +198,7 @@ export const Footer: React.FC<FooterProps> = ({
                     window.dispatchEvent(new PopStateEvent('popstate'));
                     onSelectExperience('burj-khalifa-124-125');
                   }}
-                  className="inline-block min-h-[36px] py-1 hover:text-[#38BDF8] transition-colors cursor-pointer"
+                  className="inline-block min-h-[36px] py-1 hover:text-[#C9A24B] transition-colors cursor-pointer"
                 >
                   Burj Khalifa &amp; Fountain Tickets
                 </a>
@@ -212,7 +212,7 @@ export const Footer: React.FC<FooterProps> = ({
                     window.dispatchEvent(new PopStateEvent('popstate'));
                     document.getElementById('faqs')?.scrollIntoView({ behavior: 'smooth' });
                   }}
-                  className="inline-block min-h-[36px] py-1 hover:text-[#38BDF8] transition-colors cursor-pointer"
+                  className="inline-block min-h-[36px] py-1 hover:text-[#C9A24B] transition-colors cursor-pointer"
                 >
                   Dubai Desert Safari FAQs
                 </a>
@@ -223,14 +223,14 @@ export const Footer: React.FC<FooterProps> = ({
           {/* Column 3: Direct Contact */}
           <div className="space-y-4">
             <h2 className="text-lg text-white font-bold font-serif">Direct Contact</h2>
-            <div className="space-y-2.5 text-xs text-stone-300">
+            <div className="space-y-2.5 text-xs text-[#CFC4B2]">
               <div className="flex items-start gap-2">
-                <MaterialIcon name="location_on" className="text-[#38BDF8] shrink-0 text-[18px]" />
+                <MaterialIcon name="location_on" className="text-[#C9A24B] shrink-0 text-[18px]" />
                 <span>{address}</span>
               </div>
               <div className="flex items-center gap-2">
-                <MaterialIcon name="call" className="text-[#38BDF8] shrink-0 text-[18px]" />
-                <a href={`tel:${cleanPhone}`} className="text-white font-bold hover:text-[#38BDF8]">
+                <MaterialIcon name="call" className="text-[#C9A24B] shrink-0 text-[18px]" />
+                <a href={`tel:${cleanPhone}`} className="text-white font-bold hover:text-[#C9A24B]">
                   {phone} (Call &amp; WhatsApp)
                 </a>
               </div>
@@ -239,10 +239,10 @@ export const Footer: React.FC<FooterProps> = ({
                 <span>Open 24 Hours • 7 Days a Week</span>
               </div>
               <div className="flex items-center gap-2">
-                <MaterialIcon name="mail" className="text-[#38BDF8] shrink-0 text-[18px]" />
+                <MaterialIcon name="mail" className="text-[#C9A24B] shrink-0 text-[18px]" />
                 <a
                   href="mailto:info@desertsafaridxbpro.com"
-                  className="hover:text-[#38BDF8] transition-colors"
+                  className="hover:text-[#C9A24B] transition-colors"
                 >
                   info@desertsafaridxbpro.com
                 </a>
@@ -253,12 +253,12 @@ export const Footer: React.FC<FooterProps> = ({
           {/* Column 4: Follow & Verification */}
           <div className="space-y-4">
             <h2 className="text-lg text-white font-bold font-serif">Follow &amp; Verification</h2>
-            <p className="text-xs text-stone-300">
+            <p className="text-xs text-[#CFC4B2]">
               Connect with our VIP guest concierges across verified social channels and travel communities:
             </p>
             <div className="flex items-center gap-3">
               <a
-                className="w-10 h-10 rounded-full bg-white/5 border border-white/10 shadow-xs flex items-center justify-center text-stone-200 hover:bg-[#0066CC] hover:text-white transition-colors"
+                className="w-10 h-10 rounded-full bg-white/5 border border-white/10 shadow-xs flex items-center justify-center text-[#E3DACB] hover:bg-[#8A6D2F] hover:text-white transition-colors"
                 href="https://instagram.com"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -268,7 +268,7 @@ export const Footer: React.FC<FooterProps> = ({
                 <MaterialIcon name="photo_camera" className="text-[20px]" />
               </a>
               <a
-                className="w-10 h-10 rounded-full bg-white/5 border border-white/10 shadow-xs flex items-center justify-center text-stone-200 hover:bg-[#0066CC] hover:text-white transition-colors"
+                className="w-10 h-10 rounded-full bg-white/5 border border-white/10 shadow-xs flex items-center justify-center text-[#E3DACB] hover:bg-[#8A6D2F] hover:text-white transition-colors"
                 href="https://tripadvisor.com"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -278,7 +278,7 @@ export const Footer: React.FC<FooterProps> = ({
                 <MaterialIcon name="public" className="text-[20px]" />
               </a>
               <a
-                className="w-10 h-10 rounded-full bg-white/5 border border-white/10 shadow-xs flex items-center justify-center text-stone-200 hover:bg-[#0066CC] hover:text-white transition-colors"
+                className="w-10 h-10 rounded-full bg-white/5 border border-white/10 shadow-xs flex items-center justify-center text-[#E3DACB] hover:bg-[#8A6D2F] hover:text-white transition-colors"
                 href="https://google.com"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -292,7 +292,7 @@ export const Footer: React.FC<FooterProps> = ({
         </div>
 
         {/* Complete Sitemap Crawl Directory */}
-        <nav aria-label="All Dubai tours and guides" className="py-5 border-t border-white/10 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-stone-300">
+        <nav aria-label="All Dubai tours and guides" className="py-5 border-t border-white/10 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-[#CFC4B2]">
           <span className="text-[11px] font-bold uppercase tracking-wider text-amber-300 mr-1">
             Popular Routes:
           </span>
@@ -306,7 +306,7 @@ export const Footer: React.FC<FooterProps> = ({
                 window.dispatchEvent(new PopStateEvent('popstate'));
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
-              className="hover:text-[#38BDF8] transition-colors"
+              className="hover:text-[#C9A24B] transition-colors"
             >
               {link.label}
             </a>
@@ -314,31 +314,31 @@ export const Footer: React.FC<FooterProps> = ({
         </nav>
 
         {/* Legal & Copyright */}
-        <div className="pt-6 border-t border-white/10 flex flex-col md:flex-row items-center justify-between text-xs text-stone-300 gap-3 text-center md:text-left">
+        <div className="pt-6 border-t border-white/10 flex flex-col md:flex-row items-center justify-between text-xs text-[#CFC4B2] gap-3 text-center md:text-left">
           <p>© 2026 The Phoenix Travel &amp; Tours Dubai. All rights reserved. DAMAC XL Tower, Business Bay.</p>
           <div className="flex flex-wrap items-center justify-center md:justify-end gap-x-4 gap-y-2">
             <button
               onClick={() => onOpenPrivacy('privacy')}
-              className="py-1 hover:text-[#38BDF8] transition-colors cursor-pointer"
+              className="py-1 hover:text-[#C9A24B] transition-colors cursor-pointer"
             >
               Privacy Policy
             </button>
             <button
               onClick={() => onOpenPrivacy('terms')}
-              className="py-1 hover:text-[#38BDF8] transition-colors cursor-pointer"
+              className="py-1 hover:text-[#C9A24B] transition-colors cursor-pointer"
             >
               Terms of Service
             </button>
             <button
               onClick={() => onOpenPrivacy('safety')}
-              className="py-1 hover:text-[#38BDF8] transition-colors cursor-pointer"
+              className="py-1 hover:text-[#C9A24B] transition-colors cursor-pointer"
             >
               Safety Guidelines
             </button>
             {onOpenAdmin && (
               <button
                 onClick={onOpenAdmin}
-                className="py-1 text-[#38BDF8] font-bold hover:text-white transition-colors cursor-pointer flex items-center gap-1"
+                className="py-1 text-[#C9A24B] font-bold hover:text-white transition-colors cursor-pointer flex items-center gap-1"
               >
                 <MaterialIcon name="admin_panel_settings" className="text-[14px]" />
                 <span>Admin Portal</span>
