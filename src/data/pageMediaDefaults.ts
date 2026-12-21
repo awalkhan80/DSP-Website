@@ -420,6 +420,12 @@ export function mergeCmsWithDefaults(raw?: Partial<CMSConfig> | null): CMSConfig
   return {
     ...base,
     ...raw,
+    // Legacy hero title migration: saved CMS state from before the dark-premium
+    // redesign still carries the old headline and would override the new default.
+    // Only that exact legacy string is upgraded; any other custom title is kept.
+    ...(raw.heroTitle === 'Explore Dubai With The Phoenix Tours'
+      ? { heroTitle: base.heroTitle }
+      : {}),
     pageMedia: mergePageMediaWithDefaults(raw.pageMedia),
   };
 }

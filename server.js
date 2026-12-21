@@ -3386,7 +3386,7 @@ const SERVER_ROUTE_SEO_MAP = {
   '/': {
     title: 'Dubai Desert Safari, Buggy & Quad Tours | The Phoenix',
     description: 'Book Dubai desert safaris from AED 120. Lahbab red dune bashing, Can-Am buggies, quad biking, 5-star BBQ camp & free hotel pickup. Pay on arrival.',
-    h1: 'Explore Dubai With The Phoenix Tours',
+    h1: 'The dunes by day. Dinner under the stars.',
     heroSummary: 'Official DTCM-licensed direct Dubai desert safari, 1000cc Can-Am dune buggy, quad bike, Deira Creek dhow cruise, and UAE city tour operator. Free 4x4 hotel pickup across Dubai and 100% Pay on Arrival.',
     highlights: [
       'New Year Eve 2027 Burj Khalifa Fireworks Dhow Dinner Cruise (Deira Creek): Lower Deck AED 900 | Upper Deck AED 1,500.',
@@ -3772,7 +3772,6 @@ function renderHtmlWithDynamicCanonical(html, req) {
               'Bur Dubai',
               'Lahbab Red Dunes'
             ],
-            aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.9', reviewCount: '2450', bestRating: '5', worstRating: '1' },
             sameAs: ['https://www.instagram.com/phoenixdesertsafari', 'https://wa.me/971561505270']
           },
           {
