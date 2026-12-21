@@ -28,7 +28,7 @@ export const ToursAvailabilityTab: React.FC<ToursAvailabilityTabProps> = ({ expe
   const [overrideStatus, setOverrideStatus] = useState<'available' | 'limited' | 'blocked'>('available');
 
   const getAuthHeaders = (): Record<string, string> => {
-    const token = getStoredAdminSession()?.token || 'phx_token_admin_awalgsm';
+    const token = getStoredAdminSession()?.token || '';
     return {
       'Content-Type': 'application/json',
       Authorization: `Bearer ${token}`,

@@ -7,15 +7,8 @@ export interface AdminSession {
   rememberMe: boolean;
 }
 
-export const ADMIN_CREDENTIALS = {
-  email: 'awalgsm@gmail.com',
-  password: 'Sunball##12',
-  name: 'Awal',
-  role: 'Super Administrator • DTCM Direct Operator',
-};
-
-const SESSION_STORAGE_KEY = 'phoenix_operator_admin_session';
-const LOCAL_STORAGE_KEY = 'phoenix_operator_admin_session_persistent';
+const SESSION_STORAGE_KEY = 'phoenix_operator_admin_session_v2';
+const LOCAL_STORAGE_KEY = 'phoenix_operator_admin_session_persistent_v2';
 const ATTEMPTS_KEY = 'phoenix_operator_failed_attempts';
 const LOCKOUT_KEY = 'phoenix_operator_lockout_until';
 
@@ -118,17 +111,20 @@ export const clearAdminSession = (): void => {
   }
 };
 
-export const validateAdminCredentials = (
+// Credentials are verified by the server (POST /api/admin/login) against
+// environment-configured values. No credentials or tokens are hardcoded
+// in the client; the session token is the server-issued signed token.
+export const validateAdminCredentials = async (
   usernameOrEmail: string,
   passwordInput: string,
   rememberMe: boolean = false
-): {
+): Promise<{
   success: boolean;
   error?: string;
   session?: AdminSession;
   attemptsLeft?: number;
   lockedSeconds?: number;
-} => {
+}> => {
   const lockoutSeconds = getLockoutRemainingSeconds();
   if (lockoutSeconds > 0) {
     return {
@@ -138,28 +134,38 @@ export const validateAdminCredentials = (
     };
   }
 
-  const cleanUser = usernameOrEmail.trim().toLowerCase();
-  const cleanPass = passwordInput.trim();
-
-  // Validate exact user credentials
-  const isUserValid = cleanUser === ADMIN_CREDENTIALS.email.toLowerCase();
-  const isPasswordValid = cleanPass === ADMIN_CREDENTIALS.password;
-
-  if (isUserValid && isPasswordValid) {
-    resetFailedAttempts();
-    const session: AdminSession = {
-      email: ADMIN_CREDENTIALS.email,
-      name: ADMIN_CREDENTIALS.name,
-      role: ADMIN_CREDENTIALS.role,
-      token: 'phx_token_' + Math.random().toString(36).substring(2) + Date.now().toString(36),
-      loginTime: Date.now(),
-      rememberMe,
-    };
-    saveAdminSession(session);
-    return { success: true, session };
+  let data: any = null;
+  try {
+    const res = await fetch('/api/admin/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ username: usernameOrEmail.trim(), password: passwordInput }),
+    });
+    data = await res.json().catch(() => null);
+    if (res.ok && data?.ok && data?.token) {
+      resetFailedAttempts();
+      const session: AdminSession = {
+        email: data.user?.email || usernameOrEmail.trim().toLowerCase(),
+        name: data.user?.name || 'Admin',
+        role: data.user?.role || 'Administrator',
+        token: data.token,
+        loginTime: Date.now(),
+        rememberMe,
+      };
+      saveAdminSession(session);
+      return { success: true, session };
+    }
+    if (res.status === 503) {
+      return { success: false, error: data?.error || 'Admin login is not configured on the server.' };
+    }
+    if (res.status === 429) {
+      return { success: false, error: data?.error || 'Too many login attempts. Please try again shortly.' };
+    }
+  } catch {
+    return { success: false, error: 'Could not reach the server. Please check your connection and try again.' };
   }
 
-  // Failed login
+  // Failed login (invalid credentials)
   const { locked, remainingSeconds, attempts } = recordFailedAttempt();
   const attemptsLeft = Math.max(0, MAX_FAILED_ATTEMPTS - attempts);
 

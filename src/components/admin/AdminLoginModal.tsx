@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import {
-  ADMIN_CREDENTIALS,
   validateAdminCredentials,
   getLockoutRemainingSeconds,
   AdminSession,
@@ -48,7 +47,7 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({ isOpen, onClos
     }
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMessage(null);
 
@@ -63,12 +62,8 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({ isOpen, onClos
     }
 
     setIsLoading(true);
-
-    // Simulate swift server-side verification with realistic micro-delay
-    setTimeout(() => {
-      const result = validateAdminCredentials(username, password, rememberMe);
-      setIsLoading(false);
-
+    try {
+      const result = await validateAdminCredentials(username, password, rememberMe);
       if (result.success && result.session) {
         onSuccess(result.session);
       } else {
@@ -77,13 +72,9 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({ isOpen, onClos
           setLockoutSeconds(result.lockedSeconds);
         }
       }
-    }, 400);
-  };
-
-  const handleQuickFill = () => {
-    setUsername(ADMIN_CREDENTIALS.email);
-    setPassword(ADMIN_CREDENTIALS.password);
-    setErrorMessage(null);
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   return (
@@ -212,14 +203,6 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({ isOpen, onClos
                 <span>Remember session on this device</span>
               </label>
 
-              <button
-                type="button"
-                onClick={handleQuickFill}
-                title="Fill credentials for quick testing"
-                className="text-[11px] text-amber-400 hover:text-amber-300 font-medium hover:underline cursor-pointer min-h-[36px] flex items-center"
-              >
-                Auto-fill credentials
-              </button>
             </div>
 
             {/* Submit Button */}
@@ -241,26 +224,6 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({ isOpen, onClos
               )}
             </button>
           </form>
-
-          {/* Quick Helper Credentials Note */}
-          <div className="mt-5 p-3 rounded-xl bg-stone-900/60 border border-[#2E2820] text-[11px] text-[#968A76] flex flex-col gap-1">
-            <div className="flex items-center justify-between text-[#CFC4B2] font-medium">
-              <span className="flex items-center gap-1">
-<MaterialIcon name="key" className="text-[14px] text-amber-400" />
-                Authorized Operator Credentials:
-              </span>
-              <button
-                onClick={handleQuickFill}
-                className="text-amber-400 hover:text-amber-300 underline font-semibold cursor-pointer"
-              >
-                Click to Insert
-              </button>
-            </div>
-            <div className="font-mono text-[#CFC4B2] text-[10px] mt-0.5 space-y-0.5 bg-stone-950/60 p-2 rounded">
-              <div>Username: <span className="text-amber-300 font-semibold">{ADMIN_CREDENTIALS.email}</span></div>
-              <div>Password: <span className="text-amber-300 font-semibold">{ADMIN_CREDENTIALS.password}</span></div>
-            </div>
-          </div>
 
           {/* Return to Storefront */}
           <div className="mt-4 text-center">

@@ -28,7 +28,7 @@ export const KnowledgeBaseTab: React.FC = () => {
   const [saving, setSaving] = useState(false);
 
   const getAuthHeaders = (): Record<string, string> => {
-    const token = getStoredAdminSession()?.token || 'phx_token_admin_awalgsm';
+    const token = getStoredAdminSession()?.token || '';
     return {
       'Content-Type': 'application/json',
       Authorization: `Bearer ${token}`,

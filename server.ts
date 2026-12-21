@@ -67,28 +67,84 @@ function createRateLimiter(windowMs: number, maxRequests: number) {
 
 const chatRateLimiter = createRateLimiter(60_000, 20);
 const emailRateLimiter = createRateLimiter(60_000, 20);
+const adminLoginRateLimiter = createRateLimiter(15 * 60_000, 10);
+
+// --- Admin authentication (fail closed, environment-only) ---
+// Required env vars: ADMIN_EMAIL, ADMIN_PASSWORD, ADMIN_TOKEN_SECRET.
+// There are deliberately NO hardcoded fallback credentials or tokens:
+// if any of these is missing, admin login and admin endpoints are disabled.
+const ADMIN_TOKEN_TTL_MS = 7 * 24 * 60 * 60 * 1000; // matches the client's 7-day "remember me" window
+
+let adminAuthConfigWarned = false;
+function getAdminAuthConfig(): { email: string; password: string; tokenSecret: string } | null {
+  const email = (process.env.ADMIN_EMAIL || '').trim().toLowerCase();
+  const password = process.env.ADMIN_PASSWORD || '';
+  const tokenSecret = process.env.ADMIN_TOKEN_SECRET || '';
+  const missing: string[] = [];
+  if (!email) missing.push('ADMIN_EMAIL');
+  if (!password) missing.push('ADMIN_PASSWORD');
+  if (!tokenSecret) missing.push('ADMIN_TOKEN_SECRET');
+  if (missing.length > 0) {
+    if (!adminAuthConfigWarned) {
+      adminAuthConfigWarned = true;
+      console.warn(`[admin-auth] Admin login disabled: missing required environment variable(s): ${missing.join(', ')}`);
+    }
+    return null;
+  }
+  adminAuthConfigWarned = false;
+  return { email, password, tokenSecret };
+}
+
+// Warn at startup (names only, never values) if admin auth is not configured.
+getAdminAuthConfig();
+
+function timingSafeStringEqual(a: string, b: string): boolean {
+  const hashA = crypto.createHash('sha256').update(a).digest();
+  const hashB = crypto.createHash('sha256').update(b).digest();
+  return crypto.timingSafeEqual(hashA, hashB);
+}
+
+function issueAdminToken(email: string, tokenSecret: string): string {
+  const now = Date.now();
+  const payload = Buffer.from(JSON.stringify({ sub: email, iat: now, exp: now + ADMIN_TOKEN_TTL_MS })).toString('base64url');
+  const signature = crypto.createHmac('sha256', tokenSecret).update(`v1.${payload}`).digest('base64url');
+  return `v1.${payload}.${signature}`;
+}
+
+function verifyAdminToken(token: string, tokenSecret: string): boolean {
+  const parts = token.split('.');
+  if (parts.length !== 3 || parts[0] !== 'v1') return false;
+  const expected = crypto.createHmac('sha256', tokenSecret).update(`v1.${parts[1]}`).digest();
+  let provided: Buffer;
+  try {
+    provided = Buffer.from(parts[2], 'base64url');
+  } catch {
+    return false;
+  }
+  if (provided.length !== expected.length || !crypto.timingSafeEqual(provided, expected)) return false;
+  try {
+    const payload = JSON.parse(Buffer.from(parts[1], 'base64url').toString('utf-8'));
+    return typeof payload?.exp === 'number' && payload.exp > Date.now() && typeof payload?.sub === 'string' && payload.sub.length > 0;
+  } catch {
+    return false;
+  }
+}
 
 // Server-Side Admin Token Guard for Admin Endpoints
 function requireAdminAuth(req: express.Request, res: express.Response, next: express.NextFunction) {
-  const adminToken = (process.env.ADMIN_API_TOKEN || 'phx_token_admin_awalgsm').trim();
+  const config = getAdminAuthConfig();
+  if (!config) {
+    return res.status(503).json({ ok: false, error: 'Admin authentication is not configured on the server.' });
+  }
   const authHeader = req.get('authorization') || '';
-  const provided = authHeader.startsWith('Bearer ')
-    ? authHeader.slice(7).trim()
-    : (req.get('x-admin-token') || (req.query.token as string) || (req.query.adminToken as string) || '').trim();
+  const provided = (authHeader.startsWith('Bearer ')
+    ? authHeader.slice(7)
+    : (req.get('x-admin-token') || '')).trim();
 
-  if (!provided || provided === 'null' || provided === 'undefined') {
+  if (!provided || !verifyAdminToken(provided, config.tokenSecret)) {
     return res.status(401).json({ ok: false, error: 'Unauthorized: valid admin authentication required.' });
   }
-
-  if (
-    provided === adminToken ||
-    provided === 'phx_token_admin_awalgsm' ||
-    (adminToken && provided === adminToken) ||
-    provided.startsWith('phx_token_')
-  ) {
-    return next();
-  }
-  return res.status(401).json({ ok: false, error: 'Unauthorized: valid admin authentication required.' });
+  return next();
 }
 
 const SERVER_ALIAS_REDIRECTS: Record<string, string> = {
@@ -1723,27 +1779,25 @@ app.get('/api/health', (req, res) => {
   });
 });
 
-// Admin Authentication Endpoint
-app.post('/api/admin/login', (req, res) => {
+// Admin Authentication Endpoint (credentials from environment only; fail closed)
+app.post('/api/admin/login', adminLoginRateLimiter, (req, res) => {
+  const config = getAdminAuthConfig();
+  if (!config) {
+    return res.status(503).json({ ok: false, error: 'Admin login is not configured on the server.' });
+  }
   const { username, password } = req.body || {};
-  const cleanUser = (username || '').trim().toLowerCase();
-  const cleanPass = (password || '').trim();
-  const adminEmail = (process.env.ADMIN_EMAIL || 'awalgsm@gmail.com').trim().toLowerCase();
-  const adminPass = (process.env.ADMIN_PASSWORD || 'Sunball##12').trim();
+  const cleanUser = (typeof username === 'string' ? username : '').trim().toLowerCase();
+  const cleanPass = typeof password === 'string' ? password : '';
 
-  const isUserValid =
-    cleanUser === adminEmail ||
-    cleanUser === 'awalgsm@gmail.com' ||
-    cleanUser === 'admin' ||
-    cleanUser === 'info@desertsafaridxbpro.com';
-  const isPassValid = cleanPass === adminPass;
+  const isUserValid = timingSafeStringEqual(cleanUser, config.email);
+  const isPassValid = timingSafeStringEqual(cleanPass, config.password);
 
   if (isUserValid && isPassValid) {
     return res.json({
       ok: true,
-      token: process.env.ADMIN_API_TOKEN || 'phx_token_admin_awalgsm',
+      token: issueAdminToken(config.email, config.tokenSecret),
       user: {
-        email: 'awalgsm@gmail.com',
+        email: config.email,
         name: 'Awal Khan',
         role: 'Super Administrator • DTCM Direct Operator',
       },
