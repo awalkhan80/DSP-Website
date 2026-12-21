@@ -65,7 +65,7 @@ function createRateLimiter(windowMs: number, maxRequests: number) {
   };
 }
 
-const chatRateLimiter = createRateLimiter(60_000, 60);
+const chatRateLimiter = createRateLimiter(60_000, 20);
 const emailRateLimiter = createRateLimiter(60_000, 20);
 
 // Server-Side Admin Token Guard for Admin Endpoints
@@ -1097,7 +1097,7 @@ function loadChatLogs() {
     console.warn('Could not read chat_logs.json:', err.message);
   }
 }
-loadChatLogs();
+// loadChatLogs disabled: customer chats are not read from or written to repo files.
 
 function recordChatLog(entry: {
   userMessage: string;
@@ -1118,13 +1118,7 @@ function recordChatLog(entry: {
   if (chatActivityLogs.length > 200) {
     chatActivityLogs.length = 200;
   }
-  try {
-    const dataDir = path.resolve(process.cwd(), 'data');
-    if (!fs.existsSync(dataDir)) fs.mkdirSync(dataDir, { recursive: true });
-    fs.writeFileSync(CHAT_LOGS_FILE, JSON.stringify(chatActivityLogs.slice(0, 100), null, 2), 'utf-8');
-  } catch (err: any) {
-    console.warn('Could not persist chat log:', err.message);
-  }
+  // Chat logs are kept in memory only — customer conversations are not written to disk/repo files.
   return log;
 }
 
@@ -1161,16 +1155,15 @@ function getChatbotSettings() {
   return {
     enabled: true,
     botName: 'Phoenix AI Desert Concierge',
-    welcomeMessage: "Marhaban! 🐪 I am your Phoenix AI Desert Concierge.\n\nI can help with tour details, prices, and safari itineraries. Use Book Now to request a booking, or contact our team to confirm availability and pickup details.",
+    welcomeMessage: "Marhaban. I am the Phoenix concierge.\n\nAsk me about prices, pickup times or the New Year's Eve cruise — or tap \"Book a tour\" and I will collect your details for WhatsApp. Availability is always confirmed by our team.",
     systemInstructions: "You are a warm, courteous, and highly experienced VIP Concierge from The Phoenix Desert Safari Dubai (DTCM License #102357, DAMAC XL Tower, Business Bay, Dubai).\nPhone & 24/7 WhatsApp Hotline: +971 56 150 5270.\n\nCore Operational Directives:\n1. 100% Pay on Arrival for all safaris, buggies, quads, and city tours with zero upfront deposit.\n2. Official attraction tickets (Burj Khalifa, SkyDive Dubai) require advance payment for digital barcode pass issuance.\n3. Dune bashing is bumpy and not recommended for expectant mothers or toddlers under 3; recommend smooth scenic camp transfer instead.\n4. DO NOT invent prices, availability, or booking confirmations. If specific information is missing or uncertain, offer to contact the operations team on WhatsApp at +971 56 150 5270.\n5. Keep answers courteous, direct, and helpful without markdown headers.",
     tone: "Warm, prestigious, highly courteous, hospitable, direct and helpful",
     temperature: 0.7,
     quickPrompts: [
-      { label: "💰 Evening Safari Price", query: "Calculate price for 2 Adults and 1 Child (age 5) on Evening Desert Safari" },
-      { label: "🏎️ Can-Am 2-Seater Buggy", query: "What is the price for Can-Am 2-Seater dune buggy for 30 mins?" },
-      { label: "👶 Safety & Pregnancy", query: "Is dune bashing safe for pregnant women and small toddlers?" },
-      { label: "📅 Check Availability", query: "Check availability for Evening Desert Safari for tomorrow" },
-      { label: "🍽️ Buffet Dinner Menu", query: "What is included in the 5-star desert safari camp dinner menu?" }
+      { label: "Prices", query: "What are your prices for the evening desert safari?" },
+      { label: "Pickup times", query: "What time is hotel pickup for the evening desert safari?" },
+      { label: "NYE cruise", query: "Tell me about the New Year's Eve Burj Khalifa fireworks dhow cruise" },
+      { label: "Private safari", query: "What is the price for a private desert safari?" }
     ],
     model: getSanitizedGeminiModel(),
     updatedAt: new Date().toISOString()
@@ -1208,26 +1201,15 @@ function saveKnowledgeBaseEntries(entries: any[]) {
   }
 }
 
+// Conversations are kept in memory only: customer chats are not written to disk/repo files.
+// They reset on server restart; bookings are handed to WhatsApp instead of stored.
+let memoryConversations: any[] = [];
 function getConversations(): any[] {
-  try {
-    ensureDataDir();
-    if (fs.existsSync(CONVERSATIONS_FILE)) {
-      const data = JSON.parse(fs.readFileSync(CONVERSATIONS_FILE, 'utf-8'));
-      if (Array.isArray(data)) return data;
-    }
-  } catch (err: any) {
-    console.warn('Could not read conversations.json:', err.message);
-  }
-  return [];
+  return memoryConversations;
 }
 
 function saveConversations(conversations: any[]) {
-  try {
-    ensureDataDir();
-    fs.writeFileSync(CONVERSATIONS_FILE, JSON.stringify(conversations, null, 2), 'utf-8');
-  } catch (err: any) {
-    console.warn('Could not save conversations.json:', err.message);
-  }
+  memoryConversations = conversations.slice(0, 500);
 }
 
 function findOrCreateConversation(convId: string, customerDetails?: any) {
@@ -1355,10 +1337,10 @@ const KNOWLEDGE_BASE_FACTS = [
     title: 'Burj Khalifa At The Top (124th & 125th Floor)',
     facts: [
       'Official Ticket Price: AED 175 per person (Levels 124 & 125 At The Top observation decks).',
-      'Timings & Availability: Available daily from 08:30 AM to 11:00 PM every 30 minutes, including prime sunset slots (04:30 PM) and evening night panorama slots (08:00 PM, 08:30 PM, 09:00 PM). Tonight 8:00 PM is currently available with instant mobile barcode voucher.',
+      'Timings & Availability: Available daily from 08:30 AM to 11:00 PM every 30 minutes, including prime sunset slots (04:30 PM) and evening night panorama slots (08:00 PM, 08:30 PM, 09:00 PM). Slot availability must be confirmed by our team.',
       'Inclusions: Access to high-speed 10m/s double-deck elevators, 360-degree panoramic glass views over Dubai skyline, outdoor open-air observation terrace, high-powered digital telescopes.',
       'Entry Point: Dubai Mall Lower Ground Level (LG Floor) At The Top reception counter.',
-      'Confirmation: Instant direct admission e-voucher barcode issued immediately.'
+      'Confirmation: Issued by our team after advance payment; availability is confirmed by the team, not by this chat.'
     ]
   },
   {
@@ -1369,6 +1351,16 @@ const KNOWLEDGE_BASE_FACTS = [
       'Timings: Every 30 minutes in the evening from 05:45 PM to 11:15 PM.',
       'Inclusions: Front-row aquatic seats on the 30-acre Burj Lake with 140-meter-high dancing fountain jets and synchronized music spectacle right next to the boat.',
       'Boarding Point: Dubai Mall Waterfront Promenade Pontoon.'
+    ]
+  },
+  {
+    topic: 'nye_dhow_cruise',
+    title: "New Year's Eve Burj Khalifa Fireworks Dhow Cruise (Deira Creek)",
+    facts: [
+      'Lower Deck AED 900 per person; Upper Deck AED 1,500 per person.',
+      'Departs Deira Creek, Baniyas Road pier opposite Deira Twin Towers. Direct pier boarding; no hotel pickup for this cruise.',
+      'The dhow sails to the fireworks viewing area, but the exact view angle is NOT guaranteed: it depends on sailing position, maritime instructions and weather. Never promise a guaranteed fireworks view.',
+      'Includes gala buffet dinner, soft drinks and live entertainment. Availability and confirmed boarding time are confirmed by the team on WhatsApp +971 56 150 5270.'
     ]
   },
   {
@@ -1943,7 +1935,7 @@ function generateKnowledgeBaseReply(message: string, msgLower: string, kbJson: a
   // Greetings
   if (/^(hi|hello|hey|marhaban|salam|good morning|good evening|good afternoon|hola)\b/i.test(msgLower)) {
     return {
-      reply: `Marhaban! 🐪 Welcome to The Phoenix Desert Safari Dubai! How may I assist your Dubai vacation today?\n\n• Evening Desert Safari with 5-star BBQ (AED 120 / adult)\n• Private VIP Land Cruiser 300 Series (AED 850 flat rate)\n• Can-Am Maverick X3 1000cc Turbo Buggy & Quad Rentals\n• Sunrise Morning Safari & City Tours\n\nAll safari bookings feature 100% Pay on Arrival with complimentary 4x4 doorstep pickup across Dubai!`,
+      reply: `Marhaban. Welcome to The Phoenix Desert Safari Dubai! How may I assist your Dubai vacation today?\n\n• Evening Desert Safari with 5-star BBQ (AED 120 / adult)\n• Private VIP Land Cruiser 300 Series (AED 850 flat rate)\n• Can-Am Maverick X3 1000cc Turbo Buggy & Quad Rentals\n• Sunrise Morning Safari & City Tours\n\nAll safari bookings feature 100% Pay on Arrival with complimentary 4x4 doorstep pickup across Dubai!`,
       actionCard: null,
       category: 'Greeting & Assistance',
     };
@@ -2012,7 +2004,7 @@ app.get(['/api/chat/config', '/api/agent/config'], (req, res) => {
     ok: true,
     enabled: settings.enabled !== false,
     botName: settings.botName || 'Phoenix AI Desert Concierge',
-    welcomeMessage: settings.welcomeMessage || "Marhaban! 🐪 I am your Phoenix AI Desert Concierge.\n\nI can help with tour details, prices, and safari itineraries. Use Book Now to request a booking, or contact our team to confirm availability and pickup details.",
+    welcomeMessage: settings.welcomeMessage || "Marhaban. I am the Phoenix concierge.\n\nAsk me about prices, pickup times or the New Year's Eve cruise — or tap \"Book a tour\" and I will collect your details for WhatsApp. Availability is always confirmed by our team.",
     quickPrompts: settings.quickPrompts || []
   });
 });
@@ -2032,10 +2024,10 @@ app.get('/api/chat/conversation/:id', (req, res) => {
 app.post(['/api/agent/chat', '/api/chat'], chatRateLimiter, async (req, res) => {
   try {
     const { message, history = [], conversationId, customerDetails = {} } = req.body || {};
-    if (typeof message !== 'string' || !message.trim() || message.length > 4000 ||
-        !Array.isArray(history) || history.length > 20 ||
+    if (typeof message !== 'string' || !message.trim() || message.length > 1000 ||
+        !Array.isArray(history) || history.length > 12 ||
         history.some((h: any) => !h || !['user', 'model'].includes(h.role) ||
-          typeof h.text !== 'string' || h.text.length > 4000)) {
+          typeof h.text !== 'string' || h.text.length > 1000)) {
       return res.status(400).json({ ok: false, error: 'Provide a message and valid conversation history.' });
     }
 
@@ -2046,19 +2038,45 @@ app.post(['/api/agent/chat', '/api/chat'], chatRateLimiter, async (req, res) => 
     }
 
     // Ensure conversation exists and record user message
-    const convId = (typeof conversationId === 'string' && conversationId.trim())
+    const convId = (typeof conversationId === 'string' && /^[A-Za-z0-9_-]{6,64}$/.test(conversationId.trim()))
       ? conversationId.trim()
       : 'conv_' + Date.now() + '_' + Math.random().toString(36).substring(2, 7);
+    const safeCustomerDetails = (customerDetails && typeof customerDetails === 'object' && JSON.stringify(customerDetails).length <= 1000)
+      ? customerDetails : {};
 
     addMessageToConversation(convId, {
       id: 'usr_' + Date.now() + '_' + Math.random().toString(36).substring(2, 6),
       sender: 'user',
       text: message.trim(),
       timestamp: new Date().toISOString(),
-    }, customerDetails);
+    }, safeCustomerDetails);
 
     const msgLower = (message || '').toLowerCase();
     const kbJson = getToursKnowledgeBase();
+
+
+    // NYE cruise: deterministic honest answer (never promise a guaranteed fireworks view)
+    if (/\b(new year|nye|fireworks|31st|december 31|dec 31)\b/i.test(message)) {
+      const nyeReply = "Our New Year's Eve Burj Khalifa fireworks dhow cruise sails from Deira Creek (Baniyas Road pier, opposite Deira Twin Towers). Lower Deck is AED 900 per person and Upper Deck is AED 1,500 per person, with a gala buffet dinner and live entertainment on board.\n\nHonest note on the fireworks: the dhow sails to the fireworks viewing area, but the exact view angle is not guaranteed — it depends on the sailing position, maritime instructions and weather. Boarding is directly at the pier; there is no hotel pickup for this cruise.\n\nAvailability and the confirmed boarding time are confirmed by our team on WhatsApp at +971 56 150 5270. Tap Book a tour in this chat and choose the NYE cruise, or message us directly.";
+      recordChatLog({
+        userMessage: message,
+        agentReply: nyeReply,
+        actionCard: null,
+        model: 'Direct Operations Guard',
+        source: 'grounded-kb',
+        category: 'NYE Cruise',
+        ip: req.ip,
+      });
+      addMessageToConversation(convId, {
+        id: 'agt_' + Date.now() + '_' + Math.random().toString(36).substring(2, 6),
+        sender: 'agent',
+        text: nyeReply,
+        actionCard: null,
+        model: 'Direct Operations Guard',
+        timestamp: new Date().toISOString(),
+      });
+      return res.json({ ok: true, reply: nyeReply, actionCard: null, conversationId: convId, timestamp: new Date().toISOString() });
+    }
 
     // Check availability guard: do not invent availability
     if (/\b(availability|available|today|tomorrow|slots?)\b/i.test(message)) {
@@ -2117,10 +2135,13 @@ LIVE TOURS, INVENTORY & PRICING DATABASE:
 ${JSON.stringify(kbJson, null, 2)}
 
 STRICT OPERATIONAL DIRECTIVES:
-1. Never use markdown headers (NO "###", NO "####", NO "---").
-2. Only quote prices supported by the supplied active knowledge base and catalogue.
-3. This endpoint has no booking or live availability tools: never claim to have checked availability, created a booking, or issued a voucher. Always advise that availability must be confirmed by the team.
-4. If information is missing or uncertain, offer to contact the team on WhatsApp at +971 56 150 5270. Never invent prices or availability!`;
+1. Never use markdown headers (NO "###", NO "####", NO "---"). No emoji.
+2. Only quote prices supported by the supplied active knowledge base and catalogue. Evening desert safari is from AED 120 per adult. New Year's Eve dhow cruise: Lower Deck AED 900, Upper Deck AED 1,500.
+3. Never invent prices, discounts, ratings, review counts, guarantees or availability. Do not claim any star rating or number of reviews.
+4. New Year's Eve cruise: the dhow sails to the fireworks viewing area, but the exact view angle is NOT guaranteed (sailing position, maritime instructions, weather). Never promise a guaranteed fireworks view. Boarding is directly at Deira Creek pier; do not claim free hotel pickup for the NYE cruise.
+5. This endpoint has no booking or live availability tools: never claim to have checked availability, created a booking, or issued a voucher. Availability and final price are confirmed by the team on WhatsApp.
+6. If information is missing or uncertain, say so plainly and offer WhatsApp +971 56 150 5270.
+7. Reply in the same language the guest used (English, Arabic or Urdu) when you can do so accurately; otherwise reply in simple English.`;
 
         const prompt = `${history.map((h: any) => `${h.role === 'user' ? 'Guest' : 'Concierge'}: ${h.text}`).join('\n')}\nGuest: ${message}\nConcierge:`;
 
