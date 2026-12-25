@@ -1,4 +1,4 @@
-import { CMSConfig, PageMediaConfig } from '../types';
+import { CMSConfig, Experience, PageMediaConfig } from '../types';
 
 export const DEFAULT_HERO_IMAGE =
   'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=1800&auto=format&fit=crop&q=85';
@@ -422,4 +422,39 @@ export function mergeCmsWithDefaults(raw?: Partial<CMSConfig> | null): CMSConfig
       : {}),
     pageMedia: mergePageMediaWithDefaults(raw.pageMedia),
   };
+}
+
+// Defensive catalogue filter (25 Dec 2026): saved CMS/localStorage state from
+// before the VIP removal must not resurrect the retired Private VIP Safari
+// card, and legacy "Raptor" naming is normalised to Quad Bike.
+const REMOVED_EXPERIENCE_IDS = new Set(['private-vip-safari', 'vip-desert-safari', 'private-desert-safari']);
+
+function scrubLegacyNaming<T>(value: T): T {
+  if (typeof value === 'string') {
+    return value
+      .replace(/\bYamaha Raptor\b/gi, 'Quad Bike')
+      .replace(/\bRaptor\b/gi, 'Quad Bike') as T;
+  }
+  if (Array.isArray(value)) return value.map((item) => scrubLegacyNaming(item)) as T;
+  if (value && typeof value === 'object') {
+    return Object.fromEntries(
+      Object.entries(value as Record<string, unknown>).map(([k, v]) => [k, scrubLegacyNaming(v)])
+    ) as T;
+  }
+  return value;
+}
+
+export function sanitizeExperiences(experiences: Experience[]): Experience[] {
+  if (!Array.isArray(experiences)) return experiences;
+  return experiences
+    .filter((exp) => {
+      const id = String(exp?.id || '').toLowerCase();
+      const title = String(exp?.title || '');
+      return !REMOVED_EXPERIENCE_IDS.has(id) && !/private vip|vip desert safari/i.test(title);
+    })
+    .map((exp) => scrubLegacyNaming(exp));
+}
+
+export function sanitizeOffRoadPricing<T>(pricing: T): T {
+  return scrubLegacyNaming(pricing);
 }

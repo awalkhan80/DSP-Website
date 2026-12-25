@@ -258,6 +258,12 @@ export const BookingModal: React.FC<BookingModalProps> = ({
     currentExperience.id === 'can-am-dune-buggy' ||
     currentExperience.title.toLowerCase().includes('buggy');
 
+  const isOvernightSafari =
+    currentExperience.id === 'overnight-desert-safari' ||
+    currentExperience.id === 'overnight-desert-safari-premium-camp';
+  const overnightMinPax = 4;
+  const overnightBelowMin = isOvernightSafari && adults + children < overnightMinPax;
+
   const isDesertSafariTour =
     (currentExperience.category === 'desert-safaris' ||
       currentExperience.id.includes('desert-safari') ||
@@ -984,6 +990,8 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                       ? 'Private vehicle included. Tickets priced per guest.'
                       : currentExperience.id === 'burj-khalifa-124-125' || currentExperience.id === 'burj-khalifa-fountain-lake-ride' || currentExperience.id === 'skydive-dubai-tandem-palm'
                       ? 'Official direct admission per participant.'
+                      : isOvernightSafari
+                      ? 'Overnight safari: minimum 4 pax. Standard camp AED 350 / Premium camp AED 550 per person.'
                       : 'Children under 3 ride free. Children 3-10 receive 30% discount.'}
                   </span>
                 </div>
@@ -1453,17 +1461,21 @@ export const BookingModal: React.FC<BookingModalProps> = ({
               <button
                 type="button"
                 onClick={() => {
-                  if (currentSlotStatus === 'blocked') return;
+                  if (currentSlotStatus === 'blocked' || overnightBelowMin) return;
                   setStep('details');
                 }}
-                disabled={currentSlotStatus === 'blocked'}
+                disabled={currentSlotStatus === 'blocked' || overnightBelowMin}
                 className={`w-full sm:w-auto min-h-[48px] px-6 py-3 rounded-xl font-bold text-xs uppercase tracking-wider shadow-lg transition-all active:scale-98 ${
                   currentSlotStatus === 'blocked'
                     ? 'bg-[#332A1F] text-[#B8AB98] cursor-not-allowed shadow-none'
                     : 'bg-gradient-to-r from-[#8A6D2F] to-[#8A6D2F] hover:from-[#6E5626] hover:to-[#8A6D2F] text-white shadow-black/20 cursor-pointer'
                 }`}
               >
-                {currentSlotStatus === 'blocked' ? 'Timing Blackout / Sold Out' : 'Continue to Contact Details →'}
+                {currentSlotStatus === 'blocked'
+                  ? 'Timing Blackout / Sold Out'
+                  : overnightBelowMin
+                  ? `Minimum ${overnightMinPax} Pax Required (${adults + children}/${overnightMinPax} selected)`
+                  : 'Continue to Contact Details →'}
               </button>
             </div>
           </div>

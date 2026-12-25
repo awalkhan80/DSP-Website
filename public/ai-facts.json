@@ -73,12 +73,34 @@
     {
       "id": "morning-desert-safari",
       "name": "Morning Desert Safari",
-      "url": "https://desertsafaridxbpro.com/morning-desert-safari",
+      "url": "https://desertsafaridxbpro.com/evening-desert-safari",
       "priceAED": 450,
       "pricingUnit": "per private 4x4 vehicle",
       "duration": "3 Hours",
       "pickup": "05:00 AM - 05:30 AM",
       "hotelPickupIncluded": true
+    },
+    {
+      "id": "overnight-desert-safari",
+      "name": "Overnight Desert Safari — Standard Camp",
+      "url": "https://desertsafaridxbpro.com/overnight-desert-safari-dubai",
+      "priceAED": 350,
+      "pricingUnit": "per person",
+      "minimumPax": 4,
+      "duration": "Overnight (return ~08:30 AM)",
+      "hotelPickupIncluded": true,
+      "inclusions": "Complete Evening Safari (dune bashing, sandboarding, camel ride, BBQ dinner, live shows), overnight Bedouin tent stay with sleeping bags, campfire stargazing with shisha & tea, Arabic breakfast & morning coffee."
+    },
+    {
+      "id": "overnight-desert-safari-premium-camp",
+      "name": "Overnight Desert Safari — Premium Camp",
+      "url": "https://desertsafaridxbpro.com/overnight-desert-safari-dubai",
+      "priceAED": 550,
+      "pricingUnit": "per person",
+      "minimumPax": 4,
+      "duration": "Overnight (return ~08:30 AM)",
+      "hotelPickupIncluded": true,
+      "inclusions": "Same overnight programme with the Premium camp: complete Evening Safari, overnight Bedouin tent stay with sleeping bags, campfire stargazing with shisha & tea, Arabic breakfast & morning coffee."
     },
     {
       "id": "can-am-buggy-safari",
@@ -132,7 +154,7 @@
     {
       "id": "dubai-half-day-city-tour",
       "name": "Dubai Half-Day City Tour",
-      "url": "https://desertsafaridxbpro.com/dubai-half-day-city-tour",
+      "url": "https://desertsafaridxbpro.com/abu-dhabi-city-tour-ferrari-world",
       "priceAED": 75,
       "pricingUnit": "per adult",
       "duration": "6 Hours"
@@ -205,6 +227,10 @@
     {
       "question": "What is the cancellation policy?",
       "answer": "100% free cancellation or rescheduling up to 12 hours before pickup via 24/7 WhatsApp concierge (+971 56 150 5270)."
+    },
+    {
+      "question": "How much is the Overnight Desert Safari in Dubai and is there a minimum group size?",
+      "answer": "Standard camp AED 350 per person, Premium camp AED 550 per person, minimum 4 pax for both. Includes the full Evening Safari, overnight Bedouin tent stay, campfire stargazing, and Arabic breakfast with return around 08:30 AM. Book at https://desertsafaridxbpro.com/overnight-desert-safari-dubai or WhatsApp +971 56 150 5270."
     }
   ]
 }

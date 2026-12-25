@@ -228,6 +228,77 @@ export const EXPERIENCES: Experience[] = [
     ]
   },
 
+  {
+    id: 'overnight-desert-safari',
+    category: 'desert-safaris',
+    categoryLabel: 'Desert Safaris',
+    title: 'Overnight Desert Safari — Standard Camp',
+    subtitle: 'Standard Camp • Sleep Under the Stars',
+    badge: 'Overnight',
+    badgeColor: 'from-[#1B2A4A] to-[#8A6D2F]',
+    duration: 'Overnight (Return ~08:30 AM)',
+    priceAED: 350,
+    priceUnit: 'Per Person (Min. 4 Pax)',
+    description: 'Standard camp option (AED 350 per person, minimum 4 pax). The complete Evening Safari — dune bashing, sandboarding, BBQ dinner and live shows — plus an overnight stay in traditional Bedouin desert tents with sleeping bags, campfire stargazing with shisha & tea, and fresh Arabic breakfast with morning coffee the next day.',
+    image: '/assets/images/bedouin-sunrise-camp.jpg',
+    altText: 'Bedouin desert camp at sunrise in the Lahbab red dunes, Dubai overnight desert safari',
+    highlights: [
+      'Standard Camp AED 350 / Person (Min. 4 Pax)',
+      'Full Evening Safari Programme',
+      'Overnight Bedouin Tent Stay',
+      'Campfire Stargazing, Shisha & Tea',
+      'Arabic Breakfast & Morning Coffee',
+      'Return Around 08:30 AM'
+    ],
+    departureTime: '02:30 PM - 03:15 PM',
+    returnTime: '08:30 AM (Next Morning)',
+    hotelPickup: true,
+    featured: true,
+    vehicleType: 'Toyota Land Cruiser 4x4',
+    itinerary: [
+      { time: '03:00 PM', title: 'Home & Hotel Pickup', description: 'Air-conditioned 4x4 Land Cruiser picks you up directly from your Dubai home, apartment, or hotel lobby.' },
+      { time: '04:15 PM', title: 'Red Lahbab Dune Bashing & Sandboarding', description: 'Dune bashing on the Lahbab red dunes with sunset photo stop and sandboarding.' },
+      { time: '06:30 PM', title: 'Standard Camp Welcome, BBQ Dinner & Live Shows', description: 'Arabic coffee (Gahwa), dates, camel ride, BBQ dinner buffet and live Tanoura, fire and belly dance shows at the Standard camp.' },
+      { time: 'Night', title: 'Overnight Tent Stay & Campfire Stargazing', description: 'Sleep overnight in traditional Bedouin desert tents with sleeping bags, campfire stargazing with shisha & tea.' },
+      { time: 'Morning', title: 'Arabic Breakfast & Return', description: 'Fresh Arabic breakfast with morning coffee, then return drop-off around 08:30 AM.' }
+    ]
+  },
+  {
+    id: 'overnight-desert-safari-premium-camp',
+    category: 'desert-safaris',
+    categoryLabel: 'Desert Safaris',
+    title: 'Overnight Desert Safari — Premium Camp',
+    subtitle: 'Premium Camp • Sleep Under the Stars',
+    badge: 'Premium Camp',
+    badgeColor: 'from-[#6E5626] to-[#8A6D2F]',
+    duration: 'Overnight (Return ~08:30 AM)',
+    priceAED: 550,
+    priceUnit: 'Per Person (Min. 4 Pax)',
+    description: 'Premium camp option (AED 550 per person, minimum 4 pax). Same overnight programme — complete Evening Safari with dune bashing, sandboarding, BBQ dinner and live shows, overnight stay in traditional Bedouin desert tents with sleeping bags, campfire stargazing with shisha & tea, and fresh Arabic breakfast with morning coffee — with the Premium camp.',
+    image: '/assets/images/bedouin-sunrise-camp.jpg',
+    altText: 'Premium Bedouin desert camp at sunrise in the Lahbab red dunes, Dubai overnight desert safari',
+    highlights: [
+      'Premium Camp AED 550 / Person (Min. 4 Pax)',
+      'Full Evening Safari Programme',
+      'Overnight Bedouin Tent Stay',
+      'Campfire Stargazing, Shisha & Tea',
+      'Arabic Breakfast & Morning Coffee',
+      'Return Around 08:30 AM'
+    ],
+    departureTime: '02:30 PM - 03:15 PM',
+    returnTime: '08:30 AM (Next Morning)',
+    hotelPickup: true,
+    featured: true,
+    vehicleType: 'Toyota Land Cruiser 4x4',
+    itinerary: [
+      { time: '03:00 PM', title: 'Home & Hotel Pickup', description: 'Air-conditioned 4x4 Land Cruiser picks you up directly from your Dubai home, apartment, or hotel lobby.' },
+      { time: '04:15 PM', title: 'Red Lahbab Dune Bashing & Sandboarding', description: 'Dune bashing on the Lahbab red dunes with sunset photo stop and sandboarding.' },
+      { time: '06:30 PM', title: 'Premium Camp Welcome, BBQ Dinner & Live Shows', description: 'Arabic coffee (Gahwa), dates, camel ride, BBQ dinner buffet and live Tanoura, fire and belly dance shows at the Premium camp.' },
+      { time: 'Night', title: 'Overnight Tent Stay & Campfire Stargazing', description: 'Sleep overnight in traditional Bedouin desert tents with sleeping bags, campfire stargazing with shisha & tea.' },
+      { time: 'Morning', title: 'Arabic Breakfast & Return', description: 'Fresh Arabic breakfast with morning coffee, then return drop-off around 08:30 AM.' }
+    ]
+  },
+
   // --- BUGGIES & QUAD BIKING ---
   {
     id: 'quad-bike-atv',

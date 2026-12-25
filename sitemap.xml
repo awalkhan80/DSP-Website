@@ -30,6 +30,14 @@
     <priority>0.9</priority>
   </url>
 
+  <!-- Overnight Desert Safari (Standard AED 350 / Premium AED 550, min 4 pax) -->
+  <url>
+    <loc>https://desertsafaridxbpro.com/overnight-desert-safari-dubai</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
   <!-- Can-Am & Polaris Dune Buggy Rentals -->
   <url>
     <loc>https://desertsafaridxbpro.com/dune-buggy-dubai</loc>

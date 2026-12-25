@@ -6,7 +6,7 @@
 import React, { useState, useEffect, Suspense, lazy } from 'react';
 import { Currency, Experience, OffRoadPricingConfig, Review, CMSConfig } from './types';
 import { DEFAULT_OFF_ROAD_PRICING, EXPERIENCES, REVIEWS } from './data/safaris';
-import { mergeCmsWithDefaults } from './data/pageMediaDefaults';
+import { mergeCmsWithDefaults, sanitizeExperiences, sanitizeOffRoadPricing } from './data/pageMediaDefaults';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { TopDestinationsSection } from './components/TopDestinationsSection';
@@ -111,7 +111,7 @@ export default function App() {
         ];
         const legacyMiracleGardenUrl =
           'https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?auto=format&fit=crop&w=1200&q=80';
-        return parsed.map((exp) => {
+        return sanitizeExperiences(parsed).map((exp) => {
           if (exp.id === 'can-am-buggy-safari' && exp.image === legacyBuggyUrl) {
             return { ...exp, image: '/assets/images/can-am-maverick-buggy.jpg' };
           }
@@ -281,13 +281,14 @@ export default function App() {
             } catch {}
           }
           if (Array.isArray(data.state.experiences) && data.state.experiences.length > 0) {
-            setExperiences(data.state.experiences);
+            const cleanExperiences = sanitizeExperiences(data.state.experiences);
+            setExperiences(cleanExperiences);
             try {
-              localStorage.setItem('phoenix_experiences', JSON.stringify(data.state.experiences));
+              localStorage.setItem('phoenix_experiences', JSON.stringify(cleanExperiences));
             } catch {}
           }
           if (data.state.offRoadPricing) {
-            setOffRoadPricing(data.state.offRoadPricing);
+            setOffRoadPricing(sanitizeOffRoadPricing(data.state.offRoadPricing));
             try {
               localStorage.setItem('phoenix_offroad_pricing', JSON.stringify(data.state.offRoadPricing));
             } catch {}

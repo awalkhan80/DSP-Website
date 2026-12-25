@@ -126,6 +126,8 @@ const SERVER_ALIAS_REDIRECTS: Record<string, string> = {
   '/vip-desert-safari': '/evening-desert-safari',
   '/private-vip-safari': '/evening-desert-safari',
   '/private-desert-safari': '/evening-desert-safari',
+  '/overnight-desert-safari': '/overnight-desert-safari-dubai',
+  '/overnight-safari-dubai': '/overnight-desert-safari-dubai',
   '/dubai-half-day-city-tour': '/abu-dhabi-city-tour-ferrari-world',
   '/abu-dhabi-tour-from-dubai': '/abu-dhabi-city-tour-ferrari-world',
   '/abu-dhabi-city-tour': '/abu-dhabi-city-tour-ferrari-world',
@@ -745,6 +747,43 @@ app.post('/api/admin/upload-image', requireAdminAuth, (req, res) => {
 });
 
 // 2C. API: Storefront CMS & Catalog Persistence
+
+// Defensive CMS catalogue filter (25 Dec 2026): saved cms-state.json / localStorage
+// from before the VIP removal must not resurrect the retired Private VIP Safari
+// card, and legacy "Raptor" naming is normalised to Quad Bike on the way out.
+const REMOVED_EXPERIENCE_IDS = new Set(['private-vip-safari', 'vip-desert-safari', 'private-desert-safari']);
+
+function scrubLegacyNaming(value: any): any {
+  if (typeof value === 'string') {
+    return value.replace(/\bYamaha Raptor\b/gi, 'Quad Bike').replace(/\bRaptor\b/gi, 'Quad Bike');
+  }
+  if (Array.isArray(value)) return value.map(scrubLegacyNaming);
+  if (value && typeof value === 'object') {
+    return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, scrubLegacyNaming(v)]));
+  }
+  return value;
+}
+
+function sanitizeCmsExperiences(experiences: any): any {
+  if (!Array.isArray(experiences)) return experiences;
+  return experiences
+    .filter((exp: any) => {
+      const id = String(exp?.id || '').toLowerCase();
+      const title = String(exp?.title || '');
+      return !REMOVED_EXPERIENCE_IDS.has(id) && !/private vip|vip desert safari/i.test(title);
+    })
+    .map((exp: any) => scrubLegacyNaming(exp));
+}
+
+function sanitizeCmsState(state: any): any {
+  if (!state || typeof state !== 'object') return state;
+  return {
+    ...state,
+    ...(Array.isArray(state.experiences) ? { experiences: sanitizeCmsExperiences(state.experiences) } : {}),
+    ...(state.offRoadPricing ? { offRoadPricing: scrubLegacyNaming(state.offRoadPricing) } : {}),
+  };
+}
+
 app.get('/api/cms-state', (req, res) => {
   try {
     if (!fs.existsSync(CMS_STATE_FILE)) {
@@ -752,7 +791,7 @@ app.get('/api/cms-state', (req, res) => {
     }
     const raw = fs.readFileSync(CMS_STATE_FILE, 'utf-8');
     const parsed = JSON.parse(raw);
-    return res.json({ ok: true, state: parsed });
+    return res.json({ ok: true, state: sanitizeCmsState(parsed) });
   } catch {
     return res.json({ ok: true, state: null });
   }
@@ -764,7 +803,7 @@ app.post('/api/admin/cms-state', requireAdminAuth, (req, res) => {
     const payload = {
       updatedAt: new Date().toISOString(),
       cmsConfig: body.cmsConfig && typeof body.cmsConfig === 'object' ? body.cmsConfig : undefined,
-      experiences: Array.isArray(body.experiences) ? body.experiences : undefined,
+      experiences: Array.isArray(body.experiences) ? sanitizeCmsExperiences(body.experiences) : undefined,
       offRoadPricing: body.offRoadPricing && typeof body.offRoadPricing === 'object' ? body.offRoadPricing : undefined,
     };
     fs.mkdirSync(CMS_DATA_DIR, { recursive: true });
@@ -1286,6 +1325,17 @@ const KNOWLEDGE_BASE_FACTS = [
       'Complimentary doorstep hotel/residence pickup across Dubai and Sharjah central.',
       'Payment: 100% Pay on Arrival (Cash AED/USD/EUR/GBP or Card on pickup). No advance payment required.',
       'Cancellation: 100% free cancellation up to 12 hours before pickup.'
+    ]
+  },
+  {
+    topic: 'overnight_desert_safari',
+    title: 'Overnight Desert Safari (Standard & Premium Camp)',
+    facts: [
+      'Standard camp AED 350 per person, Premium camp AED 550 per person. Minimum 4 pax for both options.',
+      'Includes the complete Evening Safari: Lahbab dune bashing, sandboarding, camel ride, BBQ dinner and live shows.',
+      'Overnight stay in traditional Bedouin desert tents with sleeping bags, campfire stargazing with shisha & tea.',
+      'Fresh Arabic breakfast with morning coffee next day; return around 08:30 AM.',
+      'Book: https://desertsafaridxbpro.com/overnight-desert-safari-dubai — The Phoenix, DAMAC XL Tower, Business Bay, Dubai, +971 56 150 5270, info@desertsafaridxbpro.com.'
     ]
   },
   {
@@ -1842,13 +1892,13 @@ function generateKnowledgeBaseReply(message: string, msgLower: string, kbJson: a
   // Overnight Safari
   if (/\b(overnight|camping|sleep in desert|tent|campfire|stargazing)\b/i.test(msgLower)) {
     return {
-      reply: `Our Overnight Desert Safari is AED 350 per adult and AED 250 per child!\n\nIncludes the complete Evening Safari with dune bashing, sandboarding, BBQ dinner, and live shows, plus an overnight stay in traditional Bedouin desert tents, sleeping bags, campfire stargazing with shisha & tea, and fresh Arabic breakfast with morning coffee the next day. Return around 08:30 AM!`,
+      reply: `Our Overnight Desert Safari has two camp options: Standard camp AED 350 per person or Premium camp AED 550 per person (minimum 4 pax for both).\n\nIncludes the complete Evening Safari with dune bashing, sandboarding, BBQ dinner, and live shows, plus an overnight stay in traditional Bedouin desert tents, sleeping bags, campfire stargazing with shisha & tea, and fresh Arabic breakfast with morning coffee the next day. Return around 08:30 AM!`,
       actionCard: {
         type: 'price_quote',
         data: {
           tour: 'Overnight Desert Safari & Bedouin Camp',
           total_aed: 350,
-          breakdown: 'Full Evening Safari + Overnight Tent Stay + Campfire & Fresh Breakfast',
+          breakdown: 'Standard camp AED 350/person · Premium camp AED 550/person · Minimum 4 pax',
           payment_policy: 'pay_on_arrival'
         }
       },
@@ -3280,6 +3330,7 @@ app.get(['/sitemap.xml', '/sitemap_index.xml'], (req, res) => {
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://desertsafaridxbpro.com/</loc><changefreq>daily</changefreq><priority>1.0</priority></url>
   <url><loc>https://desertsafaridxbpro.com/evening-desert-safari</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://desertsafaridxbpro.com/overnight-desert-safari-dubai</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://desertsafaridxbpro.com/dune-buggy-dubai</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://desertsafaridxbpro.com/quad-biking-dubai</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://desertsafaridxbpro.com/abu-dhabi-city-tour-ferrari-world</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
@@ -3468,6 +3519,35 @@ const SERVER_ROUTE_SEO_MAP: Record<string, ServerRouteSeo> = {
       {
         heading: '06:30 PM – 09:15 PM — Authentic Bedouin Oasis Camp, BBQ Dinner & Fire Shows',
         body: 'Enjoy camel rides, henna art, Arabic coffee & dates, gourmet vegetarian & non-vegetarian BBQ dinner, Tanoura dance, belly dancing, and fire acrobatics.',
+      },
+    ],
+  },
+  '/overnight-desert-safari-dubai': {
+    title: 'Overnight Desert Safari Dubai from AED 350 | Camp Under Stars',
+    description:
+      'Overnight desert safari in Dubai from AED 350 per person (minimum 4 pax). Standard camp AED 350 / Premium camp AED 550, evening safari, tent stay, campfire & breakfast.',
+    h1: 'Overnight Desert Safari Dubai — Sleep Under the Stars',
+    heroSummary:
+      'Full Evening Safari plus an overnight stay at our Lahbab desert camp: Bedouin tent, campfire stargazing, Arabic breakfast and morning return. Standard camp AED 350 per person, Premium camp AED 550 per person, minimum 4 pax. The Phoenix, DAMAC XL Tower, Business Bay, Dubai — +971 56 150 5270, info@desertsafaridxbpro.com.',
+    highlights: [
+      'Standard camp Overnight Safari: AED 350 per person (minimum 4 pax).',
+      'Premium camp Overnight Safari: AED 550 per person (minimum 4 pax).',
+      'Includes complete Evening Safari: Lahbab dune bashing, sandboarding, camel ride, BBQ dinner & live shows.',
+      'Overnight in traditional Bedouin desert tents with sleeping bags, campfire stargazing with shisha & tea, fresh Arabic breakfast & morning coffee, return around 08:30 AM.',
+    ],
+    detailsHeading: 'Overnight Desert Safari Programme, Camp Options & Minimum Pax',
+    detailsItems: [
+      {
+        heading: 'Two Camp Options: Standard Camp AED 350 or Premium Camp AED 550 (Minimum 4 Pax)',
+        body: 'Both overnight options are priced per person with a minimum group of 4 pax: Standard camp AED 350 per person or Premium camp AED 550 per person. Same overnight programme; choose the Standard or Premium camp for your stay.',
+      },
+      {
+        heading: 'Evening Safari, Tent Stay, Campfire and Breakfast',
+        body: 'Afternoon 4x4 hotel pickup, Lahbab red dune bashing, sandboarding, camel ride, BBQ dinner and live Tanoura, fire and belly dance shows, then an overnight stay in traditional Bedouin desert tents with sleeping bags, campfire stargazing with shisha & tea, and fresh Arabic breakfast with morning coffee. Return around 08:30 AM.',
+      },
+      {
+        heading: 'Book With The Phoenix, Business Bay',
+        body: 'The Phoenix Desert Safari Dubai, DAMAC XL Tower, Business Bay, Dubai. Call or WhatsApp +971 56 150 5270, email info@desertsafaridxbpro.com.',
       },
     ],
   },

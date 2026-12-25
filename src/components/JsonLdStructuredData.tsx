@@ -8,6 +8,8 @@ const TOUR_CANONICAL_PATHS: Record<string, string> = {
   'nye-burj-khalifa-fireworks-dinner-cruise': '/nye-burj-khalifa-fireworks-dinner-cruise',
   'evening-desert-safari': '/evening-desert-safari',
   'morning-desert-safari': '/evening-desert-safari',
+  'overnight-desert-safari': '/overnight-desert-safari-dubai',
+  'overnight-desert-safari-premium-camp': '/overnight-desert-safari-dubai',
   'can-am-buggy-safari': '/dune-buggy-dubai',
   'quad-bike-atv': '/quad-biking-dubai',
   'dubai-half-day-city-tour': '/abu-dhabi-city-tour-ferrari-world',
