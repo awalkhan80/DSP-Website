@@ -410,6 +410,9 @@ const SERVER_ALIAS_REDIRECTS = {
   '/vip-desert-safari': '/evening-desert-safari',
   '/private-vip-safari': '/evening-desert-safari',
   '/private-desert-safari': '/evening-desert-safari',
+  '/overnight-desert-safari-dubai': '/evening-desert-safari',
+  '/overnight-desert-safari': '/evening-desert-safari',
+  '/overnight-safari-dubai': '/evening-desert-safari',
   '/dubai-half-day-city-tour': '/abu-dhabi-city-tour-ferrari-world',
   '/abu-dhabi-tour-from-dubai': '/abu-dhabi-city-tour-ferrari-world',
   '/abu-dhabi-city-tour': '/abu-dhabi-city-tour-ferrari-world',
@@ -999,6 +1002,43 @@ app.post('/api/admin/upload-image', requireAdminAuth, (req, res) => {
 });
 
 // 2C. API: Storefront CMS & Catalog Persistence
+
+// Defensive CMS catalogue filter (25 Dec 2026): saved cms-state.json / localStorage
+// from before the VIP removal must not resurrect the retired Private VIP Safari
+// card, and legacy "Raptor" naming is normalised to Quad Bike on the way out.
+const REMOVED_EXPERIENCE_IDS = new Set(['private-vip-safari', 'vip-desert-safari', 'private-desert-safari']);
+
+function scrubLegacyNaming(value) {
+  if (typeof value === 'string') {
+    return value.replace(/\bYamaha Raptor\b/gi, 'Quad Bike').replace(/\bRaptor\b/gi, 'Quad Bike');
+  }
+  if (Array.isArray(value)) return value.map(scrubLegacyNaming);
+  if (value && typeof value === 'object') {
+    return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, scrubLegacyNaming(v)]));
+  }
+  return value;
+}
+
+function sanitizeCmsExperiences(experiences) {
+  if (!Array.isArray(experiences)) return experiences;
+  return experiences
+    .filter((exp) => {
+      const id = String(exp?.id || '').toLowerCase();
+      const title = String(exp?.title || '');
+      return !REMOVED_EXPERIENCE_IDS.has(id) && !/private vip|vip desert safari/i.test(title);
+    })
+    .map((exp) => scrubLegacyNaming(exp));
+}
+
+function sanitizeCmsState(state) {
+  if (!state || typeof state !== 'object') return state;
+  return {
+    ...state,
+    ...(Array.isArray(state.experiences) ? { experiences: sanitizeCmsExperiences(state.experiences) } : {}),
+    ...(state.offRoadPricing ? { offRoadPricing: scrubLegacyNaming(state.offRoadPricing) } : {}),
+  };
+}
+
 app.get('/api/cms-state', (req, res) => {
   try {
     if (!fs.existsSync(CMS_STATE_FILE)) {
@@ -1006,7 +1046,7 @@ app.get('/api/cms-state', (req, res) => {
     }
     const raw = fs.readFileSync(CMS_STATE_FILE, 'utf-8');
     const parsed = JSON.parse(raw);
-    return res.json({ ok: true, state: parsed });
+    return res.json({ ok: true, state: sanitizeCmsState(parsed) });
   } catch {
     return res.json({ ok: true, state: null });
   }
@@ -1018,7 +1058,7 @@ app.post('/api/admin/cms-state', requireAdminAuth, (req, res) => {
     const payload = {
       updatedAt: new Date().toISOString(),
       cmsConfig: body.cmsConfig && typeof body.cmsConfig === 'object' ? body.cmsConfig : undefined,
-      experiences: Array.isArray(body.experiences) ? body.experiences : undefined,
+      experiences: Array.isArray(body.experiences) ? sanitizeCmsExperiences(body.experiences) : undefined,
       offRoadPricing: body.offRoadPricing && typeof body.offRoadPricing === 'object' ? body.offRoadPricing : undefined
     };
     fs.mkdirSync(CMS_DATA_DIR, { recursive: true });
