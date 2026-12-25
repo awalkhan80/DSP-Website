@@ -1541,7 +1541,7 @@ const KNOWLEDGE_BASE_FACTS = [{
   topic: 'burj_khalifa_fountain_lake_ride',
   title: 'Burj Khalifa Fountain Lake Ride (Abra Boat)',
   facts: ['Ticket Rate: AED 100 per person for 30 minutes on a traditional motorized wooden Abra boat.', 'Timings: Every 30 minutes in the evening from 05:45 PM to 11:15 PM.', 'Inclusions: Front-row aquatic seats on the 30-acre Burj Lake with 140-meter-high dancing fountain jets and synchronized music spectacle right next to the boat.', 'Boarding Point: Dubai Mall Waterfront Promenade Pontoon.']
-}, { topic: 'nye_dhow_cruise', title: "New Year's Eve Burj Khalifa Fireworks Dhow Cruise (Deira Creek)", facts: ['Lower Deck AED 900 per person; Upper Deck AED 1,500 per person.', 'Departs Deira Creek, Baniyas Road pier opposite Deira Twin Towers. Direct pier boarding; no hotel pickup for this cruise.', 'The dhow sails to the fireworks viewing area, but the exact view angle is NOT guaranteed: it depends on sailing position, maritime instructions and weather. Never promise a guaranteed fireworks view.', 'Includes gala buffet dinner, soft drinks and live entertainment. Availability and confirmed boarding time are confirmed by the team on WhatsApp +971 56 150 5270.'] },
+}, { topic: 'nye_dhow_cruise', title: "New Year's Eve Burj Khalifa Fireworks Dhow Cruise (Deira Creek)", facts: ['Lower Deck AED 900 per person; Upper Deck AED 1,500 per person.', 'Departs Deira Creek, Baniyas Road pier opposite Deira Twin Towers. Direct pier boarding; no hotel pickup for this cruise.', 'The dhow sails to the fireworks viewing area, but the exact view angle is NOT guaranteed: it depends on sailing position, maritime instructions and weather. Never promise a guaranteed fireworks view.', 'Includes gala buffet dinner, soft drinks and live entertainment. Arrive by 9:15 PM for check-in at the pier meeting point; the dhow sails at 10:00 PM sharp. Availability is confirmed by the team on WhatsApp +971 56 150 5270.'] },
   {
   topic: 'general_safety_policies',
   title: 'Safety, Health & Operational Policies',
@@ -1979,7 +1979,7 @@ app.post(['/api/agent/chat', '/api/chat'], chatRateLimiter, async (req, res) => 
 
     // NYE cruise: deterministic honest answer (never promise a guaranteed fireworks view)
     if (/\b(new year|nye|fireworks|31st|december 31|dec 31)\b/i.test(message)) {
-      const nyeReply = "Our New Year's Eve Burj Khalifa fireworks dhow cruise sails from Deira Creek (Baniyas Road pier, opposite Deira Twin Towers). Lower Deck is AED 900 per person and Upper Deck is AED 1,500 per person, with a gala buffet dinner and live entertainment on board.\n\nHonest note on the fireworks: the dhow sails to the fireworks viewing area, but the exact view angle is not guaranteed — it depends on the sailing position, maritime instructions and weather. Boarding is directly at the pier; there is no hotel pickup for this cruise.\n\nAvailability and the confirmed boarding time are confirmed by our team on WhatsApp at +971 56 150 5270. Tap Book a tour in this chat and choose the NYE cruise, or message us directly.";
+      const nyeReply = "Our New Year's Eve Burj Khalifa fireworks dhow cruise sails from Deira Creek (Baniyas Road pier, opposite Deira Twin Towers). Lower Deck is AED 900 per person and Upper Deck is AED 1,500 per person, with a gala buffet dinner and live entertainment on board.\n\nHonest note on the fireworks: the dhow sails to the fireworks viewing area, but the exact view angle is not guaranteed — it depends on the sailing position, maritime instructions and weather. Boarding is directly at the pier; there is no hotel pickup for this cruise. Arrive by 9:15 PM for check-in; the dhow sails at 10:00 PM sharp.\n\nAvailability is confirmed by our team on WhatsApp at +971 56 150 5270. Tap Book a tour in this chat and choose the NYE cruise, or message us directly.";
       recordChatLog({
         userMessage: message,
         agentReply: nyeReply,
@@ -3417,17 +3417,17 @@ const SERVER_ROUTE_SEO_MAP = {
     highlights: [
       'Lower Deck Indoor Air-Conditioned Seating: AED 900 per guest with full gala buffet access.',
       'Upper Deck Open-Air Seating: AED 1,500 per guest. Meeting point only at Deira Creek pier — no hotel pickup. The dhow sails to the fireworks viewing area; exact view not guaranteed.',
-      '4–5 Hour Deira Creek NYE Sailing (08:30 PM Boarding • 09:00 PM Sailing • 01:00–01:30 AM Return).',
+      'Deira Creek NYE Sailing (Arrive 09:15 PM for check-in • Sails 10:00 PM Sharp • 01:00–01:30 AM Return).',
       '5-star international NYE gala buffet, unlimited soft drinks, non-alcoholic sparkling midnight toast & live Tanoura show.'
     ],
     detailsHeading: 'New Year Eve 2027 Deira Creek Dhow Itinerary & Boarding Info',
     detailsItems: [
       {
-        heading: '08:00 PM – 08:45 PM: Red Carpet Boarding at Deira Creek Pier',
+        heading: '09:15 PM: Check-In at Deira Creek Pier Meeting Point',
         body: 'Check in directly at our illuminated wooden Arabian dhow along Baniyas Road waterfront on Deira Creek opposite Deira Twin Towers, welcomed with Arabic Gahwa coffee and dates.'
       },
       {
-        heading: '09:00 PM – 11:30 PM: Old Dubai Creek Cruise & 5-Star Gala Buffet',
+        heading: '10:00 PM Sharp – 11:30 PM: Old Dubai Creek Cruise & 5-Star Gala Buffet',
         body: 'Sail past historic Al Bastakiya, Old Souk, and Creek waterfront promenades with live Tanoura folk dancing and a multi-course international BBQ buffet.'
       },
       {

@@ -348,7 +348,7 @@ const ROUTE_CONFIG: Record<string, RouteConfigSpec> = {
       { label: 'Lower Deck (AC)', value: 'AED 900 / Guest' },
       { label: 'Upper Deck (Open)', value: 'AED 1,500 / Guest' },
       { label: 'Boarding Pier', value: 'Deira Creek (Opp. Twin Towers)' },
-      { label: 'Departure Time', value: '08:30 PM Boarding • 09:00 PM Sail' },
+      { label: 'Departure Time', value: 'Arrive 09:15 PM • Sails 10:00 PM Sharp' },
       { label: 'Meeting Point', value: 'Deira Creek Pier, Baniyas Road (Opp. Twin Towers)' },
       { label: 'Hotel Pickup', value: 'Not included — meeting point only' },
       { label: 'Fireworks View', value: 'Sails to viewing area; view not guaranteed' },
@@ -364,7 +364,7 @@ const ROUTE_CONFIG: Record<string, RouteConfigSpec> = {
       {
         question: 'Where do guests board the New Year Eve Burj Khalifa Fireworks Dhow Cruise?',
         answer:
-          'Meeting point only — there is no hotel pickup for this cruise. Direct boarding takes place at our Deira Creek waterfront pier on Baniyas Road (opposite Deira Twin Towers), accessible easily via Union / Baniyas Square Metro stations or taxi before New Year road closures.',
+          'Meeting point only — there is no hotel pickup for this cruise. Direct boarding takes place at our Deira Creek waterfront pier on Baniyas Road (opposite Deira Twin Towers), accessible easily via Union / Baniyas Square Metro stations or taxi before New Year road closures. Arrive by 9:15 PM for check-in; the dhow sails at 10:00 PM sharp.',
       },
       {
         question: 'Is the Burj Khalifa fireworks view guaranteed from the dhow?',

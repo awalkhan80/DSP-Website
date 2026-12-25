@@ -125,7 +125,7 @@ export const NewYearsEveSection: React.FC<NewYearsEveSectionProps> = ({
                 ))}
               </div>
               <p className="text-xs text-amber-200 pt-1">
-                Meeting point only — direct boarding at Deira Creek pier (Baniyas Road, opposite Deira Twin Towers). No hotel pickup for this cruise.
+                Meeting point only — direct boarding at Deira Creek pier (Baniyas Road, opposite Deira Twin Towers). No hotel pickup for this cruise. Arrive by 9:15 PM; sails 10:00 PM sharp.
               </p>
             </div>
 
