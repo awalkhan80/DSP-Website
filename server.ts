@@ -775,12 +775,23 @@ function sanitizeCmsExperiences(experiences: any): any {
     .map((exp: any) => scrubLegacyNaming(exp));
 }
 
+function sanitizeOffRoadPricing(pricing: any): any {
+  const clean = scrubLegacyNaming(pricing);
+  if (!clean || typeof clean !== 'object') return clean;
+  const { quad220cc, ...rest } = clean;
+  return {
+    ...rest,
+    ...(quad220cc && !rest.quad250cc ? { quad250cc: quad220cc } : {}),
+    buggyCanAm: { twoSeater30m: 1000, twoSeater60m: 1500, fourSeater30m: 1000, fourSeater60m: 1500 },
+  };
+}
+
 function sanitizeCmsState(state: any): any {
   if (!state || typeof state !== 'object') return state;
   return {
     ...state,
     ...(Array.isArray(state.experiences) ? { experiences: sanitizeCmsExperiences(state.experiences) } : {}),
-    ...(state.offRoadPricing ? { offRoadPricing: scrubLegacyNaming(state.offRoadPricing) } : {}),
+    ...(state.offRoadPricing ? { offRoadPricing: sanitizeOffRoadPricing(state.offRoadPricing) } : {}),
   };
 }
 
@@ -1354,7 +1365,7 @@ const KNOWLEDGE_BASE_FACTS = [
     facts: [
       '1-Seater Polaris Buggy: AED 600 (30 Mins) / AED 900 (1 Hour).',
       '2-Seater Can-Am Maverick X3: AED 1,000 (30 Mins) / AED 1,500 (1 Hour).',
-      '4-Seater Can-Am Maverick X3 Max: AED 1,350 (30 Mins) / AED 1,900 (1 Hour).',
+      '4-Seater Can-Am Maverick X3 Max: AED 1,000 (30 Mins) / AED 1,500 (1 Hour).',
       'Desert Safari Buggy Add-On: AED 1,000 for 30-min Can-Am 2-Seater session.',
       'No driving license required. Minimum driving age is 16 years. Helmets, goggles, safety briefings, and convoy guide escort provided.'
     ]
@@ -1363,9 +1374,8 @@ const KNOWLEDGE_BASE_FACTS = [
     topic: 'quad_bike_atv',
     title: 'Quad Bike ATV Desert Rentals',
     facts: [
-      '250 CC Single Quad Bike: AED 150 (30 Mins inside circle track) / AED 250 (1 Hour open desert).',
-      '350 CC Quad Bike: AED 250 (30 Mins) / AED 380 (1 Hour open dunes).',
-      'Double / Tandem Quad Bike (2 Riders): AED 280 (30 Mins) / AED 450 (1 Hour).'
+      '250cc Single Quad Bike: Inside Circle AED 120 (30 Mins) / AED 200 (1 Hour); Open Desert AED 150 (30 Mins) / AED 250 (1 Hour).',
+      '350cc Double Quad Bike (2 Riders): Inside Circle AED 220 (30 Mins) / AED 340 (1 Hour); Open Desert AED 270 (30 Mins) / AED 420 (1 Hour).'
     ]
   },
   {
@@ -1504,7 +1514,7 @@ function calculateTourQuote(msgLower: string) {
     const buggiesNeeded = Math.max(1, Math.ceil(pax / capacity));
     const unitRate = isPolaris
       ? isFourSeater ? (isOneHour ? 1200 : 800) : (isOneHour ? 900 : 600)
-      : isFourSeater ? (isOneHour ? 1900 : 1350) : (isOneHour ? 1500 : 1000);
+      : isOneHour ? 1500 : 1000;
     const totalAed = buggiesNeeded * unitRate;
     const label = isPolaris ? 'Polaris RZR' : 'Can-Am Maverick X3';
     return {
@@ -1529,10 +1539,11 @@ All safety gear, helmets, goggles, and an escort lead marshal are included with 
 
   // 2. Quad Bike ATV
   if (isQuad) {
-    const is350 = msgLower.includes('350') || msgLower.includes('raptor');
+    const isDoubleQuad = msgLower.includes('double') || msgLower.includes('350') || msgLower.includes('raptor') || msgLower.includes('two rider') || msgLower.includes('2 rider');
     const isInsideCircle = msgLower.includes('circle') || msgLower.includes('inside');
-    const isDouble = msgLower.includes('double') || msgLower.includes('two rider') || msgLower.includes('2 rider');
-    const unitRate = is350 ? 250 : isDouble ? (isInsideCircle ? 250 : 300) : (isInsideCircle ? 150 : 250);
+    const isDouble = isDoubleQuad;
+    const isOneHourQuad = msgLower.includes('1 hour') || msgLower.includes('60 min') || msgLower.includes('one hour');
+    const unitRate = isDouble ? (isInsideCircle ? (isOneHourQuad ? 340 : 220) : (isOneHourQuad ? 420 : 270)) : (isInsideCircle ? (isOneHourQuad ? 200 : 120) : (isOneHourQuad ? 250 : 150));
     const bikesNeeded = isDouble ? Math.max(1, Math.ceil(pax / 2)) : pax;
     const totalAed = bikesNeeded * unitRate;
     return {
@@ -1543,13 +1554,13 @@ All safety gear, helmets, goggles, and an escort lead marshal are included with 
       actionCard: {
         type: 'price_quote',
         data: {
-          tour: `Quad Bike ATV (${bikesNeeded}x ${is350 ? '350cc Quad Bike' : '250cc'} for ${pax} Guest${pax > 1 ? 's' : ''})`,
+          tour: `Quad Bike ATV (${bikesNeeded}x ${isDouble ? '350cc Double' : '250cc Single'} for ${pax} Guest${pax > 1 ? 's' : ''})`,
           total_aed: totalAed,
           breakdown: `${bikesNeeded}x Quad Bike @ AED ${unitRate} = AED ${totalAed} total • 100% Pay on Arrival`,
           payment_policy: 'pay_on_arrival',
         },
       },
-      reply: `For ${pax} guest${pax > 1 ? 's' : ''}, ${bikesNeeded}x ${is350 ? '350cc Quad Bike' : '250cc'} Quad Bike (${isDouble ? 'Double' : 'Single'}, ${isInsideCircle ? 'Inside Circle' : 'Open Desert'}) is AED ${totalAed} total (AED ${unitRate} per bike).
+      reply: `For ${pax} guest${pax > 1 ? 's' : ''}, ${bikesNeeded}x ${isDouble ? '350cc Double' : '250cc Single'} Quad Bike (${isDouble ? 'Double' : 'Single'}, ${isInsideCircle ? 'Inside Circle' : 'Open Desert'}) is AED ${totalAed} total (AED ${unitRate} per bike).
 
 Helmets, goggles, safety briefing, and desert marshal escort are included with 100% Pay on Arrival!`,
     };
@@ -1841,7 +1852,7 @@ function generateKnowledgeBaseReply(message: string, msgLower: string, kbJson: a
   // Dune Buggy specific queries
   if (/\b(buggy|can-am|canam|maverick|polaris|rzr)\b/i.test(msgLower)) {
     return {
-      reply: `We operate top-tier off-road Can-Am Maverick X3 1000cc Turbo and Polaris RZR buggies in open red dunes:\n\n• Can-Am Maverick X3 2-Seater (1000cc Turbo): AED 1,000 for 30 mins | AED 1,500 for 1 hour\n• Can-Am Maverick X3 Max 4-Seater: AED 1,350 for 30 mins | AED 1,900 for 1 hour\n• Polaris RZR 1-Seater: AED 600 for 30 mins | AED 900 for 1 hour\n\nAll rentals include FIA roll-cage safety, fitted helmets, dust goggles, convoy guide escort, and 100% Pay on Arrival!`,
+      reply: `We operate top-tier off-road Can-Am Maverick X3 1000cc Turbo and Polaris RZR buggies in open red dunes:\n\n• Can-Am Maverick X3 2-Seater (1000cc Turbo): AED 1,000 for 30 mins | AED 1,500 for 1 hour\n• Can-Am Maverick X3 Max 4-Seater: AED 1,000 for 30 mins | AED 1,500 for 1 hour\n• Polaris RZR 1-Seater: AED 600 for 30 mins | AED 900 for 1 hour\n\nAll rentals include FIA roll-cage safety, fitted helmets, dust goggles, convoy guide escort, and 100% Pay on Arrival!`,
       actionCard: {
         type: 'price_quote',
         data: {
@@ -1858,13 +1869,13 @@ function generateKnowledgeBaseReply(message: string, msgLower: string, kbJson: a
   // Quad Bike specific queries
   if (/\b(quad|atv|four wheeler|bike)\b/i.test(msgLower)) {
     return {
-      reply: `Our Yamaha ATV Quad Bike fleet includes:\n\n• 250cc Single Quad: AED 150 for 30 mins (designated desert circuit) or AED 250 for 1 hour\n• 350cc Quad Bike: AED 250 for 30 mins (open high red dunes) or AED 380 for 1 hour\n• Double / Tandem Quad (2 riders): AED 280 for 30 mins | AED 450 for 1 hour\n\nNo driver's license required! Includes full safety gear and marshal supervision with 100% Pay on Arrival.`,
+      reply: `Our Quad Bike fleet:\n\n• 250cc Single Quad Bike: Inside Circle AED 120 (30 mins) / AED 200 (1 hour); Open Desert AED 150 (30 mins) / AED 250 (1 hour)\n• 350cc Double Quad Bike (2 riders): Inside Circle AED 220 (30 mins) / AED 340 (1 hour); Open Desert AED 270 (30 mins) / AED 420 (1 hour)\n\nNo driver's license required! Includes full safety gear and marshal supervision with 100% Pay on Arrival.`,
       actionCard: {
         type: 'price_quote',
         data: {
-          tour: '350cc Quad Bike',
-          total_aed: 250,
-          breakdown: '350cc High Dune Quad Rental (30 Mins) • Safety Gear & Marshal Escort',
+          tour: '250cc Single Quad Bike',
+          total_aed: 120,
+          breakdown: '250cc Single Quad Bike Inside Circle (30 Mins) • Safety Gear & Marshal Escort',
           payment_policy: 'pay_on_arrival'
         }
       },
@@ -3362,7 +3373,7 @@ app.get('/llms.txt', (req, res) => {
   }
   res.setHeader('Content-Type', 'text/plain; charset=utf-8');
   return res.send(
-    `# The Phoenix Desert Safari Dubai\nAddress: DAMAC XL Tower, Business Bay, Dubai, UAE\nPhone/WhatsApp: +971 56 150 5270\nEmail: info@desertsafaridxbpro.com\nRates: Evening Safari from AED 120, Can-Am Buggy from AED 700, Quad Bike from AED 120.\nPolicy: 100% Pay on Arrival, Free Hotel Pickup.`
+    `# The Phoenix Desert Safari Dubai\nAddress: DAMAC XL Tower, Business Bay, Dubai, UAE\nPhone/WhatsApp: +971 56 150 5270\nEmail: info@desertsafaridxbpro.com\nRates: Evening Safari from AED 120, Can-Am Buggy AED 1,000 (30 min) / AED 1,500 (1 hour), Quad Bike from AED 120.\nPolicy: 100% Pay on Arrival, Free Hotel Pickup.`
   );
 });
 
@@ -3441,7 +3452,7 @@ const SERVER_ROUTE_SEO_MAP: Record<string, ServerRouteSeo> = {
       'New Year Eve 2027 Burj Khalifa Fireworks Dhow Dinner Cruise (Deira Creek): Lower Deck AED 900 | Upper Deck AED 1,500.',
       'Evening Desert Safari (Lahbab Red Dunes): Standard camp AED 120 per person or Premium camp AED 230 per person (sharing car) — 45-min red dune bashing, camel ride, sandboarding & BBQ dinner.',
       'Can-Am Maverick X3 & Polaris RZR 1000cc Dune Buggies from AED 600 — no driving license required.',
-      'Quad Bike ATV Rentals (220cc & 350cc Quad Bike) from AED 120 with helmets, goggles & desert marshal escort.',
+      'Quad Bike ATV Rentals (250cc Single & 350cc Double) from AED 120 with helmets, goggles & desert marshal escort.',
       'Abu Dhabi Grand Mosque Tour from AED 150, Marina Dhow Cruise from AED 110 & Burj Khalifa Tickets AED 175.',
     ],
     detailsHeading: 'Dubai Desert Safari Camp Options, Inclusions & Pickup',
@@ -3560,7 +3571,7 @@ const SERVER_ROUTE_SEO_MAP: Record<string, ServerRouteSeo> = {
       'Command factory-tuned 1000cc turbo Can-Am Maverick X3 and Polaris RZR dune buggies across private Lahbab Red Dunes tracks. No UAE or international driving license required.',
     highlights: [
       'Polaris RZR 1000cc 2-Seater: AED 600 (30 min) or AED 900 (60 min) self-drive; 4-Seater AED 800 (30 min) or AED 1,200 (60 min).',
-      'Can-Am Maverick X3 1000cc Turbo 2-Seater: AED 700 (30 min) or AED 1,000 (60 min); 4-Seater AED 950 (30 min) or AED 1,500 (60 min).',
+      'Can-Am Maverick X3 1000cc Turbo (2-Seater & 4-Seater): AED 1,000 (30 min) or AED 1,500 (60 min).',
       'Full 4-point harness roll cages, helmets, racing goggles, cold bottled water & lead safety marshal escort included.',
       'Free direct meeting point at Lahbab camp or optional private 4x4 Dubai hotel round-trip transfer (AED 500 up to 2 pax).',
     ],
@@ -3577,16 +3588,16 @@ const SERVER_ROUTE_SEO_MAP: Record<string, ServerRouteSeo> = {
     ],
   },
   '/quad-biking-dubai': {
-    title: 'Quad Biking Dubai from AED 120 | 220cc & 350cc ATV Rental',
+    title: 'Quad Biking Dubai from AED 120 | 250cc Single & 350cc Double',
     description:
-      'Ride 220cc & 350cc quad bikes in Dubai Lahbab red dunes. Open desert tracks, safety gear, marshal escort & optional private 4x4 transfer. Pay on arrival.',
-    h1: 'Quad Biking Dubai — 220cc & 350cc Quad Bikes',
+      'Ride 250cc Single & 350cc Double quad bikes in Dubai Lahbab red dunes. Open desert tracks, safety gear, marshal escort & optional private 4x4 transfer. Pay on arrival.',
+    h1: 'Quad Biking Dubai — 250cc Single & 350cc Double Quad Bikes',
     heroSummary:
-      'Ride powerful automatic 220cc and sport 350cc quad bikes across inside-circle tracks or open Lahbab red dunes from AED 120 with zero hidden fees.',
+      'Ride a 250cc Single or 350cc Double quad bike across inside-circle tracks or open Lahbab red dunes from AED 120 with zero hidden fees.',
     highlights: [
-      'Inside Circle 220cc Quad Bike: AED 120 (30 min) or AED 200 (60 min) single rider.',
-      'Open Desert Single Quad (220cc): AED 150 (30 min) or AED 250 (60 min) guided across natural red dune ridges.',
-      '350cc Sport Quad Bike (Open Desert): AED 220 (30 min) or AED 350 (60 min); Double-seater tandem options available.',
+      '250cc Single Quad Bike Inside Circle: AED 120 (30 min) or AED 200 (60 min).',
+      '250cc Single Quad Bike Open Desert: AED 150 (30 min) or AED 250 (60 min) guided across natural red dune ridges.',
+      '350cc Double Quad Bike: Inside Circle AED 220 (30 min) / AED 340 (60 min); Open Desert AED 270 (30 min) / AED 420 (60 min).',
       'Helmets, goggles, safety briefing & lead marshal included; no driving license needed.',
     ],
     detailsHeading: 'Quad Bike Terrain Choices: Inside Circle vs. Open Red Dunes',
@@ -3760,7 +3771,7 @@ const SERVER_ROUTE_SEO_MAP: Record<string, ServerRouteSeo> = {
       'Complete Dubai Desert Safari travel guides and verified operational answers on 2026 safari prices, hotel pickup windows, dress codes, child and pregnancy safety rules, no-license dune buggy requirements, 100% Pay on Arrival, and free 12-hour cancellation.',
     highlights: [
       'Evening Safari Standard camp AED 120/person, Premium camp AED 230/person (sharing car) | Morning Safari AED 450/car.',
-      'Can-Am Maverick X3 1000cc Buggy from AED 700; Quad Bikes from AED 120 — zero driving license required.',
+      'Can-Am Maverick X3 1000cc Buggy AED 1,000 (30 min) / AED 1,500 (1 hour); Quad Bikes from AED 120 — zero driving license required.',
       '100% Pay on Arrival (Cash, Card, Apple Pay) for safaris and buggies with free rescheduling up to 12 hours before pickup.',
       'Free 4x4 hotel pickup across Downtown, Business Bay, DIFC, Marina, Palm Jumeirah, JBR, Deira & Bur Dubai.',
     ],
@@ -3772,7 +3783,7 @@ const SERVER_ROUTE_SEO_MAP: Record<string, ServerRouteSeo> = {
       },
       {
         heading: 'Do I need an international driving license for a dune buggy or quad bike?',
-        body: 'No driving license is needed. Self-drive 1000cc Can-Am Maverick X3 buggies and 220cc–350cc Quad Bikes run in designated Lahbab off-road tracks with safety briefing, helmets, goggles, and a lead marshal escort.',
+        body: 'No driving license is needed. Self-drive 1000cc Can-Am Maverick X3 buggies (AED 1,000 for 30 mins / AED 1,500 for 1 hour) and 250cc Single / 350cc Double Quad Bikes run in designated Lahbab off-road tracks with safety briefing, helmets, goggles, and a lead marshal escort.',
       },
       {
         heading: 'What should I wear for a Dubai desert safari?',

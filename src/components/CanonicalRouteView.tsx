@@ -30,7 +30,7 @@ interface CanonicalRouteViewProps {
       children?: number;
       quadRider?: 'single' | 'double';
       quadTerrain?: 'inside_circle' | 'open_desert';
-      quadEngine?: '220cc' | '350cc';
+      quadEngine?: '250cc' | '350cc';
       buggyModel?: 'polaris' | 'canam';
       buggySeater?: '2-seater' | '4-seater';
     }
@@ -130,8 +130,8 @@ const ROUTE_CONFIG: Record<string, RouteConfigSpec> = {
     ],
     practicalSpecs: [
       { label: 'Polaris 2-Seater', value: 'AED 600 (30m) | AED 900 (60m)' },
-      { label: 'Can-Am 2-Seater', value: 'AED 700 (30m) | AED 1,000 (60m)' },
-      { label: 'Can-Am 4-Seater', value: 'AED 950 (30m) | AED 1,500 (60m)' },
+      { label: 'Can-Am 2-Seater', value: 'AED 1,000 (30m) | AED 1,500 (60m)' },
+      { label: 'Can-Am 4-Seater', value: 'AED 1,000 (30m) | AED 1,500 (60m)' },
       { label: 'License Required', value: 'None (Private Off-Road Dunes)' },
       { label: 'Minimum Driver Age', value: '16+ Years (Passenger 10+ Years)' },
       { label: 'Safety Kit', value: 'Full-Face Helmet, Goggles & Harness' },
@@ -153,13 +153,13 @@ const ROUTE_CONFIG: Record<string, RouteConfigSpec> = {
     editorialHeading: 'Inside Circle Practice vs. Open Lahbab Red Dune Riding',
     editorialParagraphs: [
       'We maintain two distinct quad biking zones tailored to your confidence level. First-time riders and families love our Inside Circle smooth enclosed loop starting at just AED 120 for 30 minutes, allowing relaxed throttle practice.',
-      'For adventurous riders ready to climb towering open red dunes, select our guided Open Desert Single or Double-Seater 220cc and 350cc Quad Bike packages with full helmet, goggles, safety briefing, and lead desert marshal.',
+      'For adventurous riders ready to climb towering open red dunes, select our guided 250cc Single or 350cc Double Quad Bike packages with full helmet, goggles, safety briefing, and lead desert marshal.',
     ],
     practicalSpecs: [
-      { label: '220cc Inside Circle', value: 'AED 120 (30m) | AED 200 (60m)' },
-      { label: '220cc Open Desert', value: 'AED 150 (30m) | AED 250 (60m)' },
-      { label: '350cc Open Desert', value: 'AED 220 (30m) | AED 350 (60m)' },
-      { label: 'Tandem Double ATV', value: 'From AED 160 (2 Riders)' },
+      { label: '250cc Single — Inside Circle', value: 'AED 120 (30m) | AED 200 (60m)' },
+      { label: '250cc Single — Open Desert', value: 'AED 150 (30m) | AED 250 (60m)' },
+      { label: '350cc Double — Inside Circle', value: 'AED 220 (30m) | AED 340 (60m)' },
+      { label: '350cc Double — Open Desert', value: 'AED 270 (30m) | AED 420 (60m)' },
       { label: 'License Required', value: 'No License Needed' },
       { label: 'Base Location', value: 'Lahbab Red Dunes Meeting Point' },
     ],
@@ -794,34 +794,34 @@ export const CanonicalRouteView: React.FC<CanonicalRouteViewProps> = ({
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {[
                   {
-                    engine: '220cc' as const,
+                    engine: '250cc' as const,
                     terrain: 'inside_circle' as const,
                     rider: 'single' as const,
-                    label: '220cc Single ATV — Inside Circle Track',
-                    p30: offRoadPricing.quad220cc.singleInside30m,
-                    p60: offRoadPricing.quad220cc.singleInside60m,
+                    label: '250cc Single Quad Bike — Inside Circle Track',
+                    p30: offRoadPricing.quad250cc.singleInside30m,
+                    p60: offRoadPricing.quad250cc.singleInside60m,
                   },
                   {
-                    engine: '220cc' as const,
+                    engine: '250cc' as const,
                     terrain: 'open_desert' as const,
                     rider: 'single' as const,
-                    label: '220cc Single ATV — Open Lahbab Red Dunes',
-                    p30: offRoadPricing.quad220cc.singleOpen30m,
-                    p60: offRoadPricing.quad220cc.singleOpen60m,
+                    label: '250cc Single Quad Bike — Open Lahbab Red Dunes',
+                    p30: offRoadPricing.quad250cc.singleOpen30m,
+                    p60: offRoadPricing.quad250cc.singleOpen60m,
                   },
                   {
                     engine: '350cc' as const,
-                    terrain: 'open_desert' as const,
-                    rider: 'single' as const,
-                    label: '350cc Sport Quad Bike — Open Red Dunes',
-                    p30: offRoadPricing.quad350cc.singleOpen30m,
-                    p60: offRoadPricing.quad350cc.singleOpen60m,
+                    terrain: 'inside_circle' as const,
+                    rider: 'double' as const,
+                    label: '350cc Double Quad Bike — Inside Circle Track',
+                    p30: offRoadPricing.quad350cc.doubleInside30m,
+                    p60: offRoadPricing.quad350cc.doubleInside60m,
                   },
                   {
                     engine: '350cc' as const,
                     terrain: 'open_desert' as const,
                     rider: 'double' as const,
-                    label: '350cc Double-Seater — Open Red Dunes',
+                    label: '350cc Double Quad Bike — Open Red Dunes',
                     p30: offRoadPricing.quad350cc.doubleOpen30m,
                     p60: offRoadPricing.quad350cc.doubleOpen60m,
                   },

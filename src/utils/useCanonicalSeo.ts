@@ -59,10 +59,10 @@ export const CANONICAL_ROUTES: Record<string, RouteMetadata> = {
   },
   '/quad-biking-dubai': {
     canonicalPath: '/quad-biking-dubai',
-    title: 'Quad Biking Dubai from AED 120 | 220cc & 350cc ATV Rental',
+    title: 'Quad Biking Dubai from AED 120 | 250cc Single & 350cc Double',
     description:
-      'Ride 220cc & 350cc quad bikes in Dubai Lahbab red dunes. Open desert tracks, safety gear, marshal escort & optional private 4x4 transfer. Pay on arrival.',
-    h1: 'Quad Biking Dubai — 220cc & 350cc Quad Bikes',
+      'Ride 250cc Single & 350cc Double quad bikes in Dubai Lahbab red dunes. Open desert tracks, safety gear, marshal escort & optional private 4x4 transfer. Pay on arrival.',
+    h1: 'Quad Biking Dubai — 250cc Single & 350cc Double Quad Bikes',
     subtitle:
       'Ride single or double quad bikes across open Lahbab desert dunes or guided circle tracks from AED 120. Safety gear & convoy marshal included.',
   },

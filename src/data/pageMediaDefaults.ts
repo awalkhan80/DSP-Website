@@ -456,5 +456,15 @@ export function sanitizeExperiences(experiences: Experience[]): Experience[] {
 }
 
 export function sanitizeOffRoadPricing<T>(pricing: T): T {
-  return scrubLegacyNaming(pricing);
+  const clean = scrubLegacyNaming(pricing) as Record<string, unknown> | null;
+  if (!clean || typeof clean !== 'object') return clean as T;
+  // Owner spec (25 Dec 2026): Single quad = 250cc, Double quad = 350cc;
+  // Can-Am = AED 1,000 (30 min) / AED 1,500 (1 hour). Migrate the legacy
+  // quad220cc key and stop stale CMS state resurrecting old Can-Am prices.
+  const { quad220cc, ...rest } = clean as Record<string, unknown> & { quad220cc?: unknown };
+  return {
+    ...rest,
+    ...(quad220cc && !rest.quad250cc ? { quad250cc: quad220cc } : {}),
+    buggyCanAm: { twoSeater30m: 1000, twoSeater60m: 1500, fourSeater30m: 1000, fourSeater60m: 1500 },
+  } as T;
 }

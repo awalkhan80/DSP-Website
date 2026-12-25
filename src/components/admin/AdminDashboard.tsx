@@ -116,8 +116,8 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
   }, [offRoadPricing]);
 
   const handleUpdateQuadTier = (
-    tierKey: 'quad220cc' | 'quad350cc',
-    field: keyof OffRoadPricingConfig['quad220cc'],
+    tierKey: 'quad250cc' | 'quad350cc',
+    field: keyof OffRoadPricingConfig['quad250cc'],
     value: number
   ) => {
     const updated: OffRoadPricingConfig = {
@@ -2374,7 +2374,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                 </div>
               </div>
 
-              {/* Section 1: Quad Bikes (220cc & 350cc) */}
+              {/* Section 1: Quad Bikes (250cc Single & 350cc Double) */}
               <div className="space-y-4">
                 <div className="flex items-center gap-2 border-b border-[#2E2820] pb-2">
                   <MaterialIcon name="two_wheeler" className="text-[#C9A24B]" />
@@ -2383,14 +2383,14 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                 </div>
 
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                  {/* 220cc Standard Quad Bike */}
+                  {/* 250cc Single Quad Bike */}
                   <div className="bg-[#1B1712] rounded-xl border border-[#2E2820] p-5 shadow-xs flex flex-col gap-4">
                     <div className="flex items-center justify-between pb-3 border-b border-[#2E2820]">
                       <div className="flex items-center gap-2">
                         <span className="px-2 py-0.5 rounded bg-[#241E16] text-[#D9BC72] text-xs font-bold">250 CC</span>
-                        <h5 className="font-bold text-sm text-[#EDE6DA]">250 CC Quad Bike Standard</h5>
+                        <h5 className="font-bold text-sm text-[#EDE6DA]">250 CC Single Quad Bike</h5>
                       </div>
-                      <span className="text-[11px] text-[#B8AB98] font-medium">Automatic • Single &amp; Double</span>
+                      <span className="text-[11px] text-[#B8AB98] font-medium">Automatic • Single Rider</span>
                     </div>
 
                     {/* Inside Circle Track Rates */}
@@ -2408,8 +2408,8 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                           <label className="text-[10px] font-bold text-[#B8AB98] block">Single 30m (AED)</label>
                           <input
                             type="number"
-                            value={localOffRoadPricing.quad220cc.singleInside30m}
-                            onChange={(e) => handleUpdateQuadTier('quad220cc', 'singleInside30m', Number(e.target.value) || 0)}
+                            value={localOffRoadPricing.quad250cc.singleInside30m}
+                            onChange={(e) => handleUpdateQuadTier('quad250cc', 'singleInside30m', Number(e.target.value) || 0)}
                             className="w-full mt-1 px-2.5 py-1.5 rounded-lg bg-[#1B1712] border border-[#2E2820] text-xs font-bold text-[#EDE6DA]"
                           />
                         </div>
@@ -2417,8 +2417,8 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                           <label className="text-[10px] font-bold text-[#B8AB98] block">Single 60m (AED)</label>
                           <input
                             type="number"
-                            value={localOffRoadPricing.quad220cc.singleInside60m}
-                            onChange={(e) => handleUpdateQuadTier('quad220cc', 'singleInside60m', Number(e.target.value) || 0)}
+                            value={localOffRoadPricing.quad250cc.singleInside60m}
+                            onChange={(e) => handleUpdateQuadTier('quad250cc', 'singleInside60m', Number(e.target.value) || 0)}
                             className="w-full mt-1 px-2.5 py-1.5 rounded-lg bg-[#1B1712] border border-[#2E2820] text-xs font-bold text-[#EDE6DA]"
                           />
                         </div>
@@ -2426,8 +2426,8 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                           <label className="text-[10px] font-bold text-[#B8AB98] block">Double 30m (AED)</label>
                           <input
                             type="number"
-                            value={localOffRoadPricing.quad220cc.doubleInside30m}
-                            onChange={(e) => handleUpdateQuadTier('quad220cc', 'doubleInside30m', Number(e.target.value) || 0)}
+                            value={localOffRoadPricing.quad250cc.doubleInside30m}
+                            onChange={(e) => handleUpdateQuadTier('quad250cc', 'doubleInside30m', Number(e.target.value) || 0)}
                             className="w-full mt-1 px-2.5 py-1.5 rounded-lg bg-[#1B1712] border border-[#2E2820] text-xs font-bold text-[#EDE6DA]"
                           />
                         </div>
@@ -2435,8 +2435,8 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                           <label className="text-[10px] font-bold text-[#B8AB98] block">Double 60m (AED)</label>
                           <input
                             type="number"
-                            value={localOffRoadPricing.quad220cc.doubleInside60m}
-                            onChange={(e) => handleUpdateQuadTier('quad220cc', 'doubleInside60m', Number(e.target.value) || 0)}
+                            value={localOffRoadPricing.quad250cc.doubleInside60m}
+                            onChange={(e) => handleUpdateQuadTier('quad250cc', 'doubleInside60m', Number(e.target.value) || 0)}
                             className="w-full mt-1 px-2.5 py-1.5 rounded-lg bg-[#1B1712] border border-[#2E2820] text-xs font-bold text-[#EDE6DA]"
                           />
                         </div>
@@ -2458,8 +2458,8 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                           <label className="text-[10px] font-bold text-[#B8AB98] block">Single 30m (AED)</label>
                           <input
                             type="number"
-                            value={localOffRoadPricing.quad220cc.singleOpen30m}
-                            onChange={(e) => handleUpdateQuadTier('quad220cc', 'singleOpen30m', Number(e.target.value) || 0)}
+                            value={localOffRoadPricing.quad250cc.singleOpen30m}
+                            onChange={(e) => handleUpdateQuadTier('quad250cc', 'singleOpen30m', Number(e.target.value) || 0)}
                             className="w-full mt-1 px-2.5 py-1.5 rounded-lg bg-[#1B1712] border border-[#2E2820] text-xs font-bold text-[#EDE6DA]"
                           />
                         </div>
@@ -2467,8 +2467,8 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                           <label className="text-[10px] font-bold text-[#B8AB98] block">Single 60m (AED)</label>
                           <input
                             type="number"
-                            value={localOffRoadPricing.quad220cc.singleOpen60m}
-                            onChange={(e) => handleUpdateQuadTier('quad220cc', 'singleOpen60m', Number(e.target.value) || 0)}
+                            value={localOffRoadPricing.quad250cc.singleOpen60m}
+                            onChange={(e) => handleUpdateQuadTier('quad250cc', 'singleOpen60m', Number(e.target.value) || 0)}
                             className="w-full mt-1 px-2.5 py-1.5 rounded-lg bg-[#1B1712] border border-[#2E2820] text-xs font-bold text-[#EDE6DA]"
                           />
                         </div>
@@ -2476,8 +2476,8 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                           <label className="text-[10px] font-bold text-[#B8AB98] block">Double 30m (AED)</label>
                           <input
                             type="number"
-                            value={localOffRoadPricing.quad220cc.doubleOpen30m}
-                            onChange={(e) => handleUpdateQuadTier('quad220cc', 'doubleOpen30m', Number(e.target.value) || 0)}
+                            value={localOffRoadPricing.quad250cc.doubleOpen30m}
+                            onChange={(e) => handleUpdateQuadTier('quad250cc', 'doubleOpen30m', Number(e.target.value) || 0)}
                             className="w-full mt-1 px-2.5 py-1.5 rounded-lg bg-[#1B1712] border border-[#2E2820] text-xs font-bold text-[#EDE6DA]"
                           />
                         </div>
@@ -2485,8 +2485,8 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                           <label className="text-[10px] font-bold text-[#B8AB98] block">Double 60m (AED)</label>
                           <input
                             type="number"
-                            value={localOffRoadPricing.quad220cc.doubleOpen60m}
-                            onChange={(e) => handleUpdateQuadTier('quad220cc', 'doubleOpen60m', Number(e.target.value) || 0)}
+                            value={localOffRoadPricing.quad250cc.doubleOpen60m}
+                            onChange={(e) => handleUpdateQuadTier('quad250cc', 'doubleOpen60m', Number(e.target.value) || 0)}
                             className="w-full mt-1 px-2.5 py-1.5 rounded-lg bg-[#1B1712] border border-[#2E2820] text-xs font-bold text-[#EDE6DA]"
                           />
                         </div>
@@ -2494,14 +2494,14 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                     </div>
                   </div>
 
-                  {/* 350cc High Dunes Beast */}
+                  {/* 350cc Double Quad Bike */}
                   <div className="bg-[#1B1712] rounded-xl border border-[#2E2820] p-5 shadow-xs flex flex-col gap-4">
                     <div className="flex items-center justify-between pb-3 border-b border-[#2E2820]">
                       <div className="flex items-center gap-2">
                         <span className="px-2 py-0.5 rounded bg-[#2A2118] text-[#D9BC72] text-xs font-bold">350 CC</span>
-                        <h5 className="font-bold text-sm text-[#EDE6DA]">350 CC Quad Bike High Dunes</h5>
+                        <h5 className="font-bold text-sm text-[#EDE6DA]">350 CC Double Quad Bike</h5>
                       </div>
-                      <span className="text-[11px] text-[#C9A24B] font-bold">High-Power • Single &amp; Double</span>
+                      <span className="text-[11px] text-[#C9A24B] font-bold">High-Power • Double (2 Riders)</span>
                     </div>
 
                     {/* Inside Circle Track Rates */}

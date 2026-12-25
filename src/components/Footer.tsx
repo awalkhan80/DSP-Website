@@ -159,7 +159,7 @@ export const Footer: React.FC<FooterProps> = ({
                       }}
                       className="hover:text-[#C9A24B] transition-colors cursor-pointer text-left"
                     >
-                      Quad Biking Dubai (220cc &amp; 350cc)
+                      Quad Biking Dubai (250cc Single &amp; 350cc Double)
                     </a>
                   </li>
                 </>
