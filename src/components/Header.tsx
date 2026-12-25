@@ -70,7 +70,7 @@ export const Header: React.FC<HeaderProps> = ({
               <span className="inline-block w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
               <span className="tracking-wide">
                 {cleanAnnouncement ||
-                  'Direct Tour Operator • Free Home & Hotel Pickup Across Dubai • Located at DAMAC XL Tower, Business Bay'}
+                  'Direct Tour Operator • Free Home & Hotel Pickup on Desert Safaris • Located at DAMAC XL Tower, Business Bay'}
               </span>
             </div>
             <div className="flex items-center gap-5">

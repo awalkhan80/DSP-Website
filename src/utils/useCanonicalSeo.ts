@@ -19,11 +19,11 @@ export const CANONICAL_ROUTES: Record<string, RouteMetadata> = {
       'Book Dubai New Year Eve 2027 Burj Khalifa fireworks dinner cruise on a luxury dhow. Lower Deck AED 900 & Upper Deck AED 1,500 with 5-star buffet & waterfront views.',
     h1: "Dubai New Year's Eve 2027 Burj Khalifa Fireworks Dinner Cruise",
     subtitle:
-      'Ring in New Year 2027 with front-row waterfront views of the iconic Burj Khalifa midnight fireworks aboard our luxury dhow dinner cruise. Lower Deck AED 900 and Upper Deck AED 1,500.',
+      'Ring in New Year 2027 aboard a Deira Creek dhow dinner cruise sailing to the Burj Khalifa fireworks viewing area (view not guaranteed). Meeting point only, no hotel pickup. Lower Deck AED 900 and Upper Deck AED 1,500.',
   },
   '/': {
     canonicalPath: '/',
-    title: 'Dubai Desert Safari, Buggy & Quad Tours | The Phoenix',
+    title: 'Dubai Desert Safari from AED 120 · Pay on Arrival | The Phoenix',
     description:
       'Book Dubai desert safaris from AED 120. Lahbab red dune bashing, Can-Am buggies, quad biking, 5-star BBQ camp & free hotel pickup. Pay on arrival.',
     h1: 'The dunes by day. Dinner under the stars.',
@@ -32,43 +32,43 @@ export const CANONICAL_ROUTES: Record<string, RouteMetadata> = {
   },
   '/evening-desert-safari': {
     canonicalPath: '/evening-desert-safari',
-    title: 'Evening Desert Safari Dubai | Red Dunes & BBQ Dinner',
+    title: 'Evening Desert Safari Dubai from AED 120 | BBQ Dinner',
     description:
-      'Book Dubai evening desert safari from AED 120. Includes 45-min Lahbab red dune bashing, camel rides, sandboarding & live BBQ buffet.',
+      'Book Dubai evening desert safari from AED 120. Includes 45-min Lahbab red dune bashing, camel rides, sandboarding & live BBQ buffet. Pay on arrival.',
     h1: 'Evening Desert Safari Dubai — Lahbab Red Dunes & BBQ',
     subtitle:
       'Experience 45 minutes of thrilling Red Dune bashing in Toyota Land Cruisers, camel rides, sandboarding, Tanoura & fire shows, and a 5-star live BBQ buffet from AED 120.',
   },
   '/dune-buggy-dubai': {
     canonicalPath: '/dune-buggy-dubai',
-    title: 'Can-Am & Polaris Dune Buggy Rental Dubai | 1000cc Turbo',
+    title: 'Dune Buggy Rental Dubai from AED 600 | Can-Am & Polaris',
     description:
-      'Self-drive 1000cc turbo Can-Am Maverick X3 & Polaris RZR buggies in Dubai Red Dunes. No license needed. Safety gear & desert marshal escort included.',
+      'Self-drive 1000cc turbo Can-Am Maverick X3 & Polaris RZR buggies in Dubai Red Dunes. No license needed. Safety gear & desert marshal escort included. Pay on arrival.',
     h1: 'Can-Am Maverick X3 & Polaris Dune Buggy Rental Dubai',
     subtitle:
       'Self-drive 1000cc turbo 2-seater and 4-seater buggies across open Lahbab red dunes. No driving license required — helmets, goggles & lead marshal included.',
   },
   '/quad-biking-dubai': {
     canonicalPath: '/quad-biking-dubai',
-    title: 'Quad Biking Dubai (250cc & 350cc) | Desert ATV Rental',
+    title: 'Quad Biking Dubai from AED 120 | 220cc & 350cc ATV Rental',
     description:
-      'Ride 250cc & 350cc Raptor quad bikes in Dubai Lahbab red dunes. Open desert tracks, safety gear, marshal escort & optional private 4x4 transfer.',
+      'Ride 220cc & 350cc Raptor quad bikes in Dubai Lahbab red dunes. Open desert tracks, safety gear, marshal escort & optional private 4x4 transfer. Pay on arrival.',
     h1: 'Quad Biking Dubai — 220cc & 350cc Yamaha Raptor ATVs',
     subtitle:
       'Ride single or double quad bikes across open Lahbab desert dunes or guided circle tracks from AED 120. Safety gear & convoy marshal included.',
   },
   '/private-vip-safari': {
     canonicalPath: '/private-vip-safari',
-    title: 'Private VIP Desert Safari Dubai | Land Cruiser 300',
+    title: 'Private VIP Desert Safari Dubai | AED 850 Flat, up to 6 Guests',
     description:
-      'Exclusive private VIP desert safari for up to 6 guests at AED 850 flat rate. Dedicated 4x4 vehicle, VIP majlis table service & live BBQ buffet.',
+      'Exclusive private VIP desert safari for up to 6 guests at AED 850 flat rate. Dedicated 4x4 vehicle, VIP majlis table service & live BBQ buffet. Pay on arrival.',
     h1: 'Private VIP Desert Safari Dubai — Land Cruiser 300 Convoy',
     subtitle:
       'Reserved private 4x4 pickup for up to 6 guests at AED 850 flat per vehicle with custom departure timing, falcon encounter & VIP table dining.',
   },
   '/abu-dhabi-city-tour-ferrari-world': {
     canonicalPath: '/abu-dhabi-city-tour-ferrari-world',
-    title: 'Abu Dhabi City Tour & Sheikh Zayed Grand Mosque | Dubai',
+    title: 'Abu Dhabi City Tour from Dubai from AED 150 | Grand Mosque',
     description:
       'Full-day Abu Dhabi sightseeing tour from Dubai with Sheikh Zayed Grand Mosque, Emirates Palace stop, Corniche & optional Ferrari World tickets.',
     h1: 'Abu Dhabi City Tour & Sheikh Zayed Grand Mosque From Dubai',
@@ -86,7 +86,7 @@ export const CANONICAL_ROUTES: Record<string, RouteMetadata> = {
   },
   '/alexandra-dhow-cruise-dubai-marina': {
     canonicalPath: '/alexandra-dhow-cruise-dubai-marina',
-    title: 'Alexandra Dhow Cruise Dubai Marina | 5-Star Dinner',
+    title: 'Dubai Marina Dhow Cruise from AED 110 | 5-Star Dinner',
     description:
       '2-hour luxury wooden dhow dinner cruise in Dubai Marina & Ain Dubai with 5-star international buffet, live entertainment, and upper deck views.',
     h1: 'Dubai Marina Luxury Dhow Dinner Cruise — Ain Dubai Views',
@@ -191,7 +191,9 @@ export const ALIAS_TO_CANONICAL_PATH: Record<string, string> = {
   '/articles': '/faq',
   '/blog/desert-safari-dubai-adventure': '/evening-desert-safari',
   '/blog/desert-safari-location-dubai': '/evening-desert-safari',
+  '/tourdetail': '/',
   '/tourdetail/standard-desert-safari-(bus-pickup)': '/evening-desert-safari',
+  '/full-day-dubai-city-tour': '/abu-dhabi-city-tour-ferrari-world',
   '/nye-cruise': '/nye-burj-khalifa-fireworks-dinner-cruise',
   '/new-years-eve-cruise': '/nye-burj-khalifa-fireworks-dinner-cruise',
   '/new-year-eve-cruise': '/nye-burj-khalifa-fireworks-dinner-cruise',
