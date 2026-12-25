@@ -106,15 +106,15 @@ export const EXPERIENCES: Experience[] = [
       'Live Tanoura Show & Festive NYE Music Onboard',
       'Direct Boarding at Deira Creek (Baniyas Road Pier)'
     ],
-    departureTime: '08:30 PM Boarding • 09:00 PM Sailing',
+    departureTime: 'Arrive 09:15 PM • Sails 10:00 PM Sharp',
     returnTime: '01:00 AM - 01:30 AM',
     hotelPickup: false,
     pickupNotes: 'Direct Pier Boarding at Deira Creek Waterfront (Baniyas Road, opposite Deira Twin Towers)',
     featured: true,
     vehicleType: 'Traditional Wooden Arabian Dhow (Deira Creek)',
     itinerary: [
-      { time: '08:00 PM - 08:45 PM', title: 'Red Carpet Boarding at Deira Creek Pier', description: 'Check in directly at our traditional wooden dhow moored along Baniyas Road waterfront on Deira Creek (opposite Deira Twin Towers). Enjoy welcome drinks, Arabic coffee (Gahwa), and fresh dates.' },
-      { time: '09:00 PM - 11:30 PM', title: 'Deira Creek Departure & 5-Star Gala Buffet', description: 'Cruise peacefully through historic Deira Creek passing Old Souk, heritage abras, and illuminated bridges while savoring a lavish international buffet dinner, live BBQ grill, and Tanoura dance show.' },
+      { time: '09:15 PM', title: 'Check-In at Deira Creek Pier Meeting Point', description: 'Arrive by 9:15 PM and check in directly at our traditional wooden dhow moored along Baniyas Road waterfront on Deira Creek (opposite Deira Twin Towers). Enjoy welcome drinks, Arabic coffee (Gahwa), and fresh dates.' },
+      { time: '10:00 PM Sharp - 11:30 PM', title: 'Deira Creek Departure & 5-Star Gala Buffet', description: 'Cruise peacefully through historic Deira Creek passing Old Souk, heritage abras, and illuminated bridges while savoring a lavish international buffet dinner, live BBQ grill, and Tanoura dance show.' },
       { time: '11:45 PM - 12:15 AM', title: 'Midnight Countdown & Burj Khalifa Fireworks View', description: 'Gather on the open-air upper deck or window-lined lower deck as the dhow sails to the fireworks viewing area for the Burj Khalifa and Dubai skyline New Year 2027 fireworks (exact view not guaranteed) with a celebratory non-alcoholic sparkling toast.' },
       { time: '01:00 AM - 01:30 AM', title: 'Deira Creek Return Docking', description: 'Celebrate the first hour of 2027 on board before seamless disembarkation back at Deira Creek Pier (Baniyas Road).' }
     ]
