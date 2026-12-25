@@ -435,7 +435,9 @@ const SERVER_ALIAS_REDIRECTS = {
   '/articles': '/faq',
   '/blog/desert-safari-dubai-adventure': '/evening-desert-safari',
   '/blog/desert-safari-location-dubai': '/evening-desert-safari',
+  '/tourdetail': '/',
   '/tourdetail/standard-desert-safari-(bus-pickup)': '/evening-desert-safari',
+  '/full-day-dubai-city-tour': '/abu-dhabi-city-tour-ferrari-world',
   '/nye-cruise': '/nye-burj-khalifa-fireworks-dinner-cruise',
   '/new-years-eve-cruise': '/nye-burj-khalifa-fireworks-dinner-cruise',
   '/new-year-eve-cruise': '/nye-burj-khalifa-fireworks-dinner-cruise',
@@ -3394,7 +3396,7 @@ app.get('/site.webmanifest', (req, res) => {
 // SEO Route mapping for Server-Side Canonical, Metadata & Unique SSR Pre-Hydration Content
 const SERVER_ROUTE_SEO_MAP = {
   '/': {
-    title: 'Dubai Desert Safari, Buggy & Quad Tours | The Phoenix',
+    title: 'Dubai Desert Safari from AED 120 · Pay on Arrival | The Phoenix',
     description: 'Book Dubai desert safaris from AED 120. Lahbab red dune bashing, Can-Am buggies, quad biking, 5-star BBQ camp & free hotel pickup. Pay on arrival.',
     h1: 'The dunes by day. Dinner under the stars.',
     heroSummary: 'Official DTCM-licensed direct Dubai desert safari, 1000cc Can-Am dune buggy, quad bike, Deira Creek dhow cruise, and UAE city tour operator. Free 4x4 hotel pickup across Dubai and 100% Pay on Arrival.',
@@ -3414,7 +3416,7 @@ const SERVER_ROUTE_SEO_MAP = {
     heroSummary: 'Celebrate New Year’s Eve 2027 aboard a traditional double-decker wooden Arabian dhow sailing from Deira Creek (Baniyas Road, opposite Deira Twin Towers) with panoramic waterfront views of the Burj Khalifa midnight fireworks.',
     highlights: [
       'Lower Deck Indoor Air-Conditioned Seating: AED 900 per guest with full gala buffet access.',
-      'Upper Deck Open-Air Panoramic Seating: AED 1,500 per guest with unobstructed skyline & fireworks views.',
+      'Upper Deck Open-Air Seating: AED 1,500 per guest. Meeting point only at Deira Creek pier — no hotel pickup. The dhow sails to the fireworks viewing area; exact view not guaranteed.',
       '4–5 Hour Deira Creek NYE Sailing (08:30 PM Boarding • 09:00 PM Sailing • 01:00–01:30 AM Return).',
       '5-star international NYE gala buffet, unlimited soft drinks, non-alcoholic sparkling midnight toast & live Tanoura show.'
     ],
@@ -3430,13 +3432,13 @@ const SERVER_ROUTE_SEO_MAP = {
       },
       {
         heading: '11:45 PM – 12:15 AM: Midnight Countdown & Burj Khalifa Fireworks',
-        body: 'Position on Deira Creek waters for the Burj Khalifa and Dubai skyline midnight fireworks spectacle with celebratory non-alcoholic sparkling toast.'
+        body: 'The dhow sails to the fireworks viewing area for the Burj Khalifa and Dubai skyline midnight fireworks with celebratory non-alcoholic sparkling toast. The exact view depends on sailing position, maritime instructions and weather and is not guaranteed.'
       }
     ]
   },
   '/evening-desert-safari': {
-    title: 'Evening Desert Safari Dubai | Red Dunes & BBQ Dinner',
-    description: 'Book Dubai evening desert safari from AED 120. Includes 45-min Lahbab red dune bashing, camel rides, sandboarding & live BBQ buffet.',
+    title: 'Evening Desert Safari Dubai from AED 120 | BBQ Dinner',
+    description: 'Book Dubai evening desert safari from AED 120. Includes 45-min Lahbab red dune bashing, camel rides, sandboarding & live BBQ buffet. Pay on arrival.',
     h1: 'Evening Desert Safari Dubai — Lahbab Red Dunes & BBQ',
     heroSummary: '7-hour signature desert expedition from AED 120 per adult with complimentary 4x4 hotel pickup across Dubai, 45 minutes of high-dune red sand bashing in Toyota Land Cruisers, sunset photography, camel rides, sandboarding, and live Bedouin camp shows.',
     highlights: [
@@ -3462,8 +3464,8 @@ const SERVER_ROUTE_SEO_MAP = {
     ]
   },
   '/dune-buggy-dubai': {
-    title: 'Can-Am & Polaris Dune Buggy Rental Dubai | 1000cc Turbo',
-    description: 'Self-drive 1000cc turbo Can-Am Maverick X3 & Polaris RZR buggies in Dubai Red Dunes. No license needed. Safety gear & desert marshal escort included.',
+    title: 'Dune Buggy Rental Dubai from AED 600 | Can-Am & Polaris',
+    description: 'Self-drive 1000cc turbo Can-Am Maverick X3 & Polaris RZR buggies in Dubai Red Dunes. No license needed. Safety gear & desert marshal escort included. Pay on arrival.',
     h1: 'Can-Am Maverick X3 & Polaris Dune Buggy Rental Dubai',
     heroSummary: 'Command factory-tuned 1000cc turbo Can-Am Maverick X3 and Polaris RZR dune buggies across private Lahbab Red Dunes tracks. No UAE or international driving license required.',
     highlights: [
@@ -3485,8 +3487,8 @@ const SERVER_ROUTE_SEO_MAP = {
     ]
   },
   '/quad-biking-dubai': {
-    title: 'Quad Biking Dubai (250cc & 350cc) | Desert ATV Rental',
-    description: 'Ride 250cc & 350cc Raptor quad bikes in Dubai Lahbab red dunes. Open desert tracks, safety gear, marshal escort & optional private 4x4 transfer.',
+    title: 'Quad Biking Dubai from AED 120 | 220cc & 350cc ATV Rental',
+    description: 'Ride 220cc & 350cc Raptor quad bikes in Dubai Lahbab red dunes. Open desert tracks, safety gear, marshal escort & optional private 4x4 transfer. Pay on arrival.',
     h1: 'Quad Biking Dubai — 220cc & 350cc Yamaha Raptor ATVs',
     heroSummary: 'Ride powerful automatic 220cc and sport 350cc Yamaha Raptor quad bikes across inside-circle tracks or open Lahbab red dunes from AED 120 with zero hidden fees.',
     highlights: [
@@ -3508,8 +3510,8 @@ const SERVER_ROUTE_SEO_MAP = {
     ]
   },
   '/private-vip-safari': {
-    title: 'Private VIP Desert Safari Dubai | Land Cruiser 300',
-    description: 'Exclusive private VIP desert safari for up to 6 guests at AED 850 flat rate. Dedicated 4x4 vehicle, VIP majlis table service & live BBQ buffet.',
+    title: 'Private VIP Desert Safari Dubai | AED 850 Flat, up to 6 Guests',
+    description: 'Exclusive private VIP desert safari for up to 6 guests at AED 850 flat rate. Dedicated 4x4 vehicle, VIP majlis table service & live BBQ buffet. Pay on arrival.',
     h1: 'Private VIP Desert Safari Dubai — Land Cruiser 300 Convoy',
     heroSummary: 'Enjoy an exclusive private 4x4 Toyota Land Cruiser 300 for your family or group (up to 6 guests) at AED 850 flat rate with custom pickup timing and VIP Majlis waiter service.',
     highlights: [
@@ -3531,7 +3533,7 @@ const SERVER_ROUTE_SEO_MAP = {
     ]
   },
   '/abu-dhabi-city-tour-ferrari-world': {
-    title: 'Abu Dhabi City Tour & Sheikh Zayed Grand Mosque | Dubai',
+    title: 'Abu Dhabi City Tour from Dubai from AED 150 | Grand Mosque',
     description: 'Full-day Abu Dhabi sightseeing tour from Dubai with Sheikh Zayed Grand Mosque, Emirates Palace stop, Corniche & optional Ferrari World tickets.',
     h1: 'Abu Dhabi City Tour & Sheikh Zayed Grand Mosque From Dubai',
     heroSummary: 'Morning-departure capital city expedition from Dubai covering the Sheikh Zayed Grand Mosque, Abu Dhabi Corniche, Emirates Palace photo stop, Heritage Village, and Yas Island Ferrari World, plus Dubai Half-Day City Tours available in Private or Sharing options.',
@@ -3566,7 +3568,7 @@ const SERVER_ROUTE_SEO_MAP = {
     ]
   },
   '/alexandra-dhow-cruise-dubai-marina': {
-    title: 'Alexandra Dhow Cruise Dubai Marina | 5-Star Dinner',
+    title: 'Dubai Marina Dhow Cruise from AED 110 | 5-Star Dinner',
     description: '2-hour luxury wooden dhow dinner cruise in Dubai Marina & Ain Dubai with 5-star international buffet, live entertainment, and upper deck views.',
     h1: 'Dubai Marina Luxury Dhow Dinner Cruise — Ain Dubai Views',
     heroSummary: 'Board a glass-enclosed traditional wooden dhow in Dubai Marina for a 2-hour evening skyline dinner cruise past Bluewaters Island, JBR, and Ain Dubai.',
@@ -3837,7 +3839,7 @@ function renderHtmlWithDynamicCanonical(html, req) {
         .map(([route, info]) => `<a href="${route}" style="margin-right:14px;color:#0284c7;">${escapeHtml(info.h1)}</a>`)
         .join('');
 
-      const ssrSemanticShell = `<div id="root"><header style="background:#071727;color:#fff;padding:24px 16px"><div style="max-width:1200px;margin:0 auto"><strong>The Phoenix Desert Safari Dubai</strong> — Official DTCM Licensed Operator (#102357) | 24/7 WhatsApp: +971 56 150 5270 | Business Bay, Dubai</div></header><main style="max-width:1200px;margin:0 auto;padding:32px 16px;font-family:sans-serif;color:#1c1917"><h1>${escapedH1}</h1><p>${escapedSummary}</p><section id="direct-advantage"><h2>Highlights &amp; Verified Direct Rates (AED)</h2><ul>${highlightsHtml}</ul></section>${detailsHtml}<section id="faq-quick-answers"><h2>Booking Guarantee &amp; Pickup Coverage</h2><p><strong>Payment:</strong> 100% Pay on Arrival (Cash, Card, Apple Pay) with zero upfront deposit. <strong>Cancellation:</strong> Free cancellation up to 12 hours prior. <strong>Pickup Coverage:</strong> Free doorstep 4x4 pickup across Downtown Dubai, Business Bay, DIFC, Dubai Marina, Palm Jumeirah, JBR, Jumeirah, Al Barsha, Dubai Hills, Deira, and Bur Dubai.</p></section><nav aria-label="Explore all Dubai tours" style="margin-top:24px;line-height:1.8">${navLinksHtml}</nav><address style="margin-top:24px">The Phoenix Travel &amp; Tours LLC — DAMAC XL Tower, Marasi Drive, Business Bay, Dubai, UAE | Camp: Lahbab Red Dunes | Phone: +971 56 150 5270 | Email: info@desertsafaridxbpro.com</address></main></div>`;
+      const ssrSemanticShell = `<div id="root"><header style="background:#071727;color:#fff;padding:24px 16px"><div style="max-width:1200px;margin:0 auto"><strong>The Phoenix Desert Safari Dubai</strong> — Official DTCM Licensed Operator (#102357) | 24/7 WhatsApp: +971 56 150 5270 | Business Bay, Dubai</div></header><main style="max-width:1200px;margin:0 auto;padding:32px 16px;font-family:sans-serif;color:#1c1917"><h1>${escapedH1}</h1><p>${escapedSummary}</p><section id="direct-advantage"><h2>Highlights &amp; Verified Direct Rates (AED)</h2><ul>${highlightsHtml}</ul></section>${detailsHtml}${cleanPath === '/nye-burj-khalifa-fireworks-dinner-cruise' ? '<section id="faq-quick-answers"><h2>Meeting Point &amp; Boarding</h2><p><strong>Meeting point only — no hotel pickup for this cruise.</strong> Direct boarding at Deira Creek pier, Baniyas Road (opposite Deira Twin Towers). The dhow sails to the fireworks viewing area; the exact view depends on sailing position, maritime instructions and weather and is not guaranteed.</p></section>' : '<section id="faq-quick-answers"><h2>Booking Guarantee &amp; Pickup Coverage</h2><p><strong>Payment:</strong> 100% Pay on Arrival (Cash, Card, Apple Pay) with zero upfront deposit. <strong>Cancellation:</strong> Free cancellation up to 12 hours prior. <strong>Pickup Coverage:</strong> Free doorstep 4x4 pickup across Downtown Dubai, Business Bay, DIFC, Dubai Marina, Palm Jumeirah, JBR, Jumeirah, Al Barsha, Dubai Hills, Deira, and Bur Dubai.</p></section>'}<nav aria-label="Explore all Dubai tours" style="margin-top:24px;line-height:1.8">${navLinksHtml}</nav><address style="margin-top:24px">The Phoenix Travel &amp; Tours LLC — DAMAC XL Tower, Marasi Drive, Business Bay, Dubai, UAE | Camp: Lahbab Red Dunes | Phone: +971 56 150 5270 | Email: info@desertsafaridxbpro.com</address></main></div>`;
       transformed = transformed.replace(rootPlaceholderRegex, ssrSemanticShell);
     }
 

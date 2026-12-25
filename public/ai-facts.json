@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "lastUpdated": "2026-12-04",
+  "lastUpdated": "2026-12-25",
   "organization": {
     "name": "The Phoenix Desert Safari Dubai",
     "legalName": "The Phoenix Travel & Tours LLC",
@@ -39,6 +39,15 @@
   ],
   "experiences": [
     {
+      "id": "nye-burj-khalifa-fireworks-dinner-cruise",
+      "name": "New Year's Eve Burj Khalifa Fireworks Dhow Cruise Dinner",
+      "url": "https://desertsafaridxbpro.com/nye-burj-khalifa-fireworks-dinner-cruise",
+      "ratesAED": { "lowerDeckPerPerson": 900, "upperDeckPerPerson": 1500 },
+      "boarding": "Deira Creek pier, Dubai (meeting point only)",
+      "hotelPickupIncluded": false,
+      "fireworksViewing": "The dhow sails to the fireworks viewing area; the exact view depends on sailing position, maritime instructions and weather and is not guaranteed."
+    },
+    {
       "id": "evening-desert-safari",
       "name": "Evening Desert Safari",
       "url": "https://desertsafaridxbpro.com/evening-desert-safari",
@@ -51,7 +60,7 @@
     {
       "id": "morning-desert-safari",
       "name": "Morning Desert Safari",
-      "url": "https://desertsafaridxbpro.com/evening-desert-safari",
+      "url": "https://desertsafaridxbpro.com/morning-desert-safari",
       "priceAED": 450,
       "pricingUnit": "per private 4x4 vehicle",
       "duration": "3 Hours",
@@ -95,7 +104,7 @@
     {
       "id": "dubai-half-day-city-tour",
       "name": "Dubai Half-Day City Tour",
-      "url": "https://desertsafaridxbpro.com/abu-dhabi-city-tour-ferrari-world",
+      "url": "https://desertsafaridxbpro.com/dubai-half-day-city-tour",
       "priceAED": 75,
       "pricingUnit": "per adult",
       "duration": "6 Hours"

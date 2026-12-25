@@ -342,14 +342,16 @@ const ROUTE_CONFIG: Record<string, RouteConfigSpec> = {
     editorialHeading: 'Ring In 2027 on Deira Creek With Waterfront Burj Khalifa Fireworks Views',
     editorialParagraphs: [
       'Celebrate New Year’s Eve 2027 away from Downtown road closures aboard a grand traditional wooden double-decker Arabian dhow departing directly from historic Deira Creek (Baniyas Road pier, opposite Deira Twin Towers).',
-      'Choose cozy indoor climate-controlled comfort on the Lower Deck (AED 900) or elevate your celebration onto the unobstructed open-air Upper Deck (AED 1,500). Enjoy a 5-star gala BBQ dinner buffet, unlimited soft drinks, live Tanoura performances, and a non-alcoholic sparkling midnight toast framed by the Burj Khalifa and Dubai skyline fireworks.',
+      'Choose cozy indoor climate-controlled comfort on the Lower Deck (AED 900) or elevate your celebration onto the open-air Upper Deck (AED 1,500). Enjoy a 5-star gala BBQ dinner buffet, unlimited soft drinks, live Tanoura performances, and a non-alcoholic sparkling midnight toast. The dhow sails to the fireworks viewing area; the exact view depends on sailing position, maritime instructions and weather and is not guaranteed.',
     ],
     practicalSpecs: [
       { label: 'Lower Deck (AC)', value: 'AED 900 / Guest' },
       { label: 'Upper Deck (Open)', value: 'AED 1,500 / Guest' },
       { label: 'Boarding Pier', value: 'Deira Creek (Opp. Twin Towers)' },
       { label: 'Departure Time', value: '08:30 PM Boarding • 09:00 PM Sail' },
-      { label: 'Fireworks View', value: 'Burj Khalifa Midnight Countdown' },
+      { label: 'Meeting Point', value: 'Deira Creek Pier, Baniyas Road (Opp. Twin Towers)' },
+      { label: 'Hotel Pickup', value: 'Not included — meeting point only' },
+      { label: 'Fireworks View', value: 'Sails to viewing area; view not guaranteed' },
       { label: 'Return Docking', value: '01:00 AM – 01:30 AM (Jan 1)' },
     ],
     relatedRoutes: ['/alexandra-dhow-cruise-dubai-marina', '/burj-khalifa-tickets', '/evening-desert-safari', '/faq'],
@@ -362,7 +364,12 @@ const ROUTE_CONFIG: Record<string, RouteConfigSpec> = {
       {
         question: 'Where do guests board the New Year Eve Burj Khalifa Fireworks Dhow Cruise?',
         answer:
-          'Direct boarding takes place at our Deira Creek waterfront pier on Baniyas Road (opposite Deira Twin Towers), accessible easily via Union / Baniyas Square Metro stations or taxi before New Year road closures.',
+          'Meeting point only — there is no hotel pickup for this cruise. Direct boarding takes place at our Deira Creek waterfront pier on Baniyas Road (opposite Deira Twin Towers), accessible easily via Union / Baniyas Square Metro stations or taxi before New Year road closures.',
+      },
+      {
+        question: 'Is the Burj Khalifa fireworks view guaranteed from the dhow?',
+        answer:
+          'The dhow sails to the fireworks viewing area; the exact view depends on sailing position, maritime instructions and weather and is not guaranteed.',
       },
     ],
   },
@@ -856,7 +863,7 @@ export const CanonicalRouteView: React.FC<CanonicalRouteViewProps> = ({
                 <div className="p-5 rounded-xl bg-amber-500/10 border border-amber-400/50 space-y-2">
                   <h3 className="text-lg font-serif font-bold text-amber-200">Upper Deck Panoramic Open-Air</h3>
                   <p className="text-2xl font-bold text-amber-200">{formatPrice(1500)} <span className="text-xs font-normal text-amber-100">(AED 1,500 / Guest)</span></p>
-                  <p className="text-xs text-amber-100">Prime open-air rooftop seating for unobstructed Burj Khalifa midnight fireworks &amp; Deira Creek skyline views.</p>
+                  <p className="text-xs text-amber-100">Open-air rooftop seating as the dhow sails to the fireworks viewing area; exact view not guaranteed.</p>
                 </div>
               </div>
             </div>

@@ -43,7 +43,7 @@ export const NewYearsEveSection: React.FC<NewYearsEveSectionProps> = ({
             {nyeTour.title}
           </h2>
           <p className="text-sm sm:text-base text-[#CFC4B2] leading-relaxed">
-            Ring in 2027 with front-row waterfront views of the world-famous Burj Khalifa midnight fireworks.
+            Ring in 2027 aboard a Deira Creek dhow sailing to the Burj Khalifa fireworks viewing area. The dhow sails to the fireworks viewing area; the exact view depends on sailing position, maritime instructions and weather and is not guaranteed.
             Choose between Lower Deck and Upper Deck dining experiences.
           </p>
         </div>
@@ -111,7 +111,7 @@ export const NewYearsEveSection: React.FC<NewYearsEveSectionProps> = ({
                     <span className="text-2xl font-bold font-serif text-amber-200">{formatPrice(1500)}</span>
                     <span className="text-[11px] text-amber-200">(AED 1,500)</span>
                   </div>
-                  <span className="text-[11px] text-amber-100">Best panoramic views &amp; starlit open-air countdown</span>
+                  <span className="text-[11px] text-amber-100">Open-air top deck &amp; starlit countdown</span>
                 </div>
               </div>
 
@@ -124,6 +124,9 @@ export const NewYearsEveSection: React.FC<NewYearsEveSectionProps> = ({
                   </div>
                 ))}
               </div>
+              <p className="text-xs text-amber-200 pt-1">
+                Meeting point only — direct boarding at Deira Creek pier (Baniyas Road, opposite Deira Twin Towers). No hotel pickup for this cruise.
+              </p>
             </div>
 
             {/* Action Buttons */}
