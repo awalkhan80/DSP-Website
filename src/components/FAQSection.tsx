@@ -18,13 +18,13 @@ export const FAQ_DATA: FAQItem[] = [
     category: 'booking',
     question: 'How much does a Dubai desert safari cost in 2026?',
     answer:
-      'Desert safari prices in Dubai vary by package tier. At The Phoenix Desert Safari (direct Business Bay operator), standard Evening Desert Safaris start at AED 120 per adult (approx. $33 USD) including 4x4 hotel pickup and dinner buffet. Morning Desert Safaris start from AED 450 per vehicle, and exclusive Private VIP Desert Safaris in a dedicated Land Cruiser 300 Series start at AED 850 per vehicle (up to 6 guests). We do not require upfront deposits—you can pay directly upon hotel pickup via cash or card.',
+      'Desert safari prices in Dubai vary by package tier. At The Phoenix Desert Safari (direct Business Bay operator), Evening Desert Safari has two camp options: Standard camp AED 120 per person and Premium camp AED 230 per person (sharing car), both including 4x4 hotel pickup and dinner. Morning Desert Safaris start from AED 450 per vehicle. We do not require upfront deposits—you can pay directly upon hotel pickup via cash or card.',
   },
   {
     category: 'dune-buggy',
     question: 'Do I need an international driving license to drive a dune buggy or quad bike in Dubai?',
     answer:
-      'No driving license is required. Self-drive dune buggies (such as our 1000cc Can-Am Maverick X3 Turbo) and quad bikes (220cc to 700cc Raptor ATVs) are operated off-road in designated desert tracks and open dunes. Our certified marshals provide a comprehensive 15-minute safety briefing, helmets, and goggles, and an escort marshal car leads your convoy to ensure safe, thrilling navigation across the Lahbab red dunes.',
+      'No driving license is required. Self-drive dune buggies (such as our 1000cc Can-Am Maverick X3 Turbo) and quad bikes (220cc to 700cc Quad Bikes) are operated off-road in designated desert tracks and open dunes. Our certified marshals provide a comprehensive 15-minute safety briefing, helmets, and goggles, and an escort marshal car leads your convoy to ensure safe, thrilling navigation across the Lahbab red dunes.',
   },
   {
     category: 'dress-code',
@@ -117,7 +117,7 @@ export const FAQSection: React.FC = () => {
             </span>
             <p className="text-sm font-serif font-bold text-[#EDE6DA] mt-0.5">No License Needed</p>
             <p className="text-xs text-[#B8AB98] mt-1">
-              Self-drive 1000cc Can-Am buggies &amp; Raptor ATVs run on off-road tracks with marshals.
+              Self-drive 1000cc Can-Am buggies &amp; Quad Bikes run on off-road tracks with marshals.
             </p>
           </div>
           <div className="bg-[#1B1712] border border-[#3A3122]/80 rounded-xl p-3.5 shadow-2xs">

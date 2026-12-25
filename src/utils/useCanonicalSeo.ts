@@ -10,7 +10,7 @@ export interface RouteMetadata {
   subtitle: string;
 }
 
-// Authoritative 12 canonical indexable routes matching sitemap.xml 1:1
+// Authoritative canonical indexable routes matching sitemap.xml 1:1
 export const CANONICAL_ROUTES: Record<string, RouteMetadata> = {
   '/nye-burj-khalifa-fireworks-dinner-cruise': {
     canonicalPath: '/nye-burj-khalifa-fireworks-dinner-cruise',
@@ -52,19 +52,10 @@ export const CANONICAL_ROUTES: Record<string, RouteMetadata> = {
     canonicalPath: '/quad-biking-dubai',
     title: 'Quad Biking Dubai from AED 120 | 220cc & 350cc ATV Rental',
     description:
-      'Ride 220cc & 350cc Raptor quad bikes in Dubai Lahbab red dunes. Open desert tracks, safety gear, marshal escort & optional private 4x4 transfer. Pay on arrival.',
-    h1: 'Quad Biking Dubai — 220cc & 350cc Yamaha Raptor ATVs',
+      'Ride 220cc & 350cc quad bikes in Dubai Lahbab red dunes. Open desert tracks, safety gear, marshal escort & optional private 4x4 transfer. Pay on arrival.',
+    h1: 'Quad Biking Dubai — 220cc & 350cc Quad Bikes',
     subtitle:
       'Ride single or double quad bikes across open Lahbab desert dunes or guided circle tracks from AED 120. Safety gear & convoy marshal included.',
-  },
-  '/private-vip-safari': {
-    canonicalPath: '/private-vip-safari',
-    title: 'Private VIP Desert Safari Dubai | AED 850 Flat, up to 6 Guests',
-    description:
-      'Exclusive private VIP desert safari for up to 6 guests at AED 850 flat rate. Dedicated 4x4 vehicle, VIP majlis table service & live BBQ buffet. Pay on arrival.',
-    h1: 'Private VIP Desert Safari Dubai — Land Cruiser 300 Convoy',
-    subtitle:
-      'Reserved private 4x4 pickup for up to 6 guests at AED 850 flat per vehicle with custom departure timing, falcon encounter & VIP table dining.',
   },
   '/abu-dhabi-city-tour-ferrari-world': {
     canonicalPath: '/abu-dhabi-city-tour-ferrari-world',
@@ -163,8 +154,9 @@ export const ALIAS_TO_CANONICAL_PATH: Record<string, string> = {
   '/quad-bike-atv-rental': '/quad-biking-dubai',
   '/quad-bike-dubai': '/quad-biking-dubai',
   '/quad': '/quad-biking-dubai',
-  '/vip-desert-safari': '/private-vip-safari',
-  '/private-desert-safari': '/private-vip-safari',
+  '/vip-desert-safari': '/evening-desert-safari',
+  '/private-vip-safari': '/evening-desert-safari',
+  '/private-desert-safari': '/evening-desert-safari',
   '/dubai-half-day-city-tour': '/abu-dhabi-city-tour-ferrari-world',
   '/abu-dhabi-tour-from-dubai': '/abu-dhabi-city-tour-ferrari-world',
   '/abu-dhabi-city-tour': '/abu-dhabi-city-tour-ferrari-world',
@@ -212,7 +204,7 @@ export function resolveLegacyAliasPath(normalizedPath: string): string {
   ) {
     if (normalizedPath.includes('buggy')) return '/dune-buggy-dubai';
     if (normalizedPath.includes('quad') || normalizedPath.includes('atv')) return '/quad-biking-dubai';
-    if (normalizedPath.includes('vip') || normalizedPath.includes('private')) return '/private-vip-safari';
+    if (normalizedPath.includes('vip') || normalizedPath.includes('private')) return '/evening-desert-safari';
     if (normalizedPath.includes('abu-dhabi') || normalizedPath.includes('mosque') || normalizedPath.includes('ferrari')) {
       return '/abu-dhabi-city-tour-ferrari-world';
     }
@@ -238,7 +230,7 @@ export function resolveLegacyAliasPath(normalizedPath: string): string {
   if (normalizedPath.startsWith('/blog/')) {
     if (normalizedPath.includes('buggy')) return '/dune-buggy-dubai';
     if (normalizedPath.includes('quad') || normalizedPath.includes('atv')) return '/quad-biking-dubai';
-    if (normalizedPath.includes('vip')) return '/private-vip-safari';
+    if (normalizedPath.includes('vip')) return '/evening-desert-safari';
     if (normalizedPath.includes('abu-dhabi')) return '/abu-dhabi-city-tour-ferrari-world';
     if (normalizedPath.includes('safari') || normalizedPath.includes('desert') || normalizedPath.includes('lahbab')) {
       return '/evening-desert-safari';

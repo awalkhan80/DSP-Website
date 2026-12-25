@@ -124,14 +124,14 @@ export const EXPERIENCES: Experience[] = [
     id: 'evening-desert-safari',
     category: 'desert-safaris',
     categoryLabel: 'Desert Safaris',
-    title: 'Evening Desert Safari',
-    subtitle: 'Full Evening Experience',
+    title: 'Evening Desert Safari — Standard Camp',
+    subtitle: 'Standard Camp • Full Evening Experience',
     badge: 'Best Seller',
     badgeColor: 'from-[#8A6D2F] to-[#8A6D2F]',
     duration: '7 Hours',
     priceAED: 120,
     priceUnit: 'From',
-    description: 'The quintessential Dubai safari. Thrilling dune bashing in Red Lahbab sands, traditional Bedouin camp hospitality, live BBQ dinner buffet, and captivating cultural shows.',
+    description: 'Standard camp option (AED 120 per person, sharing car). The quintessential Dubai safari. Thrilling dune bashing in Red Lahbab sands, traditional Bedouin camp hospitality, live BBQ dinner buffet, and captivating cultural shows.',
     image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAnHfQ_xD50mSdKpb_AX87krGRMEnUDwIXco_BEGwEs4j-EpVpiuGkmIUB5RwaW2iC42DL2UjCqzYVjEnvSEtZA-pMdChCLUsegIFFlflTsUd2y3BvsvfP5Q2Qunr7sWjRY9BCYTi9ANBMbBZ2SZ2Ps4ve8rYtJGe19JPv4az0YV1li5eXxA6Qd7PkZWZ3hpkfjU0G-jePPYEo66vWaKMQgeOdgBW4H_xBquYIVqQu8oHMDw6l00wWd8g',
     altText: 'A luxury 4x4 desert safari convoy resting on high dunes during golden sunset in Dubai, with passengers enjoying sandboarding and camel caravans walking gently in the background with soft amber twilight glow',
     highlights: [
@@ -154,6 +154,42 @@ export const EXPERIENCES: Experience[] = [
       { time: '06:30 PM', title: 'Bedouin Oasis Camp Welcome', description: 'Traditional Arabic coffee (Gahwa), sweet dates, complimentary henna hand painting, and camel rides.' },
       { time: '07:30 PM', title: '5-Star Live BBQ Buffet & Shows', description: 'Gourmet grilled meats, vegetarian delicacies, live Tanoura whirling dervish, and thrilling fire dancer show.' },
       { time: '09:15 PM', title: 'Starlit Convoy Return', description: 'Relaxed return drive dropping you comfortably back at your home or hotel doorstep.' }
+    ]
+  },
+  {
+    id: 'evening-desert-safari-premium-camp',
+    category: 'desert-safaris',
+    categoryLabel: 'Desert Safaris',
+    title: 'Evening Desert Safari — Premium Camp',
+    subtitle: 'Premium Camp • Full Evening Experience',
+    badge: 'Premium Camp',
+    badgeColor: 'from-[#6E5626] to-[#8A6D2F]',
+    duration: '7 Hours',
+    priceAED: 230,
+    priceUnit: 'Per Person (Sharing Car)',
+    description: 'Premium camp option (AED 230 per person, sharing car). Same Lahbab red dune safari programme — dune bashing, sunset stop, sandboarding and camel ride — with the Premium camp for the evening dinner and shows.',
+    image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAnHfQ_xD50mSdKpb_AX87krGRMEnUDwIXco_BEGwEs4j-EpVpiuGkmIUB5RwaW2iC42DL2UjCqzYVjEnvSEtZA-pMdChCLUsegIFFlflTsUd2y3BvsvfP5Q2Qunr7sWjRY9BCYTi9ANBMbBZ2SZ2Ps4ve8rYtJGe19JPv4az0YV1li5eXxA6Qd7PkZWZ3hpkfjU0G-jePPYEo66vWaKMQgeOdgBW4H_xBquYIVqQu8oHMDw6l00wWd8g',
+    altText: 'Desert safari convoy on Lahbab red dunes at sunset, Dubai',
+    highlights: [
+      'Premium Camp Evening',
+      '45-min Dune Bashing',
+      'Sunset Photo Stop',
+      'Camel Trek Experience',
+      'Sandboarding Thrill',
+      'BBQ Dinner & Shows'
+    ],
+    departureTime: '02:30 PM - 03:15 PM',
+    returnTime: '09:30 PM',
+    hotelPickup: true,
+    featured: true,
+    vehicleType: 'Toyota Land Cruiser 4x4',
+    itinerary: [
+      { time: '03:00 PM', title: 'Home & Hotel Pickup', description: 'Air-conditioned 4x4 Land Cruiser picks you up directly from your Dubai home, apartment, or hotel lobby.' },
+      { time: '04:15 PM', title: 'Red Lahbab High Dune Bashing', description: 'Experience 45 minutes of dune driving with DTCM certified desert marshals.' },
+      { time: '05:30 PM', title: 'Golden Sunset & Sandboarding', description: 'Golden-hour photographs and sandboarding on the red dunes.' },
+      { time: '06:30 PM', title: 'Premium Camp Welcome', description: 'Arabic coffee (Gahwa), sweet dates, henna hand painting, and camel rides at the Premium camp.' },
+      { time: '07:30 PM', title: 'BBQ Dinner & Shows', description: 'BBQ dinner with live Tanoura, fire dancer and belly dance shows at the Premium camp.' },
+      { time: '09:15 PM', title: 'Return', description: 'Return drive dropping you back at your home or hotel doorstep.' }
     ]
   },
   {
@@ -191,40 +227,6 @@ export const EXPERIENCES: Experience[] = [
       { time: '09:00 AM', title: 'Return Before Noon', description: 'Comfortable drop-off back at your hotel in time for brunch or daytime meetings.' }
     ]
   },
-  {
-    id: 'private-vip-safari',
-    category: 'private-convoys',
-    categoryLabel: 'Private Royal Convoys',
-    title: 'Private Desert Safari VIP',
-    subtitle: 'Royal White Glove Treatment',
-    badge: 'VIP Private',
-    badgeColor: 'from-purple-700 to-[#6E5626]',
-    duration: 'Bespoke',
-    priceAED: 850,
-    priceUnit: 'Car Price',
-    description: 'An exclusive private Land Cruiser solely reserved for your family or group. Includes dedicated desert guide, custom pickup schedules, VIP camp seating and table-side service.',
-    image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCx_MJlPnOvvZCL_s2zXsDSpcSN6vCQpxufteJb1bM_5-NVXfaords45N_89yoBdvN9ELQdxN1lG50G0JsJz15rDhvgko9ZnSSFWHFLz3VdIhPKnIo5JIhnAfc740WHCXOxbZNwRfu3CDgTLn1aBsVqF83pWND5oLGG4dooQb8M72CEGZbFObEhwNxsx2ztAsP4DyPYRlOhy_BgPer9UBdAhphRmdqxfei8IwYL5LcIisMgN4wJrtrePw',
-    altText: 'Exclusive VIP desert camp setup in Dubai under star-lit evening sky with private table dining, warm lantern illumination, luxurious cushions, carpets on the sand and private 4x4 parked nearby',
-    highlights: [
-      'Dedicated Private 4x4',
-      'Custom Pick-up Timing',
-      'VIP Table Dining Service',
-      'Falcon Photography',
-      'Shisha on Table Included',
-      'Up to 6 Guests Total'
-    ],
-    departureTime: 'Flexible (Your Choice)',
-    returnTime: 'Flexible (Up to 10:00 PM)',
-    hotelPickup: true,
-    featured: true,
-    vehicleType: 'Private VIP Land Cruiser 300 Series',
-    itinerary: [
-      { time: 'Custom', title: 'Private VIP Chauffeur', description: 'Private Land Cruiser exclusively dedicated to your party with bottled water and cold scented towels.' },
-      { time: 'Flexible', title: 'Personalized Dune Experience', description: 'Tailor dune bashing intensity to your preference from gentle panoramic cruising to high-adrenaline drops.' },
-      { time: 'Sunset', title: 'Private Falcon Encounter', description: 'Hold and photograph the majestic hunting falcon against the setting Arabian sun with falconer guidance.' },
-      { time: 'Evening', title: 'VIP Table-side Dining & Shisha', description: 'Reserved cushioned majlis seating with dedicated personal waiter serving fresh barbecue skewers directly to your table.' }
-    ]
-  },
 
   // --- BUGGIES & QUAD BIKING ---
   {
@@ -237,11 +239,11 @@ export const EXPERIENCES: Experience[] = [
     duration: 'Session',
     priceAED: 150,
     priceUnit: '/ Session',
-    description: 'Conquer open desert dunes on high-performance 220cc to 350cc Raptor ATVs. Full freedom in open desert dunes with helmet, goggles, and safety guide escort. Direct desert meeting point (free) or private 4x4 luxury transfer available.',
+    description: 'Conquer open desert dunes on high-performance 220cc to 350cc Quad Bikes. Full freedom in open desert dunes with helmet, goggles, and safety guide escort. Direct desert meeting point (free) or private 4x4 luxury transfer available.',
     image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuD3cf4jPrAC-DN5Da2vJ3_AGbHbR6Yx83Fa8N81kJ0Fe0oD87a2N_uLVWQbZW2Io8MdPi1Es_1bU7roSmN9lCjyb1fdk2uGtp0bKsod3-IPm9wxDqwXqvCZrgiEsYThx1JacNiHRBxVqp-EGOmKVV_iunEJuG04GQ9ta38QwMXXZBq_-KSto8HJDqypGth8xvt_T1PEBAqCFfEc9mE_AXABwf3Xc1lWLQKokQycJqqd6cGJtc6buc96jg',
     altText: 'An ATV rider powering a high-speed quad bike through Dubai red dunes carving sand trails during sunny daylight with protective helmet and gear',
     highlights: [
-      '220cc & 350cc Raptor ATVs',
+      '220cc & 350cc Quad Bikes',
       'Helmet & Goggles Included',
       'Direct Meeting Point (Free)',
       'Private 4x4 Chauffeur Option',
@@ -249,7 +251,7 @@ export const EXPERIENCES: Experience[] = [
       'Comprehensive Safety Brief'
     ],
     hotelPickup: false,
-    vehicleType: 'Yamaha Raptor ATV (220cc / 350cc)',
+    vehicleType: 'Quad Bike (220cc / 350cc)',
     itinerary: [
       { time: '0-15 Min', title: 'Gear Fitting & Safety Brief', description: 'Professional briefing on throttle, brakes, body weight shifting and safety perimeter.' },
       { time: '15-45 Min', title: 'Open Dune Riding', description: 'Ride through sweeping open red sand tracks with a lead marshall guiding you along safe, thrilling lines.' },

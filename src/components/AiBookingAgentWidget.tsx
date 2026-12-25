@@ -33,7 +33,7 @@ const DEFAULT_QUICK_PROMPTS: QuickPrompt[] = [
   { label: 'Private safari', query: 'What is the price for a private desert safari?' },
 ];
 const BOOKING_TOURS = [
-  'Evening Desert Safari', 'Private Desert Safari VIP', 'Morning Desert Safari',
+  'Evening Desert Safari', 'Morning Desert Safari',
   "New Year's Eve Dhow Cruise", 'Can-Am Dune Buggy', 'Quad Bike ATV', 'Other tour',
 ];
 const WELCOME_TEXT =
@@ -126,7 +126,6 @@ export const AiBookingAgentWidget: React.FC<AiBookingAgentWidgetProps> = ({
       (q.includes('buggy') && exp.id.includes('buggy')) ||
       (q.includes('quad') && exp.id.includes('quad')) ||
       (q.includes('morning') && exp.id.includes('morning')) ||
-      (q.includes('vip') && exp.id.includes('vip')) ||
       (q.includes('abu dhabi') && exp.id.includes('abu-dhabi')) ||
       (q.includes('dhow') && exp.id.includes('dhow')) ||
       (q.includes("new year's eve") && exp.id.includes('nye'))

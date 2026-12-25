@@ -208,7 +208,7 @@ export const SeoAuditDashboard: React.FC = () => {
       pageSpeed: '64 / 100 (Failed CWV)',
       schemaDepth: 'Outdated microdata markup',
       ourStrategicEdge:
-        'Direct operator pricing (from AED 120 vs AED 250+), pristine modern mobile-first SPA experience (LCP 1.1s), VIP convoy guarantees, transparent inclusions with zero hidden fees.',
+        'Direct operator pricing (from AED 120 vs AED 250+), pristine modern mobile-first SPA experience (LCP 1.1s), transparent camp options, transparent inclusions with zero hidden fees.',
     },
     {
       name: 'arabian-adventures.com',
@@ -788,7 +788,7 @@ export const SeoAuditDashboard: React.FC = () => {
               </div>
 
               <div className="p-4 rounded-lg bg-[#1B1712] border border-[#2E2820] space-y-1.5">
-                <span className="text-sm font-bold text-[#C9A24B]">3. Instant VIP WhatsApp Conversion Funnel</span>
+                <span className="text-sm font-bold text-[#C9A24B]">3. Instant WhatsApp Conversion Funnel</span>
                 <p className="text-[#B8AB98]">
                   Arabian Adventures relies on long email inquiry forms. Our instant WhatsApp concierge drawer closes tourist
                   bookings in under 2 minutes directly while they browse on mobile in Dubai hotels.
@@ -1007,7 +1007,6 @@ Sitemap: https://desertsafaridxbpro.com/sitemap.xml`}
   <url><loc>https://desertsafaridxbpro.com/evening-desert-safari</loc><priority>0.9</priority></url>
   <url><loc>https://desertsafaridxbpro.com/dune-buggy-dubai</loc><priority>0.9</priority></url>
   <url><loc>https://desertsafaridxbpro.com/quad-biking-dubai</loc><priority>0.9</priority></url>
-  <url><loc>https://desertsafaridxbpro.com/private-vip-safari</loc><priority>0.8</priority></url>
   <url><loc>https://desertsafaridxbpro.com/faq</loc><priority>0.8</priority></url>
 </urlset>`}
               </pre>
@@ -1101,7 +1100,7 @@ Sitemap: https://desertsafaridxbpro.com/sitemap.xml`}
               </span>
               <ul className="space-y-2 text-xs text-[#B8AB98] list-disc list-inside">
                 <li>Establish digital referral backlinks from Business Bay boutique hotels.</li>
-                <li>Launch VIP private convoy landing pages for corporate incentive groups.</li>
+                <li>Promote Premium camp desert safari for corporate groups.</li>
                 <li>A/B test WhatsApp drawer messaging to maximize booking conversion rate.</li>
               </ul>
             </div>

@@ -487,7 +487,7 @@ export const TourEditorDrawer: React.FC<TourEditorDrawerProps> = ({
                     type="text"
                     value={badge}
                     onChange={(e) => setBadge(e.target.value)}
-                    placeholder="e.g. Best Seller, VIP Private"
+                    placeholder="e.g. Best Seller, Premium Camp"
                     className="w-full px-3.5 py-2.5 rounded-lg bg-[#1B1712] text-xs text-[#EDE6DA] border border-[#2E2820] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#C9A24B]"
                   />
                 </div>

@@ -12,7 +12,6 @@ export const WhatsAppDrawer: React.FC<WhatsAppDrawerProps> = ({ isOpen, onClose,
 
   const quickQueries = [
     'Check today\'s Evening Desert Safari availability',
-    'Quote for Private Land Cruiser VIP Safari (up to 6 guests)',
     'Book Can-Am Buggy Maverick 1000cc for tomorrow',
     'Question about hotel pickup timings in Dubai Marina',
   ];
@@ -31,7 +30,7 @@ export const WhatsAppDrawer: React.FC<WhatsAppDrawerProps> = ({ isOpen, onClose,
         {!isOpen && (
           <div className="hidden sm:flex items-center gap-2 bg-[#171410]/95 backdrop-blur-md px-3 py-1.5 rounded-full border border-[#3A3122] shadow-lg text-xs font-semibold text-[#E3DACB] animate-bounce duration-1000">
             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
-            <span>24/7 VIP Concierge Online</span>
+            <span>24/7 Concierge Online</span>
           </div>
         )}
 
@@ -39,7 +38,7 @@ export const WhatsAppDrawer: React.FC<WhatsAppDrawerProps> = ({ isOpen, onClose,
           type="button"
           onClick={() => (isOpen ? onClose() : onOpen())}
           className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-gradient-to-r from-emerald-700 to-emerald-800 hover:from-emerald-800 hover:to-emerald-900 text-white shadow-xl shadow-emerald-600/30 flex items-center justify-center transition-all transform hover:scale-105 active:scale-95 cursor-pointer relative"
-          aria-label="WhatsApp VIP Concierge"
+          aria-label="WhatsApp Concierge"
         >
           <MaterialIcon name="chat" className="text-[24px] sm:text-[28px]" />
           <span className="absolute -top-1 -right-1 w-4 h-4 bg-[#8A6D2F] text-white text-[10px] font-bold rounded-full flex items-center justify-center">
@@ -66,7 +65,7 @@ export const WhatsAppDrawer: React.FC<WhatsAppDrawerProps> = ({ isOpen, onClose,
                 <div className="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-emerald-300 border-2 border-emerald-800"></div>
               </div>
               <div className="min-w-0">
-                <h2 id="whatsapp-drawer-title" className="font-bold text-sm leading-tight truncate">Phoenix VIP Concierge</h2>
+                <h2 id="whatsapp-drawer-title" className="font-bold text-sm leading-tight truncate">Phoenix Concierge</h2>
                 <span className="text-[11px] text-emerald-100 flex items-center gap-1">
                   <span className="inline-block w-1.5 h-1.5 rounded-full bg-emerald-300 animate-pulse shrink-0"></span>
                   <span className="truncate">Replies in &lt; 2 minutes</span>

@@ -26,13 +26,6 @@ export const PriceMatchComparisonSection: React.FC<PriceMatchComparisonSectionPr
       benefit: 'Free 4x4 doorstep pickup & live BBQ buffet included',
     },
     {
-      experienceId: 'private-vip-safari',
-      tour: 'Private VIP Land Cruiser (Up to 6 Guests)',
-      directAED: 850,
-      otaAED: 1350,
-      benefit: 'Dedicated 4x4 vehicle & VIP Majlis table service',
-    },
-    {
       experienceId: 'can-am-buggy-safari',
       tour: 'Can-Am Maverick X3 2-Seater (30 Mins)',
       directAED: 700,
@@ -41,7 +34,7 @@ export const PriceMatchComparisonSection: React.FC<PriceMatchComparisonSectionPr
     },
     {
       experienceId: 'quad-bike-atv-rental',
-      tour: 'Yamaha Raptor Quad Bike (Open Dunes)',
+      tour: 'Quad Bike (Open Dunes)',
       directAED: 150,
       otaAED: 260,
       benefit: 'Zero reseller commission & pay on arrival flexibility',

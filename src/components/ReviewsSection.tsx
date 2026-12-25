@@ -34,7 +34,7 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({ reviews, onOpenW
               Verified Google Guest Experiences
             </h2>
             <p className="text-sm text-[#B8AB98] mt-1">
-              Real testimonials from tourists and VIP clients exploring Dubai with The Phoenix.
+              Real testimonials from tourists exploring Dubai with The Phoenix.
             </p>
           </div>
 
@@ -67,7 +67,6 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({ reviews, onOpenW
           {[
             { id: 'all', label: 'All Reviews' },
             { id: 'evening', label: 'Evening Safari' },
-            { id: 'vip', label: 'VIP Private' },
             { id: 'buggy', label: 'Can-Am & Buggy' },
             { id: 'city', label: 'City Tours' },
           ].map((tab) => (

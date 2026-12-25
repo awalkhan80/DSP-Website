@@ -111,10 +111,10 @@ export const SEO_KEYWORD_STRATEGY: KeywordTarget[] = [
   {
     keyword: 'private desert safari Dubai',
     category: 'Audience-Specific',
-    targetUrl: 'https://desertsafaridxbpro.com/#private-vip-safari',
-    targetSectionId: 'private-vip-safari',
+    targetUrl: 'https://desertsafaridxbpro.com/evening-desert-safari',
+    targetSectionId: 'evening-desert-safari',
     searchIntent: 'Transactional',
-    primaryHeadingTarget: 'Private Desert Safari VIP & Exclusive Land Cruiser Convoys',
+    primaryHeadingTarget: 'Evening Desert Safari Dubai — Standard Camp from AED 120',
     estimatedVolumeTier: 'Medium',
   },
   {
@@ -219,7 +219,7 @@ export const SEO_KEYWORD_STRATEGY: KeywordTarget[] = [
     targetUrl: 'https://desertsafaridxbpro.com/#quad-and-buggy-rentals',
     targetSectionId: 'quad-and-buggy-rentals',
     searchIntent: 'Transactional',
-    primaryHeadingTarget: 'Complete Adventure: Dune Buggy Self-Drive Plus VIP Camp Safari',
+    primaryHeadingTarget: 'Complete Adventure: Dune Buggy Self-Drive Plus Desert Camp Safari',
     estimatedVolumeTier: 'Medium',
   },
 

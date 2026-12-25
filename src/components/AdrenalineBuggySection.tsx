@@ -92,7 +92,7 @@ export const AdrenalineBuggySection: React.FC<AdrenalineBuggySectionProps> = ({
             Dubai Dune Buggy &amp; Quad Bike ATV Rentals
           </h2>
           <p className="text-sm sm:text-base text-[#B8AB98]">
-            Self-drive high-performance Can-Am Maverick X3 Turbo, Polaris RZR Buggies, and Yamaha Raptor ATVs across soaring Lahbab dunes. Pricing is for the whole vehicle. Direct arrival to desert base camp with free parking or optional private 4x4 chauffeur transfer.
+            Self-drive high-performance Can-Am Maverick X3 Turbo, Polaris RZR Buggies, and Quad Bikes across soaring Lahbab dunes. Pricing is for the whole vehicle. Direct arrival to desert base camp with free parking or optional private 4x4 chauffeur transfer.
           </p>
         </div>
 
@@ -119,7 +119,7 @@ export const AdrenalineBuggySection: React.FC<AdrenalineBuggySectionProps> = ({
                   {atvTour?.title || 'Quad Bike ATV Rental'}
                 </h3>
                 <p className="text-sm text-[#B8AB98] leading-relaxed mt-1">
-                  Ride 220cc or 350cc Raptor ATVs. Choose between designated circle tracks or deep open red dune trails with marshals. Helmet, goggles, and fuel included.
+                  Ride 220cc or 350cc Quad Bikes. Choose between designated circle tracks or deep open red dune trails with marshals. Helmet, goggles, and fuel included.
                 </p>
               </div>
 
@@ -241,7 +241,7 @@ export const AdrenalineBuggySection: React.FC<AdrenalineBuggySectionProps> = ({
                           : 'bg-[#211B14] text-[#CFC4B2] hover:bg-[#2A231A]'
                       }`}
                     >
-                      {cc} Raptor ATV
+                      {cc} Quad Bike
                     </button>
                   ))}
                 </div>
@@ -307,7 +307,7 @@ export const AdrenalineBuggySection: React.FC<AdrenalineBuggySectionProps> = ({
                   onClick={() =>
                     onBookExperience(atvTour?.id || 'quad-bike-atv', {
                       duration: selectedAtvDuration,
-                      machine: `${selectedAtvCc} Raptor (${selectedAtvRider === 'single' ? 'Single' : 'Double'} • ${selectedAtvTerrain === 'inside_circle' ? 'Circle Track' : 'Open Desert'})`,
+                      machine: `${selectedAtvCc} Quad Bike (${selectedAtvRider === 'single' ? 'Single' : 'Double'} • ${selectedAtvTerrain === 'inside_circle' ? 'Circle Track' : 'Open Desert'})`,
                       timeSlot: selectedAtvSlot,
                       quadRider: selectedAtvRider,
                       quadTerrain: selectedAtvTerrain,

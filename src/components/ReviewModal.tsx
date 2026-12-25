@@ -123,7 +123,7 @@ export const ReviewModal: React.FC<ReviewModalProps> = ({ onClose, onSubmitRevie
             >
               <option value="Evening Desert Safari">Evening Desert Safari</option>
               <option value="Morning Desert Safari">Morning Desert Safari</option>
-              <option value="Private VIP Safari">Private Desert Safari VIP</option>
+              <option value="Evening Desert Safari">Evening Desert Safari</option>
               <option value="Can-Am Dune Buggy">Can-Am Dune Buggy 1000cc</option>
               <option value="Quad Bike ATV Rental">Quad Bike ATV Rental</option>
               <option value="Dubai Half-Day City Tour">Dubai Half-Day City Tour</option>

@@ -18,7 +18,6 @@ const TOUR_CANONICAL_HREFS: Record<string, string> = {
   'nye-burj-khalifa-fireworks-dinner-cruise': '/nye-burj-khalifa-fireworks-dinner-cruise',
   'evening-desert-safari': '/evening-desert-safari',
   'morning-desert-safari': '/evening-desert-safari',
-  'private-vip-safari': '/private-vip-safari',
   'quad-bike-atv': '/quad-biking-dubai',
   'can-am-buggy-safari': '/dune-buggy-dubai',
   'dubai-half-day-city-tour': '/abu-dhabi-city-tour-ferrari-world',
@@ -35,7 +34,6 @@ const ALL_SITEMAP_DIRECTORY_LINKS = [
   { href: '/evening-desert-safari', label: 'Evening Desert Safari' },
   { href: '/dune-buggy-dubai', label: 'Can-Am Dune Buggy Dubai' },
   { href: '/quad-biking-dubai', label: 'Quad Biking Dubai' },
-  { href: '/private-vip-safari', label: 'Private VIP Safari' },
   { href: '/abu-dhabi-city-tour-ferrari-world', label: 'Abu Dhabi Grand Mosque Tour' },
   { href: '/miracle-garden-global-village-combo', label: 'Miracle Garden & Global Village' },
   { href: '/alexandra-dhow-cruise-dubai-marina', label: 'Dubai Marina Dhow Cruise' },
@@ -82,7 +80,7 @@ export const Footer: React.FC<FooterProps> = ({
             </div>
             <p className="text-xs text-[#CFC4B2] leading-relaxed">
               The Phoenix Travel &amp; Tours Dubai redefines luxury Arabian dune expeditions. From
-              bespoke VIP camp dining to high-octane Can-Am buggies and private convoys in Business
+              desert camp dining to high-octane Can-Am buggies in Business
               Bay.
             </p>
             <div className="flex flex-wrap items-center gap-2">
@@ -159,18 +157,6 @@ export const Footer: React.FC<FooterProps> = ({
                       className="hover:text-[#C9A24B] transition-colors cursor-pointer text-left"
                     >
                       Quad Biking Dubai (220cc &amp; 350cc)
-                    </a>
-                  </li>
-                  <li>
-                    <a
-                      href="/private-vip-safari"
-                      onClick={(e) => {
-                        e.preventDefault();
-                        onSelectExperience('private-vip-safari');
-                      }}
-                      className="hover:text-[#C9A24B] transition-colors cursor-pointer text-left"
-                    >
-                      Private VIP Desert Convoy
                     </a>
                   </li>
                 </>
@@ -254,7 +240,7 @@ export const Footer: React.FC<FooterProps> = ({
           <div className="space-y-4">
             <h2 className="text-lg text-white font-bold font-serif">Follow &amp; Verification</h2>
             <p className="text-xs text-[#CFC4B2]">
-              Connect with our VIP guest concierges across verified social channels and travel communities:
+              Connect with our guest concierge team across verified social channels and travel communities:
             </p>
             <div className="flex items-center gap-3">
               <a

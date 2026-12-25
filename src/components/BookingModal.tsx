@@ -110,7 +110,6 @@ const getAvailableTimeSlotsForExperience = (
     '03:00 PM (Afternoon / Golden Sunset)',
     '05:00 AM (Crisp Sunrise Run)',
     '08:30 AM (Morning City / Safari Excursion)',
-    'VIP Custom Convoy Timing',
   ];
 };
 
@@ -265,8 +264,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
       currentExperience.id === 'evening-desert-safari' ||
       currentExperience.id === 'morning-desert-safari' ||
       currentExperience.id === 'overnight-desert-safari' ||
-      currentExperience.id === 'private-desert-safari' ||
-      currentExperience.id === 'private-vip-safari') &&
+      currentExperience.id === 'evening-desert-safari-premium-camp') &&
     !isQuadTour &&
     !isBuggyTour &&
     currentExperience.category !== 'city-tours';
@@ -381,7 +379,6 @@ export const BookingModal: React.FC<BookingModalProps> = ({
   // Private 4x4 surcharge if selected (AED 500 for 1-2 pax, +AED 50 per extra pax after 2 pax)
   if (
     transferType === 'private_4x4' &&
-    currentExperience.id !== 'private-vip-safari' &&
     currentExperience.id !== 'miracle-garden-global-village-combo'
   ) {
     totalAED += privateVehicleCost;
@@ -514,8 +511,8 @@ export const BookingModal: React.FC<BookingModalProps> = ({
       if (addOnBuggy) {
         addOnsText += `• Add-On Dune Buggy: Can-Am Maverick (${addOnBuggyDuration === '30m' ? '30 Mins' : '1 Hour'})\n`;
       }
-      if (addOnFalcon) addOnsText += `• Add-On: VIP Falcon Photography\n`;
-      if (addOnVipTable) addOnsText += `• Add-On: VIP Reserved Majlis Table\n`;
+      if (addOnFalcon) addOnsText += `• Add-On: Falcon Photography\n`;
+      if (addOnVipTable) addOnsText += `• Add-On: Reserved Majlis Table\n`;
     }
 
     const durationText = isQuadTour
@@ -542,7 +539,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
         : `• Transfer: Shared 4x4 Home/Hotel Pickup (Included)\n• Doorstep Pickup: ${pickupAddressType === 'home' ? 'Home Residence' : 'Hotel'}: ${hotelOrHomeAddress || 'Pending Address'} ${roomOrVillaNumber ? `(${roomOrVillaNumber})` : ''}\n`;
 
     const text = encodeURIComponent(
-      `Hello Phoenix Desert Safari Concierge!\n\nI have confirmed booking *${bookingRef}* for:\n• Experience: ${currentExperience.title}\n• Date: ${safariDate}\n• Time Slot: ${timeSlot}\n${durationText}${guestsText}${transferText}• Guest Name: ${guestName || 'VIP Traveler'}\n• Mobile: ${guestPhone}\n• Total Amount: AED ${totalAED} (${currency} ${convertedTotal})\n\nPlease send me the booking confirmation voucher and GPS coordinates.`
+      `Hello Phoenix Desert Safari Concierge!\n\nI have confirmed booking *${bookingRef}* for:\n• Experience: ${currentExperience.title}\n• Date: ${safariDate}\n• Time Slot: ${timeSlot}\n${durationText}${guestsText}${transferText}• Guest Name: ${guestName || 'Guest'}\n• Mobile: ${guestPhone}\n• Total Amount: AED ${totalAED} (${currency} ${convertedTotal})\n\nPlease send me the booking confirmation voucher and GPS coordinates.`
     );
     window.open(`https://wa.me/971561505270?text=${text}`, '_blank');
   };
@@ -1191,7 +1188,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                   </button>
                 </div>
               </div>
-            ) : currentExperience.id !== 'private-vip-safari' ? (
+            ) : (
               /* Regular Safari Doorstep Pickup */
               <div className="bg-[#1B1712] p-4 rounded-xl border border-[#2E2820] space-y-2">
                 <div className="flex items-center justify-between">
@@ -1244,7 +1241,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                   </button>
                 </div>
               </div>
-            ) : null}
+            )}
 
             {/* Optional Add-ons for desert safari tours only */}
             {isDesertSafariTour && (
@@ -1416,7 +1413,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                         className="accent-[#C9A24B] w-4 h-4 rounded cursor-pointer shrink-0"
                       />
                       <span className="text-xs font-semibold text-[#E3DACB]">
-                        VIP Hunting Falcon Photo Shoot
+                        Hunting Falcon Photo Shoot
                       </span>
                     </div>
                     <span className="text-xs font-bold text-[#C9A24B] shrink-0">+AED 50 / person</span>
@@ -1431,7 +1428,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                         className="accent-[#C9A24B] w-4 h-4 rounded cursor-pointer shrink-0"
                       />
                       <span className="text-xs font-semibold text-[#E3DACB]">
-                        Reserved VIP Majlis Table &amp; Table-Side BBQ Service
+                        Reserved Majlis Table &amp; Table-Side BBQ Service
                       </span>
                     </div>
                     <span className="text-xs font-bold text-[#C9A24B] shrink-0">+AED 200 / table</span>
@@ -1763,7 +1760,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                     {addOnQuad && `250 CC Quad (${addOnQuadTerrain === 'inside_circle' ? 'Circle' : 'Open Dunes'} ${addOnQuadDuration}) `}
                     {addOnBuggy && `Can-Am Buggy (${addOnBuggyDuration}) `}
                     {addOnFalcon && `Falcon Photo `}
-                    {addOnVipTable && `VIP Table `}
+                    {addOnVipTable && `Reserved Table `}
                   </span>
                 </div>
               )}
@@ -1789,7 +1786,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
               </div>
               <div className="flex flex-col sm:flex-row sm:justify-between gap-0.5 sm:gap-3 border-b border-[#2E2820] pb-2">
                 <span className="text-[#B8AB98] shrink-0">Guest Name:</span>
-                <span className="font-bold text-[#EDE6DA] sm:text-right">{guestName || 'VIP Traveler'}</span>
+                <span className="font-bold text-[#EDE6DA] sm:text-right">{guestName || 'Guest'}</span>
               </div>
               <div className="flex flex-col sm:flex-row sm:justify-between gap-0.5 sm:gap-3 pt-1 text-sm font-bold">
                 <span className="text-[#EDE6DA]">
@@ -1863,7 +1860,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                   Advance Payment for Official Barcodes
                 </span>
                 <p className="text-[11px] leading-relaxed">
-                  To generate and release your official electronic barcode entry tickets for <strong>{currentExperience.title}</strong>, please finalize payment via our 24/7 WhatsApp VIP desk or the secure payment link sent to your email.
+                  To generate and release your official electronic barcode entry tickets for <strong>{currentExperience.title}</strong>, please finalize payment via our 24/7 WhatsApp desk or the secure payment link sent to your email.
                 </p>
               </div>
             )}

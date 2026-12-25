@@ -8,7 +8,6 @@ const TOUR_CANONICAL_PATHS: Record<string, string> = {
   'nye-burj-khalifa-fireworks-dinner-cruise': '/nye-burj-khalifa-fireworks-dinner-cruise',
   'evening-desert-safari': '/evening-desert-safari',
   'morning-desert-safari': '/evening-desert-safari',
-  'private-vip-safari': '/private-vip-safari',
   'can-am-buggy-safari': '/dune-buggy-dubai',
   'quad-bike-atv': '/quad-biking-dubai',
   'dubai-half-day-city-tour': '/abu-dhabi-city-tour-ferrari-world',
@@ -41,7 +40,7 @@ export const JsonLdStructuredData: React.FC<JsonLdStructuredDataProps> = ({ curr
       legalName: 'The Phoenix Travel & Tours LLC',
       alternateName: ['Phoenix Desert Safari', 'Desert Safari DXB Pro'],
       description:
-        'Direct Dubai desert safari tour operator offering luxury Arabian dune expeditions in Red Lahbab sands, 1000cc Can-Am Maverick dune buggies, quad bike rentals, and private VIP convoys.',
+        'Direct Dubai desert safari tour operator offering luxury Arabian dune expeditions in Red Lahbab sands, 1000cc Can-Am Maverick dune buggies, quad bike rentals.',
       url: baseUrl,
       telephone: '+971561505270',
       email: 'info@desertsafaridxbpro.com',
@@ -93,8 +92,8 @@ export const JsonLdStructuredData: React.FC<JsonLdStructuredDataProps> = ({ curr
         'Morning Sunrise Desert Safari',
         'Lahbab Red Dunes Dune Bashing',
         'Can-Am Maverick X3 Dune Buggy Rental',
-        'Yamaha Raptor Quad Bike ATV Tours',
-        'Private VIP Bedouin Camp Dining',
+        'Quad Bike ATV Tours',
+        'Bedouin Camp Dining',
         'Abu Dhabi & Dubai City Sightseeing',
       ],
       openingHoursSpecification: [
