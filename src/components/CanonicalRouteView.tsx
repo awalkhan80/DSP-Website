@@ -86,6 +86,38 @@ const ROUTE_CONFIG: Record<string, RouteConfigSpec> = {
       },
     ],
   },
+  '/overnight-desert-safari-dubai': {
+    experienceIds: ['overnight-desert-safari', 'overnight-desert-safari-premium-camp'],
+    faqCategories: ['desert-safari', 'dress-code', 'safety', 'booking'],
+    primaryBookingId: 'overnight-desert-safari',
+    categoryLabel: 'Lahbab Red Dunes Overnight Camp',
+    editorialHeading: 'Evening Safari, Then a Night Under the Desert Stars',
+    editorialParagraphs: [
+      'Our Overnight Desert Safari includes the complete Evening Safari — Lahbab red dune bashing, sandboarding, camel ride, BBQ dinner and live Tanoura, fire and belly dance shows — then stays on at the camp for the night instead of returning to Dubai.',
+      'Sleep in traditional Bedouin desert tents with sleeping bags, gather around the campfire for stargazing with shisha & tea, and wake to fresh Arabic breakfast with morning coffee before the return drive around 08:30 AM. Choose Standard camp at AED 350 per person or Premium camp at AED 550 per person — both options require a minimum of 4 pax. Bookings and questions: +971 56 150 5270 or info@desertsafaridxbpro.com (DAMAC XL Tower, Business Bay, Dubai).',
+    ],
+    practicalSpecs: [
+      { label: 'Standard Camp', value: 'AED 350 / Person (Min. 4 Pax)' },
+      { label: 'Premium Camp', value: 'AED 550 / Person (Min. 4 Pax)' },
+      { label: 'Minimum Group', value: '4 Pax' },
+      { label: 'Pickup', value: '02:30 PM – 03:15 PM, Free 4x4 Hotel Pickup' },
+      { label: 'Overnight Stay', value: 'Bedouin Tent, Sleeping Bag & Campfire' },
+      { label: 'Return', value: 'Around 08:30 AM Next Morning, After Breakfast' },
+    ],
+    relatedRoutes: ['/evening-desert-safari', '/quad-biking-dubai', '/dune-buggy-dubai', '/faq'],
+    extraFaqs: [
+      {
+        question: 'How much is the Overnight Desert Safari and is there a minimum group size?',
+        answer:
+          'Standard camp is AED 350 per person and Premium camp is AED 550 per person. Both overnight options require a minimum of 4 pax.',
+      },
+      {
+        question: 'What is included in the overnight stay?',
+        answer:
+          'The complete Evening Safari (dune bashing, sandboarding, camel ride, BBQ dinner and live shows), an overnight stay in traditional Bedouin desert tents with sleeping bags, campfire stargazing with shisha & tea, and fresh Arabic breakfast with morning coffee. Return is around 08:30 AM.',
+      },
+    ],
+  },
   '/dune-buggy-dubai': {
     experienceIds: ['can-am-buggy-safari'],
     faqCategories: ['dune-buggy', 'safety', 'dress-code', 'booking'],

@@ -18,6 +18,8 @@ const TOUR_CANONICAL_HREFS: Record<string, string> = {
   'nye-burj-khalifa-fireworks-dinner-cruise': '/nye-burj-khalifa-fireworks-dinner-cruise',
   'evening-desert-safari': '/evening-desert-safari',
   'morning-desert-safari': '/evening-desert-safari',
+  'overnight-desert-safari': '/overnight-desert-safari-dubai',
+  'overnight-desert-safari-premium-camp': '/overnight-desert-safari-dubai',
   'quad-bike-atv': '/quad-biking-dubai',
   'can-am-buggy-safari': '/dune-buggy-dubai',
   'dubai-half-day-city-tour': '/abu-dhabi-city-tour-ferrari-world',
@@ -32,6 +34,7 @@ const TOUR_CANONICAL_HREFS: Record<string, string> = {
 const ALL_SITEMAP_DIRECTORY_LINKS = [
   { href: '/nye-burj-khalifa-fireworks-dinner-cruise', label: 'NYE 2027 Burj Khalifa Cruise' },
   { href: '/evening-desert-safari', label: 'Evening Desert Safari' },
+  { href: '/overnight-desert-safari-dubai', label: 'Overnight Desert Safari' },
   { href: '/dune-buggy-dubai', label: 'Can-Am Dune Buggy Dubai' },
   { href: '/quad-biking-dubai', label: 'Quad Biking Dubai' },
   { href: '/abu-dhabi-city-tour-ferrari-world', label: 'Abu Dhabi Grand Mosque Tour' },

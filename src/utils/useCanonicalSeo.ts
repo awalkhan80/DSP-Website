@@ -39,6 +39,15 @@ export const CANONICAL_ROUTES: Record<string, RouteMetadata> = {
     subtitle:
       'Experience 45 minutes of thrilling Red Dune bashing in Toyota Land Cruisers, camel rides, sandboarding, Tanoura & fire shows, and a 5-star live BBQ buffet from AED 120.',
   },
+  '/overnight-desert-safari-dubai': {
+    canonicalPath: '/overnight-desert-safari-dubai',
+    title: 'Overnight Desert Safari Dubai from AED 350 | Camp Under Stars',
+    description:
+      'Overnight desert safari in Dubai from AED 350 per person (minimum 4 pax). Standard camp AED 350 / Premium camp AED 550, evening safari, tent stay, campfire & breakfast.',
+    h1: 'Overnight Desert Safari Dubai — Sleep Under the Stars',
+    subtitle:
+      'Full evening safari plus overnight Bedouin tent stay, campfire stargazing and Arabic breakfast. Standard camp AED 350 per person, Premium camp AED 550 per person (minimum 4 pax).',
+  },
   '/dune-buggy-dubai': {
     canonicalPath: '/dune-buggy-dubai',
     title: 'Dune Buggy Rental Dubai from AED 600 | Can-Am & Polaris',
@@ -154,6 +163,8 @@ export const ALIAS_TO_CANONICAL_PATH: Record<string, string> = {
   '/quad-bike-atv-rental': '/quad-biking-dubai',
   '/quad-bike-dubai': '/quad-biking-dubai',
   '/quad': '/quad-biking-dubai',
+  '/overnight-desert-safari': '/overnight-desert-safari-dubai',
+  '/overnight-safari-dubai': '/overnight-desert-safari-dubai',
   '/vip-desert-safari': '/evening-desert-safari',
   '/private-vip-safari': '/evening-desert-safari',
   '/private-desert-safari': '/evening-desert-safari',
@@ -204,6 +215,7 @@ export function resolveLegacyAliasPath(normalizedPath: string): string {
   ) {
     if (normalizedPath.includes('buggy')) return '/dune-buggy-dubai';
     if (normalizedPath.includes('quad') || normalizedPath.includes('atv')) return '/quad-biking-dubai';
+    if (normalizedPath.includes('overnight')) return '/overnight-desert-safari-dubai';
     if (normalizedPath.includes('vip') || normalizedPath.includes('private')) return '/evening-desert-safari';
     if (normalizedPath.includes('abu-dhabi') || normalizedPath.includes('mosque') || normalizedPath.includes('ferrari')) {
       return '/abu-dhabi-city-tour-ferrari-world';

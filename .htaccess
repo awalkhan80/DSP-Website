@@ -7,7 +7,7 @@
 
   # Single-hop 301 redirects for legacy GSC paths directly to apex HTTPS canonical URLs
   RewriteRule ^(?:private-vip-safari|vip-desert-safari|private-desert-safari)/?$ https://desertsafaridxbpro.com/evening-desert-safari [L,R=301,NC]
-  RewriteRule ^(?:overnight-desert-safari-dubai|overnight-desert-safari|overnight-safari-dubai)/?$ https://desertsafaridxbpro.com/evening-desert-safari [L,R=301,NC]
+  RewriteRule ^(?:overnight-desert-safari|overnight-safari-dubai)/?$ https://desertsafaridxbpro.com/overnight-desert-safari-dubai [L,R=301,NC]
   RewriteRule ^home/?$ https://desertsafaridxbpro.com/ [L,R=301,NC]
   RewriteRule ^(?:blog|blogs|articles)/?$ https://desertsafaridxbpro.com/faq [L,R=301,NC]
   RewriteRule ^(?:desert-safari-dubai|dubai-evening-safari|evening-safari-dubai|red-dune-desert-safari)/?$ https://desertsafaridxbpro.com/evening-desert-safari [L,R=301,NC]
