@@ -116,11 +116,11 @@
           "60m": 1200
         },
         "canAm2Seater": {
-          "30m": 700,
-          "60m": 1000
+          "30m": 1000,
+          "60m": 1500
         },
         "canAm4Seater": {
-          "30m": 950,
+          "30m": 1000,
           "60m": 1500
         }
       },
@@ -129,24 +129,24 @@
     },
     {
       "id": "quad-bike-atv",
-      "name": "Quad Bike ATV Rental (220cc & 350cc Quad Bike)",
+      "name": "Quad Bike ATV Rental (250cc Single & 350cc Double)",
       "url": "https://desertsafaridxbpro.com/quad-biking-dubai",
       "ratesAED": {
-        "quad220ccSingleInside": {
+        "quad250ccSingleInside": {
           "30m": 120,
           "60m": 200
         },
-        "quad220ccSingleOpen": {
+        "quad250ccSingleOpen": {
           "30m": 150,
           "60m": 250
         },
-        "quad350ccSingleInside": {
-          "30m": 170,
-          "60m": 280
-        },
-        "quad350ccSingleOpen": {
+        "quad350ccDoubleInside": {
           "30m": 220,
-          "60m": 350
+          "60m": 340
+        },
+        "quad350ccDoubleOpen": {
+          "30m": 270,
+          "60m": 420
         }
       },
       "licenseRequired": false

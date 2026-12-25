@@ -21,7 +21,7 @@ interface BookingModalProps {
   initialTimeSlot?: string;
   initialQuadRider?: 'single' | 'double';
   initialQuadTerrain?: 'inside_circle' | 'open_desert';
-  initialQuadEngine?: '220cc' | '350cc';
+  initialQuadEngine?: '250cc' | '350cc';
   initialBuggyModel?: 'polaris' | 'canam';
   initialBuggySeater?: '2-seater' | '4-seater';
   currency: Currency;
@@ -123,7 +123,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
   initialTimeSlot,
   initialQuadRider = 'single',
   initialQuadTerrain = 'open_desert',
-  initialQuadEngine = '220cc',
+  initialQuadEngine = '250cc',
   initialBuggyModel = 'canam',
   initialBuggySeater = '2-seater',
   currency,
@@ -164,7 +164,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
   const [duration, setDuration] = useState<'30m' | '60m'>(initialDuration);
   
   // Quad Bike Specific States (Whole Vehicle)
-  const [quadEngine, setQuadEngine] = useState<'220cc' | '350cc'>(initialQuadEngine);
+  const [quadEngine, setQuadEngine] = useState<'250cc' | '350cc'>(initialQuadEngine);
   const [quadRider, setQuadRider] = useState<'single' | 'double'>(initialQuadRider);
   const [quadTerrain, setQuadTerrain] = useState<'inside_circle' | 'open_desert'>(initialQuadTerrain);
   const [quadQuantity, setQuadQuantity] = useState<number>(1);
@@ -320,7 +320,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
   useEffect(() => {
     if (initialMachine) {
       if (initialMachine.includes('350cc')) setQuadEngine('350cc');
-      else if (initialMachine.includes('220cc')) setQuadEngine('220cc');
+      else if (initialMachine.includes('250cc')) setQuadEngine('250cc');
 
       if (initialMachine.toLowerCase().includes('double')) setQuadRider('double');
       else if (initialMachine.toLowerCase().includes('single')) setQuadRider('single');
@@ -453,7 +453,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
             : 'Cash on Pickup / Card on Arrival (100% Pay on Arrival)',
           specialRequests: specialRequests,
           machine: isQuadTour
-            ? `${quadQuantity}x ${quadEngine === '220cc' ? '250 CC' : '350 CC'} Quad Bike (${quadRider === 'single' ? 'Single' : 'Double'}, ${quadTerrain === 'inside_circle' ? 'Circle Track' : 'Open Dunes'})`
+            ? `${quadQuantity}x ${quadRider === 'single' ? '250cc Single' : '350cc Double'} Quad Bike (${quadRider === 'single' ? 'Single' : 'Double'}, ${quadTerrain === 'inside_circle' ? 'Circle Track' : 'Open Dunes'})`
             : isBuggyTour
             ? `${buggyQuantity}x ${buggyModel === 'canam' ? 'Can-Am Maverick' : 'Polaris RZR'} (${buggySeater})`
             : undefined,
@@ -522,7 +522,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
     }
 
     const durationText = isQuadTour
-      ? `• Vehicle: ${quadQuantity}x ${quadEngine === '220cc' ? '250 CC' : '350 CC'} Quad Bike (${quadRider === 'single' ? 'Single 1-Rider' : 'Double 2-Riders'}, ${quadTerrain === 'inside_circle' ? 'Circle Track' : 'Open Desert'})\n• Duration: ${duration === '30m' ? '30 Minutes' : '1 Hour (60 Mins)'}\n`
+      ? `• Vehicle: ${quadQuantity}x ${quadRider === 'single' ? '250cc Single' : '350cc Double'} Quad Bike (${quadRider === 'single' ? 'Single 1-Rider' : 'Double 2-Riders'}, ${quadTerrain === 'inside_circle' ? 'Circle Track' : 'Open Desert'})\n• Duration: ${duration === '30m' ? '30 Minutes' : '1 Hour (60 Mins)'}\n`
       : isBuggyTour
       ? `• Vehicle: ${buggyQuantity}x ${buggyModel === 'canam' ? 'Can-Am Maverick Turbo' : 'Polaris RZR'} (${buggySeater})\n• Duration: ${duration === '30m' ? '30 Minutes' : '1 Hour (60 Mins)'}\n`
       : addOnsText;
@@ -675,25 +675,25 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                   <div className="grid grid-cols-2 gap-2">
                     <button
                       type="button"
-                      onClick={() => setQuadRider('single')}
+                      onClick={() => { setQuadRider('single'); setQuadEngine('250cc'); }}
                       className={`py-2 px-2 text-xs rounded-lg font-bold transition-all cursor-pointer border flex items-center justify-center gap-1 ${
                         quadRider === 'single'
                           ? 'bg-[#8A6D2F] text-white border-[#C9A24B] shadow-xs'
                           : 'bg-[#1B1712] text-[#CFC4B2] border-[#2E2820] hover:bg-[#241E16]'
                       }`}
                     >
-                      <span>Single (1 Rider)</span>
+                      <span>Single 250cc (1 Rider)</span>
                     </button>
                     <button
                       type="button"
-                      onClick={() => setQuadRider('double')}
+                      onClick={() => { setQuadRider('double'); setQuadEngine('350cc'); }}
                       className={`py-2 px-2 text-xs rounded-lg font-bold transition-all cursor-pointer border flex items-center justify-center gap-1 ${
                         quadRider === 'double'
                           ? 'bg-[#8A6D2F] text-white border-[#C9A24B] shadow-xs'
                           : 'bg-[#1B1712] text-[#CFC4B2] border-[#2E2820] hover:bg-[#241E16]'
                       }`}
                     >
-                      <span>Double (2 Riders)</span>
+                      <span>Double 350cc (2 Riders)</span>
                     </button>
                   </div>
                 </div>
@@ -735,18 +735,18 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                     Quad Bike Engine Capacity:
                   </span>
                   <div className="grid grid-cols-2 gap-2">
-                    {(['220cc', '350cc'] as const).map((cc) => (
+                    {(['250cc', '350cc'] as const).map((cc) => (
                       <button
                         key={cc}
                         type="button"
-                        onClick={() => setQuadEngine(cc)}
+                        onClick={() => { setQuadEngine(cc); setQuadRider(cc === '250cc' ? 'single' : 'double'); }}
                         className={`py-2 px-2 text-xs rounded-lg font-bold transition-all cursor-pointer border ${
                           quadEngine === cc
                             ? 'bg-[#8A6D2F] text-white border-[#C9A24B] shadow-xs'
                             : 'bg-[#1B1712] text-[#CFC4B2] border-[#2E2820] hover:bg-[#241E16]'
                         }`}
                       >
-                        {cc === '220cc' ? '250 CC Quad Bike' : '350 CC Quad Bike'}
+                        {cc === '250cc' ? '250cc Single Quad Bike' : '350cc Double Quad Bike'}
                       </button>
                     ))}
                   </div>
@@ -1753,7 +1753,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                 <div className="flex flex-col sm:flex-row sm:justify-between gap-0.5 sm:gap-3 border-b border-[#2E2820] pb-2">
                   <span className="text-[#B8AB98] shrink-0">Machine &amp; Duration:</span>
                   <span className="font-bold text-[#C9A24B] sm:text-right">
-                    {quadQuantity}x {quadEngine === '220cc' ? '250 CC' : '350 CC'} Quad Bike ({quadRider === 'single' ? 'Single' : 'Double'}, {quadTerrain === 'inside_circle' ? 'Circle Track' : 'Open Dunes'}) • {duration === '30m' ? '30 Mins' : '1 Hour'}
+                    {quadQuantity}x {quadRider === 'single' ? '250cc Single' : '350cc Double'} Quad Bike ({quadRider === 'single' ? 'Single' : 'Double'}, {quadTerrain === 'inside_circle' ? 'Circle Track' : 'Open Dunes'}) • {duration === '30m' ? '30 Mins' : '1 Hour'}
                   </span>
                 </div>
               )}

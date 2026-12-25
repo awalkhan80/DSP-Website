@@ -128,7 +128,7 @@ export interface BuggyModelPricing {
 }
 
 export interface OffRoadPricingConfig {
-  quad220cc: QuadBikeVariantPricing;
+  quad250cc: QuadBikeVariantPricing;
   quad350cc: QuadBikeVariantPricing;
   buggyPolaris: BuggyModelPricing;
   buggyCanAm: BuggyModelPricing;

@@ -137,7 +137,7 @@ export default function App() {
   const [offRoadPricing, setOffRoadPricing] = useState<OffRoadPricingConfig>(() => {
     try {
       const saved = localStorage.getItem('phoenix_offroad_pricing');
-      if (saved) return JSON.parse(saved);
+      if (saved) return { ...DEFAULT_OFF_ROAD_PRICING, ...sanitizeOffRoadPricing(JSON.parse(saved)) };
     } catch (e) {
       console.warn('Error reading stored offroad pricing', e);
     }
@@ -156,7 +156,7 @@ export default function App() {
     timeSlot?: string;
     quadRider?: 'single' | 'double';
     quadTerrain?: 'inside_circle' | 'open_desert';
-    quadEngine?: '220cc' | '350cc';
+    quadEngine?: '250cc' | '350cc';
     buggyModel?: 'polaris' | 'canam';
     buggySeater?: '2-seater' | '4-seater';
   }>({});
@@ -203,7 +203,7 @@ export default function App() {
       children?: number;
       quadRider?: 'single' | 'double';
       quadTerrain?: 'inside_circle' | 'open_desert';
-      quadEngine?: '220cc' | '350cc';
+      quadEngine?: '250cc' | '350cc';
       buggyModel?: 'polaris' | 'canam';
       buggySeater?: '2-seater' | '4-seater';
     }

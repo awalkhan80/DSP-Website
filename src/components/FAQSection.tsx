@@ -24,7 +24,7 @@ export const FAQ_DATA: FAQItem[] = [
     category: 'dune-buggy',
     question: 'Do I need an international driving license to drive a dune buggy or quad bike in Dubai?',
     answer:
-      'No driving license is required. Self-drive dune buggies (such as our 1000cc Can-Am Maverick X3 Turbo) and quad bikes (220cc to 700cc Quad Bikes) are operated off-road in designated desert tracks and open dunes. Our certified marshals provide a comprehensive 15-minute safety briefing, helmets, and goggles, and an escort marshal car leads your convoy to ensure safe, thrilling navigation across the Lahbab red dunes.',
+      'No driving license is required. Self-drive dune buggies (such as our 1000cc Can-Am Maverick X3 Turbo) and quad bikes (250cc Single and 350cc Double Quad Bikes) are operated off-road in designated desert tracks and open dunes. Our certified marshals provide a comprehensive 15-minute safety briefing, helmets, and goggles, and an escort marshal car leads your convoy to ensure safe, thrilling navigation across the Lahbab red dunes.',
   },
   {
     category: 'dress-code',

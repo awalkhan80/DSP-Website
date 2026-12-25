@@ -13,7 +13,7 @@ interface AdrenalineBuggySectionProps {
       timeSlot?: string;
       quadRider?: 'single' | 'double';
       quadTerrain?: 'inside_circle' | 'open_desert';
-      quadEngine?: '220cc' | '350cc';
+      quadEngine?: '250cc' | '350cc';
       buggyModel?: 'polaris' | 'canam';
       buggySeater?: '2-seater' | '4-seater';
     }
@@ -32,7 +32,7 @@ export const AdrenalineBuggySection: React.FC<AdrenalineBuggySectionProps> = ({
 }) => {
   // Quad Bike State
   const [selectedAtvDuration, setSelectedAtvDuration] = useState<'30m' | '60m'>('30m');
-  const [selectedAtvCc, setSelectedAtvCc] = useState<'220cc' | '350cc'>('220cc');
+  const [selectedAtvCc, setSelectedAtvCc] = useState<'250cc' | '350cc'>('250cc');
   const [selectedAtvRider, setSelectedAtvRider] = useState<'single' | 'double'>('single');
   const [selectedAtvTerrain, setSelectedAtvTerrain] = useState<'inside_circle' | 'open_desert'>('open_desert');
   const [selectedAtvSlot, setSelectedAtvSlot] = useState<string>('04:30 PM (Sunset Slot)');
@@ -119,7 +119,7 @@ export const AdrenalineBuggySection: React.FC<AdrenalineBuggySectionProps> = ({
                   {atvTour?.title || 'Quad Bike ATV Rental'}
                 </h3>
                 <p className="text-sm text-[#B8AB98] leading-relaxed mt-1">
-                  Ride 220cc or 350cc Quad Bikes. Choose between designated circle tracks or deep open red dune trails with marshals. Helmet, goggles, and fuel included.
+                  Ride a 250cc Single or 350cc Double Quad Bike. Choose between designated circle tracks or deep open red dune trails with marshals. Helmet, goggles, and fuel included.
                 </p>
               </div>
 
@@ -171,25 +171,25 @@ export const AdrenalineBuggySection: React.FC<AdrenalineBuggySectionProps> = ({
                 <div className="grid grid-cols-2 gap-1.5">
                   <button
                     type="button"
-                    onClick={() => setSelectedAtvRider('single')}
+                    onClick={() => { setSelectedAtvRider('single'); setSelectedAtvCc('250cc'); }}
                     className={`min-h-[40px] px-2.5 sm:px-3 py-1.5 text-xs rounded-lg font-bold transition-all cursor-pointer flex items-center justify-center gap-1 text-center ${
                       selectedAtvRider === 'single'
                         ? 'bg-[#8A6D2F] text-white shadow-xs'
                         : 'bg-[#211B14] text-[#CFC4B2] hover:bg-[#2A231A]'
                     }`}
                   >
-                    <span>Single (1 Person)</span>
+                    <span>Single 250cc (1 Person)</span>
                   </button>
                   <button
                     type="button"
-                    onClick={() => setSelectedAtvRider('double')}
+                    onClick={() => { setSelectedAtvRider('double'); setSelectedAtvCc('350cc'); }}
                     className={`min-h-[40px] px-2.5 sm:px-3 py-1.5 text-xs rounded-lg font-bold transition-all cursor-pointer flex items-center justify-center gap-1 text-center ${
                       selectedAtvRider === 'double'
                         ? 'bg-[#8A6D2F] text-white shadow-xs'
                         : 'bg-[#211B14] text-[#CFC4B2] hover:bg-[#2A231A]'
                     }`}
                   >
-                    <span>Double (2 Persons)</span>
+                    <span>Double 350cc (2 Persons)</span>
                   </button>
                 </div>
               </div>
@@ -230,18 +230,18 @@ export const AdrenalineBuggySection: React.FC<AdrenalineBuggySectionProps> = ({
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-1 pb-1">
                 <span className="text-xs text-[#B8AB98] font-semibold">Engine Tier:</span>
                 <div className="grid grid-cols-2 sm:flex sm:items-center gap-1.5">
-                  {(['220cc', '350cc'] as const).map((cc) => (
+                  {(['250cc', '350cc'] as const).map((cc) => (
                     <button
                       key={cc}
                       type="button"
-                      onClick={() => setSelectedAtvCc(cc)}
+                      onClick={() => { setSelectedAtvCc(cc); setSelectedAtvRider(cc === '250cc' ? 'single' : 'double'); }}
                       className={`min-h-[40px] px-3 py-1.5 text-xs rounded-lg font-bold transition-all cursor-pointer text-center ${
                         selectedAtvCc === cc
                           ? 'bg-[#8A6D2F] text-white shadow-xs'
                           : 'bg-[#211B14] text-[#CFC4B2] hover:bg-[#2A231A]'
                       }`}
                     >
-                      {cc} Quad Bike
+                      {cc === '250cc' ? '250cc Single' : '350cc Double'} Quad Bike
                     </button>
                   ))}
                 </div>

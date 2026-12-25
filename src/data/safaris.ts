@@ -1,7 +1,7 @@
 import { Currency, Experience, OffRoadPricingConfig, Review } from '../types';
 
 export const DEFAULT_OFF_ROAD_PRICING: OffRoadPricingConfig = {
-  quad220cc: {
+  quad250cc: {
     singleInside30m: 120,
     singleInside60m: 200,
     singleOpen30m: 150,
@@ -28,21 +28,22 @@ export const DEFAULT_OFF_ROAD_PRICING: OffRoadPricingConfig = {
     fourSeater60m: 1200,
   },
   buggyCanAm: {
-    twoSeater30m: 700,
-    twoSeater60m: 1000,
-    fourSeater30m: 950,
+    twoSeater30m: 1000,
+    twoSeater60m: 1500,
+    fourSeater30m: 1000,
     fourSeater60m: 1500,
   },
 };
 
 export function getQuadBikePrice(
   pricing: OffRoadPricingConfig = DEFAULT_OFF_ROAD_PRICING,
-  engine: '220cc' | '350cc',
+  engine: '250cc' | '350cc',
   riderType: 'single' | 'double',
   terrain: 'inside_circle' | 'open_desert',
   duration: '30m' | '60m'
 ): number {
-  const tier = engine === '220cc' ? pricing.quad220cc : pricing.quad350cc;
+  // Owner spec: Single quad bike = 250cc, Double quad bike = 350cc.
+  const tier = riderType === 'single' ? pricing.quad250cc : pricing.quad350cc;
   if (riderType === 'single') {
     if (terrain === 'inside_circle') {
       return duration === '30m' ? tier.singleInside30m : tier.singleInside60m;
@@ -310,11 +311,11 @@ export const EXPERIENCES: Experience[] = [
     duration: 'Session',
     priceAED: 150,
     priceUnit: '/ Session',
-    description: 'Conquer open desert dunes on high-performance 220cc to 350cc Quad Bikes. Full freedom in open desert dunes with helmet, goggles, and safety guide escort. Direct desert meeting point (free) or private 4x4 luxury transfer available.',
+    description: 'Conquer open desert dunes on a 250cc Single or 350cc Double Quad Bike. Full freedom in open desert dunes with helmet, goggles, and safety guide escort. Direct desert meeting point (free) or private 4x4 luxury transfer available.',
     image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuD3cf4jPrAC-DN5Da2vJ3_AGbHbR6Yx83Fa8N81kJ0Fe0oD87a2N_uLVWQbZW2Io8MdPi1Es_1bU7roSmN9lCjyb1fdk2uGtp0bKsod3-IPm9wxDqwXqvCZrgiEsYThx1JacNiHRBxVqp-EGOmKVV_iunEJuG04GQ9ta38QwMXXZBq_-KSto8HJDqypGth8xvt_T1PEBAqCFfEc9mE_AXABwf3Xc1lWLQKokQycJqqd6cGJtc6buc96jg',
     altText: 'An ATV rider powering a high-speed quad bike through Dubai red dunes carving sand trails during sunny daylight with protective helmet and gear',
     highlights: [
-      '220cc & 350cc Quad Bikes',
+      '250cc Single & 350cc Double Quad Bikes',
       'Helmet & Goggles Included',
       'Direct Meeting Point (Free)',
       'Private 4x4 Chauffeur Option',
@@ -322,7 +323,7 @@ export const EXPERIENCES: Experience[] = [
       'Comprehensive Safety Brief'
     ],
     hotelPickup: false,
-    vehicleType: 'Quad Bike (220cc / 350cc)',
+    vehicleType: 'Quad Bike (250cc Single / 350cc Double)',
     itinerary: [
       { time: '0-15 Min', title: 'Gear Fitting & Safety Brief', description: 'Professional briefing on throttle, brakes, body weight shifting and safety perimeter.' },
       { time: '15-45 Min', title: 'Open Dune Riding', description: 'Ride through sweeping open red sand tracks with a lead marshall guiding you along safe, thrilling lines.' },
@@ -339,7 +340,7 @@ export const EXPERIENCES: Experience[] = [
     duration: 'Buggy',
     priceAED: 1000,
     priceUnit: '/ Buggy',
-    description: 'Drive 2-seater or 4-seater Can-Am Maverick X3 Turbo buggies with roll cages, 4-point harnesses, and desert guides. Direct meeting point at Lahbab camp or private 4x4 luxury transfer available.',
+    description: 'Drive 2-seater or 4-seater Can-Am Maverick X3 Turbo buggies — AED 1,000 for 30 minutes or AED 1,500 for 1 hour — with roll cages, 4-point harnesses, and desert guides. Direct meeting point at Lahbab camp or private 4x4 luxury transfer available.',
     image: '/assets/images/can-am-maverick-buggy.jpg',
     altText: 'A customized high-performance Can-Am Maverick dune buggy racing over the crest of high desert dunes near Dubai kicking up sand with passengers wearing protective helmets',
     highlights: [
