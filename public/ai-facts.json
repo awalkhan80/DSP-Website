@@ -42,17 +42,30 @@
       "id": "nye-burj-khalifa-fireworks-dinner-cruise",
       "name": "New Year's Eve Burj Khalifa Fireworks Dhow Cruise Dinner",
       "url": "https://desertsafaridxbpro.com/nye-burj-khalifa-fireworks-dinner-cruise",
-      "ratesAED": { "lowerDeckPerPerson": 900, "upperDeckPerPerson": 1500 },
+      "ratesAED": {
+        "lowerDeckPerPerson": 900,
+        "upperDeckPerPerson": 1500
+      },
       "boarding": "Deira Creek pier, Dubai (meeting point only); arrive by 9:15 PM, sails 10:00 PM sharp",
       "hotelPickupIncluded": false,
       "fireworksViewing": "The dhow sails to the fireworks viewing area; the exact view depends on sailing position, maritime instructions and weather and is not guaranteed."
     },
     {
       "id": "evening-desert-safari",
-      "name": "Evening Desert Safari",
+      "name": "Evening Desert Safari — Standard Camp",
       "url": "https://desertsafaridxbpro.com/evening-desert-safari",
       "priceAED": 120,
-      "pricingUnit": "per adult",
+      "pricingUnit": "per person (sharing car)",
+      "duration": "7 Hours",
+      "pickup": "02:30 PM - 03:15 PM",
+      "hotelPickupIncluded": true
+    },
+    {
+      "id": "evening-desert-safari-premium-camp",
+      "name": "Evening Desert Safari — Premium Camp",
+      "url": "https://desertsafaridxbpro.com/evening-desert-safari",
+      "priceAED": 230,
+      "pricingUnit": "per person (sharing car)",
       "duration": "7 Hours",
       "pickup": "02:30 PM - 03:15 PM",
       "hotelPickupIncluded": true
@@ -68,36 +81,51 @@
       "hotelPickupIncluded": true
     },
     {
-      "id": "private-vip-safari",
-      "name": "Private VIP Desert Safari",
-      "url": "https://desertsafaridxbpro.com/private-vip-safari",
-      "priceAED": 850,
-      "pricingUnit": "flat per Land Cruiser 300 (up to 6 guests)",
-      "duration": "Bespoke",
-      "hotelPickupIncluded": true
-    },
-    {
       "id": "can-am-buggy-safari",
       "name": "Can-Am Maverick X3 Turbo & Polaris Dune Buggy",
       "url": "https://desertsafaridxbpro.com/dune-buggy-dubai",
       "ratesAED": {
-        "polaris2Seater": { "30m": 600, "60m": 900 },
-        "polaris4Seater": { "30m": 800, "60m": 1200 },
-        "canAm2Seater": { "30m": 700, "60m": 1000 },
-        "canAm4Seater": { "30m": 950, "60m": 1500 }
+        "polaris2Seater": {
+          "30m": 600,
+          "60m": 900
+        },
+        "polaris4Seater": {
+          "30m": 800,
+          "60m": 1200
+        },
+        "canAm2Seater": {
+          "30m": 700,
+          "60m": 1000
+        },
+        "canAm4Seater": {
+          "30m": 950,
+          "60m": 1500
+        }
       },
       "licenseRequired": false,
       "optionalPrivateTransferAED": "500 up to 2 pax (+50 per extra guest)"
     },
     {
       "id": "quad-bike-atv",
-      "name": "Quad Bike ATV Rental (220cc & 350cc Raptor)",
+      "name": "Quad Bike ATV Rental (220cc & 350cc Quad Bike)",
       "url": "https://desertsafaridxbpro.com/quad-biking-dubai",
       "ratesAED": {
-        "quad220ccSingleInside": { "30m": 120, "60m": 200 },
-        "quad220ccSingleOpen": { "30m": 150, "60m": 250 },
-        "quad350ccSingleInside": { "30m": 170, "60m": 280 },
-        "quad350ccSingleOpen": { "30m": 220, "60m": 350 }
+        "quad220ccSingleInside": {
+          "30m": 120,
+          "60m": 200
+        },
+        "quad220ccSingleOpen": {
+          "30m": 150,
+          "60m": 250
+        },
+        "quad350ccSingleInside": {
+          "30m": 170,
+          "60m": 280
+        },
+        "quad350ccSingleOpen": {
+          "30m": 220,
+          "60m": 350
+        }
       },
       "licenseRequired": false
     },
@@ -164,7 +192,7 @@
   "faqs": [
     {
       "question": "How much does a Dubai desert safari cost in 2026?",
-      "answer": "Evening Desert Safaris start at AED 120 per adult, Morning Safaris start at AED 450 per vehicle, and Private VIP Desert Safaris are AED 850 flat per Land Cruiser 300 (up to 6 guests), all with 100% Pay on Arrival."
+      "answer": "Evening Desert Safari has two camp options: Standard camp AED 120 per person and Premium camp AED 230 per person (sharing car); Morning Safaris start at AED 450 per vehicle, all with 100% Pay on Arrival."
     },
     {
       "question": "Do I need a driving license for a dune buggy or quad bike in Dubai?",

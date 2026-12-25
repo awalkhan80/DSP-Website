@@ -37,7 +37,7 @@ export const SignatureExpeditions: React.FC<SignatureExpeditionsProps> = ({
               Signature Red Dune Expeditions • Direct Tour Operator
             </span>
             <h2 className="text-2xl sm:text-4xl text-[#EDE6DA] font-semibold font-serif">
-              Dubai Desert Safari Tours &amp; VIP Expeditions
+              Dubai Desert Safari Tours &amp; Expeditions
             </h2>
             <p className="text-sm sm:text-base text-[#B8AB98]">
               Red Lahbab dunes, licensed English-speaking

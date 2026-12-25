@@ -46,7 +46,7 @@ export const TravelServicesSection: React.FC<TravelServicesSectionProps> = ({
     {
       id: 'support',
       icon: 'headset_mic',
-      title: '24/7 VIP Support',
+      title: '24/7 Support',
       subtitle: 'Direct WhatsApp booking desk ready to help anytime.',
     },
   ];

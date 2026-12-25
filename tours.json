@@ -3,13 +3,73 @@
     "id": "evening-desert-safari",
     "category": "desert-safaris",
     "categoryLabel": "Desert Safaris",
-    "title": "Evening Desert Safari",
+    "title": "Evening Desert Safari — Standard Camp",
     "subtitle": "Full Evening Experience",
     "badge": "Best Seller",
     "badgeColor": "from-[#EA580C] to-[#D97706]",
     "duration": "7 Hours",
     "priceAED": 120,
     "priceUnit": "From",
+    "description": "The quintessential Dubai safari. Thrilling dune bashing in Red Lahbab sands, traditional Bedouin camp hospitality, live BBQ dinner buffet, and captivating cultural shows.",
+    "image": "https://lh3.googleusercontent.com/aida-public/AB6AXuAnHfQ_xD50mSdKpb_AX87krGRMEnUDwIXco_BEGwEs4j-EpVpiuGkmIUB5RwaW2iC42DL2UjCqzYVjEnvSEtZA-pMdChCLUsegIFFlflTsUd2y3BvsvfP5Q2Qunr7sWjRY9BCYTi9ANBMbBZ2SZ2Ps4ve8rYtJGe19JPv4az0YV1li5eXxA6Qd7PkZWZ3hpkfjU0G-jePPYEo66vWaKMQgeOdgBW4H_xBquYIVqQu8oHMDw6l00wWd8g",
+    "altText": "A luxury 4x4 desert safari convoy resting on high dunes during golden sunset in Dubai, with passengers enjoying sandboarding and camel caravans walking gently in the background with soft amber twilight glow",
+    "highlights": [
+      "45-min Dune Bashing",
+      "Sunset Photo Stop",
+      "Camel Trek Experience",
+      "Sandboarding Thrill",
+      "BBQ Buffet & Drinks",
+      "Fire & Belly Dancing"
+    ],
+    "departureTime": "02:30 PM - 03:15 PM",
+    "returnTime": "09:30 PM",
+    "hotelPickup": true,
+    "featured": true,
+    "vehicleType": "Toyota Land Cruiser 4x4",
+    "itinerary": [
+      {
+        "time": "03:00 PM",
+        "title": "Home & Hotel Chauffeur Pickup",
+        "description": "Air-conditioned 4x4 Land Cruiser picks you up directly from your Dubai home villa, apartment, or hotel lobby."
+      },
+      {
+        "time": "04:15 PM",
+        "title": "Red Lahbab High Dune Bashing",
+        "description": "Experience 45 minutes of adrenaline-filled roller-coaster dune driving with DTCM certified desert marshals."
+      },
+      {
+        "time": "05:30 PM",
+        "title": "Golden Sunset & Sandboarding",
+        "description": "Capture panoramic golden-hour photographs and glide down towering silky sand dunes on custom boards."
+      },
+      {
+        "time": "06:30 PM",
+        "title": "Bedouin Oasis Camp Welcome",
+        "description": "Traditional Arabic coffee (Gahwa), sweet dates, complimentary henna hand painting, and camel rides."
+      },
+      {
+        "time": "07:30 PM",
+        "title": "5-Star Live BBQ Buffet & Shows",
+        "description": "Gourmet grilled meats, vegetarian delicacies, live Tanoura whirling dervish, and thrilling fire dancer show."
+      },
+      {
+        "time": "09:15 PM",
+        "title": "Starlit Convoy Return",
+        "description": "Relaxed return drive dropping you comfortably back at your home or hotel doorstep."
+      }
+    ]
+  },
+  {
+    "id": "evening-desert-safari-premium-camp",
+    "category": "desert-safaris",
+    "categoryLabel": "Desert Safaris",
+    "title": "Evening Desert Safari — Premium Camp",
+    "subtitle": "Full Evening Experience",
+    "badge": "Best Seller",
+    "badgeColor": "from-[#EA580C] to-[#D97706]",
+    "duration": "7 Hours",
+    "priceAED": 230,
+    "priceUnit": "Per Person (Sharing Car)",
     "description": "The quintessential Dubai safari. Thrilling dune bashing in Red Lahbab sands, traditional Bedouin camp hospitality, live BBQ dinner buffet, and captivating cultural shows.",
     "image": "https://lh3.googleusercontent.com/aida-public/AB6AXuAnHfQ_xD50mSdKpb_AX87krGRMEnUDwIXco_BEGwEs4j-EpVpiuGkmIUB5RwaW2iC42DL2UjCqzYVjEnvSEtZA-pMdChCLUsegIFFlflTsUd2y3BvsvfP5Q2Qunr7sWjRY9BCYTi9ANBMbBZ2SZ2Ps4ve8rYtJGe19JPv4az0YV1li5eXxA6Qd7PkZWZ3hpkfjU0G-jePPYEo66vWaKMQgeOdgBW4H_xBquYIVqQu8oHMDw6l00wWd8g",
     "altText": "A luxury 4x4 desert safari convoy resting on high dunes during golden sunset in Dubai, with passengers enjoying sandboarding and camel caravans walking gently in the background with soft amber twilight glow",
@@ -111,56 +171,6 @@
         "time": "09:00 AM",
         "title": "Return Before Noon",
         "description": "Comfortable drop-off back at your hotel in time for brunch or daytime meetings."
-      }
-    ]
-  },
-  {
-    "id": "private-vip-safari",
-    "category": "private-convoys",
-    "categoryLabel": "Private Royal Convoys",
-    "title": "Private Desert Safari VIP",
-    "subtitle": "Royal White Glove Treatment",
-    "badge": "VIP Private",
-    "badgeColor": "from-purple-700 to-amber-600",
-    "duration": "Bespoke",
-    "priceAED": 850,
-    "priceUnit": "Car Price",
-    "description": "An exclusive private Land Cruiser solely reserved for your family or group. Includes dedicated desert guide, custom pickup schedules, VIP camp seating and table-side service.",
-    "image": "https://lh3.googleusercontent.com/aida-public/AB6AXuCx_MJlPnOvvZCL_s2zXsDSpcSN6vCQpxufteJb1bM_5-NVXfaords45N_89yoBdvN9ELQdxN1lG50G0JsJz15rDhvgko9ZnSSFWHFLz3VdIhPKnIo5JIhnAfc740WHCXOxbZNwRfu3CDgTLn1aBsVqF83pWND5oLGG4dooQb8M72CEGZbFObEhwNxsx2ztAsP4DyPYRlOhy_BgPer9UBdAhphRmdqxfei8IwYL5LcIisMgN4wJrtrePw",
-    "altText": "Exclusive VIP desert camp setup in Dubai under star-lit evening sky with private table dining, warm lantern illumination, luxurious cushions, carpets on the sand and private 4x4 parked nearby",
-    "highlights": [
-      "Dedicated Private 4x4",
-      "Custom Pick-up Timing",
-      "VIP Table Dining Service",
-      "Falcon Photography",
-      "Shisha on Table Included",
-      "Up to 6 Guests Total"
-    ],
-    "departureTime": "Flexible (Your Choice)",
-    "returnTime": "Flexible (Up to 10:00 PM)",
-    "hotelPickup": true,
-    "featured": true,
-    "vehicleType": "Private VIP Land Cruiser 300 Series",
-    "itinerary": [
-      {
-        "time": "Custom",
-        "title": "Private VIP Chauffeur",
-        "description": "Private Land Cruiser exclusively dedicated to your party with bottled water and cold scented towels."
-      },
-      {
-        "time": "Flexible",
-        "title": "Personalized Dune Experience",
-        "description": "Tailor dune bashing intensity to your preference from gentle panoramic cruising to high-adrenaline drops."
-      },
-      {
-        "time": "Sunset",
-        "title": "Private Falcon Encounter",
-        "description": "Hold and photograph the majestic hunting falcon against the setting Arabian sun with falconer guidance."
-      },
-      {
-        "time": "Evening",
-        "title": "VIP Table-side Dining & Shisha",
-        "description": "Reserved cushioned majlis seating with dedicated personal waiter serving fresh barbecue skewers directly to your table."
       }
     ]
   },

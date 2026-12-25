@@ -407,8 +407,9 @@ const SERVER_ALIAS_REDIRECTS = {
   '/quad-bike-atv-rental': '/quad-biking-dubai',
   '/quad-bike-dubai': '/quad-biking-dubai',
   '/quad': '/quad-biking-dubai',
-  '/vip-desert-safari': '/private-vip-safari',
-  '/private-desert-safari': '/private-vip-safari',
+  '/vip-desert-safari': '/evening-desert-safari',
+  '/private-vip-safari': '/evening-desert-safari',
+  '/private-desert-safari': '/evening-desert-safari',
   '/dubai-half-day-city-tour': '/abu-dhabi-city-tour-ferrari-world',
   '/abu-dhabi-tour-from-dubai': '/abu-dhabi-city-tour-ferrari-world',
   '/abu-dhabi-city-tour': '/abu-dhabi-city-tour-ferrari-world',
@@ -461,7 +462,7 @@ function resolveServerLegacyAlias(cleanPath) {
   ) {
     if (cleanPath.includes('buggy')) return '/dune-buggy-dubai';
     if (cleanPath.includes('quad') || cleanPath.includes('atv')) return '/quad-biking-dubai';
-    if (cleanPath.includes('vip') || cleanPath.includes('private')) return '/private-vip-safari';
+    if (cleanPath.includes('vip') || cleanPath.includes('private')) return '/evening-desert-safari';
     if (cleanPath.includes('abu-dhabi') || cleanPath.includes('mosque') || cleanPath.includes('ferrari')) {
       return '/abu-dhabi-city-tour-ferrari-world';
     }
@@ -487,7 +488,7 @@ function resolveServerLegacyAlias(cleanPath) {
   if (cleanPath.startsWith('/blog/')) {
     if (cleanPath.includes('buggy')) return '/dune-buggy-dubai';
     if (cleanPath.includes('quad') || cleanPath.includes('atv')) return '/quad-biking-dubai';
-    if (cleanPath.includes('vip')) return '/private-vip-safari';
+    if (cleanPath.includes('vip')) return '/evening-desert-safari';
     if (cleanPath.includes('abu-dhabi')) return '/abu-dhabi-city-tour-ferrari-world';
     if (cleanPath.includes('safari') || cleanPath.includes('desert') || cleanPath.includes('lahbab')) {
       return '/evening-desert-safari';
@@ -681,7 +682,7 @@ function generateBookingVoucherHtml(data) {
                       Phoenix Desert Safari Dubai
                     </h1>
                     <p style="margin: 6px 0 0 0; color: #d6d3d1; font-size: 13px;">
-                      VIP Desert Safaris • 1000cc Can-Am Buggies • Luxury 4x4 Convoys
+                      Desert Safaris • 1000cc Can-Am Buggies • Luxury 4x4 Convoys
                     </p>
                   </td>
                 </tr>
@@ -781,7 +782,7 @@ function generateBookingVoucherHtml(data) {
                     <!-- Direct Contact Buttons -->
                     <div style="margin-top: 24px; text-align: center;">
                       <a href="https://wa.me/971561505270?text=Hello%20Phoenix%20Safari%2C%20I%20have%20confirmed%20booking%20${bookingRef}" style="display: inline-block; background-color: #25D366; color: #ffffff; text-decoration: none; font-weight: bold; font-size: 14px; padding: 12px 24px; border-radius: 10px; margin: 4px; box-shadow: 0 2px 8px rgba(37, 211, 102, 0.3);">
-                        💬 Chat with VIP Concierge on WhatsApp
+                        💬 Chat with Concierge on WhatsApp
                       </a>
                     </div>
                   </td>
@@ -792,7 +793,7 @@ function generateBookingVoucherHtml(data) {
                   <td style="background-color: #1c1917; padding: 20px 24px; text-align: center; color: #a8a29e; font-size: 11px; border-top: 1px solid #292524;">
                     <p style="margin: 0 0 6px 0; color: #d6d3d1; font-weight: bold;">Phoenix Desert Safari Dubai</p>
                     <p style="margin: 0 0 6px 0;">DAMAC XL Tower, Business Bay, Dubai, UAE • Phone / WhatsApp: +971 56 150 5270</p>
-                    <p style="margin: 0; color: #78716c;">This is an automated confirmation email. For date changes or VIP upgrades, reply directly to this email or contact our 24/7 operations desk.</p>
+                    <p style="margin: 0; color: #78716c;">This is an automated confirmation email. For date changes or upgrades, reply directly to this email or contact our 24/7 operations desk.</p>
                   </td>
                 </tr>
 
@@ -1397,7 +1398,7 @@ function getChatbotSettings() {
     enabled: true,
     botName: 'Phoenix AI Desert Concierge',
     welcomeMessage: "Marhaban. I am the Phoenix concierge.\n\nAsk me about prices, pickup times or the New Year's Eve cruise — or tap \"Book a tour\" and I will collect your details for WhatsApp. Availability is always confirmed by our team.",
-    systemInstructions: "You are a warm, courteous, and highly experienced VIP Concierge from The Phoenix Desert Safari Dubai (DTCM License #102357, DAMAC XL Tower, Business Bay, Dubai).\nPhone & 24/7 WhatsApp Hotline: +971 56 150 5270.\n\nCore Operational Directives:\n1. 100% Pay on Arrival for all safaris, buggies, quads, and city tours with zero upfront deposit.\n2. Official attraction tickets (Burj Khalifa, SkyDive Dubai) require advance payment for digital barcode pass issuance.\n3. Dune bashing is bumpy and not recommended for expectant mothers or toddlers under 3; recommend smooth scenic camp transfer instead.\n4. DO NOT invent prices, availability, or booking confirmations. If specific information is missing or uncertain, offer to contact the operations team on WhatsApp at +971 56 150 5270.\n5. Keep answers courteous, direct, and helpful without markdown headers.",
+    systemInstructions: "You are a warm, courteous, and highly experienced Concierge from The Phoenix Desert Safari Dubai (DTCM License #102357, DAMAC XL Tower, Business Bay, Dubai).\nPhone & 24/7 WhatsApp Hotline: +971 56 150 5270.\n\nCore Operational Directives:\n1. 100% Pay on Arrival for all safaris, buggies, quads, and city tours with zero upfront deposit.\n2. Official attraction tickets (Burj Khalifa, SkyDive Dubai) require advance payment for digital barcode pass issuance.\n3. Dune bashing is bumpy and not recommended for expectant mothers or toddlers under 3; recommend smooth scenic camp transfer instead.\n4. DO NOT invent prices, availability, or booking confirmations. If specific information is missing or uncertain, offer to contact the operations team on WhatsApp at +971 56 150 5270.\n5. Keep answers courteous, direct, and helpful without markdown headers.",
     tone: "Warm, prestigious, highly courteous, hospitable, direct and helpful",
     temperature: 0.7,
     quickPrompts: [
@@ -1512,15 +1513,11 @@ function addMessageToConversation(convId, messageObj, customerDetails) {
 const KNOWLEDGE_BASE_FACTS = [{
   topic: 'evening_desert_safari',
   title: 'Evening Desert Safari (Lahbab Red Dunes)',
-  facts: ['Standard rate: AED 120 per adult, AED 85 per child (ages 3-9). Free for infants under 3.', 'Includes 40-45 minutes of high red dune bashing in Lahbab Desert in 4x4 Toyota Land Cruiser with certified DTCM marshals.', 'Includes sandboarding down 300-foot dunes, sunset photo stop, camel ride experience, and Arabic coffee (Gahwa) with dates.', 'Evening Bedouin camp features: live Tanoura dance show, fire show, belly dance, and 5-star international BBQ buffet dinner (vegetarian and non-vegetarian dishes).', 'Pickup window: 02:30 PM - 03:30 PM; Drop-off: 09:30 PM - 10:00 PM.', 'Complimentary doorstep hotel/residence pickup across Dubai and Sharjah central.', 'Payment: 100% Pay on Arrival (Cash AED/USD/EUR/GBP or Card on pickup). No advance payment required.', 'Cancellation: 100% free cancellation up to 12 hours before pickup.']
+  facts: ['Two camp options only: Standard camp AED 120 per person or Premium camp AED 230 per person, sharing car (Standard child AED 85 ages 3-9, infants under 3 free).', 'Includes 40-45 minutes of high red dune bashing in Lahbab Desert in 4x4 Toyota Land Cruiser with certified DTCM marshals.', 'Includes sandboarding down 300-foot dunes, sunset photo stop, camel ride experience, and Arabic coffee (Gahwa) with dates.', 'Evening Bedouin camp features: live Tanoura dance show, fire show, belly dance, and 5-star international BBQ buffet dinner (vegetarian and non-vegetarian dishes).', 'Pickup window: 02:30 PM - 03:30 PM; Drop-off: 09:30 PM - 10:00 PM.', 'Complimentary doorstep hotel/residence pickup across Dubai and Sharjah central.', 'Payment: 100% Pay on Arrival (Cash AED/USD/EUR/GBP or Card on pickup). No advance payment required.', 'Cancellation: 100% free cancellation up to 12 hours before pickup.']
 }, {
   topic: 'morning_desert_safari',
   title: 'Morning Desert Safari & Sunrise Dune Bashing',
   facts: ['Private 4x4 Land Cruiser: AED 450 total per vehicle (up to 6 guests).', 'Pickup window: 05:00 AM - 05:30 AM (Sunrise) or 07:30 AM - 08:00 AM (Morning). Duration: 4 hours.', 'Includes 45 minutes of dune bashing on untouched morning sands, sandboarding, camel rides, and cold refreshments.', 'Ideal for guests wanting scenic desert photos without evening camp entertainment.']
-}, {
-  topic: 'private_vip_safari',
-  title: 'Private VIP Luxury Desert Safari',
-  facts: ['Private luxury Toyota Land Cruiser 300 Series / Nissan Patrol: AED 850 per vehicle (up to 6 guests).', 'Includes private 4x4 pickup, private dune bashing tailored to guest preference (mild or extreme), VIP reserved Majlis table seating with waiter table service at the camp, priority BBQ buffet, and fruit platters.']
 }, {
   topic: 'dune_buggy_rentals',
   title: 'Can-Am Maverick X3 & Polaris Dune Buggy Rentals',
@@ -1528,7 +1525,7 @@ const KNOWLEDGE_BASE_FACTS = [{
 }, {
   topic: 'quad_bike_atv',
   title: 'Quad Bike ATV Desert Rentals',
-  facts: ['250 CC Single Quad Bike: AED 150 (30 Mins inside circle track) / AED 250 (1 Hour open desert).', '350 CC Yamaha Raptor Quad Bike: AED 250 (30 Mins) / AED 380 (1 Hour open dunes).', 'Double / Tandem Quad Bike (2 Riders): AED 280 (30 Mins) / AED 450 (1 Hour).']
+  facts: ['250 CC Single Quad Bike: AED 150 (30 Mins inside circle track) / AED 250 (1 Hour open desert).', '350 CC Quad Bike: AED 250 (30 Mins) / AED 380 (1 Hour open dunes).', 'Double / Tandem Quad Bike (2 Riders): AED 280 (30 Mins) / AED 450 (1 Hour).']
 }, {
   topic: 'abu_dhabi_ferrari_tour',
   title: 'Abu Dhabi Full Day Tour with Ferrari World',
@@ -1664,13 +1661,13 @@ All safety gear, helmets, goggles, and an escort lead marshal are included with 
       actionCard: {
         type: 'price_quote',
         data: {
-          tour: `Quad Bike ATV (${bikesNeeded}x ${is350 ? '350cc Raptor' : '250cc'} for ${pax} Guest${pax > 1 ? 's' : ''})`,
+          tour: `Quad Bike ATV (${bikesNeeded}x ${is350 ? '350cc Quad Bike' : '250cc'} for ${pax} Guest${pax > 1 ? 's' : ''})`,
           total_aed: totalAed,
           breakdown: `${bikesNeeded}x Quad Bike @ AED ${unitRate} = AED ${totalAed} total • 100% Pay on Arrival`,
           payment_policy: 'pay_on_arrival'
         }
       },
-      reply: `For ${pax} guest${pax > 1 ? 's' : ''}, ${bikesNeeded}x ${is350 ? '350cc Yamaha Raptor' : '250cc'} Quad Bike (${isDouble ? 'Double' : 'Single'}, ${isInsideCircle ? 'Inside Circle' : 'Open Desert'}) is AED ${totalAed} total (AED ${unitRate} per bike).
+      reply: `For ${pax} guest${pax > 1 ? 's' : ''}, ${bikesNeeded}x ${is350 ? '350cc Quad Bike' : '250cc'} Quad Bike (${isDouble ? 'Double' : 'Single'}, ${isInsideCircle ? 'Inside Circle' : 'Open Desert'}) is AED ${totalAed} total (AED ${unitRate} per bike).
 
 Helmets, goggles, safety briefing, and desert marshal escort are included with 100% Pay on Arrival!`
     };
@@ -1757,34 +1754,6 @@ Helmets, goggles, safety briefing, and desert marshal escort are included with 1
     };
   }
 
-  // 6. Premium / Private VIP Safari
-  if (isPremiumOrVip && (isSafari || paxExplicitlyMentioned)) {
-    const vehiclesNeeded = Math.ceil(pax / 6);
-    const totalAed = vehiclesNeeded * 850;
-    const standardEveningTotal = adults * 120 + children * 85;
-    return {
-      type: 'premium_safari',
-      pax,
-      vehiclesNeeded,
-      totalAed,
-      standardEveningTotal,
-      actionCard: {
-        type: 'price_quote',
-        data: {
-          tour: `Premium VIP Desert Safari (${pax} Guests • ${vehiclesNeeded}x Land Cruiser 300 Series)`,
-          total_aed: totalAed,
-          breakdown: `${vehiclesNeeded}x Private VIP Land Cruiser 300 Series (Seats up to 6 pax each): AED ${totalAed} total • VIP Table Service • 100% Pay on Arrival`,
-          payment_policy: 'pay_on_arrival'
-        }
-      },
-      reply: `Marhaban! For your group of ${pax} guest${pax > 1 ? 's' : ''} on our Premium Private VIP Desert Safari, the total is AED ${totalAed} for ${vehiclesNeeded === 1 ? 'your private luxury Land Cruiser 300 Series' : `${vehiclesNeeded} private luxury Land Cruisers`} (seats up to 6 guests per vehicle).
-
-This includes VIP doorstep 4x4 pickup, private dune bashing customized to your preferred thrill level, reserved VIP Majlis table seating inside the camp, dedicated waiter table service, 5-star live BBQ dinner, and live cultural shows.
-
-(Alternatively, if you prefer our Standard Evening Safari with shared 4x4, it comes to AED ${standardEveningTotal} total). All our desert safaris are 100% Pay on Arrival (Cash or Card on pickup) with zero advance deposit required!`
-    };
-  }
-
   // 7. Standard Evening Desert Safari (Supports Adult + Child Breakdown)
   if (isSafari && !isMorning) {
     const totalAed = adults * 120 + children * 85;
@@ -1808,7 +1777,7 @@ This includes VIP doorstep 4x4 pickup, private dune bashing customized to your p
 
 This includes complimentary 4x4 doorstep pickup and drop-off across Dubai and Sharjah, 45-minute red dune bashing in Lahbab, sandboarding, camel rides, a 5-star live BBQ dinner buffet (with vegetarian and vegan options), and live cultural shows (Tanoura dance, Fire show, and Belly dance).
 
-If you prefer your own exclusive vehicle, our Private VIP Land Cruiser 300 Series is AED 850 flat rate (up to 6 guests). All safari bookings feature 100% Pay on Arrival!`
+All safari bookings feature 100% Pay on Arrival!`
     };
   }
 
@@ -2044,7 +2013,7 @@ app.post(['/api/agent/chat', '/api/chat'], chatRateLimiter, async (req, res) => 
         const activeEntries = getKnowledgeBaseEntries().filter(e => e.isActive !== false);
         const kbEntriesContext = activeEntries.map(e => `[${(e.category || 'entry').toUpperCase()}] ${e.title}:\n${e.content}`).join('\n\n');
 
-        const systemInstruction = `You are a warm, courteous, and highly experienced VIP Concierge from The Phoenix Desert Safari Dubai (DTCM License #102357, Business Bay, Dubai).
+        const systemInstruction = `You are a warm, courteous, and highly experienced Concierge from The Phoenix Desert Safari Dubai (DTCM License #102357, Business Bay, Dubai).
 Phone & 24/7 WhatsApp Hotline: +971 56 150 5270.
 
 ADMIN-CONFIGURED RESPONSE INSTRUCTIONS:
@@ -2204,9 +2173,9 @@ STRICT OPERATIONAL DIRECTIVES:
       } else if (msgLower.includes('pickup') || msgLower.includes('timing') || msgLower.includes('hotel')) {
         reply = `We provide complimentary door-to-door 4x4 pickup and drop-off directly from your hotel, apartment, or villa across Dubai and Sharjah. For the Evening Desert Safari, our chauffeur will collect you between 02:30 PM and 03:30 PM, returning you comfortably around 09:30 PM.`;
       } else if (/^(hi|hello|hey|marhaban|salam|good morning|good evening|good afternoon|hola)\b/i.test(msgLower)) {
-        reply = `Marhaban. Welcome to The Phoenix Desert Safari Dubai! How may I assist your Dubai vacation today?\n\n• Evening Desert Safari with 5-star BBQ (AED 120 / adult)\n• Private VIP Land Cruiser 300 Series (AED 850 flat rate)\n• Can-Am Maverick X3 1000cc Turbo Buggy & Quad Rentals\n• Sunrise Morning Safari & City Tours\n\nAll safari bookings feature 100% Pay on Arrival with complimentary 4x4 doorstep pickup across Dubai!`;
+        reply = `Marhaban. Welcome to The Phoenix Desert Safari Dubai! How may I assist your Dubai vacation today?\n\n• Evening Desert Safari — Standard camp AED 120 / Premium camp AED 230 per person (sharing car)\n• Can-Am Maverick X3 1000cc Turbo Buggy & Quad Rentals\n• Sunrise Morning Safari & City Tours\n\nAll safari bookings feature 100% Pay on Arrival with complimentary 4x4 doorstep pickup across Dubai!`;
       } else {
-        reply = `I don't have the exact verified details in our active knowledge base for that request. To avoid providing incorrect rates or unavailable slots, our team will gladly assist you directly.\n\nPlease contact our 24/7 VIP Concierge on WhatsApp or call +971 56 150 5270 (or email info@desertsafaridxbpro.com).`;
+        reply = `I don't have the exact verified details in our active knowledge base for that request. To avoid providing incorrect rates or unavailable slots, our team will gladly assist you directly.\n\nPlease contact our 24/7 Concierge on WhatsApp or call +971 56 150 5270 (or email info@desertsafaridxbpro.com).`;
         category = 'Missing Information / Concierge Referral';
       }
     }
@@ -2993,8 +2962,8 @@ app.post(['/get_price', '/api/get_price', '/api/agent/get_price'], (req, res) =>
         totalAED = 450;
         breakdown = 'Private Land Cruiser (up to 6 pax) Morning Sunrise Safari: AED 450';
       } else {
-        totalAED = 850;
-        breakdown = 'Private Luxury Land Cruiser 300 Series VIP Safari (up to 6 guests): AED 850';
+        totalAED = adultCount * 120 + childCount * 85;
+        breakdown = `Evening Desert Safari: ${adultCount} Adult(s) @ AED 120${childCount > 0 ? ` + ${childCount} Child(ren) @ AED 85` : ''} = AED ${totalAED}`;
       }
     } else if (tourLower.includes('morning')) {
       totalAED = 450;
@@ -3005,7 +2974,7 @@ app.post(['/get_price', '/api/get_price', '/api/agent/get_price'], (req, res) =>
     } else if (tourLower.includes('quad') || tourLower.includes('atv')) {
       if (tourLower.includes('350') || tourLower.includes('raptor')) {
         totalAED = 250 * adultCount;
-        breakdown = `${adultCount}x 350cc Yamaha Raptor Quad Bike (30 mins open dunes): AED ${totalAED}`;
+        breakdown = `${adultCount}x 350cc Quad Bike (30 mins open dunes): AED ${totalAED}`;
       } else {
         totalAED = 150 * adultCount;
         breakdown = `${adultCount}x 250cc Quad Bike (30 mins track): AED ${totalAED}`;
@@ -3337,7 +3306,7 @@ app.get('/llms.txt', (req, res) => {
   }
   res.setHeader('Content-Type', 'text/plain; charset=utf-8');
   return res.send(
-    `# The Phoenix Desert Safari Dubai\nAddress: DAMAC XL Tower, Business Bay, Dubai, UAE\nPhone/WhatsApp: +971 56 150 5270\nEmail: info@desertsafaridxbpro.com\nRates: Evening Safari from AED 120, Private VIP AED 850/car, Can-Am Buggy from AED 700, Quad Bike from AED 120.\nPolicy: 100% Pay on Arrival, Free Hotel Pickup.`
+    `# The Phoenix Desert Safari Dubai\nAddress: DAMAC XL Tower, Business Bay, Dubai, UAE\nPhone/WhatsApp: +971 56 150 5270\nEmail: info@desertsafaridxbpro.com\nRates: Evening Safari Standard camp AED 120 / Premium camp AED 230, Can-Am Buggy from AED 700, Quad Bike from AED 120.\nPolicy: 100% Pay on Arrival, Free Hotel Pickup.`
   );
 });
 
@@ -3402,13 +3371,30 @@ const SERVER_ROUTE_SEO_MAP = {
     heroSummary: 'Official DTCM-licensed direct Dubai desert safari, 1000cc Can-Am dune buggy, quad bike, Deira Creek dhow cruise, and UAE city tour operator. Free 4x4 hotel pickup across Dubai and 100% Pay on Arrival.',
     highlights: [
       'New Year Eve 2027 Burj Khalifa Fireworks Dhow Dinner Cruise (Deira Creek): Lower Deck AED 900 | Upper Deck AED 1,500.',
-      'Evening Desert Safari (Lahbab Red Dunes) from AED 120 / adult — 45-min red dune bashing, camel ride, sandboarding & 5-star BBQ buffet.',
-      'Private VIP Land Cruiser 300 Safari at AED 850 flat (up to 6 guests) with custom pickup time & Majlis table service.',
+      'Evening Desert Safari (Lahbab Red Dunes): Standard camp AED 120 per person or Premium camp AED 230 per person (sharing car) — 45-min red dune bashing, camel ride, sandboarding & BBQ dinner.',
       'Can-Am Maverick X3 & Polaris RZR 1000cc Dune Buggies from AED 600 — no driving license required.',
-      'Quad Bike ATV Rentals (220cc & 350cc Raptor) from AED 120 with helmets, goggles & desert marshal escort.',
+      'Quad Bike ATV Rentals (220cc & 350cc Quad Bike) from AED 120 with helmets, goggles & desert marshal escort.',
       'Abu Dhabi Grand Mosque Tour from AED 150, Marina Dhow Cruise from AED 110 & Burj Khalifa Tickets AED 175.'
-    ]
-  },
+    ],
+    detailsHeading: 'Dubai Desert Safari Camp Options, Inclusions & Pickup',
+    detailsItems: [
+      {
+        heading: 'Two Camp Options: Standard Camp AED 120 or Premium Camp AED 230',
+        body: 'Our Evening Desert Safari runs with two camp options only: Standard camp at AED 120 per person or Premium camp at AED 230 per person, sharing car. Both include free 4x4 hotel pickup across Dubai, 45 minutes of Lahbab red dune bashing, sunset photo stop, sandboarding, camel ride, BBQ dinner and live Tanoura, fire and belly dance shows. Pay on arrival.',
+      },
+      {
+        heading: 'What Is Included in the Evening Desert Safari',
+        body: 'Door-to-door 4x4 pickup and drop-off, dune bashing with licensed desert marshals, sandboarding, short camel ride, Arabic coffee and dates, henna painting, BBQ buffet dinner with vegetarian options, unlimited soft drinks, and live evening shows at the desert camp.',
+      },
+      {
+        heading: 'Free Hotel Pickup Areas for Desert Safaris',
+        body: 'Free pickup and drop-off across Downtown Dubai, Business Bay, DIFC, Dubai Marina, Palm Jumeirah, JBR, Jumeirah, Al Barsha, Dubai Hills, Deira and Bur Dubai. Pickup is for desert safaris and tours; the New Year Eve dhow cruise is meeting point only at Deira Creek pier with no hotel pickup.',
+      },
+      {
+        heading: 'Desert Safari FAQs: Price, Timing and Payment',
+        body: 'Standard camp AED 120 per person, Premium camp AED 230 per person (sharing car). Pickup around 2:30 PM to 3:30 PM, return around 9:30 PM. 100% pay on arrival by cash or card, free cancellation up to 12 hours before pickup. Dune bashing is not recommended for pregnant guests or infants under 3; a smooth direct camp transfer can be arranged instead.',
+      },
+    ]  },
   '/nye-burj-khalifa-fireworks-dinner-cruise': {
     title: "Dubai New Year's Eve 2027 Burj Khalifa Fireworks Dinner Cruise",
     description: 'Book Dubai New Year Eve 2027 Burj Khalifa fireworks dinner cruise on a traditional wooden dhow at Deira Creek. Lower Deck AED 900 & Upper Deck AED 1,500 with 5-star gala buffet.',
@@ -3442,7 +3428,7 @@ const SERVER_ROUTE_SEO_MAP = {
     h1: 'Evening Desert Safari Dubai — Lahbab Red Dunes & BBQ',
     heroSummary: '7-hour signature desert expedition from AED 120 per adult with complimentary 4x4 hotel pickup across Dubai, 45 minutes of high-dune red sand bashing in Toyota Land Cruisers, sunset photography, camel rides, sandboarding, and live Bedouin camp shows.',
     highlights: [
-      'Standard Shared 4x4 Evening Safari: AED 120 / adult (free hotel pickup, Lahbab red dunes & live BBQ dinner).',
+      'Standard camp Evening Safari: AED 120 per person; Premium camp: AED 230 per person (sharing car) (both with free hotel pickup, Lahbab red dunes & BBQ dinner).',
       'Morning Sunrise Desert Safari (Private 4x4): AED 450 per Land Cruiser — crisp morning dunes, camel ride & sandboarding.',
       'Includes Tanoura spin show, fire acrobatics, belly dancing, henna painting & unlimited Arabic coffee, dates, and soft drinks.',
       'Zero upfront deposit required — 100% Pay on Arrival with free cancellation up to 12 hours prior.'
@@ -3488,13 +3474,13 @@ const SERVER_ROUTE_SEO_MAP = {
   },
   '/quad-biking-dubai': {
     title: 'Quad Biking Dubai from AED 120 | 220cc & 350cc ATV Rental',
-    description: 'Ride 220cc & 350cc Raptor quad bikes in Dubai Lahbab red dunes. Open desert tracks, safety gear, marshal escort & optional private 4x4 transfer. Pay on arrival.',
-    h1: 'Quad Biking Dubai — 220cc & 350cc Yamaha Raptor ATVs',
-    heroSummary: 'Ride powerful automatic 220cc and sport 350cc Yamaha Raptor quad bikes across inside-circle tracks or open Lahbab red dunes from AED 120 with zero hidden fees.',
+    description: 'Ride 220cc & 350cc quad bikes in Dubai Lahbab red dunes. Open desert tracks, safety gear, marshal escort & optional private 4x4 transfer. Pay on arrival.',
+    h1: 'Quad Biking Dubai — 220cc & 350cc Quad Bikes',
+    heroSummary: 'Ride powerful automatic 220cc and sport 350cc quad bikes across inside-circle tracks or open Lahbab red dunes from AED 120 with zero hidden fees.',
     highlights: [
       'Inside Circle 220cc Quad Bike: AED 120 (30 min) or AED 200 (60 min) single rider.',
       'Open Desert Single Quad (220cc): AED 150 (30 min) or AED 250 (60 min) guided across natural red dune ridges.',
-      '350cc Sport Raptor ATV (Open Desert): AED 220 (30 min) or AED 350 (60 min); Double-seater tandem options available.',
+      '350cc Sport Quad Bike (Open Desert): AED 220 (30 min) or AED 350 (60 min); Double-seater tandem options available.',
       'Helmets, goggles, safety briefing & lead marshal included; no driving license needed.'
     ],
     detailsHeading: 'Quad Bike Terrain Choices: Inside Circle vs. Open Red Dunes',
@@ -3506,29 +3492,6 @@ const SERVER_ROUTE_SEO_MAP = {
       {
         heading: 'Open Desert Guided Dune Expedition (From AED 150)',
         body: 'Follow a desert marshal up natural Lahbab red sand ridges with high-dune panoramic photo stops.'
-      }
-    ]
-  },
-  '/private-vip-safari': {
-    title: 'Private VIP Desert Safari Dubai | AED 850 Flat, up to 6 Guests',
-    description: 'Exclusive private VIP desert safari for up to 6 guests at AED 850 flat rate. Dedicated 4x4 vehicle, VIP majlis table service & live BBQ buffet. Pay on arrival.',
-    h1: 'Private VIP Desert Safari Dubai — Land Cruiser 300 Convoy',
-    heroSummary: 'Enjoy an exclusive private 4x4 Toyota Land Cruiser 300 for your family or group (up to 6 guests) at AED 850 flat rate with custom pickup timing and VIP Majlis waiter service.',
-    highlights: [
-      'Flat AED 850 per private Land Cruiser 300 (up to 6 passengers) — zero shared seating.',
-      'Flexible doorstep pickup schedule from any Dubai hotel, villa, residence, or cruise terminal.',
-      'Private VIP Majlis lounge seating at the desert camp with waiter-served gourmet BBQ dinner & shisha at table.',
-      'Complimentary falcon photography session, sunset high-dune stop, sandboarding & camel trek.'
-    ],
-    detailsHeading: 'Private VIP Safari Privileges & White-Glove Inclusions',
-    detailsItems: [
-      {
-        heading: 'Dedicated Land Cruiser 300 Series & Custom Pace',
-        body: 'Adjust dune-bashing intensity from gentle scenic cruising (ideal for seniors or families with young children) to thrilling red-dune drops.'
-      },
-      {
-        heading: 'VIP Majlis Lounge & Table-Side Service',
-        body: 'Skip buffet queues with cushioned VIP sofa seating, dedicated waiter service, and complimentary Arabic shisha at your table.'
       }
     ]
   },
@@ -3565,6 +3528,17 @@ const SERVER_ROUTE_SEO_MAP = {
       'Official Miracle Garden & Global Village Entry Combo Tickets: AED 130 per person.',
       'Afternoon floral walk through 150 million blooms & Emirates A380 sculpture followed by evening dining across 90+ country pavilions.',
       'Direct hotel drop-off at 10:00 PM with 100% Pay on Arrival.'
+    ],
+    detailsHeading: 'Miracle Garden & Global Village Combo Details',
+    detailsItems: [
+      {
+        heading: 'Private Car Transfer AED 250',
+        body: 'Dedicated private car up to 6 guests with flexible waiting time between both parks.'
+      },
+      {
+        heading: 'Combo Tickets AED 130 Per Person',
+        body: 'Official entry tickets for Dubai Miracle Garden and Global Village in one evening itinerary.'
+      }
     ]
   },
   '/alexandra-dhow-cruise-dubai-marina': {
@@ -3577,6 +3551,17 @@ const SERVER_ROUTE_SEO_MAP = {
       '5-star international buffet dinner with live BBQ grill, vegetarian stations & complimentary soft beverages.',
       'Live traditional Tanoura dance show and ambient background music along the illuminated 3km Marina canal.',
       'Optional private or shared Dubai hotel transfers available.'
+    ],
+    detailsHeading: 'Dubai Marina Dhow Cruise Details',
+    detailsItems: [
+      {
+        heading: '2-Hour Marina Dinner Cruise From AED 110',
+        body: 'Sail past Bluewaters Island, JBR and Ain Dubai with buffet dinner and live Tanoura show.'
+      },
+      {
+        heading: 'Upper and Lower Deck Seating',
+        body: 'Choose open-air upper deck views or air-conditioned lower deck dining.'
+      }
     ]
   },
   '/burj-khalifa-tickets': {
@@ -3589,6 +3574,17 @@ const SERVER_ROUTE_SEO_MAP = {
       'Dubai Fountain Lake Traditional Abra Ride: AED 100 for front-row evening water show views (140m jets).',
       'Access the world’s fastest double-deck elevators at 10m/s and 360-degree Downtown Dubai telescopes.',
       'Bundle easily with Dubai Half-Day City Tour or hotel transfers via our 24/7 WhatsApp concierge.'
+    ],
+    detailsHeading: 'Burj Khalifa Ticket Details',
+    detailsItems: [
+      {
+        heading: 'At The Top Levels 124 & 125 — AED 175',
+        body: 'Timed-entry admission with digital QR barcode, subject to slot availability confirmed by our team.'
+      },
+      {
+        heading: 'Fountain Lake Abra Ride — AED 100',
+        body: 'Traditional abra boat ride on Burj Lake during the Dubai Fountain show.'
+      }
     ]
   },
   '/skydive-dubai-palm': {
@@ -3601,6 +3597,17 @@ const SERVER_ROUTE_SEO_MAP = {
       'Includes safety harness, briefing, digital still photos, edited Instagram reel & full HD flight video.',
       'Panoramic coastal ascent overlooking Palm Jumeirah, Burj Al Arab & Dubai Marina skyline.',
       'Morning slots (07:00 AM – 11:30 AM) with instant booking coordination.'
+    ],
+    detailsHeading: 'Skydive Dubai Tandem Details',
+    detailsItems: [
+      {
+        heading: '13,000 ft Tandem Jump — AED 2,700',
+        body: 'Tandem freefall over Palm Jumeirah with licensed instructor, photos and HD video.'
+      },
+      {
+        heading: 'Morning Slots',
+        body: 'Jumps run in morning slots, subject to weather and availability confirmed by our team.'
+      }
     ]
   },
   '/aya-universe-dubai-experience': {
@@ -3613,6 +3620,17 @@ const SERVER_ROUTE_SEO_MAP = {
       'Explore 12 distinct sensory worlds including Aurora, The Source, Drift, Celestia, Flora & Falls.',
       'Air-conditioned indoor attraction in WAFI City Mall ideal for families, couples & photographers.',
       'Easy same-day WhatsApp booking support and optional private chauffeur transfer.'
+    ],
+    detailsHeading: 'AYA Universe Dubai Ticket Details',
+    detailsItems: [
+      {
+        heading: 'Admission AED 135 Per Adult',
+        body: 'Entry to 12 immersive light and sound zones inside WAFI City Mall.'
+      },
+      {
+        heading: 'Indoor Family Attraction',
+        body: 'Air-conditioned indoor experience suitable for families and photographers.'
+      }
     ]
   },
   '/faq': {
@@ -3621,8 +3639,8 @@ const SERVER_ROUTE_SEO_MAP = {
     h1: 'Dubai Desert Safari & Dune Buggy FAQs (2026 Guide)',
     heroSummary: 'Complete Dubai Desert Safari travel guides and verified operational answers on 2026 safari prices, hotel pickup windows, dress codes, child and pregnancy safety rules, no-license dune buggy requirements, 100% Pay on Arrival, and free 12-hour cancellation.',
     highlights: [
-      'Evening Safari AED 120/adult | Morning Safari AED 450/car | Private VIP Land Cruiser 300 AED 850/car (up to 6 guests).',
-      'Can-Am Maverick X3 1000cc Buggy from AED 700; Yamaha Raptor Quad Bikes from AED 120 — zero driving license required.',
+      'Evening Safari Standard camp AED 120/person, Premium camp AED 230/person (sharing car) | Morning Safari AED 450/car.',
+      'Can-Am Maverick X3 1000cc Buggy from AED 700; Quad Bikes from AED 120 — zero driving license required.',
       '100% Pay on Arrival (Cash, Card, Apple Pay) for safaris and buggies with free rescheduling up to 12 hours before pickup.',
       'Free 4x4 hotel pickup across Downtown, Business Bay, DIFC, Marina, Palm Jumeirah, JBR, Deira & Bur Dubai.'
     ],
@@ -3634,7 +3652,7 @@ const SERVER_ROUTE_SEO_MAP = {
       },
       {
         heading: 'Do I need an international driving license for a dune buggy or quad bike?',
-        body: 'No driving license is needed. Self-drive 1000cc Can-Am Maverick X3 buggies and 220cc–350cc Raptor ATVs run in designated Lahbab off-road tracks with safety briefing, helmets, goggles, and a lead marshal escort.'
+        body: 'No driving license is needed. Self-drive 1000cc Can-Am Maverick X3 buggies and 220cc–350cc Quad Bikes run in designated Lahbab off-road tracks with safety briefing, helmets, goggles, and a lead marshal escort.'
       },
       {
         heading: 'What should I wear for a Dubai desert safari?',
@@ -3687,7 +3705,6 @@ function renderNotFoundHtml(reqPath) {
       <a href="/evening-desert-safari" style="color:#38bdf8;text-decoration:none;">Evening Desert Safari Dubai (From AED 120)</a>
       <a href="/dune-buggy-dubai" style="color:#38bdf8;text-decoration:none;">Can-Am &amp; Polaris Dune Buggy Rentals</a>
       <a href="/quad-biking-dubai" style="color:#38bdf8;text-decoration:none;">Quad Biking Dubai ATVs</a>
-      <a href="/private-vip-safari" style="color:#38bdf8;text-decoration:none;">Private VIP Land Cruiser 300 Safari</a>
       <a href="/abu-dhabi-city-tour-ferrari-world" style="color:#38bdf8;text-decoration:none;">Abu Dhabi Grand Mosque Tour</a>
       <a href="/faq" style="color:#38bdf8;text-decoration:none;">Dubai Desert Safari FAQs</a>
     </nav>

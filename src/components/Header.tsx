@@ -365,7 +365,7 @@ export const Header: React.FC<HeaderProps> = ({
               className="flex items-center justify-center gap-2 min-h-[44px] py-2.5 rounded-full bg-[#15803D] hover:bg-[#166534] text-white font-semibold text-sm transition-colors cursor-pointer"
             >
               <WhatsAppLogo className="w-5 h-5" />
-              <span>WhatsApp VIP Concierge</span>
+              <span>WhatsApp Concierge</span>
             </button>
             {onOpenAdmin && (
               <button

@@ -58,7 +58,7 @@ export const PlanTripCtaBanner: React.FC<PlanTripCtaBannerProps> = ({
                 onClick={onOpenWhatsApp}
                 className="w-full sm:w-auto min-h-[48px] px-6 py-3.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white text-sm font-bold backdrop-blur-md transition-all cursor-pointer flex items-center justify-center gap-2"
               >
-                <span>WhatsApp VIP</span>
+                <span>WhatsApp Us</span>
               </button>
             )}
           </div>

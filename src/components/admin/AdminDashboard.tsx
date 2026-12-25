@@ -199,7 +199,6 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
   const [capacities, setCapacities] = useState<Record<string, { booked: number; max: number }>>({
     'evening-desert-safari': { booked: 38, max: 45 },
     'morning-desert-safari': { booked: 12, max: 20 },
-    'private-vip-safari': { booked: 4, max: 6 },
     'quad-bike-atv': { booked: 22, max: 25 },
     'can-am-buggy-safari': { booked: 7, max: 8 },
     'dubai-half-day-city-tour': { booked: 28, max: 35 },
@@ -231,14 +230,14 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
       voucherCode: 'PHX-884902',
       guestName: 'Elena Rostova',
       phone: '+971 50 987 6543',
-      experienceTitle: 'Private Desert Safari VIP',
+      experienceTitle: 'Evening Desert Safari — Premium Camp',
       date: 'Today',
       timeSlot: '03:00 PM',
       partySize: '2 Adults, 1 Child',
       totalAED: 850,
       hotel: 'Bulgari Resort Dubai, Jumeirah Bay',
       room: 'Villa 09',
-      marshal: 'Captain Tariq (VIP Cruiser #01)',
+      marshal: 'Captain Tariq (Cruiser #01)',
       convoyNumber: 'Royal Oasis Convoy',
       status: 'Dispatched',
       paymentStatus: 'Paid Online',
@@ -735,8 +734,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
       selectedCategory === 'all' ||
       (selectedCategory === 'safaris' && tour.category === 'desert-safaris') ||
       (selectedCategory === 'buggies' && tour.category === 'buggies') ||
-      (selectedCategory === 'city' && tour.category === 'city-tours') ||
-      (selectedCategory === 'vip' && (tour.category === 'private-convoys' || tour.badge?.includes('VIP')));
+      (selectedCategory === 'city' && tour.category === 'city-tours');
 
     const query = searchQuery.toLowerCase();
     const matchesSearch =
@@ -1925,16 +1923,6 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                   >
                     City Excursions ({experiences.filter((t) => t.category === 'city-tours').length})
                   </button>
-                  <button
-                    onClick={() => setSelectedCategory('vip')}
-                    className={`px-4 py-2 rounded-lg text-xs font-bold whitespace-nowrap shadow-xs transition-all cursor-pointer ${
-                      selectedCategory === 'vip'
-                        ? 'bg-[#8A6D2F] text-white'
-                        : 'bg-[#1B1712] text-[#B8AB98] hover:text-[#EDE6DA] border border-[#2E2820]'
-                    }`}
-                  >
-                    VIP &amp; Private ({experiences.filter((t) => t.category === 'private-convoys' || t.badge?.includes('VIP')).length})
-                  </button>
                 </div>
 
                 {/* Main Data Container: Mobile Cards (md:hidden) & Desktop Table (hidden md:block) */}
@@ -2395,7 +2383,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                 </div>
 
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                  {/* 220cc Standard Raptor */}
+                  {/* 220cc Standard Quad Bike */}
                   <div className="bg-[#1B1712] rounded-xl border border-[#2E2820] p-5 shadow-xs flex flex-col gap-4">
                     <div className="flex items-center justify-between pb-3 border-b border-[#2E2820]">
                       <div className="flex items-center gap-2">
@@ -2753,7 +2741,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                           <div className="flex items-center justify-between mb-2">
                             <span className="text-xs font-bold text-[#EDE6DA] flex items-center gap-1.5">
                               <MaterialIcon name="group" className="text-[16px] text-[#C9A24B]" />
-                              4-Seater Maverick Turbo MAX (Family / VIP Group)
+                              4-Seater Maverick Turbo MAX (Family Group)
                             </span>
                             <span className="text-[10px] font-bold text-[#C9A24B]">Flagship Power</span>
                           </div>
@@ -3048,7 +3036,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                 <h3 className="font-serif font-bold text-lg text-[#EDE6DA] mb-4">Tour Booking Volume by Category</h3>
                 <div className="space-y-3">
                   {[
-                    { label: 'Evening Desert Safari (Standard & VIP)', pct: 58, val: 'AED 240,000' },
+                    { label: 'Evening Desert Safari (Standard & Premium Camp)', pct: 58, val: 'AED 240,000' },
                     { label: 'Can-Am Maverick & ATV Quad Rentals', pct: 24, val: 'AED 99,000' },
                     { label: 'Morning Desert Safaris & Sandboarding', pct: 10, val: 'AED 41,000' },
                     { label: 'Dubai & Abu Dhabi Guided City Tours', pct: 8, val: 'AED 32,800' },

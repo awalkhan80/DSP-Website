@@ -30,7 +30,7 @@ export const Hero: React.FC<HeroProps> = ({
   experiences,
   phone = '+971 56 150 5270',
 }) => {
-  const [activeTab, setActiveTab] = useState<'desert-safaris' | 'city-tours' | 'buggies' | 'private-convoys'>(
+  const [activeTab, setActiveTab] = useState<'desert-safaris' | 'city-tours' | 'buggies'>(
     'desert-safaris'
   );
 
@@ -42,7 +42,7 @@ export const Hero: React.FC<HeroProps> = ({
     filteredExperiences[0]?.id || 'evening-desert-safari'
   );
 
-  const handleTabChange = (tab: 'desert-safaris' | 'city-tours' | 'buggies' | 'private-convoys') => {
+  const handleTabChange = (tab: 'desert-safaris' | 'city-tours' | 'buggies') => {
     setActiveTab(tab);
     const matches = allExperiences.filter((exp) => exp.category === tab);
     if (matches.length > 0) {
@@ -207,19 +207,6 @@ export const Hero: React.FC<HeroProps> = ({
               type="button"
             >
               Can-Am Buggies &amp; ATVs
-            </button>
-            <button
-              role="tab"
-              aria-selected={activeTab === 'private-convoys'}
-              onClick={() => handleTabChange('private-convoys')}
-              className={`px-4 min-h-[44px] py-1.5 rounded-full text-xs transition-all whitespace-nowrap shrink-0 cursor-pointer ${
-                activeTab === 'private-convoys'
-                  ? 'bg-[#8A6D2F] text-white font-bold shadow-sm'
-                  : 'bg-[#211B14] text-[#CFC4B2] hover:bg-[#2A231A]'
-              }`}
-              type="button"
-            >
-              Private VIP Convoys
             </button>
           </div>
 

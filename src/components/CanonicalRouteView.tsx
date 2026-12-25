@@ -55,14 +55,14 @@ interface RouteConfigSpec {
 
 const ROUTE_CONFIG: Record<string, RouteConfigSpec> = {
   '/evening-desert-safari': {
-    experienceIds: ['evening-desert-safari', 'morning-desert-safari', 'private-vip-safari'],
+    experienceIds: ['evening-desert-safari', 'evening-desert-safari-premium-camp', 'morning-desert-safari'],
     faqCategories: ['desert-safari', 'dress-code', 'safety', 'booking'],
     primaryBookingId: 'evening-desert-safari',
     categoryLabel: 'Red Lahbab Desert Expeditions',
     editorialHeading: 'Why Our Lahbab Red Dunes Evening Safari Stands Apart',
     editorialParagraphs: [
       'Located 45 minutes outside Downtown Dubai, the Lahbab Red Dunes (famous for towering "Big Red" ferric-oxide sand slopes) deliver the dramatic crimson desert vistas photographers seek. Unlike closer scrubland camps, our convoy enters deep open-sand territory in late-model Toyota Land Cruiser 4x4s driven by licensed desert marshals.',
-      'Choose between our signature Evening Desert Safari (AED 120/adult with sunset photography, 45-minute dune bashing, camel trekking, sandboarding, Tanoura spin show, fire acrobatics, belly dancing & 5-star BBQ buffet), our crisp Morning Sunrise Safari (AED 450/private vehicle), or our dedicated Private VIP Convoy (AED 850/car).',
+      'Choose between our Evening Desert Safari in two camp options — Standard camp AED 120 per person or Premium camp AED 230 per person (sharing car) (sunset photography, 45-minute dune bashing, camel trekking, sandboarding, Tanoura spin show, fire acrobatics, belly dancing & BBQ dinner) — or our crisp Morning Sunrise Safari (AED 450/private vehicle).',
     ],
     practicalSpecs: [
       { label: 'Starting Rate', value: 'AED 120 / Adult (Pay on Arrival)' },
@@ -72,7 +72,7 @@ const ROUTE_CONFIG: Record<string, RouteConfigSpec> = {
       { label: 'Dune Terrain', value: 'High Red Sand Lahbab Desert' },
       { label: 'Cancellation', value: 'Free up to 12 Hours Prior' },
     ],
-    relatedRoutes: ['/private-vip-safari', '/dune-buggy-dubai', '/quad-biking-dubai', '/faq'],
+    relatedRoutes: ['/abu-dhabi-city-tour-ferrari-world', '/dune-buggy-dubai', '/quad-biking-dubai', '/faq'],
     extraFaqs: [
       {
         question: 'Is dinner and entertainment included in the AED 120 Evening Desert Safari?',
@@ -104,7 +104,7 @@ const ROUTE_CONFIG: Record<string, RouteConfigSpec> = {
       { label: 'Minimum Driver Age', value: '16+ Years (Passenger 10+ Years)' },
       { label: 'Safety Kit', value: 'Full-Face Helmet, Goggles & Harness' },
     ],
-    relatedRoutes: ['/quad-biking-dubai', '/evening-desert-safari', '/private-vip-safari', '/faq'],
+    relatedRoutes: ['/quad-biking-dubai', '/evening-desert-safari', '/abu-dhabi-city-tour-ferrari-world', '/faq'],
     extraFaqs: [
       {
         question: 'Can we switch drivers midway during a 60-minute buggy session?',
@@ -117,11 +117,11 @@ const ROUTE_CONFIG: Record<string, RouteConfigSpec> = {
     experienceIds: ['quad-bike-atv'],
     faqCategories: ['dune-buggy', 'safety', 'dress-code', 'booking'],
     primaryBookingId: 'quad-bike-atv',
-    categoryLabel: 'Yamaha Raptor Desert ATVs',
+    categoryLabel: 'Quad Bike Desert ATVs',
     editorialHeading: 'Inside Circle Practice vs. Open Lahbab Red Dune Riding',
     editorialParagraphs: [
       'We maintain two distinct quad biking zones tailored to your confidence level. First-time riders and families love our Inside Circle smooth enclosed loop starting at just AED 120 for 30 minutes, allowing relaxed throttle practice.',
-      'For adventurous riders ready to climb towering open red dunes, select our guided Open Desert Single or Double-Seater 220cc and 350cc Yamaha Raptor packages with full helmet, goggles, safety briefing, and lead desert marshal.',
+      'For adventurous riders ready to climb towering open red dunes, select our guided Open Desert Single or Double-Seater 220cc and 350cc Quad Bike packages with full helmet, goggles, safety briefing, and lead desert marshal.',
     ],
     practicalSpecs: [
       { label: '220cc Inside Circle', value: 'AED 120 (30m) | AED 200 (60m)' },
@@ -131,39 +131,12 @@ const ROUTE_CONFIG: Record<string, RouteConfigSpec> = {
       { label: 'License Required', value: 'No License Needed' },
       { label: 'Base Location', value: 'Lahbab Red Dunes Meeting Point' },
     ],
-    relatedRoutes: ['/dune-buggy-dubai', '/evening-desert-safari', '/private-vip-safari', '/faq'],
+    relatedRoutes: ['/dune-buggy-dubai', '/evening-desert-safari', '/abu-dhabi-city-tour-ferrari-world', '/faq'],
     extraFaqs: [
       {
         question: 'What footwear should I wear for quad biking in Dubai?',
         answer:
           'Closed-toe sneakers or athletic shoes are mandatory when riding ATVs or dune buggies to protect ankles and ensure firm pedal and footrest control.',
-      },
-    ],
-  },
-  '/private-vip-safari': {
-    experienceIds: ['private-vip-safari', 'evening-desert-safari', 'morning-desert-safari'],
-    faqCategories: ['desert-safari', 'safety', 'booking'],
-    primaryBookingId: 'private-vip-safari',
-    categoryLabel: 'Royal Private 4x4 Convoy',
-    editorialHeading: 'Exclusive Toyota Land Cruiser 300 Series at AED 850 Flat Rate',
-    editorialParagraphs: [
-      'Ideal for families with young children, honeymooners, VIP corporate hosts, and guests wanting complete control over timing and pace. Rather than paying per seat in a shared vehicle, you reserve an entire late-model Toyota Land Cruiser 300 Series (up to 6 passengers) for a flat rate of AED 850.',
-      'Your private desert marshal tailors dune-bashing intensity—from gentle panoramic ridge drives to steep adrenaline drops—before escorting your group to reserved VIP Majlis lounge seating with table-side BBQ waiter service, shisha at the table, and a private falcon encounter.',
-    ],
-    practicalSpecs: [
-      { label: 'Private Car Rate', value: 'AED 850 Flat (Up to 6 Guests)' },
-      { label: 'Vehicle Class', value: 'Private Land Cruiser 300 4x4' },
-      { label: 'Pickup Schedule', value: 'Flexible (Afternoon / Custom)' },
-      { label: 'Camp Seating', value: 'VIP Majlis Lounge + Table Waiter' },
-      { label: 'Falcon & Shisha', value: 'Included at Your Private Table' },
-      { label: 'Payment Policy', value: '100% Pay on Arrival' },
-    ],
-    relatedRoutes: ['/evening-desert-safari', '/dune-buggy-dubai', '/abu-dhabi-city-tour-ferrari-world', '/faq'],
-    extraFaqs: [
-      {
-        question: 'Does the AED 850 Private VIP price cover the whole vehicle or just one person?',
-        answer:
-          'AED 850 is the total flat price for your entire private Toyota Land Cruiser accommodating 1 to 6 guests, including private hotel pickup, VIP camp table service, and BBQ dinner.',
       },
     ],
   },
@@ -784,7 +757,7 @@ export const CanonicalRouteView: React.FC<CanonicalRouteViewProps> = ({
           {routeKey === '/quad-biking-dubai' && (
             <div className="bg-[#1B1712] rounded-2xl border border-[#3A3122] p-6 space-y-4">
               <h2 className="text-xl sm:text-2xl font-serif font-bold text-[#EDE6DA]">
-                Live Yamaha Raptor Quad Bike (ATV) Rates
+                Live Quad Bike (ATV) Rates
               </h2>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {[
@@ -808,7 +781,7 @@ export const CanonicalRouteView: React.FC<CanonicalRouteViewProps> = ({
                     engine: '350cc' as const,
                     terrain: 'open_desert' as const,
                     rider: 'single' as const,
-                    label: '350cc Sport Raptor — Open Red Dunes',
+                    label: '350cc Sport Quad Bike — Open Red Dunes',
                     p30: offRoadPricing.quad350cc.singleOpen30m,
                     p60: offRoadPricing.quad350cc.singleOpen60m,
                   },
