@@ -168,6 +168,17 @@ const SERVER_ALIAS_REDIRECTS: Record<string, string> = {
   '/buggy-rental-dubai': '/dune-buggy-dubai',
   '/dubai-tour-places': '/faq',
   '/dubai-theme-park': '/miracle-garden-global-village-combo',
+  // More legacy WordPress URLs from GSC "Alternate page with proper canonical" (54 pages)
+  '/private-afternoon-desert-safari-dubai': '/evening-desert-safari',
+  '/morning-desert-safari-dubai': '/evening-desert-safari',
+  '/desert-buggy': '/dune-buggy-dubai',
+  '/abu-dhabi-tour-attractions': '/abu-dhabi-city-tour-ferrari-world',
+  '/ferrari-world-tickets-abu-dhabi': '/abu-dhabi-city-tour-ferrari-world',
+  '/zayed-mosque-in-abu-dhabi': '/abu-dhabi-city-tour-ferrari-world',
+  '/things-to-do-in-dubai-united-arab-emirates': '/faq',
+  '/privacy-policy': '/',
+  '/dune-buggy-dubai.html': '/dune-buggy-dubai',
+  '/desert-safari-dubai.html': '/evening-desert-safari',
 };
 
 const SERVER_GONE_PATHS = new Set<string>([
@@ -183,6 +194,20 @@ const SERVER_GONE_PATHS = new Set<string>([
   '/private-yacht-tour',
   '/ifly-dubai-indoor-skydiving-dubai',
   '/uae-visit-visa',
+  '/xline-dubai-marina',
+  '/yas-waterworld-abu-dhabi-tickets',
+  '/jebel-jais-zipline-tickets',
+  '/seaworld-abu-dhabi-tickets',
+  '/louvre-museum-abu-dhabi-tickets',
+  '/sunset-dinner-on-the-yacht',
+  '/dubai-balloon-flight',
+  '/dubai-mall-aquarium',
+  '/wild-wadi-water-park-in-dubai',
+  '/split-pdf',
+  '/qasr-al-watan-abu-dhabi-tickets',
+  '/warner-bros-world-abu-dhabi-tickets',
+  '/big-bus-tours-dubai',
+  '/ramadan-prayer-time-table-2025',
 ]);
 
 function resolveServerLegacyAlias(cleanPath: string): string {
@@ -306,7 +331,12 @@ app.use((req, res, next) => {
   }
 
   const lowerReqPath = req.path.toLowerCase();
-  if (req.path.includes('.') && lowerReqPath !== '/index.html' && lowerReqPath !== '/index.php') {
+  if (
+    req.path.includes('.') &&
+    lowerReqPath !== '/index.html' &&
+    lowerReqPath !== '/index.php' &&
+    !SERVER_ALIAS_REDIRECTS[lowerReqPath.replace(/\/+$/, '')]
+  ) {
     return next();
   }
 
