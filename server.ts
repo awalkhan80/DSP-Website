@@ -1471,7 +1471,7 @@ const KNOWLEDGE_BASE_FACTS = [
     topic: 'nye_dhow_cruise',
     title: "New Year's Eve Burj Khalifa Fireworks Dhow Cruise (Deira Creek)",
     facts: [
-      'Lower Deck AED 900 per person; Upper Deck AED 1,500 per person.',
+      'Lower Deck AED 1,065 per person; Upper Deck AED 1,836 per person.',
       'Departs Deira Creek, Baniyas Road pier opposite Deira Twin Towers. Direct pier boarding; no hotel pickup for this cruise.',
       'The dhow sails to the fireworks viewing area, but the exact view angle is NOT guaranteed: it depends on sailing position, maritime instructions and weather. Never promise a guaranteed fireworks view.',
       'Includes gala buffet dinner, soft drinks and live entertainment. Arrive by 9:15 PM for check-in at the pier meeting point; the dhow sails at 10:00 PM sharp. Availability is confirmed by the team on WhatsApp +971 56 150 5270.'
@@ -2144,7 +2144,7 @@ app.post(['/api/agent/chat', '/api/chat'], chatRateLimiter, async (req, res) => 
 
     // NYE cruise: deterministic honest answer (never promise a guaranteed fireworks view)
     if (/\b(new year|nye|fireworks|31st|december 31|dec 31)\b/i.test(message)) {
-      const nyeReply = "Our New Year's Eve Burj Khalifa fireworks dhow cruise sails from Deira Creek (Baniyas Road pier, opposite Deira Twin Towers). Lower Deck is AED 900 per person and Upper Deck is AED 1,500 per person, with a gala buffet dinner and live entertainment on board.\n\nHonest note on the fireworks: the dhow sails to the fireworks viewing area, but the exact view angle is not guaranteed — it depends on the sailing position, maritime instructions and weather. Boarding is directly at the pier; there is no hotel pickup for this cruise. Arrive by 9:15 PM for check-in; the dhow sails at 10:00 PM sharp.\n\nAvailability is confirmed by our team on WhatsApp at +971 56 150 5270. Tap Book a tour in this chat and choose the NYE cruise, or message us directly.";
+      const nyeReply = "Our New Year's Eve Burj Khalifa fireworks dhow cruise sails from Deira Creek (Baniyas Road pier, opposite Deira Twin Towers). Lower Deck is AED 1,065 per person and Upper Deck is AED 1,836 per person, with a gala buffet dinner and live entertainment on board.\n\nHonest note on the fireworks: the dhow sails to the fireworks viewing area, but the exact view angle is not guaranteed — it depends on the sailing position, maritime instructions and weather. Boarding is directly at the pier; there is no hotel pickup for this cruise. Arrive by 9:15 PM for check-in; the dhow sails at 10:00 PM sharp.\n\nAvailability is confirmed by our team on WhatsApp at +971 56 150 5270. Tap Book a tour in this chat and choose the NYE cruise, or message us directly.";
       recordChatLog({
         userMessage: message,
         agentReply: nyeReply,
@@ -2223,7 +2223,7 @@ ${JSON.stringify(kbJson, null, 2)}
 
 STRICT OPERATIONAL DIRECTIVES:
 1. Never use markdown headers (NO "###", NO "####", NO "---"). No emoji.
-2. Only quote prices supported by the supplied active knowledge base and catalogue. Evening desert safari is from AED 120 per adult. New Year's Eve dhow cruise: Lower Deck AED 900, Upper Deck AED 1,500.
+2. Only quote prices supported by the supplied active knowledge base and catalogue. Evening desert safari is from AED 120 per adult. New Year's Eve dhow cruise: Lower Deck AED 1,065, Upper Deck AED 1,836.
 3. Never invent prices, discounts, ratings, review counts, guarantees or availability. Do not claim any star rating or number of reviews.
 4. New Year's Eve cruise: the dhow sails to the fireworks viewing area, but the exact view angle is NOT guaranteed (sailing position, maritime instructions, weather). Never promise a guaranteed fireworks view. Boarding is directly at Deira Creek pier; do not claim free hotel pickup for the NYE cruise.
 5. This endpoint has no booking or live availability tools: never claim to have checked availability, created a booking, or issued a voucher. Availability and final price are confirmed by the team on WhatsApp.
@@ -3508,7 +3508,7 @@ const SERVER_ROUTE_SEO_MAP: Record<string, ServerRouteSeo> = {
     heroSummary:
       'Official DTCM-licensed direct Dubai desert safari, 1000cc Can-Am dune buggy, quad bike, Deira Creek dhow cruise, and UAE city tour operator. Free 4x4 hotel pickup across Dubai and 100% Pay on Arrival.',
     highlights: [
-      'New Year Eve 2027 Burj Khalifa Fireworks Dhow Dinner Cruise (Deira Creek): Lower Deck AED 900 | Upper Deck AED 1,500.',
+      'New Year Eve 2027 Burj Khalifa Fireworks Dhow Dinner Cruise (Deira Creek): Lower Deck AED 1,065 | Upper Deck AED 1,836.',
       'Evening Desert Safari (Lahbab Red Dunes): Standard camp AED 120 per person or Premium camp AED 230 per person (sharing car) — 45-min red dune bashing, camel ride, sandboarding & BBQ dinner.',
       'Can-Am Maverick X3 & Polaris RZR 1000cc Dune Buggies from AED 600 — no driving license required.',
       'Quad Bike ATV Rentals (250cc Single & 350cc Double) from AED 120 with helmets, goggles & desert marshal escort.',
@@ -3537,13 +3537,13 @@ const SERVER_ROUTE_SEO_MAP: Record<string, ServerRouteSeo> = {
   '/nye-burj-khalifa-fireworks-dinner-cruise': {
     title: "Dubai New Year's Eve 2027 Burj Khalifa Fireworks Dinner Cruise",
     description:
-      'Book Dubai New Year Eve 2027 Burj Khalifa fireworks dinner cruise on a traditional wooden dhow at Deira Creek. Lower Deck AED 900 & Upper Deck AED 1,500 with 5-star gala buffet.',
+      'Book Dubai New Year Eve 2027 Burj Khalifa fireworks dinner cruise on a traditional wooden dhow at Deira Creek. Lower Deck AED 1,065 & Upper Deck AED 1,836 with 5-star gala buffet.',
     h1: "Dubai New Year's Eve 2027 Burj Khalifa Fireworks Dinner Cruise",
     heroSummary:
       'Celebrate New Year’s Eve 2027 aboard a traditional double-decker wooden Arabian dhow sailing from Deira Creek (Baniyas Road, opposite Deira Twin Towers) with panoramic waterfront views of the Burj Khalifa midnight fireworks.',
     highlights: [
-      'Lower Deck Indoor Air-Conditioned Seating: AED 900 per guest with full gala buffet access.',
-      'Upper Deck Open-Air Seating: AED 1,500 per guest. Meeting point only at Deira Creek pier — no hotel pickup. The dhow sails to the fireworks viewing area; exact view not guaranteed.',
+      'Lower Deck Indoor Air-Conditioned Seating: AED 1,065 per guest with full gala buffet access.',
+      'Upper Deck Open-Air Seating: AED 1,836 per guest. Meeting point only at Deira Creek pier — no hotel pickup. The dhow sails to the fireworks viewing area; exact view not guaranteed.',
       'Deira Creek NYE Sailing (Arrive 09:15 PM for check-in • Sails 10:00 PM Sharp • 01:00–01:30 AM Return).',
       '5-star international NYE gala buffet, unlimited soft drinks, non-alcoholic sparkling midnight toast & live Tanoura show.',
     ],

@@ -347,11 +347,11 @@ const ROUTE_CONFIG: Record<string, RouteConfigSpec> = {
     editorialHeading: 'Ring In 2027 on Deira Creek With Waterfront Burj Khalifa Fireworks Views',
     editorialParagraphs: [
       'Celebrate New Year’s Eve 2027 away from Downtown road closures aboard a grand traditional wooden double-decker Arabian dhow departing directly from historic Deira Creek (Baniyas Road pier, opposite Deira Twin Towers).',
-      'Choose cozy indoor climate-controlled comfort on the Lower Deck (AED 900) or elevate your celebration onto the open-air Upper Deck (AED 1,500). Enjoy a 5-star gala BBQ dinner buffet, unlimited soft drinks, live Tanoura performances, and a non-alcoholic sparkling midnight toast. The dhow sails to the fireworks viewing area; the exact view depends on sailing position, maritime instructions and weather and is not guaranteed.',
+      'Choose cozy indoor climate-controlled comfort on the Lower Deck (AED 1,065) or elevate your celebration onto the open-air Upper Deck (AED 1,836). Enjoy a 5-star gala BBQ dinner buffet, unlimited soft drinks, live Tanoura performances, and a non-alcoholic sparkling midnight toast. The dhow sails to the fireworks viewing area; the exact view depends on sailing position, maritime instructions and weather and is not guaranteed.',
     ],
     practicalSpecs: [
-      { label: 'Lower Deck (AC)', value: 'AED 900 / Guest' },
-      { label: 'Upper Deck (Open)', value: 'AED 1,500 / Guest' },
+      { label: 'Lower Deck (AC)', value: 'AED 1,065 / Guest' },
+      { label: 'Upper Deck (Open)', value: 'AED 1,836 / Guest' },
       { label: 'Boarding Pier', value: 'Deira Creek (Opp. Twin Towers)' },
       { label: 'Departure Time', value: 'Arrive 09:15 PM • Sails 10:00 PM Sharp' },
       { label: 'Meeting Point', value: 'Deira Creek Pier, Baniyas Road (Opp. Twin Towers)' },
@@ -362,7 +362,7 @@ const ROUTE_CONFIG: Record<string, RouteConfigSpec> = {
     relatedRoutes: ['/alexandra-dhow-cruise-dubai-marina', '/burj-khalifa-tickets', '/evening-desert-safari', '/faq'],
     extraFaqs: [
       {
-        question: 'What is the difference between Lower Deck (AED 900) and Upper Deck (AED 1,500)?',
+        question: 'What is the difference between Lower Deck (AED 1,065) and Upper Deck (AED 1,836)?',
         answer:
           'Both decks include the exact same 4–5 hour Deira Creek cruise, 5-star gala buffet dinner, unlimited beverages, Tanoura show, and midnight toast. Lower Deck seats are indoor air-conditioned with large panoramic windows, while Upper Deck places you on the breezy open-air top deck with 360-degree sky views during the fireworks.',
       },
@@ -862,12 +862,12 @@ export const CanonicalRouteView: React.FC<CanonicalRouteViewProps> = ({
               <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                 <div className="p-5 rounded-xl bg-white/5 border border-white/15 space-y-2">
                   <h3 className="text-lg font-serif font-bold text-amber-300">Lower Deck Indoor Air-Conditioned</h3>
-                  <p className="text-2xl font-bold text-white">{formatPrice(900)} <span className="text-xs font-normal text-[#CFC4B2]">(AED 900 / Guest)</span></p>
+                  <p className="text-2xl font-bold text-white">{formatPrice(1065)} <span className="text-xs font-normal text-[#CFC4B2]">(AED 1,065 / Guest)</span></p>
                   <p className="text-xs text-[#CFC4B2]">Reserved table inside the glass-window lower dining saloon with full 5-star gala buffet &amp; Tanoura show access.</p>
                 </div>
                 <div className="p-5 rounded-xl bg-amber-500/10 border border-amber-400/50 space-y-2">
                   <h3 className="text-lg font-serif font-bold text-amber-200">Upper Deck Panoramic Open-Air</h3>
-                  <p className="text-2xl font-bold text-amber-200">{formatPrice(1500)} <span className="text-xs font-normal text-amber-100">(AED 1,500 / Guest)</span></p>
+                  <p className="text-2xl font-bold text-amber-200">{formatPrice(1836)} <span className="text-xs font-normal text-amber-100">(AED 1,836 / Guest)</span></p>
                   <p className="text-xs text-amber-100">Open-air rooftop seating as the dhow sails to the fireworks viewing area; exact view not guaranteed.</p>
                 </div>
               </div>
