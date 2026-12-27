@@ -183,6 +183,7 @@ const SERVER_ALIAS_REDIRECTS: Record<string, string> = {
   '/dubai-cruise-new-year': '/nye-burj-khalifa-fireworks-dinner-cruise',
   '/dhow-cruise-from-dubai-marina': '/alexandra-dhow-cruise-dubai-marina',
   '/sunrise-desert-safari-dubai': '/evening-desert-safari',
+  '/miracle-garden-dubai-online-tickets': '/miracle-garden-global-village-combo',
 };
 
 const SERVER_GONE_PATHS = new Set<string>([
@@ -216,6 +217,9 @@ const SERVER_GONE_PATHS = new Set<string>([
   '/compress-pdf',
   '/details1',
   '/helicopter-tour-ride',
+  '/dubai-garden-glow-park-2',
+  '/uae-museum-of-the-future',
+  '/world-wise-visa',
 ]);
 
 function resolveServerLegacyAlias(cleanPath: string): string {
