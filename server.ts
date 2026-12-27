@@ -161,11 +161,28 @@ const SERVER_ALIAS_REDIRECTS: Record<string, string> = {
   '/new-years-eve-cruise': '/nye-burj-khalifa-fireworks-dinner-cruise',
   '/new-year-eve-cruise': '/nye-burj-khalifa-fireworks-dinner-cruise',
   '/new-years-eve-dhow-cruise': '/nye-burj-khalifa-fireworks-dinner-cruise',
+  // Legacy WordPress URLs still in Google's index (GSC 3-month report, Dec 2026)
+  '/home02': '/',
+  '/tour-details': '/',
+  '/sky-dive-dubai': '/skydive-dubai-palm',
+  '/buggy-rental-dubai': '/dune-buggy-dubai',
+  '/dubai-tour-places': '/faq',
+  '/dubai-theme-park': '/miracle-garden-global-village-combo',
 };
 
 const SERVER_GONE_PATHS = new Set<string>([
   '/parasailing-dubai',
   '/parasailing',
+  // Legacy WordPress junk / discontinued services still in Google's index (GSC, Dec 2026)
+  '/seo-tools',
+  '/my-account',
+  '/country-generator',
+  '/thank_you',
+  '/limousine-ride-dubai',
+  '/yacht-rental-in-dubai',
+  '/private-yacht-tour',
+  '/ifly-dubai-indoor-skydiving-dubai',
+  '/uae-visit-visa',
 ]);
 
 function resolveServerLegacyAlias(cleanPath: string): string {
