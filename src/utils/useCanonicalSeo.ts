@@ -16,10 +16,10 @@ export const CANONICAL_ROUTES: Record<string, RouteMetadata> = {
     canonicalPath: '/nye-burj-khalifa-fireworks-dinner-cruise',
     title: "Dubai New Year's Eve 2027 Burj Khalifa Fireworks Dinner Cruise",
     description:
-      'Book Dubai New Year Eve 2027 Burj Khalifa fireworks dinner cruise on a luxury dhow. Lower Deck AED 900 & Upper Deck AED 1,500 with 5-star buffet & waterfront views.',
+      'Book Dubai New Year Eve 2027 Burj Khalifa fireworks dinner cruise on a luxury dhow. Lower Deck AED 1,065 & Upper Deck AED 1,836 with 5-star buffet & waterfront views.',
     h1: "Dubai New Year's Eve 2027 Burj Khalifa Fireworks Dinner Cruise",
     subtitle:
-      'Ring in New Year 2027 aboard a Deira Creek dhow dinner cruise sailing to the Burj Khalifa fireworks viewing area (view not guaranteed). Meeting point only, no hotel pickup. Lower Deck AED 900 and Upper Deck AED 1,500.',
+      'Ring in New Year 2027 aboard a Deira Creek dhow dinner cruise sailing to the Burj Khalifa fireworks viewing area (view not guaranteed). Meeting point only, no hotel pickup. Lower Deck AED 1,065 and Upper Deck AED 1,836.',
   },
   '/': {
     canonicalPath: '/',

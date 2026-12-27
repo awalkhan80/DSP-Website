@@ -96,8 +96,8 @@ export const NewYearsEveSection: React.FC<NewYearsEveSectionProps> = ({
                 <div className="p-4 rounded-2xl bg-stone-800/80 border border-[#3A3122] flex flex-col justify-between">
                   <div className="text-xs font-bold text-amber-300 uppercase tracking-wider">Lower Deck Seating</div>
                   <div className="my-2 flex items-baseline gap-1">
-                    <span className="text-2xl font-bold font-serif text-white">{formatPrice(900)}</span>
-                    <span className="text-[11px] text-[#CFC4B2]">(AED 900)</span>
+                    <span className="text-2xl font-bold font-serif text-white">{formatPrice(1065)}</span>
+                    <span className="text-[11px] text-[#CFC4B2]">(AED 1,065)</span>
                   </div>
                   <span className="text-[11px] text-[#CFC4B2]">Cozy indoor air-conditioned deck with buffet access</span>
                 </div>
@@ -108,8 +108,8 @@ export const NewYearsEveSection: React.FC<NewYearsEveSectionProps> = ({
                     Upper Deck Open-Air
                   </div>
                   <div className="my-2 flex items-baseline gap-1">
-                    <span className="text-2xl font-bold font-serif text-amber-200">{formatPrice(1500)}</span>
-                    <span className="text-[11px] text-amber-200">(AED 1,500)</span>
+                    <span className="text-2xl font-bold font-serif text-amber-200">{formatPrice(1836)}</span>
+                    <span className="text-[11px] text-amber-200">(AED 1,836)</span>
                   </div>
                   <span className="text-[11px] text-amber-100">Open-air top deck &amp; starlit countdown</span>
                 </div>
