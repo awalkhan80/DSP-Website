@@ -179,6 +179,10 @@ const SERVER_ALIAS_REDIRECTS: Record<string, string> = {
   '/privacy-policy': '/',
   '/dune-buggy-dubai.html': '/dune-buggy-dubai',
   '/desert-safari-dubai.html': '/evening-desert-safari',
+  // From GSC "Page with redirect" list
+  '/dubai-cruise-new-year': '/nye-burj-khalifa-fireworks-dinner-cruise',
+  '/dhow-cruise-from-dubai-marina': '/alexandra-dhow-cruise-dubai-marina',
+  '/sunrise-desert-safari-dubai': '/evening-desert-safari',
 };
 
 const SERVER_GONE_PATHS = new Set<string>([
@@ -208,6 +212,10 @@ const SERVER_GONE_PATHS = new Set<string>([
   '/warner-bros-world-abu-dhabi-tickets',
   '/big-bus-tours-dubai',
   '/ramadan-prayer-time-table-2025',
+  '/dubai-frame-tickets',
+  '/compress-pdf',
+  '/details1',
+  '/helicopter-tour-ride',
 ]);
 
 function resolveServerLegacyAlias(cleanPath: string): string {
