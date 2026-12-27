@@ -161,11 +161,65 @@ const SERVER_ALIAS_REDIRECTS: Record<string, string> = {
   '/new-years-eve-cruise': '/nye-burj-khalifa-fireworks-dinner-cruise',
   '/new-year-eve-cruise': '/nye-burj-khalifa-fireworks-dinner-cruise',
   '/new-years-eve-dhow-cruise': '/nye-burj-khalifa-fireworks-dinner-cruise',
+  // Legacy WordPress URLs still in Google's index (GSC 3-month report, Dec 2026)
+  '/home02': '/',
+  '/tour-details': '/',
+  '/sky-dive-dubai': '/skydive-dubai-palm',
+  '/buggy-rental-dubai': '/dune-buggy-dubai',
+  '/dubai-tour-places': '/faq',
+  '/dubai-theme-park': '/miracle-garden-global-village-combo',
+  // More legacy WordPress URLs from GSC "Alternate page with proper canonical" (54 pages)
+  '/private-afternoon-desert-safari-dubai': '/evening-desert-safari',
+  '/morning-desert-safari-dubai': '/evening-desert-safari',
+  '/desert-buggy': '/dune-buggy-dubai',
+  '/abu-dhabi-tour-attractions': '/abu-dhabi-city-tour-ferrari-world',
+  '/ferrari-world-tickets-abu-dhabi': '/abu-dhabi-city-tour-ferrari-world',
+  '/zayed-mosque-in-abu-dhabi': '/abu-dhabi-city-tour-ferrari-world',
+  '/things-to-do-in-dubai-united-arab-emirates': '/faq',
+  '/privacy-policy': '/',
+  '/dune-buggy-dubai.html': '/dune-buggy-dubai',
+  '/desert-safari-dubai.html': '/evening-desert-safari',
+  // From GSC "Page with redirect" list
+  '/dubai-cruise-new-year': '/nye-burj-khalifa-fireworks-dinner-cruise',
+  '/dhow-cruise-from-dubai-marina': '/alexandra-dhow-cruise-dubai-marina',
+  '/sunrise-desert-safari-dubai': '/evening-desert-safari',
+  '/miracle-garden-dubai-online-tickets': '/miracle-garden-global-village-combo',
 };
 
 const SERVER_GONE_PATHS = new Set<string>([
   '/parasailing-dubai',
   '/parasailing',
+  // Legacy WordPress junk / discontinued services still in Google's index (GSC, Dec 2026)
+  '/seo-tools',
+  '/my-account',
+  '/country-generator',
+  '/thank_you',
+  '/limousine-ride-dubai',
+  '/yacht-rental-in-dubai',
+  '/private-yacht-tour',
+  '/ifly-dubai-indoor-skydiving-dubai',
+  '/uae-visit-visa',
+  '/xline-dubai-marina',
+  '/yas-waterworld-abu-dhabi-tickets',
+  '/jebel-jais-zipline-tickets',
+  '/seaworld-abu-dhabi-tickets',
+  '/louvre-museum-abu-dhabi-tickets',
+  '/sunset-dinner-on-the-yacht',
+  '/dubai-balloon-flight',
+  '/dubai-mall-aquarium',
+  '/wild-wadi-water-park-in-dubai',
+  '/split-pdf',
+  '/qasr-al-watan-abu-dhabi-tickets',
+  '/warner-bros-world-abu-dhabi-tickets',
+  '/big-bus-tours-dubai',
+  '/ramadan-prayer-time-table-2025',
+  '/dubai-frame-tickets',
+  '/compress-pdf',
+  '/details1',
+  '/helicopter-tour-ride',
+  '/dubai-garden-glow-park-2',
+  '/uae-museum-of-the-future',
+  '/world-wise-visa',
 ]);
 
 function resolveServerLegacyAlias(cleanPath: string): string {
@@ -289,7 +343,12 @@ app.use((req, res, next) => {
   }
 
   const lowerReqPath = req.path.toLowerCase();
-  if (req.path.includes('.') && lowerReqPath !== '/index.html' && lowerReqPath !== '/index.php') {
+  if (
+    req.path.includes('.') &&
+    lowerReqPath !== '/index.html' &&
+    lowerReqPath !== '/index.php' &&
+    !SERVER_ALIAS_REDIRECTS[lowerReqPath.replace(/\/+$/, '')]
+  ) {
     return next();
   }
 
