@@ -231,7 +231,7 @@ export const DEFAULT_PAGE_MEDIA: PageMediaConfig = {
       path: '/',
       label: 'Homepage (/)',
       heroImage: DEFAULT_HERO_IMAGE,
-      heroTitle: 'The dunes by day. Dinner under the stars.',
+      heroTitle: 'Desert Safari Dubai — the dunes by day, dinner under the stars.',
       heroSubtitle:
         'Evening desert safari from AED 120 — Lahbab red dune bashing, sandboarding, camel ride and BBQ dinner at the camp. Pay on arrival.',
     },
@@ -397,7 +397,7 @@ export function mergePageMediaWithDefaults(raw?: Partial<PageMediaConfig> | null
 
 export function mergeCmsWithDefaults(raw?: Partial<CMSConfig> | null): CMSConfig {
   const base: CMSConfig = {
-    heroTitle: 'The dunes by day. Dinner under the stars.',
+    heroTitle: 'Desert Safari Dubai — the dunes by day, dinner under the stars.',
     heroSubtitle:
       'Evening desert safari from AED 120 — Lahbab red dune bashing, sandboarding, camel ride and BBQ dinner at the camp. Pay on arrival.',
     heroImage: DEFAULT_HERO_IMAGE,
