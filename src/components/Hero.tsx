@@ -130,8 +130,8 @@ export const Hero: React.FC<HeroProps> = ({
               heroTitle
             ) : (
               <>
-                The dunes by day.<br />
-                Dinner <span className="text-[#C9A24B]">under the stars.</span>
+                Desert Safari Dubai —<br />
+                the dunes by day, dinner <span className="text-[#C9A24B]">under the stars.</span>
               </>
             )}
           </h1>

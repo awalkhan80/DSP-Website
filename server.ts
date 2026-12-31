@@ -199,6 +199,8 @@ const SERVER_GONE_PATHS = new Set<string>([
   '/private-yacht-tour',
   '/ifly-dubai-indoor-skydiving-dubai',
   '/uae-visit-visa',
+  '/xline',
+  '/xline-dubai',
   '/xline-dubai-marina',
   '/yas-waterworld-abu-dhabi-tickets',
   '/jebel-jais-zipline-tickets',
@@ -3504,7 +3506,7 @@ const SERVER_ROUTE_SEO_MAP: Record<string, ServerRouteSeo> = {
     title: 'Dubai Desert Safari from AED 120 · Pay on Arrival | The Phoenix',
     description:
       'Book Dubai desert safaris from AED 120. Lahbab red dune bashing, Can-Am buggies, quad biking, 5-star BBQ camp & free hotel pickup. Pay on arrival.',
-    h1: 'The dunes by day. Dinner under the stars.',
+    h1: 'Desert Safari Dubai — the dunes by day, dinner under the stars.',
     heroSummary:
       'Official DTCM-licensed direct Dubai desert safari, 1000cc Can-Am dune buggy, quad bike, Deira Creek dhow cruise, and UAE city tour operator. Free 4x4 hotel pickup across Dubai and 100% Pay on Arrival.',
     highlights: [
@@ -3535,10 +3537,10 @@ const SERVER_ROUTE_SEO_MAP: Record<string, ServerRouteSeo> = {
     ]
   },
   '/nye-burj-khalifa-fireworks-dinner-cruise': {
-    title: "Dubai New Year's Eve 2027 Burj Khalifa Fireworks Dinner Cruise",
+    title: "Dubai New Year's Eve 2027 Burj Khalifa Fireworks Dinner Cruise | Deira Creek",
     description:
-      'Book Dubai New Year Eve 2027 Burj Khalifa fireworks dinner cruise on a traditional wooden dhow at Deira Creek. Lower Deck AED 1,065 & Upper Deck AED 1,836 with 5-star gala buffet.',
-    h1: "Dubai New Year's Eve 2027 Burj Khalifa Fireworks Dinner Cruise",
+      "New Year's Eve 2027 Burj Khalifa fireworks dinner cruise from Deira Creek. Lower Deck AED 1,065, Upper Deck AED 1,836, 5-star gala buffet.",
+    h1: "Dubai New Year's Eve 2027 Burj Khalifa Fireworks Dinner Cruise from Deira Creek",
     heroSummary:
       'Celebrate New Year’s Eve 2027 aboard a traditional double-decker wooden Arabian dhow sailing from Deira Creek (Baniyas Road, opposite Deira Twin Towers) with panoramic waterfront views of the Burj Khalifa midnight fireworks.',
     highlights: [
@@ -3595,7 +3597,7 @@ const SERVER_ROUTE_SEO_MAP: Record<string, ServerRouteSeo> = {
   '/overnight-desert-safari-dubai': {
     title: 'Overnight Desert Safari Dubai from AED 350 | Camp Under Stars',
     description:
-      'Overnight desert safari in Dubai from AED 350 per person (minimum 4 pax). Standard camp AED 350 / Premium camp AED 550, evening safari, tent stay, campfire & breakfast.',
+      'Overnight desert safari Dubai from AED 350/person (min 4 pax). Premium camp AED 550. Evening safari, tent stay, campfire & breakfast.',
     h1: 'Overnight Desert Safari Dubai — Sleep Under the Stars',
     heroSummary:
       'Full Evening Safari plus an overnight stay at our Lahbab desert camp: Bedouin tent, campfire stargazing, Arabic breakfast and morning return. Standard camp AED 350 per person, Premium camp AED 550 per person, minimum 4 pax. The Phoenix, DAMAC XL Tower, Business Bay, Dubai — +971 56 150 5270, info@desertsafaridxbpro.com.',
@@ -3624,7 +3626,7 @@ const SERVER_ROUTE_SEO_MAP: Record<string, ServerRouteSeo> = {
   '/dune-buggy-dubai': {
     title: 'Dune Buggy Rental Dubai from AED 600 | Can-Am & Polaris',
     description:
-      'Self-drive 1000cc turbo Can-Am Maverick X3 & Polaris RZR buggies in Dubai Red Dunes. No license needed. Safety gear & desert marshal escort included. Pay on arrival.',
+      'Self-drive Can-Am Maverick X3 & Polaris RZR dune buggies in Dubai red dunes from AED 600. No license needed, safety gear & marshal included.',
     h1: 'Can-Am Maverick X3 & Polaris Dune Buggy Rental Dubai',
     heroSummary:
       'Command factory-tuned 1000cc turbo Can-Am Maverick X3 and Polaris RZR dune buggies across private Lahbab Red Dunes tracks. No UAE or international driving license required.',
@@ -3649,7 +3651,7 @@ const SERVER_ROUTE_SEO_MAP: Record<string, ServerRouteSeo> = {
   '/quad-biking-dubai': {
     title: 'Quad Biking Dubai from AED 120 | 250cc Single & 350cc Double',
     description:
-      'Ride 250cc Single & 350cc Double quad bikes in Dubai Lahbab red dunes. Open desert tracks, safety gear, marshal escort & optional private 4x4 transfer. Pay on arrival.',
+      'Quad biking Dubai from AED 120: 250cc Single & 350cc Double quad bikes on Lahbab red dunes. Safety gear, marshal escort, pay on arrival.',
     h1: 'Quad Biking Dubai — 250cc Single & 350cc Double Quad Bikes',
     heroSummary:
       'Ride a 250cc Single or 350cc Double quad bike across inside-circle tracks or open Lahbab red dunes from AED 120 with zero hidden fees.',
@@ -3766,8 +3768,8 @@ const SERVER_ROUTE_SEO_MAP: Record<string, ServerRouteSeo> = {
         body: 'Timed-entry admission with digital QR barcode, subject to slot availability confirmed by our team.'
       },
       {
-        heading: 'Fountain Lake Abra Ride — AED 100',
-        body: 'Traditional abra boat ride on Burj Lake during the Dubai Fountain show.'
+        heading: 'Dubai Fountain Lake Ride (Traditional Abra) — AED 100',
+        body: 'The Dubai Fountain lake ride is a traditional abra boat ride on Burj Lake during the Dubai Fountain show, with close-up views of the jets.'
       }
     ],
   },
@@ -3845,8 +3847,8 @@ const SERVER_ROUTE_SEO_MAP: Record<string, ServerRouteSeo> = {
         body: 'No driving license is needed. Self-drive 1000cc Can-Am Maverick X3 buggies (AED 1,000 for 30 mins / AED 1,500 for 1 hour) and 250cc Single / 350cc Double Quad Bikes run in designated Lahbab off-road tracks with safety briefing, helmets, goggles, and a lead marshal escort.',
       },
       {
-        heading: 'What should I wear for a Dubai desert safari?',
-        body: 'Wear breathable cotton shirts and loose trousers or shorts with open sandals for desert camps (or closed-toe sneakers for driving quad bikes/buggies). Bring sunglasses, sunscreen, and a light jacket between November and March when evening desert temperatures drop.',
+        heading: 'What to wear for desert safari Dubai?',
+        body: 'Wear light, breathable cotton clothing — a t-shirt with loose trousers or shorts — and sandals or trainers that are easy to empty of sand; closed-toe shoes are best if you are driving a quad bike or dune buggy. Bring sunglasses and sunscreen year-round. From November to March the desert cools quickly after sunset, so bring a light jacket or hoodie for the evening camp; in summer (June to August) choose the lightest fabrics and a hat for daytime stops.',
       },
       {
         heading: 'Is dune bashing safe for children and pregnant women?',
@@ -3978,7 +3980,7 @@ function renderHtmlWithDynamicCanonical(
 
     // 4. Server-Side Schema.org @graph customized per canonical route
     if (!transformed.includes('id="phoenix-ssr-json-ld"')) {
-      const ssrGraph = {
+      const ssrGraph: { '@context': string; '@graph': any[] } = {
         '@context': 'https://schema.org',
         '@graph': [
           {
@@ -4057,6 +4059,49 @@ function renderHtmlWithDynamicCanonical(
           },
         ],
       };
+      // TouristTrip/Product offers + FAQPage (real prices from route copy; FAQ matches visible Q&A)
+      const ROUTE_OFFERS: Record<string, [string, number][]> = {
+        '/nye-burj-khalifa-fireworks-dinner-cruise': [['Lower Deck', 1065], ['Upper Deck', 1836]],
+        '/evening-desert-safari': [['Standard Camp (per person)', 120], ['Premium Camp (per person)', 230]],
+        '/overnight-desert-safari-dubai': [['Standard Camp (per person, min 4 pax)', 350], ['Premium Camp (per person, min 4 pax)', 550]],
+        '/dune-buggy-dubai': [['Polaris RZR 2-Seater 30 min', 600], ['Can-Am Maverick X3 30 min', 1000]],
+        '/quad-biking-dubai': [['250cc Single Quad Bike 30 min', 120], ['350cc Double Quad Bike 30 min', 220]],
+        '/abu-dhabi-city-tour-ferrari-world': [['Abu Dhabi City Tour (per guest)', 150]],
+        '/miracle-garden-global-village-combo': [['Combo Entry Tickets (per person)', 130], ['Private Car Transfer (per car)', 250]],
+        '/alexandra-dhow-cruise-dubai-marina': [['Marina Dhow Dinner Cruise (per guest)', 110]],
+        '/burj-khalifa-tickets': [['At The Top Levels 124 & 125', 175], ['Dubai Fountain Lake Ride', 100]],
+        '/skydive-dubai-palm': [['Tandem Skydive Palm Jumeirah', 2700]],
+        '/aya-universe-dubai-experience': [['AYA Universe Admission (per adult)', 135]]
+      };
+      if (ROUTE_OFFERS[cleanPath]) {
+        ssrGraph['@graph'].push({
+          '@type': 'TouristTrip',
+          '@id': `${canonicalUrl}#tour`,
+          name: meta.h1,
+          description: meta.description,
+          url: canonicalUrl,
+          provider: { '@id': `${CANONICAL_SITE_URL}/#organization` },
+          offers: ROUTE_OFFERS[cleanPath].map(([name, price]: [string, number]) => ({
+            '@type': 'Offer',
+            name,
+            price,
+            priceCurrency: 'AED',
+            availability: 'https://schema.org/InStock',
+            url: canonicalUrl
+          }))
+        });
+      }
+      if (cleanPath === '/faq' && meta.detailsItems && meta.detailsItems.length > 0) {
+        ssrGraph['@graph'].push({
+          '@type': 'FAQPage',
+          '@id': `${canonicalUrl}#faq`,
+          mainEntity: meta.detailsItems.map((d: any) => ({
+            '@type': 'Question',
+            name: d.heading,
+            acceptedAnswer: { '@type': 'Answer', text: d.body }
+          }))
+        });
+      }
       transformed = transformed.replace(
         '</head>',
         `  <script id="phoenix-ssr-json-ld" type="application/ld+json">${JSON.stringify(ssrGraph)}</script>\n</head>`
@@ -4067,6 +4112,10 @@ function renderHtmlWithDynamicCanonical(
     const rootPlaceholderRegex = /<div\s+id=["']root["']\s*>\s*<\/div>/i;
     if (rootPlaceholderRegex.test(transformed)) {
       const escapedH1 = escapeHtml(meta.h1);
+      const ogImageMatch = transformed.match(/<meta\s+property="og:image"\s+content="([^"]*)"/i);
+      const heroImgHtml = ogImageMatch
+        ? `<img src="${escapeHtml(ogImageMatch[1])}" alt="${escapedH1}" width="1200" height="630" style="max-width:100%;height:auto;border-radius:12px;margin:0 0 20px" />`
+        : '';
       const escapedSummary = escapeHtml(meta.heroSummary);
       const highlightsHtml = meta.highlights.map((item) => `<li>${escapeHtml(item)}</li>`).join('');
       const detailsHtml =
@@ -4080,7 +4129,7 @@ function renderHtmlWithDynamicCanonical(
         .map(([route, info]) => `<a href="${route}" style="margin-right:14px;color:#0284c7;">${escapeHtml(info.h1)}</a>`)
         .join('');
 
-      const ssrSemanticShell = `<div id="root"><header style="background:#071727;color:#fff;padding:24px 16px"><div style="max-width:1200px;margin:0 auto"><strong>The Phoenix Desert Safari Dubai</strong> — Official DTCM Licensed Operator (#102357) | 24/7 WhatsApp: +971 56 150 5270 | Business Bay, Dubai</div></header><main style="max-width:1200px;margin:0 auto;padding:32px 16px;font-family:sans-serif;color:#1c1917"><h1>${escapedH1}</h1><p>${escapedSummary}</p><section id="direct-advantage"><h2>Highlights &amp; Verified Direct Rates (AED)</h2><ul>${highlightsHtml}</ul></section>${detailsHtml}${cleanPath === '/nye-burj-khalifa-fireworks-dinner-cruise' ? '<section id="faq-quick-answers"><h2>Meeting Point &amp; Boarding</h2><p><strong>Meeting point only — no hotel pickup for this cruise.</strong> Direct boarding at Deira Creek pier, Baniyas Road (opposite Deira Twin Towers). The dhow sails to the fireworks viewing area; the exact view depends on sailing position, maritime instructions and weather and is not guaranteed.</p></section>' : '<section id="faq-quick-answers"><h2>Booking Guarantee &amp; Pickup Coverage</h2><p><strong>Payment:</strong> 100% Pay on Arrival (Cash, Card, Apple Pay) with zero upfront deposit. <strong>Cancellation:</strong> Free cancellation up to 12 hours prior. <strong>Pickup Coverage:</strong> Free doorstep 4x4 pickup across Downtown Dubai, Business Bay, DIFC, Dubai Marina, Palm Jumeirah, JBR, Jumeirah, Al Barsha, Dubai Hills, Deira, and Bur Dubai.</p></section>'}<nav aria-label="Explore all Dubai tours" style="margin-top:24px;line-height:1.8">${navLinksHtml}</nav><address style="margin-top:24px">The Phoenix Travel &amp; Tours LLC — DAMAC XL Tower, Marasi Drive, Business Bay, Dubai, UAE | Camp: Lahbab Red Dunes | Phone: +971 56 150 5270 | Email: info@desertsafaridxbpro.com</address></main></div>`;
+      const ssrSemanticShell = `<div id="root"><header style="background:#071727;color:#fff;padding:24px 16px"><div style="max-width:1200px;margin:0 auto"><strong>The Phoenix Desert Safari Dubai</strong> — Official DTCM Licensed Operator (#102357) | 24/7 WhatsApp: +971 56 150 5270 | Business Bay, Dubai</div></header><main style="max-width:1200px;margin:0 auto;padding:32px 16px;font-family:sans-serif;color:#1c1917"><h1>${escapedH1}</h1>${heroImgHtml}<p>${escapedSummary}</p><section id="direct-advantage"><h2>Highlights &amp; Verified Direct Rates (AED)</h2><ul>${highlightsHtml}</ul></section>${detailsHtml}${cleanPath === '/nye-burj-khalifa-fireworks-dinner-cruise' ? '<section id="faq-quick-answers"><h2>Meeting Point &amp; Boarding</h2><p><strong>Meeting point only — no hotel pickup for this cruise.</strong> Direct boarding at Deira Creek pier, Baniyas Road (opposite Deira Twin Towers). The dhow sails to the fireworks viewing area; the exact view depends on sailing position, maritime instructions and weather and is not guaranteed.</p></section>' : '<section id="faq-quick-answers"><h2>Booking Guarantee &amp; Pickup Coverage</h2><p><strong>Payment:</strong> 100% Pay on Arrival (Cash, Card, Apple Pay) with zero upfront deposit. <strong>Cancellation:</strong> Free cancellation up to 12 hours prior. <strong>Pickup Coverage:</strong> Free doorstep 4x4 pickup across Downtown Dubai, Business Bay, DIFC, Dubai Marina, Palm Jumeirah, JBR, Jumeirah, Al Barsha, Dubai Hills, Deira, and Bur Dubai.</p></section>'}<nav aria-label="Explore all Dubai tours" style="margin-top:24px;line-height:1.8">${navLinksHtml}</nav><address style="margin-top:24px">The Phoenix Travel &amp; Tours LLC — DAMAC XL Tower, Marasi Drive, Business Bay, Dubai, UAE | Camp: Lahbab Red Dunes | Phone: +971 56 150 5270 | Email: info@desertsafaridxbpro.com</address></main></div>`;
       transformed = transformed.replace(rootPlaceholderRegex, ssrSemanticShell);
     }
 

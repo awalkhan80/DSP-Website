@@ -1,6 +1,6 @@
 {
   "cmsConfig": {
-    "heroTitle": "The dunes by day. Dinner under the stars.",
+    "heroTitle": "Desert Safari Dubai — the dunes by day, dinner under the stars.",
     "heroSubtitle": "Evening desert safari from AED 120 — Lahbab red dune bashing, sandboarding, camel ride and BBQ dinner at the camp. Pay on arrival.",
     "heroImage": "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=1800&auto=format&fit=crop&q=85",
     "announcementTicker": "Direct Tour Operator • Free Home & Hotel Pickup Across Dubai | Instant Confirmation",
@@ -139,7 +139,7 @@
           "path": "/",
           "label": "Homepage (/)",
           "heroImage": "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=1800&auto=format&fit=crop&q=85",
-          "heroTitle": "The dunes by day. Dinner under the stars.",
+          "heroTitle": "Desert Safari Dubai — the dunes by day, dinner under the stars.",
           "heroSubtitle": "Evening desert safari from AED 120 — Lahbab red dune bashing, sandboarding, camel ride and BBQ dinner at the camp. Pay on arrival."
         },
         "/evening-desert-safari": {

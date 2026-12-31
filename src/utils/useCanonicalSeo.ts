@@ -14,10 +14,10 @@ export interface RouteMetadata {
 export const CANONICAL_ROUTES: Record<string, RouteMetadata> = {
   '/nye-burj-khalifa-fireworks-dinner-cruise': {
     canonicalPath: '/nye-burj-khalifa-fireworks-dinner-cruise',
-    title: "Dubai New Year's Eve 2027 Burj Khalifa Fireworks Dinner Cruise",
+    title: "Dubai New Year's Eve 2027 Burj Khalifa Fireworks Dinner Cruise | Deira Creek",
     description:
-      'Book Dubai New Year Eve 2027 Burj Khalifa fireworks dinner cruise on a luxury dhow. Lower Deck AED 1,065 & Upper Deck AED 1,836 with 5-star buffet & waterfront views.',
-    h1: "Dubai New Year's Eve 2027 Burj Khalifa Fireworks Dinner Cruise",
+      "New Year's Eve 2027 Burj Khalifa fireworks dinner cruise from Deira Creek. Lower Deck AED 1,065, Upper Deck AED 1,836, 5-star gala buffet.",
+    h1: "Dubai New Year's Eve 2027 Burj Khalifa Fireworks Dinner Cruise from Deira Creek",
     subtitle:
       'Ring in New Year 2027 aboard a Deira Creek dhow dinner cruise sailing to the Burj Khalifa fireworks viewing area (view not guaranteed). Meeting point only, no hotel pickup. Lower Deck AED 1,065 and Upper Deck AED 1,836.',
   },
@@ -26,7 +26,7 @@ export const CANONICAL_ROUTES: Record<string, RouteMetadata> = {
     title: 'Dubai Desert Safari from AED 120 · Pay on Arrival | The Phoenix',
     description:
       'Book Dubai desert safaris from AED 120. Lahbab red dune bashing, Can-Am buggies, quad biking, 5-star BBQ camp & free hotel pickup. Pay on arrival.',
-    h1: 'The dunes by day. Dinner under the stars.',
+    h1: 'Desert Safari Dubai — the dunes by day, dinner under the stars.',
     subtitle:
       'Evening desert safari from AED 120 — Lahbab red dune bashing, sandboarding, camel ride and BBQ dinner at the camp. Pay on arrival.',
   },
@@ -43,7 +43,7 @@ export const CANONICAL_ROUTES: Record<string, RouteMetadata> = {
     canonicalPath: '/overnight-desert-safari-dubai',
     title: 'Overnight Desert Safari Dubai from AED 350 | Camp Under Stars',
     description:
-      'Overnight desert safari in Dubai from AED 350 per person (minimum 4 pax). Standard camp AED 350 / Premium camp AED 550, evening safari, tent stay, campfire & breakfast.',
+      'Overnight desert safari Dubai from AED 350/person (min 4 pax). Premium camp AED 550. Evening safari, tent stay, campfire & breakfast.',
     h1: 'Overnight Desert Safari Dubai — Sleep Under the Stars',
     subtitle:
       'Full evening safari plus overnight Bedouin tent stay, campfire stargazing and Arabic breakfast. Standard camp AED 350 per person, Premium camp AED 550 per person (minimum 4 pax).',
@@ -52,7 +52,7 @@ export const CANONICAL_ROUTES: Record<string, RouteMetadata> = {
     canonicalPath: '/dune-buggy-dubai',
     title: 'Dune Buggy Rental Dubai from AED 600 | Can-Am & Polaris',
     description:
-      'Self-drive 1000cc turbo Can-Am Maverick X3 & Polaris RZR buggies in Dubai Red Dunes. No license needed. Safety gear & desert marshal escort included. Pay on arrival.',
+      'Self-drive Can-Am Maverick X3 & Polaris RZR dune buggies in Dubai red dunes from AED 600. No license needed, safety gear & marshal included.',
     h1: 'Can-Am Maverick X3 & Polaris Dune Buggy Rental Dubai',
     subtitle:
       'Self-drive 1000cc turbo 2-seater and 4-seater buggies across open Lahbab red dunes. No driving license required — helmets, goggles & lead marshal included.',
@@ -61,7 +61,7 @@ export const CANONICAL_ROUTES: Record<string, RouteMetadata> = {
     canonicalPath: '/quad-biking-dubai',
     title: 'Quad Biking Dubai from AED 120 | 250cc Single & 350cc Double',
     description:
-      'Ride 250cc Single & 350cc Double quad bikes in Dubai Lahbab red dunes. Open desert tracks, safety gear, marshal escort & optional private 4x4 transfer. Pay on arrival.',
+      'Quad biking Dubai from AED 120: 250cc Single & 350cc Double quad bikes on Lahbab red dunes. Safety gear, marshal escort, pay on arrival.',
     h1: 'Quad Biking Dubai — 250cc Single & 350cc Double Quad Bikes',
     subtitle:
       'Ride single or double quad bikes across open Lahbab desert dunes or guided circle tracks from AED 120. Safety gear & convoy marshal included.',

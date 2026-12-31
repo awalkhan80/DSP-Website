@@ -28,9 +28,9 @@ export const FAQ_DATA: FAQItem[] = [
   },
   {
     category: 'dress-code',
-    question: 'What should I wear for a desert safari in Dubai?',
+    question: 'What to wear for desert safari Dubai?',
     answer:
-      'We recommend comfortable, loose-fitting cotton clothing such as t-shirts, light trousers, or Bermuda shorts. Bring sunglasses, sunscreen, and open sandals, flip-flops, or sneakers that are easy to empty of sand. During winter months (November through March), desert temperatures drop sharply after sunset, so packing a light jacket, hoodie, or shawl is strongly recommended for the evening camp.',
+      'Wear light, breathable cotton clothing — a t-shirt with loose trousers or shorts — and sandals or trainers that are easy to empty of sand; closed-toe shoes are best if you are driving a quad bike or dune buggy. Bring sunglasses and sunscreen year-round. From November to March the desert cools quickly after sunset, so bring a light jacket or hoodie for the evening camp; in summer (June to August) choose the lightest fabrics and a hat for daytime stops.',
   },
   {
     category: 'safety',
