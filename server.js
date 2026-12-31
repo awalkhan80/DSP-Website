@@ -3812,6 +3812,131 @@ const SERVER_ROUTE_SEO_MAP = {
   }
 };
 
+// Internal-link anchors + curated related tours (SEO 2026-12-31): descriptive,
+// price-led anchors instead of repeating each page H1 sitewide, plus contextual
+// in-content links so every sitemap page is linked from relevant pages, not
+// only from the identical footer nav.
+const SERVER_LINK_ANCHORS = {
+  '/': 'Desert Safari Dubai from AED 120',
+  '/nye-burj-khalifa-fireworks-dinner-cruise': "New Year's Eve Dinner Cruise Deira Creek from AED 1,065",
+  '/evening-desert-safari': 'Evening Desert Safari Dubai from AED 120',
+  '/overnight-desert-safari-dubai': 'Overnight Desert Safari Dubai from AED 350',
+  '/dune-buggy-dubai': 'Can-Am Dune Buggy Rental Dubai from AED 600',
+  '/quad-biking-dubai': 'Quad Biking Dubai from AED 120',
+  '/abu-dhabi-city-tour-ferrari-world': 'Abu Dhabi City Tour & Ferrari World from AED 150',
+  '/miracle-garden-global-village-combo': 'Miracle Garden & Global Village Combo from AED 130',
+  '/alexandra-dhow-cruise-dubai-marina': 'Dubai Marina Dhow Dinner Cruise from AED 110',
+  '/burj-khalifa-tickets': 'Burj Khalifa Tickets & Fountain Lake Ride from AED 100',
+  '/skydive-dubai-palm': 'Skydive Dubai Palm Jumeirah Tandem Jump',
+  '/aya-universe-dubai-experience': 'AYA Universe Dubai Tickets from AED 135',
+  '/faq': 'Desert Safari FAQs — price, pickup & what to wear',
+};
+
+// Curated related pages per route: [href, contextual sentence with {link} placeholder]
+const SERVER_RELATED_LINKS = {
+  '/nye-burj-khalifa-fireworks-dinner-cruise': [
+    ['/alexandra-dhow-cruise-dubai-marina', 'Sailing on another evening? Our {link} cruises past Ain Dubai and JBR every night.'],
+    ['/burj-khalifa-tickets', 'See the tower up close with {link} for At The Top levels 124/125.'],
+    ['/evening-desert-safari', 'Pair the cruise with our signature {link} — Lahbab red dunes, camel ride and BBQ dinner.'],
+    ['/faq', 'Boarding, payment and pickup questions are answered in our {link}.'],
+  ],
+  '/evening-desert-safari': [
+    ['/overnight-desert-safari-dubai', 'Want the full night in the dunes? Stay over with our {link} under the stars.'],
+    ['/quad-biking-dubai', 'Add throttle time before camp with {link} on 250cc and 350cc bikes.'],
+    ['/dune-buggy-dubai', 'For self-drive power, try {link} — Can-Am Maverick and Polaris RZR, no licence needed.'],
+    ['/faq', 'Prices, pickup times and what to wear are covered in our {link}.'],
+  ],
+  '/overnight-desert-safari-dubai': [
+    ['/evening-desert-safari', 'Short on time? The classic {link} covers dune bashing, BBQ dinner and shows in one evening.'],
+    ['/quad-biking-dubai', 'Ride at golden hour with {link} in the Lahbab red dunes.'],
+    ['/dune-buggy-dubai', 'Or take the wheel yourself with {link} before sunset.'],
+    ['/faq', 'Camp, payment and packing questions are answered in our {link}.'],
+  ],
+  '/dune-buggy-dubai': [
+    ['/quad-biking-dubai', 'Prefer two wheels of your own? See {link} for single and double quad bikes.'],
+    ['/evening-desert-safari', 'Combine the buggy with dinner and shows on our {link}.'],
+    ['/overnight-desert-safari-dubai', 'Stay in the desert after your drive with our {link}.'],
+    ['/faq', 'Licence, age and safety questions are covered in our {link}.'],
+  ],
+  '/quad-biking-dubai': [
+    ['/dune-buggy-dubai', 'Step up to 1000cc with {link} — Can-Am and Polaris buggies with a marshal escort.'],
+    ['/evening-desert-safari', 'Quad first, camp after: our {link} includes BBQ dinner and live shows.'],
+    ['/overnight-desert-safari-dubai', 'Make a night of it with our {link} in the Lahbab dunes.'],
+    ['/faq', 'Helmets, age limits and prices are explained in our {link}.'],
+  ],
+  '/abu-dhabi-city-tour-ferrari-world': [
+    ['/miracle-garden-global-village-combo', 'Back in Dubai, our {link} pairs two of the city\'s most colourful attractions.'],
+    ['/burj-khalifa-tickets', 'Add {link} for sunset views from levels 124/125.'],
+    ['/evening-desert-safari', 'And for the desert itself, book our {link} with free hotel pickup.'],
+    ['/faq', 'Pickup, timing and payment details are in our {link}.'],
+  ],
+  '/miracle-garden-global-village-combo': [
+    ['/abu-dhabi-city-tour-ferrari-world', 'Extend the sightseeing with our {link}, including Sheikh Zayed Grand Mosque.'],
+    ['/aya-universe-dubai-experience', 'For more immersive colour, see {link} at WAFI City.'],
+    ['/burj-khalifa-tickets', 'Finish the day downtown with {link}.'],
+    ['/faq', 'Transfer, timing and ticket questions are answered in our {link}.'],
+  ],
+  '/alexandra-dhow-cruise-dubai-marina': [
+    ['/nye-burj-khalifa-fireworks-dinner-cruise', 'Celebrating New Year? Our {link} sails from Deira Creek for the fireworks.'],
+    ['/burj-khalifa-tickets', 'Pair the marina with downtown views via {link}.'],
+    ['/evening-desert-safari', 'From water to dunes: our {link} runs daily with hotel pickup.'],
+    ['/faq', 'Boarding and payment questions are covered in our {link}.'],
+  ],
+  '/burj-khalifa-tickets': [
+    ['/nye-burj-khalifa-fireworks-dinner-cruise', 'Watch the tower light up at midnight on our {link}.'],
+    ['/alexandra-dhow-cruise-dubai-marina', 'For dinner on the water, see our {link}.'],
+    ['/evening-desert-safari', 'Balance the skyline with the dunes on our {link}.'],
+    ['/faq', 'Ticket, timing and fountain questions are answered in our {link}.'],
+  ],
+  '/skydive-dubai-palm': [
+    ['/dune-buggy-dubai', 'Keep the adrenaline going on land with {link}.'],
+    ['/quad-biking-dubai', 'Or ride the red dunes yourself with {link}.'],
+    ['/evening-desert-safari', 'Wind down at camp on our {link} with BBQ dinner and shows.'],
+    ['/faq', 'Booking and payment questions are covered in our {link}.'],
+  ],
+  '/aya-universe-dubai-experience': [
+    ['/miracle-garden-global-village-combo', 'More colour awaits on our {link}.'],
+    ['/burj-khalifa-tickets', 'Head downtown afterwards with {link}.'],
+    ['/abu-dhabi-city-tour-ferrari-world', 'Or take the full-day {link} from Dubai.'],
+    ['/faq', 'Ticket and transfer questions are answered in our {link}.'],
+  ],
+  '/faq': [
+    ['/evening-desert-safari', 'Ready to book? Start with our signature {link}.'],
+    ['/overnight-desert-safari-dubai', 'Staying the night? See our {link}.'],
+    ['/dune-buggy-dubai', 'Self-drive fans should check {link}.'],
+    ['/nye-burj-khalifa-fireworks-dinner-cruise', 'Planning New Year? Our {link} boards at Deira Creek pier.'],
+  ],
+};
+
+function buildRelatedLinksHtml(cleanPath) {
+  const linkStyle = 'color:#0284c7;text-decoration:underline;';
+  if (cleanPath === '/') {
+    // Homepage is indexed and crawled most: link every sitemap page in-content
+    // with price-led anchors, grouped desert / cruises / city.
+    const groups = [
+      ['Desert safaris & adventure', ['/evening-desert-safari', '/overnight-desert-safari-dubai', '/dune-buggy-dubai', '/quad-biking-dubai', '/skydive-dubai-palm']],
+      ['Dhow cruises & New Year', ['/nye-burj-khalifa-fireworks-dinner-cruise', '/alexandra-dhow-cruise-dubai-marina']],
+      ['City tours & tickets', ['/abu-dhabi-city-tour-ferrari-world', '/miracle-garden-global-village-combo', '/burj-khalifa-tickets', '/aya-universe-dubai-experience', '/faq']],
+    ];
+    const groupsHtml = groups
+      .map(([heading, routes]) =>
+        `<h3>${escapeHtml(heading)}</h3><ul>` +
+        routes.map(route => `<li><a href="${route}" style="${linkStyle}">${escapeHtml(SERVER_LINK_ANCHORS[route])}</a></li>`).join('') +
+        '</ul>')
+      .join('');
+    return `<section id="popular-tours"><h2>Popular Dubai Tours &amp; Direct Prices</h2>${groupsHtml}</section>`;
+  }
+  const related = SERVER_RELATED_LINKS[cleanPath];
+  if (!related) return '';
+  const items = related
+    .map(([route, sentence]) => {
+      const anchor = `<a href="${route}" style="${linkStyle}">${escapeHtml(SERVER_LINK_ANCHORS[route] || route)}</a>`;
+      return `<li>${escapeHtml(sentence).replace('{link}', anchor)}</li>`;
+    })
+    .join('');
+  return `<section id="related-tours"><h2>Related Dubai Tours You May Like</h2><ul>${items}</ul></section>`;
+}
+
 function escapeHtml(value) {
   return String(value)
     .replace(/&/g, '&amp;')
@@ -4043,10 +4168,10 @@ function renderHtmlWithDynamicCanonical(html, req) {
           : '';
       const navLinksHtml = Object.entries(SERVER_ROUTE_SEO_MAP)
         .filter(([route]) => route !== cleanPath)
-        .map(([route, info]) => `<a href="${route}" style="margin-right:14px;color:#0284c7;">${escapeHtml(info.h1)}</a>`)
+        .map(([route, info]) => `<a href="${route}" style="margin-right:14px;color:#0284c7;">${escapeHtml(SERVER_LINK_ANCHORS[route] || info.h1)}</a>`)
         .join('');
 
-      const ssrSemanticShell = `<div id="root"><header style="background:#071727;color:#fff;padding:24px 16px"><div style="max-width:1200px;margin:0 auto"><strong>The Phoenix Desert Safari Dubai</strong> — Official DTCM Licensed Operator (#102357) | 24/7 WhatsApp: +971 56 150 5270 | Business Bay, Dubai</div></header><main style="max-width:1200px;margin:0 auto;padding:32px 16px;font-family:sans-serif;color:#1c1917"><h1>${escapedH1}</h1>${heroImgHtml}<p>${escapedSummary}</p><section id="direct-advantage"><h2>Highlights &amp; Verified Direct Rates (AED)</h2><ul>${highlightsHtml}</ul></section>${detailsHtml}${cleanPath === '/nye-burj-khalifa-fireworks-dinner-cruise' ? '<section id="faq-quick-answers"><h2>Meeting Point &amp; Boarding</h2><p><strong>Meeting point only — no hotel pickup for this cruise.</strong> Direct boarding at Deira Creek pier, Baniyas Road (opposite Deira Twin Towers). The dhow sails to the fireworks viewing area; the exact view depends on sailing position, maritime instructions and weather and is not guaranteed.</p></section>' : '<section id="faq-quick-answers"><h2>Booking Guarantee &amp; Pickup Coverage</h2><p><strong>Payment:</strong> 100% Pay on Arrival (Cash, Card, Apple Pay) with zero upfront deposit. <strong>Cancellation:</strong> Free cancellation up to 12 hours prior. <strong>Pickup Coverage:</strong> Free doorstep 4x4 pickup across Downtown Dubai, Business Bay, DIFC, Dubai Marina, Palm Jumeirah, JBR, Jumeirah, Al Barsha, Dubai Hills, Deira, and Bur Dubai.</p></section>'}<nav aria-label="Explore all Dubai tours" style="margin-top:24px;line-height:1.8">${navLinksHtml}</nav><address style="margin-top:24px">The Phoenix Travel &amp; Tours LLC — DAMAC XL Tower, Marasi Drive, Business Bay, Dubai, UAE | Camp: Lahbab Red Dunes | Phone: +971 56 150 5270 | Email: info@desertsafaridxbpro.com</address></main></div>`;
+      const ssrSemanticShell = `<div id="root"><header style="background:#071727;color:#fff;padding:24px 16px"><div style="max-width:1200px;margin:0 auto"><strong>The Phoenix Desert Safari Dubai</strong> — Official DTCM Licensed Operator (#102357) | 24/7 WhatsApp: +971 56 150 5270 | Business Bay, Dubai</div></header><main style="max-width:1200px;margin:0 auto;padding:32px 16px;font-family:sans-serif;color:#1c1917"><h1>${escapedH1}</h1>${heroImgHtml}<p>${escapedSummary}</p><section id="direct-advantage"><h2>Highlights &amp; Verified Direct Rates (AED)</h2><ul>${highlightsHtml}</ul></section>${detailsHtml}${cleanPath === '/nye-burj-khalifa-fireworks-dinner-cruise' ? '<section id="faq-quick-answers"><h2>Meeting Point &amp; Boarding</h2><p><strong>Meeting point only — no hotel pickup for this cruise.</strong> Direct boarding at Deira Creek pier, Baniyas Road (opposite Deira Twin Towers). The dhow sails to the fireworks viewing area; the exact view depends on sailing position, maritime instructions and weather and is not guaranteed.</p></section>' : '<section id="faq-quick-answers"><h2>Booking Guarantee &amp; Pickup Coverage</h2><p><strong>Payment:</strong> 100% Pay on Arrival (Cash, Card, Apple Pay) with zero upfront deposit. <strong>Cancellation:</strong> Free cancellation up to 12 hours prior. <strong>Pickup Coverage:</strong> Free doorstep 4x4 pickup across Downtown Dubai, Business Bay, DIFC, Dubai Marina, Palm Jumeirah, JBR, Jumeirah, Al Barsha, Dubai Hills, Deira, and Bur Dubai.</p></section>'}${buildRelatedLinksHtml(cleanPath)}<nav aria-label="Explore all Dubai tours" style="margin-top:24px;line-height:1.8">${navLinksHtml}</nav><address style="margin-top:24px">The Phoenix Travel &amp; Tours LLC — DAMAC XL Tower, Marasi Drive, Business Bay, Dubai, UAE | Camp: Lahbab Red Dunes | Phone: +971 56 150 5270 | Email: info@desertsafaridxbpro.com</address></main></div>`;
       transformed = transformed.replace(rootPlaceholderRegex, ssrSemanticShell);
     }
 
